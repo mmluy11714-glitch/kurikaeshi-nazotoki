@@ -920,6 +920,22 @@ button[data-toy]{min-width:44px;min-height:44px}
 .loadnote .spin{width:34px;height:34px;border:4px solid var(--line,#5a4636);border-top-color:var(--acc,#d9772b);border-radius:50%;animation:ld .9s linear infinite}
 @keyframes ld{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.loadnote .spin{animation:none}}
+
+/* 印拾い・大謎の見た目の着せかえ（盤の中身と解き方は同じ） */
+.skin-beads .grow{position:relative;gap:4px}.skin-beads .grow::before{content:"";position:absolute;left:4.2em;right:0;top:50%;height:2px;background:var(--line);z-index:0}
+.skin-beads .cell{width:40px;height:40px;border-radius:50%;border:2px solid #b78a5a;background:radial-gradient(circle at 35% 30%,#fff7e6,#e7cfa3 60%,#c9a46d);color:#3a2a14;z-index:1}
+.skin-beads .cell.m{border-color:#d9772b;box-shadow:0 0 0 3px rgba(217,119,43,.35),0 0 10px rgba(240,160,96,.8)}
+.skin-bricks .grid{gap:3px}.skin-bricks .grow{gap:3px}.skin-bricks .grow:nth-child(even){padding-left:22px}
+.skin-bricks .cell{width:46px;height:34px;border-radius:3px;border:1px solid #8c5a3c;background:linear-gradient(#c98a66,#b4734f);color:#fff7ec;text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.skin-bricks .cell.m{background:linear-gradient(#f3c26b,#e0a23a);color:#3a2308;text-shadow:none;border-color:#7a4a14}
+.skin-tags .grid{gap:10px}.skin-tags .cell{width:38px;height:48px;border-radius:4px 4px 10px 10px;border:1.5px solid #9c8a64;background:#f4ecd4;color:#33280f;clip-path:none}
+.skin-tags .cell::before{content:"";position:absolute;top:3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#9c8a64}.skin-tags .cell{padding-top:12px}
+.skin-tags .cell.m{border-color:#c4512f;background:#fbe4d6}
+.skin-glass .grid{gap:3px}.skin-glass .cell{border:3px solid #3b3b44;border-radius:2px;color:#17202b;background:linear-gradient(135deg,#9fd0e8,#e8c8f0 55%,#f6e3a1)}
+.skin-glass .cell.m{background:linear-gradient(135deg,#ff9f7a,#ffd36b);box-shadow:0 0 10px rgba(255,190,90,.9)}
+.skin-rune .cell{background:#2b2a31;border:2px solid #55525f;color:#8f8ba0;border-radius:8px;font-family:"Zen Old Mincho",serif}
+.skin-rune .cell.m{color:#ffe9a8;border-color:#e0a23a;box-shadow:0 0 12px rgba(240,180,70,.7),inset 0 0 8px rgba(240,180,70,.35)}
+.skin-rune .cell .sym{color:#ffd37a}
 </style>
 </head>
 <body>
@@ -59591,8 +59607,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   }
 
   // src/puzzles/meta.js
-  function gridHtml2(rows, marks, sym, diamonds, noNum, h) {
-    return `<div class="grid">${rows.map((r2, i) => `<div class="grow"><span class="gl">${h.esc(r2.label)}</span>${[...Array(r2.len).keys()].map((q) => {
+  function gridHtml2(rows, marks, sym, diamonds, noNum, h, skin) {
+    return `<div class="grid${skin && skin !== "grid" ? " skin-" + skin : ""}">${rows.map((r2, i) => `<div class="grow"><span class="gl">${h.esc(r2.label)}</span>${[...Array(r2.len).keys()].map((q) => {
       const mk = marks.find((x) => x.i === i && x.q === q), dm = diamonds.some((x) => x[0] === i && x[1] === q), ch = r2.shown ? [...r2.word][q] : "";
       return `<span class="cell${mk ? " m" : ""}">${h.esc(ch)}${mk ? `<span class="sym">${sym}${noNum ? "" : mk.o}</span>` : ""}${dm ? '<span class="dia">◇</span>' : ""}</span>`;
     }).join("")}</div>`).join("")}</div>`;
@@ -59612,7 +59628,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         };
         return `<ol class="cite">${ord.map((m) => `<li><b>${h.esc(rows[m.i].label)}</b>の答えの<b>${pos2(m)}</b></li>`).join("")}</ol><p class="small">上から順に拾い、ひらがなの言葉にする。字数は${L2}。</p>`;
       }
-      return `${gridHtml2(rows, d.marks, d.sym, d.diamonds, false, h)}<p class="small">${d.sym}の付いた字を拾い、ひらがなの言葉にする。字数は${d.sym}の数と同じ。</p><p class="rule">${d.sym}${d.dir === "asc" ? 1 : L2} → ${d.sym}${d.dir === "asc" ? L2 : 1}</p>`;
+      return `${gridHtml2(rows, d.marks, d.sym, d.diamonds, false, h, d.skin)}<p class="small">${d.sym}の付いた字を拾い、ひらがなの言葉にする。字数は${d.sym}の数と同じ。</p><p class="rule">${d.sym}${d.dir === "asc" ? 1 : L2} → ${d.sym}${d.dir === "asc" ? L2 : 1}</p>`;
     }
   };
   var fishbone = {
@@ -59670,7 +59686,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     view(d, h, rows) {
       const short = d.variant === "nuki" || d.variant === "cancel";
-      return `${gridHtml2(rows, d.marks, "▲", [], d.variant === "anagram", h)}<p class="small">▲の字を拾い、ひらがなの言葉にする。字数は${short ? "▲の数より少ない" : "▲の数と同じ"}。</p><p class="rule">${bigRule(d.variant, d, h)}</p>`;
+      return `${gridHtml2(rows, d.marks, "▲", [], d.variant === "anagram", h, d.skin)}<p class="small">▲の字を拾い、ひらがなの言葉にする。字数は${short ? "▲の数より少ない" : "▲の数と同じ"}。</p><p class="rule">${bigRule(d.variant, d, h)}</p>`;
     }
   };
 
@@ -60282,6 +60298,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       game.hiddenHints = [];
       game.hiddenRelated = hidden2 ? hiddenSources(game) : [];
       if (verify(game, ctx).length) continue;
+      puzzles.forEach((p2) => {
+        if (p2.tier === "mid" && p2.typeId === "extract" && p2.data.style !== "cite") p2.data.skin = createRng(`${seed}:skin:${p2.id}`).pick(["grid", "beads", "bricks", "tags"]);
+        else if (p2.tier === "big") p2.data.skin = createRng(`${seed}:skin:${p2.id}`).pick(["grid", "glass", "rune"]);
+      });
       game.coopRule = coopRules(seed);
       return game;
     }
