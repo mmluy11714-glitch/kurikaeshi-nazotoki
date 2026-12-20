@@ -936,6 +936,11 @@ button[data-toy]{min-width:44px;min-height:44px}
 .skin-rune .cell{background:#2b2a31;border:2px solid #55525f;color:#8f8ba0;border-radius:8px;font-family:"Zen Old Mincho",serif}
 .skin-rune .cell.m{color:#ffe9a8;border-color:#e0a23a;box-shadow:0 0 12px rgba(240,180,70,.7),inset 0 0 8px rgba(240,180,70,.35)}
 .skin-rune .cell .sym{color:#ffd37a}
+
+/* 魚の骨・言葉をかえるの着せかえ */
+.fish-leaf{filter:hue-rotate(0deg)}.fish-comet{background:linear-gradient(#1c2340,#0f1530);border-radius:10px;color:#e8eeff}
+.cvt-memo{background:#fff4a8;color:#33290a;padding:12px 14px;border-radius:2px 2px 14px 2px;box-shadow:2px 3px 6px rgba(0,0,0,.35);transform:rotate(-.8deg)}
+.cvt-chalk{background:#2f4a3a;color:#f2f2e6;padding:12px 14px;border:5px solid #8a6a43;border-radius:4px;font-family:"Zen Kaku Gothic New",sans-serif}
 </style>
 </head>
 <body>
@@ -59639,11 +59644,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     view(d, h, rows) {
       const ribs = d.marks.slice().sort((a, b) => a.o - b.o);
       const u2 = 30, rowH = 46, n = ribs.length, W10 = 330, H6 = 40 + n * rowH, sx = 165;
-      const parts2 = [
-        `<path d="M${sx} 24V${H6 - 10}" stroke="currentColor" stroke-width="3"/>`,
-        `<path d="M${sx - 18} 18l18-14 18 14z" fill="currentColor"/>`,
-        `<path d="M${sx} ${H6 - 10}l-16 14h32z" fill="none" stroke="currentColor" stroke-width="2.5"/>`
-      ];
+      const sk = d.skin || "fish", head = sk === "leaf" ? `<circle cx="${sx}" cy="12" r="11" fill="#e8a020"/><circle cx="${sx}" cy="12" r="4" fill="#8a4b10"/>` : sk === "comet" ? `<path d="M${sx} 0l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#f0c040"/>` : `<path d="M${sx - 18} 18l18-14 18 14z" fill="currentColor"/>`;
+      const tail = sk === "leaf" ? `<path d="M${sx} ${H6 - 10}l-14 12M${sx} ${H6 - 10}v14M${sx} ${H6 - 10}l14 12" stroke="#7a5a2a" stroke-width="2.5" fill="none"/>` : sk === "comet" ? `<path d="M${sx} ${H6 - 10}l-12 16M${sx} ${H6 - 10}v18M${sx} ${H6 - 10}l12 16" stroke="#8fb4ff" stroke-width="2.5" stroke-linecap="round" fill="none"/>` : `<path d="M${sx} ${H6 - 10}l-16 14h32z" fill="none" stroke="currentColor" stroke-width="2.5"/>`;
+      const parts2 = [`<path d="M${sx} ${sk === "fish" ? 24 : 20}V${H6 - 10}" stroke="${sk === "leaf" ? "#4f8a3a" : sk === "comet" ? "#8fb4ff" : "currentColor"}" stroke-width="3"/>`, head, tail];
       ribs.forEach((m, j) => {
         const r2 = rows[m.i], len2 = r2.len, y = 36 + j * rowH, x02 = sx - m.q * u2 - u2 / 2;
         parts2.push(`<text x="${Math.max(2, x02 - 4)}" y="${y - 4}" font-size="11" opacity=".75">${h.esc(r2.label)}</text>`);
@@ -59653,7 +59656,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           if (ch) parts2.push(`<text x="${x + u2 / 2 - 1}" y="${y + u2 / 2 + 6}" text-anchor="middle" font-size="17">${h.esc(ch)}</text>`);
         }
       });
-      return `<svg class="fish" viewBox="0 0 ${W10} ${H6 + 8}" role="img" aria-label="魚の骨の図">${parts2.join("")}</svg><p class="small">背骨（強調の枠）の字を、頭（上）から尾（下）へ拾い、ひらがなの言葉にする。字数は骨の数と同じ。</p>`;
+      return `<svg class="fish fish-${d.skin || "fish"}" viewBox="0 0 ${W10} ${H6 + 8}" role="img" aria-label="魚の骨の図">${parts2.join("")}</svg><p class="small">背骨（強調の枠）の字を、頭（上）から尾（下）へ拾い、ひらがなの言葉にする。字数は骨の数と同じ。</p>`;
     }
   };
   var cvApply = (cs2, d, words) => {
@@ -59669,7 +59672,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const lb = (i) => String(rows[i].label).replace(/の謎$/, ""), nm = `<b>${h.esc(lb(d.i))}</b>の答え`;
       const nth = (len2, k) => k === len2 - 1 ? "最後の字" : `${k + 1}字目`;
       const t = d.op === "rep" ? `${nm}の${d.q + 1}字目を、「${h.esc(d.c)}」に替える。` : d.op === "repFrom" ? `${nm}の${d.q + 1}字目を、<b>${h.esc(lb(d.i2))}</b>の答えの${nth(rows[d.i2].len, d.r)}に替える。` : d.op === "swap" ? `${nm}の${d.q + 1}字目と${d.r + 1}字目を、入れかえる。` : d.op === "dropF" ? `${nm}から、最初の字をとる。` : d.op === "dropL" ? `${nm}から、最後の字をとる。` : d.op === "addL" ? `${nm}の最後に、「${h.esc(d.c)}」をつける。` : `${nm}を、うしろから読む。`;
-      return `<p class="cvt">${t}</p><p class="small">できた言葉が、この謎の答え。</p>`;
+      return `<p class="cvt${d.skin && d.skin !== "plain" ? " cvt-" + d.skin : ""}">${t}</p><p class="small">できた言葉が、この謎の答え。</p>`;
     }
   };
   var big = {
@@ -60300,6 +60303,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       if (verify(game, ctx).length) continue;
       puzzles.forEach((p2) => {
         if (p2.tier === "mid" && p2.typeId === "extract" && p2.data.style !== "cite") p2.data.skin = createRng(`${seed}:skin:${p2.id}`).pick(["grid", "beads", "bricks", "tags"]);
+        else if (p2.tier === "mid" && p2.typeId === "fishbone") p2.data.skin = createRng(`${seed}:skin:${p2.id}`).pick(["fish", "leaf", "comet"]);
+        else if (p2.tier === "mid" && p2.typeId === "convert") p2.data.skin = createRng(`${seed}:skin:${p2.id}`).pick(["plain", "memo", "chalk"]);
         else if (p2.tier === "big") p2.data.skin = createRng(`${seed}:skin:${p2.id}`).pick(["grid", "glass", "rune"]);
       });
       game.coopRule = coopRules(seed);
