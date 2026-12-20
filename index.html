@@ -914,6 +914,12 @@ button[data-toy]{min-width:44px;min-height:44px}
 .scenebox .sprite button.who{background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;font-size:56px;line-height:1;-webkit-tap-highlight-color:transparent}
 .scenebox .sprite button.who:hover,.scenebox .sprite button.who:focus-visible{filter:drop-shadow(0 0 6px var(--gold,#e8c872));outline:none}
 .door .key .ghost{font-style:normal;opacity:.32;filter:grayscale(.4)}
+
+/* 謎を組み立て中 */
+.loadnote{min-height:60vh;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--sub,#bfae93);font-size:15px}
+.loadnote .spin{width:34px;height:34px;border:4px solid var(--line,#5a4636);border-top-color:var(--acc,#d9772b);border-radius:50%;animation:ld .9s linear infinite}
+@keyframes ld{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.loadnote .spin{animation:none}}
 </style>
 </head>
 <body>
@@ -59840,6 +59846,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const hard = diffOf(opts.d) === "hard", F = createRng(seed + ":flow");
     return opts.f === "page" ? hard ? "open" : F.pick(["seq", "open"]) : "explore";
   }
+  var SHARE_TYPES = new Set(SMALL_TYPES.filter((ty) => typeof ty.view === "function" && String(ty.view).includes(".share(")).map((ty) => ty.id));
   var LOW_TYPES = /* @__PURE__ */ new Set(["ladder", "kakusu", "ana", "emoji_math", "konshoku", "hasami", "overlap", "kage", "akari"]);
   var PICK_TYPES = /* @__PURE__ */ new Set(["odd_one", "shibori", "shoukyo", "shimei", "shogen"]);
   var KANA = [..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん"];
@@ -60085,6 +60092,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         const want = opts.plan && opts.plan.types && opts.plan.types[i];
         let cands4 = i === forceSeq ? [TYPE.seq] : tiers.flatMap((ls) => P6.shuffle(all.filter((ty) => ls.includes(lv(ty)) && (D3 !== "easy" || ty.hira))));
         if (i !== forceSeq && D3 === "easy") cands4 = cands4.concat(tiers.flatMap((ls) => P6.shuffle(all.filter((ty) => ls.includes(lv(ty)) && !ty.hira))));
+        if (opts.coop && i !== forceSeq && !memoUser.has(i) && MX2() < 0.85) {
+          const sh = P6.shuffle(all.filter((ty) => SHARE_TYPES.has(ty.id) && (lv3Set.has(i) || lv(ty) < 3)));
+          cands4 = sh.concat(cands4.filter((ty) => !sh.includes(ty)));
+        }
         if (i !== forceSeq && forceAt[i]) {
           const f = P6.shuffle(all.filter(forceAt[i]));
           if (f.length) cands4 = f.concat(cands4.filter((ty) => !f.includes(ty)));
@@ -61831,6 +61842,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       window.claude?.hot?.snapshot?.(() => A3.S);
     }
     const hintTotal = () => Object.values(A3.S.hint).reduce((a, b) => a + b, 0) + A3.S.finalHint;
+    function beginSoon(P6) {
+      root2.innerHTML = '<div class="loadnote" role="status"><div class="spin" aria-hidden="true"></div><p>謎を組み立て中…</p></div>';
+      setTimeout(() => begin(P6, true), 40);
+    }
     function begin(P6, fresh) {
       const saved = store.get(KEY_SAVE, null), env = P6.env || {};
       if (!fresh && saved && !saved.memoT && saved.seed === P6.seed && saved.mode === P6.mode && saved.p === P6.p && saved.d === P6.d && !!saved.k === !!P6.k && (saved.f || "") === (P6.f || "") && (saved.st || "") === (P6.st || "") && JSON.stringify(saved.plan || null) === JSON.stringify(P6.plan || null) && envKey(saved.env) === envKey(env)) A3.S = saved;
@@ -61859,7 +61874,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         store.set(lk, S18.storyId);
       }
       const base = list.find((s) => s.id === S18.storyId);
-      A3.G = generate(S18.seed, ctxOf(S18.k, S18.env), { d: S18.d, f: S18.f || "", T: S18.memoT || S18.plan && S18.plan.T || "", prefer: (S18.plan && S18.plan.prefer && S18.plan.prefer.length ? S18.plan.prefer : base.prefer) || [], plan: S18.plan || null });
+      A3.G = generate(S18.seed, ctxOf(S18.k, S18.env), { d: S18.d, coop: S18.mode === "coop", f: S18.f || "", T: S18.memoT || S18.plan && S18.plan.T || "", prefer: (S18.plan && S18.plan.prefer && S18.plan.prefer.length ? S18.plan.prefer : base.prefer) || [], plan: S18.plan || null });
       if (A3.G) {
         const sg = A3.G.puzzles.map((p2) => p2.id + p2.typeId + (p2.lock || []).join(".") + p2.answer).join("|");
         let h = 5381;
@@ -62041,7 +62056,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           if ($("eMsg")) $("eMsg").textContent = "左右が分かれて聞こえたら「あり」。";
         }, 2600);
       };
-      $("bNew").onclick = () => begin({ seed: newSeedString(), mode: "solo", n: 1, p: 1, d: diffOf(store.get(KEY_DIFF, "normal")), k: false, f: "", env: envNow() }, true);
+      $("bNew").onclick = () => beginSoon({ seed: newSeedString(), mode: "solo", n: 1, p: 1, d: diffOf(store.get(KEY_DIFF, "normal")), k: false, f: "", env: envNow() });
       if ($("bCont")) $("bCont").onclick = () => {
         A3.S = sv;
         if (sv.hiddenAt) {
@@ -62052,7 +62067,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       };
       $("bGo").onclick = () => {
         const mode = $("fMode").value, n = mode === "solo" ? 1 : Math.max(2, +$("fN").value), p2 = Math.min(n, +$("fP").value);
-        begin({ seed: $("fSeed").value.trim().slice(0, 40) || newSeedString(), mode, n, p: p2, d: $("fD").value, k: $("fK").checked, f: $("fF").value, st: $("fS").value, env: envNow() }, true);
+        beginSoon({ seed: $("fSeed").value.trim().slice(0, 40) || newSeedString(), mode, n, p: p2, d: $("fD").value, k: $("fK").checked, f: $("fF").value, st: $("fS").value, env: envNow() });
       };
       $("mSave").onclick = () => {
         const w = normalize($("mW").value), K2 = ctxOf(false).K;
@@ -62839,7 +62854,7 @@ ${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTot
       $("bMenu").onclick = cover;
       $("bNew2").onclick = () => {
         if (!good) record(false);
-        begin({ seed: newSeedString(), mode: S18.mode, n: S18.n, p: S18.p, d: S18.d, k: S18.k, f: S18.f, env: S18.env }, true);
+        beginSoon({ seed: newSeedString(), mode: S18.mode, n: S18.n, p: S18.p, d: S18.d, k: S18.k, f: S18.f, env: S18.env });
       };
       $("bCopy").onclick = async () => {
         try {
