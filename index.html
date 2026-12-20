@@ -5543,13 +5543,13 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "midIntro": "貸出カウンターの台に、これまでの答えを書き込む枠がある。",
       "bigIntro": "壁の大きな時計の裏にも、枠が並んでいる。",
       "blank": "図書館の中で、調べていない場所はもう無いようだ。",
-      "finalTitle": "玄関の玄関ダイヤル",
-      "finalScene": "玄関の玄関ダイヤルに、文字を合わせる輪が{{windows}}つ並んでいる。横に、館長の字で「表紙だけ見て、中身は分からない」とある。",
+      "finalTitle": "玄関のダイヤル錠",
+      "finalScene": "玄関のダイヤル錠に、文字を合わせる輪が{{windows}}つ並んでいる。横に、館長の字で「表紙だけ見て、中身は分からない」とある。",
       "bgm": "",
       "vars": {
         "place": "閉館後の図書館",
         "keeper": "館長",
-        "lock": "玄関の玄関ダイヤル",
+        "lock": "玄関のダイヤル錠",
         "slot": "輪",
         "opens": "図書館の玄関が開いた"
       },
@@ -8577,6 +8577,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     },
     {
       "id": "cafe_sunny",
+      "draft": true,
       "kind": "room",
       "title": "晴れた朝の喫茶店",
       "art": {
@@ -9048,6 +9049,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     },
     {
       "id": "lighthouse_dusk",
+      "draft": true,
       "title": "夕やけの灯台の町",
       "art": {
         "bg": "sea",
@@ -9458,6 +9460,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     },
     {
       "id": "onsen_snow",
+      "draft": true,
       "title": "雪の温泉宿",
       "art": {
         "bg": "hall",
@@ -9868,6 +9871,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     },
     {
       "id": "shotengai_day",
+      "draft": true,
       "title": "昼の商店街",
       "art": {
         "bg": "hall",
@@ -10294,6 +10298,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     },
     {
       "id": "station_spring",
+      "draft": true,
       "title": "新緑の朝の駅",
       "art": {
         "bg": "park",
@@ -48991,7 +48996,6 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       const a = K2.chars(ans), D3 = R.int(2, 3);
       const seq = a.slice().reverse().map((c2) => ({ c: c2, flip: true }));
       for (let k = 0; k < D3; k++) seq.splice(R.int(0, seq.length), 0, { c: R.pick(K2.G), flip: false });
-      if (!seq[0].flip && !seq[seq.length - 1].flip && R() < 0.5) seq.reverse();
       return { seq };
     },
     solve: (d) => [d.seq.filter((x) => x.flip).map((x) => x.c).reverse().join("")],
@@ -49000,7 +49004,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "ひっくり返っている文字だけを使う。スマホを逆さにして読む（「画面を回す」でも同じ）。",
       `答えは「${[...ans][0]}」で始まる。`
     ],
-    view: (d, h) => `<p class="rule">ひっくり返った字だけを、画面を回して読む。</p><div class="sakasa"><div class="sk-row">${d.seq.map((x) => `<span class="tile${x.flip ? " up" : ""}">${h.esc(x.c)}</span>`).join("")}</div></div>
+    view: (d, h) => `<p class="rule">ひっくり返った字だけを、画面を回した向きで、左から右へ読む。</p><div class="sakasa"><div class="sk-row">${d.seq.map((x) => `<span class="tile${x.flip ? " up" : ""}">${h.esc(x.c)}</span>`).join("")}</div></div>
     <button class="quiet" data-flip aria-label="画面を回す">↻ 画面を回す</button>`
   };
 
@@ -49469,13 +49473,13 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   var C2 = { あ: "", か: "k", さ: "s", た: "t", な: "n", は: "h", ま: "m", や: "y", ら: "r", わ: "w" };
   var SP = { し: "shi", ち: "chi", つ: "tsu", ふ: "fu", を: "wo", ん: "n" };
   var VW = ["a", "i", "u", "e", "o"];
-  var ro = (c2, K2) => {
+  var RW = [["あいうえお", ""], ["かきくけこ", "k"], ["さしすせそ", "s"], ["たちつてと", "t"], ["なにぬねの", "n"], ["はひふへほ", "h"], ["まみむめも", "m"], ["らりるれろ", "r"]];
+  var ro = (c2) => {
     if (SP[c2]) return SP[c2];
-    const i = K2.gi(c2), row2 = K2.G[Math.floor(i / 5) * 5];
-    const ys = { や: "a", ゆ: "u", よ: "o" }, ws = { わ: "a" };
-    if ("やゆよ".includes(c2)) return "y" + ys[c2];
+    if ("やゆよ".includes(c2)) return "y" + { や: "a", ゆ: "u", よ: "o" }[c2];
     if (c2 === "わ") return "wa";
-    return C2[row2] + VW[i % 5];
+    const r2 = RW.find(([cs2]) => cs2.includes(c2));
+    return r2 ? r2[1] + VW[r2[0].indexOf(c2)] : "?";
   };
   var romaji_default = {
     id: "romaji",
@@ -49781,16 +49785,14 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     ok: okLen(3, 5),
     gen(ans, R, { K: K2 }) {
       const k = R.pick([2, 3, 5]);
-      const list = R.shuffle(K2.G).slice(0, 30);
       const A3 = K2.chars(ans);
-      if (A3.some((c2) => !list.includes(c2))) A3.forEach((c2) => {
-        if (!list.includes(c2)) list[R.int(0, 29)] = c2;
+      const list = R.shuffle(K2.G).slice(0, 30);
+      const cms = R.shuffle([...Array(Math.floor(30 / k)).keys()].map((x) => x + 1)).slice(0, A3.length);
+      if (cms.length < A3.length) return null;
+      const rows = A3.map((c2, q) => {
+        list[cms[q] * k - 1] = c2;
+        return { cm: cms[q] };
       });
-      const rows = A3.map((c2) => {
-        const i = list.indexOf(c2) + 1;
-        return i % k === 0 ? { cm: i / k } : null;
-      });
-      if (rows.some((x) => !x)) return null;
       return { k, list, rows };
     },
     solve: (d) => [d.rows.map((r2) => d.list[r2.cm * d.k - 1]).join("")],
@@ -50678,15 +50680,15 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     }
     return "?";
   };
-  var C3 = { あ: "", か: "k", さ: "s", た: "t", な: "n", は: "h", ま: "m", や: "y", ら: "r", わ: "w" };
   var SP2 = { し: "shi", ち: "chi", つ: "tsu", ふ: "fu", を: "wo", ん: "nn" };
   var VW2 = "aiueo";
-  var ro2 = (c2, K2) => {
+  var RW2 = [["あいうえお", ""], ["かきくけこ", "k"], ["さしすせそ", "s"], ["たちつてと", "t"], ["なにぬねの", "n"], ["はひふへほ", "h"], ["まみむめも", "m"], ["らりるれろ", "r"]];
+  var ro2 = (c2) => {
     if (SP2[c2]) return SP2[c2];
-    const i = K2.gi(c2), row2 = K2.G[Math.floor(i / 5) * 5];
     if ("やゆよ".includes(c2)) return "y" + { や: "a", ゆ: "u", よ: "o" }[c2];
     if (c2 === "わ") return "wa";
-    return C3[row2] + VW2[i % 5];
+    const r2 = RW2.find(([cs2]) => cs2.includes(c2));
+    return r2 ? r2[1] + VW2[r2[0].indexOf(c2)] : "?";
   };
   var KEY_OF = Object.fromEntries(KANA_KEYS.flat().map(([e2, k]) => [k, e2]));
   var qwerty_default = {
@@ -51134,7 +51136,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       const ex = R.pick(dict.list.filter((e2) => e2.kana !== ans && e2.len <= 4)).kana;
       const ringC = K2.chars(K2.shift(ans, k));
       const start = R.int(0, ringC.length - 1);
-      const ring = ringC.slice(-start).concat(ringC.slice(0, ringC.length - start));
+      const ring = ringC.slice(ringC.length - start).concat(ringC.slice(0, ringC.length - start));
       return { ex: [ex, K2.shift(ex, k)], ring, star: start % ringC.length, k };
     },
     solve: (d, { K: K2 }) => {
@@ -51476,7 +51478,11 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       const s = SP3.find((x) => x.id === d.id);
       return s ? [s.ans] : [];
     },
-    hints: (d) => SP3.find((x) => x.id === d.id).h,
+    // ヒント1・2に答えそのものが入っているときは、答えを伏せた言い方に差しかえる（答えの手前までを示す）
+    hints: (d) => {
+      const e2 = SP3.find((x) => x.id === d.id), safe = ["問題文の言葉を、ひとつずつ丁寧に読みなおす。", "問題文が指している物を、頭の中で思い浮かべてみる。"];
+      return e2.h.map((t, i) => i < 2 && t.includes(e2.ans) ? safe[i] : t);
+    },
     view: (d) => `<div class="sp">${SP3.find((x) => x.id === d.id).q}</div><div class="cells">${[...SP3.find((x) => x.id === d.id).ans].map(() => '<span class="cell"></span>').join("")}</div>`
   };
 
@@ -52751,7 +52757,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   // src/puzzles/extra_b_util.js
   var cs = (S18, extra = "") => `width:${S18}px;height:${S18}px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--line,#888);background:var(--box,transparent);font-size:${Math.round(S18 * 0.45)}px;position:relative;${extra}`;
   var UL = "text-decoration:underline;text-underline-offset:3px;font-weight:700;";
-  var gridHtml = (C8, S18, cells2, gap = 0) => `<div style="display:grid;grid-template-columns:repeat(${C8},${S18}px);gap:${gap}px;justify-content:center;margin:4px auto">${cells2.join("")}</div>`;
+  var gridHtml = (C7, S18, cells2, gap = 0) => `<div style="display:grid;grid-template-columns:repeat(${C7},${S18}px);gap:${gap}px;justify-content:center;margin:4px auto">${cells2.join("")}</div>`;
   var note = (t) => `<div style="font-size:12px;opacity:.8;text-align:center;margin:2px 0">${t}</div>`;
   function placeStars(R, K2, ans, total2, solCells, decoyCells) {
     const A3 = K2.chars(ans);
@@ -53211,9 +53217,9 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     el.setAttribute("aria-pressed", on ? "true" : "false");
   };
   var Rn = 4;
-  var C4 = 5;
-  var N4 = Rn * C4;
-  var nbrs = (i) => nb8.map(([dr, dc]) => [Math.floor(i / C4) + dr, i % C4 + dc]).filter(([r2, c2]) => r2 >= 0 && r2 < Rn && c2 >= 0 && c2 < C4).map(([r2, c2]) => r2 * C4 + c2);
+  var C3 = 5;
+  var N4 = Rn * C3;
+  var nbrs = (i) => nb8.map(([dr, dc]) => [Math.floor(i / C3) + dr, i % C3 + dc]).filter(([r2, c2]) => r2 >= 0 && r2 < Rn && c2 >= 0 && c2 < C3).map(([r2, c2]) => r2 * C3 + c2);
   var NB = [...Array(N4).keys()].map(nbrs);
   function solveMines(U2, nums, count2, lim = 2) {
     const res = [];
@@ -53260,7 +53266,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       return s.length === 1 ? [s[0].map((i) => d.letters[i]).join("")] : [];
     },
     hints: (d) => ["数字が大きいマスのまわりから、地雷の置き場所を絞る。", `地雷は全部で${d.count}個。数字が0のマスのまわりは安全。数字と地雷の数が合うように決める。`, "地雷のマスの字を、上の段から、左から右へ読む。"],
-    view: (d, h) => `${note(`字のマスのうち、地雷は全部で${d.count}個。数字は、そのマスのまわり8マスにある地雷の数。地雷のマスの字を、上の段から左から右へ読む`)}${note("字のマスを押すと旗（⚑）が立つ。もう一度押すと消える。")}${gridHtml(C4, 46, [...Array(N4).keys()].map((i) => {
+    view: (d, h) => `${note(`字のマスのうち、地雷は全部で${d.count}個。数字は、そのマスのまわり8マスにある地雷の数。地雷のマスの字を、上の段から左から右へ読む`)}${note("字のマスを押すと旗（⚑）が立つ。もう一度押すと消える。")}${gridHtml(C3, 46, [...Array(N4).keys()].map((i) => {
       const n = d.nums.find((x) => x[0] === i);
       return n ? `<div style="${cs(46, "background:#cde;font-weight:700;")}">${n[1]}</div>` : `<button type="button" data-toy="mine_flag" aria-pressed="false" style="${cs(46, "cursor:pointer;padding:0;color:inherit;font-family:inherit;")}">${h.esc(d.letters[i])}<span class="flg" style="position:absolute;top:0;right:2px;font-size:12px;color:#c0392b;line-height:1"></span></button>`;
     }))}`
@@ -54037,7 +54043,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   };
 
   // src/puzzles/extra_b_tool.js
-  var C5 = 5;
+  var C4 = 5;
   var N9 = 15;
   var extra_b_tool_default = {
     id: "tool",
@@ -54064,8 +54070,8 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       return [o.map((x) => d.letters[x[1]]).join("")];
     },
     hints: () => ["この壁には何か書かれているはず。ライトを使うと見え方が変わる。", "ブラックライトを持つと、同じ位置のマスに番号が浮かぶ。", "番号の順に、元の表の同じ位置の字を読む。"],
-    view: (d, h) => `<div class="cap" style="text-align:center;font-size:13px;color:var(--ink)">壁の字の中には、見えない番号が隠れている。番号の順に、同じ位置の字を読む。</div>${gridHtml(C5, 36, d.letters.map((c2) => `<div style="${cs(36)}">${h.esc(c2)}</div>`))}
-    <details style="text-align:center"><summary style="list-style:none;cursor:pointer;min-height:44px;line-height:44px;font-size:15px;border:1px solid var(--line,#888);border-radius:8px;width:230px;margin:0 auto;user-select:none">🔦 ブラックライトを持つ</summary>${gridHtml(C5, 36, d.nums.map((n) => `<div style="${cs(36, "background:#223;color:#9ef;font-weight:700;")}">${n || ""}</div>`))}</details>`
+    view: (d, h) => `<div class="cap" style="text-align:center;font-size:13px;color:var(--ink)">壁の字の中には、見えない番号が隠れている。番号の順に、同じ位置の字を読む。</div>${gridHtml(C4, 36, d.letters.map((c2) => `<div style="${cs(36)}">${h.esc(c2)}</div>`))}
+    <details style="text-align:center"><summary style="list-style:none;cursor:pointer;min-height:44px;line-height:44px;font-size:15px;border:1px solid var(--line,#888);border-radius:8px;width:230px;margin:0 auto;user-select:none">🔦 ブラックライトを持つ</summary>${gridHtml(C4, 36, d.nums.map((n) => `<div style="${cs(36, "background:#223;color:#9ef;font-weight:700;")}">${n || ""}</div>`))}</details>`
   };
 
   // src/puzzles/extra_b_stack.js
@@ -55700,7 +55706,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     solve: (d) => [d.text],
     hints: () => ["字が縦にものすごく引き伸ばされている。見る角度を変えると、元に戻る。", "下のバーで画面を傾ける。ほとんど寝かせたあたりで字が読める。", "読めた字を、左から順に並べて答える。"],
-    view: (d, h) => wrap2(`<div style="height:100px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--box,#fff)">
+    view: (d, h) => wrap2(`<div aria-hidden="true" style="user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;height:100px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--line,#ccc);border-radius:8px;background:var(--box,#fff)">
       <div class="xda" style="font-size:52px;font-weight:700;white-space:nowrap;font-family:'Zen Old Mincho',serif;transform:rotateX(0deg) scaleY(${d.k})">${h.esc(d.text)}</div></div>
     <p class="lbl">縦に伸びた字は、ある角度から見ると正しく読める。読めた字を答える。</p><p class="lbl">縦に伸びた字は、ある角度から見ると正しく読める。読めた字を答える。</p><div class="lbl" style="margin-top:6px">↑ 画面の傾き（立てる ←→ 寝かせる）</div>
     <input type="range" min="0" max="88" step="1" value="0" oninput="this.parentNode.querySelector('.xda').style.transform='rotateX('+this.value+'deg) scaleY(${d.k})'">`)
@@ -55719,7 +55725,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     solve: (d) => [d.text],
     hints: () => ["縞になった字が2枚重なっている。1枚が動かせる。", "下のバーをゆっくり動かす。ほんの一瞬、2枚がぴったり重なる。", "重なったとき、字が読める。バーは中央付近、小さく動かすと見つかる。"],
-    view: (d, h) => wrap2(`<div style="position:relative;height:96px;overflow:hidden;border:1px solid var(--line,#ccc);border-radius:8px;background:#fff;color:#000">
+    view: (d, h) => wrap2(`<div aria-hidden="true" style="user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative;height:96px;overflow:hidden;border:1px solid var(--line,#ccc);border-radius:8px;background:#fff;color:#000">
       ${L(h.esc(d.text), "#000 0 4px,transparent 4px 8px", "")}
       ${L(h.esc(d.text), "transparent 0 4px,#000 4px 8px", `transform:translateX(${d.off}px)`)}</div>
     <p class="lbl">2枚の字がずれて重なっている。ずらして重なると読める字を答える。</p><p class="lbl">2枚の字がずれて重なっている。ずらして重なると読める字を答える。</p><div class="lbl" style="margin-top:6px">ずらす（スクロールのかわり）</div>
@@ -55735,7 +55741,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen: (ans) => ({ text: ans }),
     solve: (d) => [d.text],
     hints: () => ["一面ただの縞に見える。上に重ねた縞をずらすと、何かが見える。", "下のバーを動かす。縞の合う位置で字が浮かぶ。", "浮かんだ字を、左から順に読む。白黒が逆になる位置もある。"],
-    view: (d, h) => wrap2(`<div style="position:relative;height:100px;overflow:hidden;border:1px solid var(--line,#ccc);border-radius:8px;background:repeating-linear-gradient(90deg,#fff 0 4px,#000 4px 8px)">
+    view: (d, h) => wrap2(`<div aria-hidden="true" style="user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative;height:100px;overflow:hidden;border:1px solid var(--line,#ccc);border-radius:8px;background:repeating-linear-gradient(90deg,#fff 0 4px,#000 4px 8px)">
       <div style="position:absolute;inset:0;text-align:center;font-size:62px;font-weight:900;line-height:100px;white-space:nowrap;font-family:'Zen Kaku Gothic New',sans-serif;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:repeating-linear-gradient(90deg,#000 0 4px,#fff 4px 8px)">${h.esc(d.text)}</div>
       <div class="xdm" style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 8px);background-position:2px 0"></div></div>
     <div class="lbl" style="margin-top:6px">縞をずらすと浮かぶ字を、左から読む</div>
@@ -55744,7 +55750,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
 
   // src/puzzles/extra_d_landolt.js
   var P3 = (r2, a) => `${(r2 * Math.sin(a * Math.PI / 180)).toFixed(2)} ${(-r2 * Math.cos(a * Math.PI / 180)).toFixed(2)}`;
-  var C6 = (g) => `<svg viewBox="-20 -20 40 40" width="44" height="44" aria-hidden="true"><path d="M${P3(12, g + 20)} A12 12 0 1 1 ${P3(12, g + 340)}" fill="none" stroke="currentColor" stroke-width="6"/></svg>`;
+  var C5 = (g) => `<svg viewBox="-20 -20 40 40" width="44" height="44" aria-hidden="true"><path d="M${P3(12, g + 20)} A12 12 0 1 1 ${P3(12, g + 340)}" fill="none" stroke="currentColor" stroke-width="6"/></svg>`;
   var POS = [1, 2, 5, 8, 7, 6, 3, 0];
   var extra_d_landolt_default = {
     id: "landolt",
@@ -55759,7 +55765,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     solve: (d) => [d.dirs.map((i) => d.ring[i]).join("")],
     hints: () => ["Cは、どこかが切れている。切れ目が向いている先に注目する。", "右のコンパスで、切れ目と同じ向きにある文字を読む。", "Cの順に読むと、言葉になる。"],
-    view: (d, h) => wrap2(`<div class="row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:2px">${d.dirs.map((g, i) => `<div style="display:flex;align-items:center;gap:4px;font-size:12px"><span>${NUM5[i]}</span>${C6(g * 45)}</div>`).join("")}</div>
+    view: (d, h) => wrap2(`<div class="row" style="gap:12px;flex-wrap:nowrap;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:2px">${d.dirs.map((g, i) => `<div style="display:flex;align-items:center;gap:4px;font-size:12px"><span>${NUM5[i]}</span>${C5(g * 45)}</div>`).join("")}</div>
     <div style="display:grid;grid-template-columns:repeat(3,44px);gap:2px">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((cell) => {
       const k = POS.indexOf(cell);
       return k >= 0 ? `<span class="t">${h.esc(d.ring[k])}</span>` : '<span class="t" style="border:0;color:var(--sub)">✚</span>';
@@ -56825,7 +56831,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
 
   // src/puzzles/extra_e_locker.js
   var LAB = ["ロッカー", "座席", "客室", "ゴンドラ", "展示ケース"];
-  var RW = "ABCD";
+  var RW3 = "ABCD";
   var extra_e_locker_default = {
     id: "e_locker",
     name: "札の番号読み",
@@ -56851,8 +56857,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     view: (d, h) => {
       const td = "width:42px;height:34px;border:1px solid var(--line,#999);box-sizing:border-box;text-align:center;font-size:19px;padding:0;background:var(--box,#fff);";
       let s = `<style>.lk-hl{background:#fde9a8!important}</style><table style="border-collapse:collapse;margin:3px auto;font-family:'Zen Old Mincho',serif"><tr><td></td>${[1, 2, 3, 4, 5, 6].map((n, c2) => `<td data-ch="${c2}" style="width:42px;height:18px;text-align:center;font-size:12px;color:var(--sub,#666)">${n}</td>`).join("")}</tr>`;
-      for (let r2 = 0; r2 < 4; r2++) s += `<tr><td data-rh="${r2}" style="width:22px;text-align:center;font-size:13px;color:var(--sub,#666)">${RW[r2]}</td>${d.cells.slice(r2 * 6, r2 * 6 + 6).map((c2, k) => `<td data-r="${r2}" data-c="${k}" style="${td}">${h.esc(c2)}</td>`).join("")}</tr>`;
-      const btn = ([r2, c2]) => `<button type="button" data-toy="locker_find" data-r="${r2}" data-c="${c2}" aria-label="${RW[r2]}の${c2 + 1}を色づける" style="min-width:64px;min-height:44px;padding:0 8px;border:1.5px solid var(--ink);border-radius:8px;background:var(--box);font:inherit;font-size:16px;cursor:pointer;color:inherit">🎫 <b>${RW[r2]}-${c2 + 1}</b></button>`;
+      for (let r2 = 0; r2 < 4; r2++) s += `<tr><td data-rh="${r2}" style="width:22px;text-align:center;font-size:13px;color:var(--sub,#666)">${RW3[r2]}</td>${d.cells.slice(r2 * 6, r2 * 6 + 6).map((c2, k) => `<td data-r="${r2}" data-c="${k}" style="${td}">${h.esc(c2)}</td>`).join("")}</tr>`;
+      const btn = ([r2, c2]) => `<button type="button" data-toy="locker_find" data-r="${r2}" data-c="${c2}" aria-label="${RW3[r2]}の${c2 + 1}を色づける" style="min-width:64px;min-height:44px;padding:0 8px;border:1.5px solid var(--ink);border-radius:8px;background:var(--box);font:inherit;font-size:16px;cursor:pointer;color:inherit">🎫 <b>${RW3[r2]}-${c2 + 1}</b></button>`;
       return wrap3(`<div data-toybox><div style="text-align:center;font-size:12px;color:var(--sub,#666)">${h.esc(d.label)}の並び</div>${s}</table><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0">${d.tickets.map(btn).join("")}</div></div>` + rule("札の順に、マスの字を読む。札を押すと、その行と列が色づく"));
     }
   };
@@ -57398,8 +57404,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
 
   // src/puzzles/extra_f_chords.js
   var Rr = 38;
-  var C7 = 52;
-  var P4 = (a) => [C7 + Rr * Math.sin(a * Math.PI / 180), C7 - Rr * Math.cos(a * Math.PI / 180)];
+  var C6 = 52;
+  var P4 = (a) => [C6 + Rr * Math.sin(a * Math.PI / 180), C6 - Rr * Math.cos(a * Math.PI / 180)];
   var cross = (p2, q, r2, s) => {
     const o = (a, b, c2) => (b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]);
     const d1 = o(p2, q, r2), d2 = o(p2, q, s), d3 = o(r2, s, p2), d4 = o(r2, s, q);
@@ -57440,7 +57446,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     solve: solveBy(regions),
     hints: (d, ans) => ["円が何こに分かれたかは、線を1本ずつ足していくと数えやすい。", "線を1本足すたびに、その線が今ある線と交わる数＋1だけ、分かれる数がふえる。", `最初の図の答えは「${[...ans][0]}」。`],
     view: (d, h) => wrap4(note4("各図の円は、線で何こに分かれているか（円の中のすべての区切られた部分）を数え、表で字にして①から順に読む") + board(d.figs.map((f) => {
-      let s = `<circle cx="${C7}" cy="${C7}" r="${Rr}" fill="#d9772b" fill-opacity=".1" stroke="currentColor" stroke-width="1.4"/>`;
+      let s = `<circle cx="${C6}" cy="${C6}" r="${Rr}" fill="#d9772b" fill-opacity=".1" stroke="currentColor" stroke-width="1.4"/>`;
       f.ch.forEach(([a, b]) => {
         const [x1, y1] = P4(a), [x2, y2] = P4(b);
         s += line(Math.round(x1 * 10) / 10, Math.round(y1 * 10) / 10, Math.round(x2 * 10) / 10, Math.round(y2 * 10) / 10, 1.3);
@@ -59834,8 +59840,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const hard = diffOf(opts.d) === "hard", F = createRng(seed + ":flow");
     return opts.f === "page" ? hard ? "open" : F.pick(["seq", "open"]) : "explore";
   }
+  var LOW_TYPES = /* @__PURE__ */ new Set(["ladder", "kakusu", "ana", "emoji_math", "konshoku", "hasami", "overlap", "kage", "akari"]);
+  var PICK_TYPES = /* @__PURE__ */ new Set(["odd_one", "shibori", "shoukyo", "shimei", "shogen"]);
   var KANA = [..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん"];
-  var CV_OPS = ["rep", "rep", "dropF", "dropL", "addL", "rev", "repFrom", "repFrom", "repFrom", "swap", "swap"];
   function applyOp(cs2, op, q, c2) {
     if (op === "rep" || op === "repFrom") return cs2.map((x, i) => i === q ? c2 : x).join("");
     if (op === "swap") return cs2.map((x, i) => i === q ? cs2[c2] : i === c2 ? cs2[q] : x).join("");
@@ -59844,32 +59851,56 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     if (op === "addL") return cs2.join("") + c2;
     return cs2.slice().reverse().join("");
   }
-  function pickConvert(L2, Lk, K2, R, sRange, mRange, ban) {
-    for (let t = 0; t < 4e3; t++) {
-      const e2 = R.pick(L2);
-      if (e2.len < sRange[0] || e2.len > sRange[1] || ban.has(e2.kana)) continue;
-      const cs2 = K2.chars(e2.kana), op = R.pick(CV_OPS);
-      let q = -1, c2 = "", s2 = null, r2 = -1;
-      if (op === "rep" || op === "repFrom" || op === "swap") q = R.int(0, cs2.length - 1);
-      if (op === "rep" || op === "addL") c2 = R.pick(KANA);
-      if (op === "swap") {
-        c2 = R.int(0, cs2.length - 1);
-        r2 = c2;
-        if (c2 === q || cs2[c2] === cs2[q]) continue;
-      }
-      if (op === "repFrom") {
-        const e22 = R.pick(L2);
-        if (e22.kana === e2.kana || e22.len < sRange[0] || e22.len > sRange[1] || ban.has(e22.kana)) continue;
-        s2 = e22.kana;
-        r2 = R.int(0, e22.len - 1);
-        c2 = K2.chars(s2)[r2];
-      }
-      if ((op === "rep" || op === "repFrom") && c2 === cs2[q]) continue;
-      const w = applyOp(cs2, op, q, c2), wl = K2.chars(w).length;
-      if (w === e2.kana || !Lk.has(w) || ban.has(w) || wl < mRange[0] || wl > mRange[1]) continue;
-      return { s: e2.kana, s2, w, op, q, c: c2, r: r2 };
+  var cvCache = /* @__PURE__ */ new WeakMap();
+  function cvPairs(L2, Lk, K2, sRange, mRange) {
+    const key2 = sRange.join() + "|" + mRange.join();
+    let m = cvCache.get(L2);
+    if (!m) {
+      m = /* @__PURE__ */ new Map();
+      cvCache.set(L2, m);
     }
-    return null;
+    if (m.has(key2)) return m.get(key2);
+    const by = { rep: [], dropF: [], dropL: [], addL: [], rev: [], swap: [] };
+    for (const e2 of L2) {
+      if (e2.len < sRange[0] || e2.len > sRange[1]) continue;
+      const cs2 = K2.chars(e2.kana), n = cs2.length;
+      const ok = (w) => w !== e2.kana && Lk.has(w) && (K2.chars(w).length >= mRange[0] && K2.chars(w).length <= mRange[1]);
+      const add = (op, q, c2, w) => {
+        if (ok(w)) by[op].push({ s: e2.kana, s2: null, w, op, q, c: c2, r: -1 });
+      };
+      for (const op of ["dropF", "dropL", "rev"]) add(op, -1, "", applyOp(cs2, op, -1, ""));
+      for (const c2 of KANA) add("addL", -1, c2, applyOp(cs2, "addL", -1, c2));
+      for (let q = 0; q < n; q++) {
+        for (const c2 of KANA) if (c2 !== cs2[q]) add("rep", q, c2, applyOp(cs2, "rep", q, c2));
+        for (let c2 = q + 1; c2 < n; c2++) if (cs2[c2] !== cs2[q]) {
+          const w = applyOp(cs2, "swap", q, c2);
+          if (ok(w)) by.swap.push({ s: e2.kana, s2: null, w, op: "swap", q, c: c2, r: c2 });
+        }
+      }
+    }
+    m.set(key2, by);
+    return by;
+  }
+  function pickConvert(L2, Lk, K2, R, sRange, mRange, ban) {
+    const by = cvPairs(L2, Lk, K2, sRange, mRange);
+    const from = [];
+    for (let t = 0; t < 300 && from.length < 12; t++) {
+      const e2 = R.pick(L2), e22 = R.pick(L2);
+      if (e2.len < sRange[0] || e2.len > sRange[1] || e22.kana === e2.kana || e22.len < sRange[0] || e22.len > sRange[1]) continue;
+      const cs2 = K2.chars(e2.kana), q = R.int(0, cs2.length - 1), r2 = R.int(0, e22.len - 1), c2 = K2.chars(e22.kana)[r2];
+      if (c2 === cs2[q]) continue;
+      const w = applyOp(cs2, "repFrom", q, c2), wl = K2.chars(w).length;
+      if (w !== e2.kana && Lk.has(w) && wl >= mRange[0] && wl <= mRange[1]) from.push({ s: e2.kana, s2: e22.kana, w, op: "repFrom", q, c: c2, r: r2 });
+    }
+    const groups = Object.values({ ...by, repFrom: from }).map((g) => g.filter((x) => !ban.has(x.s) && !ban.has(x.w) && (!x.s2 || !ban.has(x.s2)))).filter((g) => g.length);
+    const pool3 = [], seenW = /* @__PURE__ */ new Set();
+    groups.forEach((g) => g.forEach((x) => {
+      if (!seenW.has(x.w + "|" + x.s)) {
+        seenW.add(x.w + "|" + x.s);
+        pool3.push(x);
+      }
+    }));
+    return pool3.length ? R.pick(pool3) : null;
   }
   function generate(seed, ctx, opts = {}) {
     const { K: K2, dict } = ctx;
@@ -60012,12 +60043,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const puzzles = [];
       let failed = false;
       const usedT = /* @__PURE__ */ new Set();
+      let usedPick = false;
       const forceSeq = H6 === "HC" ? P6.pick(smalls.map((w, i) => i).filter((i) => TYPE.seq.ok(smalls[i], ctx))) : -1;
       if (H6 === "HC" && forceSeq === void 0) continue;
       const memoPairs = [], memoUser = /* @__PURE__ */ new Set();
       if (hidden2 && H6 !== "HC" && n >= 4) {
         const ix = MR.shuffle([...Array(n).keys()]);
-        for (let q = 0; q < 2; q++) {
+        const np = MR() < 0.3 ? 0 : MR() < 0.65 ? 1 : 2;
+        for (let q = 0; q < np; q++) {
           const pr = [ix[2 * q], ix[2 * q + 1]].sort((a, b) => a - b);
           memoPairs.push(pr);
           memoUser.add(pr[1]);
@@ -60036,14 +60069,26 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         const want = D3 === "normal" ? 2 : D3 === "hard" ? 1 : 0, ix = P6.shuffle([...Array(n).keys()]);
         for (let q = 0; q < want && q < ix.length; q++) partsSet.add(ix[q]);
       }
+      const MX2 = createRng(seed + ":mix"), env0 = ctx.env || {};
+      const forceAt = {};
+      {
+        const free = MX2.shuffle([...Array(n).keys()].filter((q) => !memoUser.has(q) && q !== forceSeq));
+        if (ctx.k && free.length) forceAt[free.shift()] = (ty) => ty.knowledge;
+        if (env0.earphone && free.length) forceAt[free.shift()] = (ty) => ty.id === "lr";
+      }
       smalls.forEach((w, i) => {
         if (failed) return;
         const id2 = "p" + String(i + 1).padStart(2, "0");
         const all = SMALL_TYPES.filter((ty) => ty.id !== "seq" || H6 !== "HC").filter((ty) => !ty.useOnly).filter((ty) => !usedT.has(ty.id) && (!ty.knowledge || ctx.k) && envOk(ty, ctx.env || {}) && ty.ok(w, ctx));
-        const tiers = lv3Set.has(i) ? [[3], [2], [1]] : allow;
+        const mixed = !lv3Set.has(i) && MX2() < 0.3;
+        const tiers = lv3Set.has(i) ? [[3], [2], [1]] : mixed ? [[1, 2]] : allow;
         const want = opts.plan && opts.plan.types && opts.plan.types[i];
         let cands4 = i === forceSeq ? [TYPE.seq] : tiers.flatMap((ls) => P6.shuffle(all.filter((ty) => ls.includes(lv(ty)) && (D3 !== "easy" || ty.hira))));
         if (i !== forceSeq && D3 === "easy") cands4 = cands4.concat(tiers.flatMap((ls) => P6.shuffle(all.filter((ty) => ls.includes(lv(ty)) && !ty.hira))));
+        if (i !== forceSeq && forceAt[i]) {
+          const f = P6.shuffle(all.filter(forceAt[i]));
+          if (f.length) cands4 = f.concat(cands4.filter((ty) => !f.includes(ty)));
+        }
         if (i !== forceSeq && partsSet.has(i)) cands4 = P6.shuffle(all.filter((ty) => ty.parts && (lv3Set.has(i) || lv(ty) < 3))).concat(cands4);
         if (memoUser.has(i)) cands4 = MR.shuffle(SMALL_TYPES.filter((ty) => ty.useOnly && ty.ok(w, ctx)));
         const tz = cands4.findIndex((ty) => ty.id === "tezukuri");
@@ -60052,11 +60097,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           const wt = all.find((ty) => ty.id === want);
           if (wt) cands4 = [wt].concat(cands4.filter((ty) => ty !== wt));
         }
+        cands4 = cands4.filter((ty) => !(PICK_TYPES.has(ty.id) && usedPick)).sort((a, b) => (LOW_TYPES.has(a.id) ? 1 : 0) - (LOW_TYPES.has(b.id) ? 1 : 0));
         for (const ty of cands4) {
           let d = null;
           for (let r2 = 0; r2 < 3 && !d; r2++) d = ty.gen(w, createRng(`${seed}:${id2}:${ty.id}:${r2}`), ctx);
           if (d) {
             usedT.add(ty.id);
+            if (PICK_TYPES.has(ty.id)) usedPick = true;
             puzzles.push({ id: id2, typeId: ty.id, tier: "small", data: d, answer: w, hints: ty.hints(d, w, ctx) });
             return;
           }
@@ -60545,9 +60592,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     let ac = null, master = null, timer = 0, step = 0, mood = MOOD.park, file = null, el = null, nextT = 0;
     const ctx = () => {
       if (!ac) {
-        const C8 = window.AudioContext || window.webkitAudioContext;
-        if (!C8) return null;
-        ac = new C8();
+        const C7 = window.AudioContext || window.webkitAudioContext;
+        if (!C7) return null;
+        ac = new C7();
         master = ac.createGain();
         master.gain.value = cfg.vol * 0.6;
         master.connect(ac.destination);
@@ -61013,7 +61060,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
 
   // src/puzzles/spots.js
   var ORDER = "shift coord anagram logic seq nuki_moji hiroi_moji skeleton word_search dir_read morse braille symbol_sub shiritori ladder swap homophone emoji_math seg7 induction diff assoc odd_one goro opposite sakasa fold overlay typo bbox anaume dakuten shibori lcs kaibun romaji garake flick jikoku hitblow mojishu nankuro dotcode scale flow fukumen nonogram kaketa yohaku tenkai konshoku kakusu sankaku kidoku slide simon kiri scratch koma oto lr ana naihou overlap qwerty pipeline yoso theme onomato kigou match wordlist shiji zahyo shoukyo jikei uwagaki ryuyo toki gosei gyaku ketsugou shimei souchi shogen chousa nakigoe tezukuri aida tebata binary roman colorband vigenere rail pairsub pickline strlen onmei element nanban knight starbattle slither hashi kakuro akari shikaku tile ship sky mine wall abc snake dirlock scatter move tool stack hanoi hidden onaji kazoe nuriwake hanbun tooku atama tashizan katamuku furu doji nagaoshi nazoru setsumei yameru roma_skel opp_pick gyaku_dentaku ten_make venn3 fuse_op elevator majin anamorph parallax moire landolt shade_sort address_bar try_log copy_paste reopen grille e_sc_len e_sc_aiu e_sc_owner e_sc_when e_sc_kind e_sc_count e_card_nth e_rally e_rank e_cal_week e_receipt e_timetable e_unchecked e_compass e_locker f_perim f_lshape f_tri f_illus f_stick f_dice f_clockang f_days f_block f_balance f_chords f_jug f_queue f_turn tonari irodai haguruma yajirushi sugoroku suji tenki robot kagikazu kaiten hagurumaretsu paipu lights circuit blockfit valve vault hasami bottle ehon ekesu happa memo_kazu memo_taiou memo_jun kage".split(" ");
-  var READY = 8;
+  var READY = 18;
   function spotHtml(typeId) {
     const k = ORDER.indexOf(typeId);
     if (k < 0 || Math.floor(k / 12) + 1 > READY) return "";
@@ -61291,7 +61338,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         return `<span class="key${used.includes(id2) ? " in" : ""}">${used.includes(id2) ? esc10(it.mark) : `<i class="ghost">${esc10(it.mark)}</i>`}</span>`;
       }).join("")}</div>
       <p class="small center">鍵穴が${p2.lock.length}つある。${used.length ? `${used.length}つ埋まった。` : ""}${G2.puzzles.some((q) => W10.items[q.id] && haveItem(S18, q.id)) ? "" : "合う道具は、謎を解いた部屋の小箱に入っている。"}</p></div></div>
-      <div class="row door-act"><button class="pri" data-use="${p2.id}"${sel ? "" : " disabled"}>${sel ? `${esc10(sel.mark)} ${esc10(sel.name)}を使う` : "持ち物を選んで使う"}</button><button data-cmd="items">どうぐを選ぶ</button></div>${(S18.stuck || 0) >= 3 ? `<div class="row"><button class="wide" data-force="${p2.id}">どうしても開かない（扉を開ける）</button></div>` : ""}<p class="fb" id="fb-door"></p></section>`;
+      <div class="row door-act"><button class="pri" data-use="${p2.id}"${sel ? "" : " disabled"}>${sel ? `${esc10(sel.mark)} ${esc10(sel.name)}を使う` : "持ち物を選んで使う"}</button><button data-cmd="items">どうぐを選ぶ</button>${p2.lock.some((id2) => haveItem(S18, id2) && !used.includes(id2)) ? `<button data-useall="${p2.id}">合う鍵をまとめて差す</button>` : ""}</div>${(S18.stuck || 0) >= 3 ? `<div class="row"><button class="wide" data-force="${p2.id}">どうしても開かない（扉を開ける）</button></div>` : ""}<p class="fb" id="fb-door"></p></section>`;
     } else {
       const rm = W10.room[S18.pos], pf = rm.furn.find((f2) => f2.role === "puzzle");
       let look = S18.look[S18.pos];
@@ -61411,6 +61458,18 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       S18.sel = S18.sel === v ? null : v;
       return "sel";
     }
+    if (kind === "useall") {
+      const p2 = G2.puzzles.find((q) => q.id === v);
+      if (!p2 || !p2.lock) return "";
+      const u2 = S18.used[p2.id] || (S18.used[p2.id] = []), add = p2.lock.filter((id2) => haveItem(S18, id2) && !u2.includes(id2));
+      if (!add.length) {
+        S18.stuck = (S18.stuck || 0) + 1;
+        return "nofit";
+      }
+      add.forEach((id2) => u2.push(id2));
+      S18.sel = null;
+      return isOpen(S18, p2) ? "open" : "fit";
+    }
     if (kind === "use") {
       const p2 = G2.puzzles.find((q) => q.id === v), id2 = S18.sel;
       if (!p2 || !id2 || !haveItem(S18, id2)) return "";
@@ -61510,6 +61569,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     HA: "はじめに見た落書きに書いてあった「名前」は、どの字のことだろう。",
     HF: "はじめに見た落書きに書いてあった「名前」は、どの字のことだろう。",
     HG: "はじめに見た落書きに書いてあった「名前」は、どの字のことだろう。",
+    HH: "はじめに見た落書きに書いてあった「名前」は、どの字のことだろう。",
+    HI: "はじめに見た落書きに書いてあった「名前」は、どの字のことだろう。",
+    HU: "題名の字の書き方を、もう一度見くらべてみよう。",
+    HV: "題名の中の、かぎ括弧に囲まれた字を、もう一度探してみよう。",
     HN: "部屋の飾りに彫ってあった小さな字を、もう一度思い出そう。",
     HP: "手帳の隅の目録と、紙の隅の部品の絵を、見比べてみよう。",
     HQ: "使い終えた道具の裏の字を、手に入れた順に読んでみよう。",
@@ -61522,14 +61585,19 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     HEd: "はじめに見た紙切れの言葉を、もう一度思い出そう。",
     HD: "夜の地図に浮かんだ字を、もう一度思い出そう。"
   };
+  function finalHints(G2) {
+    if (!G2 || !G2.hidden) return [];
+    const key2 = G2.H === "HE" ? G2.heDir === "desc" ? "HEd" : "HEa" : G2.H;
+    return ["この扉は、表の答えとは別の答えで開くのかもしれない。はじめのほうで気になったことを思い出そう。", SCENE_NUDGE[key2] || "気になった所を、もう一度見直そう。", `本当の答えは「${[...G2.T][0]}」で始まる${[...G2.T].length}文字。`];
+  }
   function finalHtml(A3) {
-    const { G: G2, S: S18, ST, esc: esc10 } = A3, allDone = !remaining(G2, S18).length;
-    void allDone;
-    const nk = G2.hidden ? SCENE_NUDGE[G2.H === "HE" ? G2.heDir === "desc" ? "HEd" : "HEa" : G2.H] : "";
-    return `<section class="card final" id="c-final"><header><h3>${esc10(ST.finalTitle)}</h3></header>
+    const { G: G2, S: S18, ST, esc: esc10 } = A3;
+    const hs = finalHints(G2), hn = S18.finalHint || 0;
+    const wins = !G2.hidden || hn >= 3 ? `<div class="windows" aria-label="${[...G2.T].length}文字">${[...G2.T].map(() => "<span></span>").join("")}</div>` : "";
+    return `<section class="card final" id="c-final"><header><h3>${esc10(ST.finalTitle)}</h3>${hs.length ? hintBtn(A3, "final", false, G2.hiddenRelated) : ""}</header>
     <div class="fit"><div class="fitin">
-    <p class="scene">${esc10(fill(sceneOf(ST.finalScene, G2), G2))}${nk ? esc10(" " + nk) : ""}</p>
-    <div class="windows" aria-label="${[...G2.T].length}文字">${[...G2.T].map(() => "<span></span>").join("")}</div>
+    <p class="scene">${esc10(fill(sceneOf(ST.finalScene, G2), G2))}</p>
+    ${hs.length ? hintList(A3, "final", hs) : ""}${wins}
     <p class="small center soft seedline">種 ${esc10(S18.seed)}　${DIFF_NAME[S18.d] || ""}${S18.mode !== "solo" ? "　" + { race: "早解き対戦", coop: "協力" }[S18.mode] + " " + S18.n + "人・" + S18.p + "番" : ""}${S18.k ? "　知識あり" : ""}</p>
     </div></div>
     <div class="ans"><input id="in-final" autocomplete="off" placeholder="答えが分かったら、ここに" enterkeyhint="done" aria-label="${esc10(ST.finalTitle)}の答え"><button class="hold" id="bFinal"><span>答える</span></button></div>
@@ -62418,7 +62486,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         else hn = S18.hint[id2] = Math.min(3, (S18.hint[id2] || 0) + 1);
         save();
         const pz = id2 === "final" ? null : A3.G.puzzles.find((p2) => p2.id === id2);
-        const hs = pz ? pz.hints : A3.G.hiddenHints;
+        const hs = pz ? pz.hints : finalHints(A3.G);
         const card2 = id2 === "final" ? null : root2.querySelector("#c-" + id2), fin = card2 && card2.querySelector(".fitin");
         if (!card2 || !fin) {
           A3.msg = { key: "hint" + ++evN, lines: [{ who: "ヒント" + hn, t: hs[hn - 1] }], i: 0, anim: true, closed: false };
@@ -62522,6 +62590,25 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       root2.querySelectorAll("[data-lens]").forEach((b) => b.onclick = () => {
         const r2 = exploreAct(A3, "lens", b.dataset.lens);
         say([{ t: r2 === "lens" ? "道具をかざすと、隅に小さな字が浮かんだ。" : "かざしてみたが、何も起きない。" }]);
+        save();
+        render();
+      });
+      root2.querySelectorAll("[data-useall]").forEach((b) => b.onclick = () => {
+        const r2 = exploreAct(A3, "useall", b.dataset.useall);
+        if (!r2) return;
+        if (r2 === "nofit") {
+          $("fb-door").textContent = "合う鍵を持っていない。";
+          SND.play("ng");
+          say([{ t: "合う鍵を持っていない。" }]);
+          return;
+        }
+        SND.play("door");
+        let t = "かちり。持っている鍵が、鍵穴に収まった。";
+        if (r2 === "open") {
+          const p2 = A3.G.puzzles.find((q) => q.id === b.dataset.useall);
+          t = "扉が開いた。" + (p2.tier === "mid" ? A3.ST.midIntro : p2.tier === "big" ? A3.ST.bigIntro : "");
+        }
+        ev("use", { t });
         save();
         render();
       });
@@ -62709,6 +62796,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       HK: "謎の紙の隅に添えられた部品の絵に、字が刻まれていた。その字を順に読むと本当の答えになっていた。",
       HF: "言葉の題名がついた謎の、題名のおしまいの文字を順に読むと本当の答えになっていた。",
       HG: "言葉の題名がついた謎の、題名の2文字めを順に読むと本当の答えになっていた。",
+      HH: "言葉の題名がついた謎の、題名の3文字めを順に読むと本当の答えになっていた。",
+      HI: "言葉の題名がついた謎の、題名のおしまいのひとつ前の文字を順に読むと本当の答えになっていた。",
+      HU: "題名の中に混じっていた、書き方のちがう字を順に読むと本当の答えになっていた。",
+      HV: "題名の中で、かぎ括弧に囲まれていた字を順に読むと本当の答えになっていた。",
       HN: "部屋の飾りの裏に彫ってあった小さな字を、地図の左上から右へ順に読むと本当の答えになっていた。",
       HP: "手帳の隅の目録で、紙の隅の部品の絵に対応する字を、ページの順に読むと本当の答えになっていた。",
       HQ: "使い終えた道具の裏に彫られていた字を、手に入れた順に読むと本当の答えになっていた。",
@@ -62770,9 +62861,9 @@ ${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTot
     }
     let toneAC = null;
     function playTones(spec) {
-      const C8 = window.AudioContext || window.webkitAudioContext;
-      if (!C8) return;
-      toneAC = toneAC || new C8();
+      const C7 = window.AudioContext || window.webkitAudioContext;
+      if (!C7) return;
+      toneAC = toneAC || new C7();
       if (toneAC.state === "suspended") toneAC.resume();
       const MIDI = [60, 62, 64, 65, 67, 69, 71, 72];
       let t = toneAC.currentTime + 0.1;
