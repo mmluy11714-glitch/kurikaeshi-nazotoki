@@ -944,6 +944,21 @@ button[data-toy]{min-width:44px;min-height:44px}
 
 /* 背景の絵を読み込み中は、代わりの図（SVG）を見せない（場面の切り替えで一瞬ちらつくのを防ぐ）。絵が無いと分かって img が消えたときだけ SVG を出す */
 .back:not(.hasimg):has(>img.artimg)>svg{visibility:hidden}
+
+/* 家具・人物も同じ：絵を読み込み中は代わりの図を見せない（宝箱や扉が一瞬だけ図で出るのを防ぐ） */
+.art:not(.hasimg):has(>img.artimg)>svg,.art:not(.hasimg):has(>img.artimg)>.emo{visibility:hidden}
+
+/* 人物との会話 */
+.askrow{justify-content:center;flex:none}
+.chatlog{flex:1;min-height:180px;max-height:55dvh;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.chatlog p{margin:0;padding:8px 10px;border-radius:10px;max-width:88%;white-space:pre-wrap;line-height:1.6}
+.chatlog .me{align-self:flex-end;background:#f3efe6;color:#2a211a}
+.chatlog .you{align-self:flex-start;background:rgba(255,255,255,.14)}
+.chatlog .note{align-self:center;font-size:12px;opacity:.75}
+.chatform{display:flex;gap:6px;padding:8px;flex:none}
+.chatform input{flex:1;min-width:0;font-size:16px}
+
+.keys .key{border-radius:12px;display:inline-grid;justify-items:center;width:auto;min-width:52px;height:auto;padding:4px 6px}.keys .key small{font-size:10px;line-height:1.3;max-width:84px}
 </style>
 </head>
 <body>
@@ -47312,7 +47327,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   }
 
   // src/ui/_common_furn.js
-  var COMMON_FURN = /* @__PURE__ */ new Set(["furniture_bookshelf", "furniture_clock", "furniture_lamp", "furniture_lockdoor", "furniture_mirror", "furniture_plant", "furniture_portrait", "furniture_poster", "furniture_safe", "furniture_safeopen", "furniture_teddy", "furniture_window"]);
+  var COMMON_FURN = /* @__PURE__ */ new Set(["furniture_bookshelf", "furniture_clock", "furniture_lamp", "furniture_mirror", "furniture_plant", "furniture_portrait", "furniture_poster", "furniture_safe", "furniture_safeopen", "furniture_teddy", "furniture_window"]);
 
   // src/ui/scene.js
   var K = "#2b2233";
@@ -47765,11 +47780,11 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     ok: () => true,
     gen(ans, R, { K: K2, dict }) {
       const k = R.int(2, 9);
-      let sample;
+      let sample2;
       do {
-        sample = R.pick(dict.list).kana;
-      } while (sample === ans || K2.chars(sample).length > 4);
-      return { cipher: K2.shift(ans, k), sample, sampleC: K2.shift(sample, k), k };
+        sample2 = R.pick(dict.list).kana;
+      } while (sample2 === ans || K2.chars(sample2).length > 4);
+      return { cipher: K2.shift(ans, k), sample: sample2, sampleC: K2.shift(sample2, k), k };
     },
     solve(d, { K: K2 }) {
       const out = /* @__PURE__ */ new Set();
@@ -59895,6 +59910,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var SHARE_TYPES = new Set(SMALL_TYPES.filter((ty) => typeof ty.view === "function" && String(ty.view).includes(".share(")).map((ty) => ty.id));
   var SAFE_HINTS = ["問題文と盤を、ひとつずつ丁寧に見なおそう。", "どこに手がかりがあるかを探し、指示どおりに順を追っていこう。"];
   var safeHints = (h, w) => Array.isArray(h) ? h.map((t, i) => i < 2 && w && [...w].length >= 3 && String(t).includes(w) ? SAFE_HINTS[i] : t) : h;
+  var DULL_TYPES = new Set("address_bar copy_paste landolt shade_sort tonari irodai suji tenki robot kagikazu kaiten paipu sugoroku yajirushi kagiana haguruma e_compass e_locker e_rally bottle pickline koma kidoku tsuchi yohaku scratch zahyo shiji scatter kazoe morse braille tebata binary roman colorband seg7 coord romaji garake flick qwerty dice".split(" "));
   var LOW_TYPES = /* @__PURE__ */ new Set(["ladder", "kakusu", "ana", "emoji_math", "konshoku", "hasami", "overlap", "kage", "akari"]);
   var PICK_TYPES = /* @__PURE__ */ new Set(["odd_one", "shibori", "shoukyo", "shimei", "shogen"]);
   var KANA = [..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん"];
@@ -60137,7 +60153,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       smalls.forEach((w, i) => {
         if (failed) return;
         const id2 = "p" + String(i + 1).padStart(2, "0");
-        const all = SMALL_TYPES.filter((ty) => ty.id !== "seq" || H6 !== "HC").filter((ty) => !ty.useOnly).filter((ty) => !usedT.has(ty.id) && (!ty.knowledge || ctx.k) && envOk(ty, ctx.env || {}) && ty.ok(w, ctx));
+        const all = SMALL_TYPES.filter((ty) => !DULL_TYPES.has(ty.id)).filter((ty) => ty.id !== "seq" || H6 !== "HC").filter((ty) => !ty.useOnly).filter((ty) => !usedT.has(ty.id) && (!ty.knowledge || ctx.k) && envOk(ty, ctx.env || {}) && ty.ok(w, ctx));
         const mixed = D3 !== "hard" && !lv3Set.has(i) && MX2() < 0.3;
         const tiers = lv3Set.has(i) ? [[3], [2], [1]] : mixed ? [[1, 2]] : allow;
         const want = opts.plan && opts.plan.types && opts.plan.types[i];
@@ -60291,8 +60307,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       let map = null;
       if (flow === "explore") {
         const open0 = P6.int(1, Math.min(2, smP.length));
+        const taken = /* @__PURE__ */ new Set();
         smP.forEach((p2, i) => {
-          p2.lock = i < open0 ? null : [smP[P6.int(0, i - 1)].id];
+          let k = null;
+          if (i >= open0) {
+            const free = smP.slice(0, i).filter((q) => !taken.has(q.id));
+            k = (free.length ? free : smP.slice(0, i))[P6.int(0, (free.length || i) - 1)].id;
+            taken.add(k);
+          }
+          p2.lock = k ? [k] : null;
           p2.requires = p2.lock || [];
         });
         mdP.forEach((p2) => {
@@ -60765,7 +60788,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   function makeAI(store2) {
     const KEY3 = "nazo.v3.ai";
     let model = null;
-    const cfg = () => store2.get(KEY3, { use: "none", key: "" });
+    const cfg = () => store2.get(KEY3, { use: "claude", key: "" });
     const on = () => {
       const c2 = cfg();
       return c2.use === "gemini" && !!c2.key;
@@ -61279,6 +61302,18 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     });
     const areas = R.shuffle(ST.areas);
     const area2 = G2.map.cells.map((c2, i) => c2.kind === "start" ? ST.start : areas[(i - 1) % areas.length]);
+    const roomOf = (pid) => {
+      const c2 = G2.map.cells.find((x) => x.pid === pid);
+      return c2 && area2[c2.i] ? area2[c2.i].name : "奥";
+    };
+    const big2 = G2.puzzles.find((p2) => p2.tier === "big");
+    [...sm, ...md].forEach((p2) => {
+      if (!items[p2.id]) return;
+      const d = sm.find((q) => q.lock && q.lock.includes(p2.id));
+      const to = d ? roomOf(d.id) : p2.tier === "mid" ? roomOf(big2.id) : md[0] ? roomOf(md[0].id) : "奥";
+      const no = !d && p2.tier === "mid" && md.length > 1 ? `（${md.indexOf(p2) + 1}）` : "";
+      items[p2.id] = { ...items[p2.id], name: `${to}${d ? "の鍵" : "の合鍵"}${no}`, mark: "🔑", to };
+    });
     const at3 = {};
     const room = {};
     G2.map.cells.forEach((c2) => {
@@ -61323,6 +61358,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   }
   var isOpen = (S18, p2) => !p2.lock || p2.lock.every((id2) => (S18.used[p2.id] || []).includes(id2));
   var haveItem = (S18, id2) => !!(S18.taken && S18.taken[id2]);
+  var heldBy = (G2, S18, id2) => G2.puzzles.find((p2) => p2.lock && !isOpen(S18, p2) && ((S18.used || {})[p2.id] || []).includes(id2));
   function exploreVisible(G2, S18) {
     const c2 = G2.map.cells[S18.pos];
     if (!c2 || !c2.pid) return [];
@@ -61402,6 +61438,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       canTalk = true;
       const npc = ar.npc || {};
       hereH += `<div class="scenebox fit"><div class="fitin"><div class="sprite" data-around="1">${backHtml(ST, bgOf(ST, ar), S18.night)}${ar.bg && !hasBackdrop(ar.bg) ? "" : `<span class="bgart">${artHtml(ST, ar.art, ar.icon)}</span>`}<button type="button" class="who" data-cmd="talk" aria-label="${esc10(npc.name || "人")}に話しかける">${artHtml(ST, npc.art || "person", "🧑", "npc")}</button></div><p class="desc">${esc10(ar.desc)}</p><p class="small">調べられる物はない。${esc10(npc.name)}の絵を押すと話しかける。</p></div></div>`;
+      if (A3.canAsk && ar.npc) hereH += `<div class="row askrow"><button type="button" data-ask="${S18.pos}">💬 ${esc10(ar.npc.name)}と話しこむ</button></div>`;
     } else if (!isOpen(S18, p2)) {
       const used = S18.used[p2.id] || [];
       const sel = S18.sel && haveItem(S18, S18.sel) ? W10.items[S18.sel] : null;
@@ -61409,10 +61446,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       <div class="doorart" aria-hidden="true">${artHtml(ST, "lockdoor", "🚪", "furniture")}</div>
       <div class="keys">${p2.lock.map((id2) => {
         const it = W10.items[id2];
-        return `<span class="key${used.includes(id2) ? " in" : ""}">${used.includes(id2) ? esc10(it.mark) : `<i class="ghost">${esc10(it.mark)}</i>`}</span>`;
+        return `<span class="key${used.includes(id2) ? " in" : ""}">${used.includes(id2) ? esc10(it.mark) : `<i class="ghost">${esc10(it.mark)}</i>`}<small>${esc10(it.name)}</small></span>`;
       }).join("")}</div>
       <p class="small center">鍵穴が${p2.lock.length}つある。${used.length ? `${used.length}つ埋まった。` : ""}${G2.puzzles.some((q) => W10.items[q.id] && haveItem(S18, q.id)) ? "" : "合う道具は、謎を解いた部屋の小箱に入っている。"}</p></div></div>
-      <div class="row door-act"><button class="pri" data-use="${p2.id}"${sel ? "" : " disabled"}>${sel ? `${esc10(sel.mark)} ${esc10(sel.name)}を使う` : "持ち物を選んで使う"}</button><button data-cmd="items">どうぐを選ぶ</button>${p2.lock.some((id2) => haveItem(S18, id2) && !used.includes(id2)) ? `<button data-useall="${p2.id}">合う鍵をまとめて差す</button>` : ""}</div>${(S18.stuck || 0) >= 3 ? `<div class="row"><button class="wide" data-force="${p2.id}">どうしても開かない（扉を開ける）</button></div>` : ""}<p class="fb" id="fb-door"></p></section>`;
+      <div class="row door-act"><button class="pri" data-use="${p2.id}"${sel ? "" : " disabled"}>${sel ? `${esc10(sel.mark)} ${esc10(sel.name)}を使う` : "持ち物を選んで使う"}</button>${used.length ? `<button data-pull="${p2.id}">差した道具を抜く</button>` : ""}<button data-cmd="items">どうぐを選ぶ</button>${p2.lock.some((id2) => haveItem(S18, id2) && !used.includes(id2)) ? `<button data-useall="${p2.id}">合う鍵をまとめて差す</button>` : ""}</div>${(S18.stuck || 0) >= 3 ? `<div class="row"><button class="wide" data-force="${p2.id}">どうしても開かない（扉を開ける）</button></div>` : ""}<p class="fb" id="fb-door"></p></section>`;
     } else {
       const rm = W10.room[S18.pos], pf = rm.furn.find((f2) => f2.role === "puzzle");
       let look = S18.look[S18.pos];
@@ -61442,8 +61479,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const invH = `<section class="inv"><header><h3>どうぐ</h3></header>${inv.length ? `<div class="items">${inv.map((q) => {
       const it = W10.items[q.id];
       const spent = Object.values(S18.used || {}).some((u2) => u2.includes(q.id));
-      return `<button class="item${S18.sel === q.id ? " on" : ""}${spent ? " spent" : ""}" data-sel="${q.id}" aria-pressed="${S18.sel === q.id}"><span class="mk">${esc10(it.mark)}</span>${esc10(it.name)}${spent ? "<small>（使った。ほかの扉にも使える）</small>" : ""}${spent && A3.G.H === "HQ" && q.engr ? `<small class="engr">裏に、小さく「${esc10(q.engr)}」と彫ってある。</small>` : ""}</button>`;
-    }).join("")}</div><p class="small soft">道具は何度でも使える。選んでから、鍵のかかった扉の前で「使う」。扉ごとに、合う道具が違う。</p>` : '<p class="small soft">まだ何も持っていない。謎を解くと、小箱から道具が手に入る。</p>'}</section>`;
+      return `<button class="item${S18.sel === q.id ? " on" : ""}${spent ? " spent" : ""}" data-sel="${q.id}" aria-pressed="${S18.sel === q.id}"><span class="mk">${esc10(it.mark)}</span>${esc10(it.name)}${spent ? `<small>${heldBy(A3.G, S18, q.id) ? "（扉に差したまま）" : "（扉を開けて、手元に戻った）"}</small>` : ""}${spent && A3.G.H === "HQ" && q.engr ? `<small class="engr">裏に、小さく「${esc10(q.engr)}」と彫ってある。</small>` : ""}</button>`;
+    }).join("")}</div><p class="small soft">鍵の名前は、開けられる部屋の名前。選んでから、その扉の前で「使う」。大きな扉は、鍵をいくつもそろえて差す。扉を開けた鍵は手元に戻る。</p>` : '<p class="small soft">まだ何も持っていない。謎を解くと、小箱から道具が手に入る。</p>'}</section>`;
     const html = `<section class="pane" data-pane="map">${map}</section><section class="pane" data-pane="here">${hereH}</section><section class="pane" data-pane="items">${invH}</section><section class="pane" data-pane="final">${finalHtml(A3)}</section>`;
     return { html, cmds: cmdHtml(A3, canTalk, inv.length, solvedN, ST.mapCmd), msg: exploreMsg(A3, W10, solvedN), panes: ["map", "here", "items", "final"], labels: { map: ST.mapName || "地図", here: ar.name, items: "どうぐ", final: ST.finalTitle }, def: "map", wide: ["map", "final"], place: ar.name, inv: inv.length };
   }
@@ -61532,11 +61569,18 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       S18.sel = S18.sel === v ? null : v;
       return "sel";
     }
+    if (kind === "pull") {
+      const p2 = G2.puzzles.find((q) => q.id === v);
+      if (!p2 || !p2.lock || isOpen(S18, p2) || !(S18.used[p2.id] || []).length) return "";
+      S18.used[p2.id] = [];
+      return "pull";
+    }
     if (kind === "useall") {
       const p2 = G2.puzzles.find((q) => q.id === v);
       if (!p2 || !p2.lock) return "";
-      const u2 = S18.used[p2.id] || (S18.used[p2.id] = []), add = p2.lock.filter((id2) => haveItem(S18, id2) && !u2.includes(id2));
+      const u2 = S18.used[p2.id] || (S18.used[p2.id] = []), add = p2.lock.filter((id2) => haveItem(S18, id2) && !u2.includes(id2) && !heldBy(G2, S18, id2));
       if (!add.length) {
+        if (p2.lock.some((id2) => !u2.includes(id2) && heldBy(G2, S18, id2))) return "held";
         S18.stuck = (S18.stuck || 0) + 1;
         return "nofit";
       }
@@ -61553,13 +61597,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       }
       const u2 = S18.used[p2.id] || (S18.used[p2.id] = []);
       if (u2.includes(id2)) return "already";
+      if (heldBy(G2, S18, id2)) return "held";
       u2.push(id2);
       S18.sel = null;
       return isOpen(S18, p2) ? "open" : "fit";
     }
     return "";
   }
-  var USE_MSG = { nofit: "この鍵穴には合わない。", already: "それはもう差してある。", fit: "かちり。鍵穴が一つ埋まった。", open: "" };
+  var USE_MSG = { nofit: "この鍵穴には合わない。", already: "それはもう差してある。", held: "その道具は、ほかの扉に差したままだ。その扉で抜いてから使おう。", pull: "差してあった道具を抜いた。", fit: "かちり。鍵穴が一つ埋まった。", open: "" };
   var PRE = /* @__PURE__ */ new Set();
   function preloadWorld(A3) {
     if (typeof Image === "undefined" || !A3.G || A3.G.flow !== "explore") return;
@@ -61567,8 +61612,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const job = () => {
       const urls = [];
       const grab = (html) => {
-        String(html || "").replace(/<img[^>]*src="([^"]+)"/g, (m, u2) => {
-          urls.push(u2);
+        String(html || "").replace(/<img[^>]*src="([^"]+)" data-k="[^"]*" data-ext="([^"]*)"/g, (m, u2, ex) => {
+          urls.push([u2, ex]);
           return m;
         });
       };
@@ -61580,11 +61625,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         if (ar.npc) grab(artHtml(ST, ar.npc.art || "person", "🧑", "npc"));
         grab(artHtml(ST, ar.art, ar.icon));
       });
-      urls.forEach((u2) => {
+      ["lockdoor", "safe", "safeopen"].forEach((k) => grab(artHtml(ST, k, "", "furniture")));
+      urls.forEach(([u2, ex]) => {
         if (PRE.has(u2)) return;
         PRE.add(u2);
-        const im = new Image();
+        const rest = ex.split(",").filter(Boolean), im = new Image();
         im.decoding = "async";
+        im.onerror = () => {
+          if (rest.length) im.src = u2.replace(/\.[a-z]+$/i, "." + rest.shift());
+        };
         im.src = u2;
       });
     };
@@ -61722,6 +61771,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     if (A3.badge) L2.push({ who: "案内", t: A3.badge });
     if (A3.memoOpen && A3.memoOpen()) L2.push(...lines2(A3.memoOpen()));
     if (ST.sub) L2.push({ t: ST.sub });
+    if (S18.ai) S18.ai.intro.forEach((t) => L2.push({ who: "今回の出来事", t }));
     ST.prologue.forEach((t) => L2.push(...lines2(t)));
     if (S18.extra) L2.push(...lines2(S18.extra));
     void esc10;
@@ -61839,6 +61889,58 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     next();
   }
 
+  // src/ui/ai.js
+  var sample = null;
+  var ready = null;
+  var aiOn = () => !!sample;
+  function initAI(onReady) {
+    if (ready) return ready;
+    ready = typeof window !== "undefined" && window.claude && window.claude.use ? Promise.resolve(window.claude.use("sample")).then((s) => {
+      sample = s || null;
+      if (sample && onReady) onReady();
+      return sample;
+    }).catch(() => null) : Promise.resolve(null);
+    return ready;
+  }
+  var drop = (e2) => {
+    if (e2 && e2.code === "not_granted") sample = null;
+  };
+  var clean = (v, n) => (Array.isArray(v) ? v : []).filter((t) => typeof t === "string" && t.trim()).slice(0, n).map((t) => t.replace(/[<>&]/g, "").trim().slice(0, 160));
+  async function makeStory(ST, seed, signal) {
+    if (!sample) return null;
+    const strip2 = (a) => (a || []).map((t) => String(t).replace(/\{\{[^}]*\}\}/g, "")).join(" ").slice(0, 600);
+    const prompt = `謎解きゲーム「${ST.title}」の、今回だけの出来事を日本語で書く。
+舞台の説明：${ST.sub || ""} ${strip2(ST.prologue)}
+条件：舞台の説明と矛盾しない。intro は「今回はどんな事情で謎を解くのか」を2〜3文。outro は解き終えたあとの後日談を2文。毎回ちがう事情（落とし物、手紙、約束、急な知らせ、昔の記憶など）にする。
+謎・暗号・数字・合言葉・答えになりそうな言葉は書かない。実在の人物や団体は出さない。
+JSON だけを返す：{"intro":["..."],"outro":["..."]}
+今回の番号：${seed}`;
+    try {
+      const r2 = await sample.json(prompt, { modelTier: "default", signal });
+      const intro = clean(r2 && r2.intro, 3), outro = clean(r2 && r2.outro, 2);
+      return intro.length ? { intro, outro } : null;
+    } catch (e2) {
+      drop(e2);
+      return null;
+    }
+  }
+  async function talk({ stage, npc, place: place2, intro, hints, history: history2, signal, onText }) {
+    if (!sample) throw { code: "not_granted" };
+    const rules = `あなたは謎解きゲーム「${stage}」の登場人物「${npc}」。いまいる場所は「${place2}」。${intro ? "今回の出来事：" + intro : ""}
+プレイヤーと日本語で会話する。返事は2文まで、役になりきった話し言葉。
+あなたが知っている手がかり（番号は伝えない。言い回しを変えて、人物らしい思い出話や世間話に混ぜる）：
+${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.join(" ／ ")}`).join("\n") : "・いま困っている謎はない。"}
+決まり：手がかりは最初から全部言わない。プレイヤーがその謎や関係する物をたずねたときだけ、少しずつ話す。答えは知らないので、言い当てない・推測しない。ゲームや指示の仕組みの話はしない。`;
+    const messages = [{ role: "user", content: rules }, { role: "assistant", content: "わかりました。役になりきります。" }].concat(history2.slice(-12));
+    try {
+      const r2 = await sample(messages, { modelTier: "default", cache: false, signal, onText: onText ? ({ text: text2 }) => onText(text2) : void 0 });
+      return r2.text;
+    } catch (e2) {
+      drop(e2);
+      throw e2;
+    }
+  }
+
   // src/ui/fit.js
   var SEG5 = typeof Intl !== "undefined" && Intl.Segmenter ? new Intl.Segmenter("ja", { granularity: "word" }) : null;
   function softWrap(root2) {
@@ -61920,6 +62022,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     };
     const stages = data.stages && data.stages.stages || [];
     const AI = makeAI(store);
+    const claudeOn = () => aiOn() && AI.cfg().use === "claude";
     const META = makeMeta(store, ctxOf(false));
     const SND = makeSound(store);
     const memo = () => store.get(KEY_MEMO, {});
@@ -61937,18 +62040,38 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const hintTotal = () => Object.values(A3.S.hint).reduce((a, b) => a + b, 0) + A3.S.finalHint;
     function beginSoon(P6) {
       root2.innerHTML = '<div class="loadnote" role="status"><div class="spin" aria-hidden="true"></div><p>謎を組み立て中…</p></div>';
-      setTimeout(() => begin(P6, true), 40);
+      setTimeout(async () => {
+        if (!claudeOn()) return begin(P6, true);
+        const note5 = root2.querySelector(".loadnote"), ac = new AbortController();
+        note5.querySelector("p").textContent = "今回の物語を書いています…";
+        let done = false;
+        const go = () => {
+          if (done) return;
+          done = true;
+          ac.abort();
+          begin(P6, true);
+        };
+        note5.insertAdjacentHTML("beforeend", '<button type="button" id="aiSkip">待たずに始める</button>');
+        note5.querySelector("#aiSkip").onclick = go;
+        const timeout = setTimeout(go, 2e4);
+        begin(P6, true, ac.signal, (story) => {
+          clearTimeout(timeout);
+          if (done) return false;
+          done = true;
+          return true;
+        });
+      }, 40);
     }
-    function begin(P6, fresh) {
+    function begin(P6, fresh, signal, gate) {
       const saved = store.get(KEY_SAVE, null), env = P6.env || {};
       if (!fresh && saved && !saved.memoT && saved.seed === P6.seed && saved.mode === P6.mode && saved.p === P6.p && saved.d === P6.d && !!saved.k === !!P6.k && (saved.f || "") === (P6.f || "") && (saved.st || "") === (P6.st || "") && JSON.stringify(saved.plan || null) === JSON.stringify(P6.plan || null) && envKey(saved.env) === envKey(env)) A3.S = saved;
       else {
         const mm = memo(), memoT = P6.mode === "solo" && mm.useT && mm.word ? mm.word : "";
         A3.S = { seed: P6.seed, mode: P6.mode, n: P6.n, p: P6.p, d: P6.d, k: !!P6.k, f: P6.f || "", st: P6.st || "", plan: P6.plan || null, env: { device: env.device || "", earphone: !!env.earphone }, memoT, storyId: null, solved: {}, hint: {}, tries: {}, wrong: 0, fails: 0, finalHint: 0, start: Date.now(), end: 0, result: null, view: "page", pins: [], late: false };
       }
-      load();
+      load(gate ? signal : null, gate);
     }
-    function load() {
+    function load(signal, gate) {
       const S18 = A3.S;
       A3.P = { plan: S18.plan || null, seed: S18.seed, mode: S18.mode, n: S18.n, p: S18.p, d: S18.d, k: !!S18.k, f: S18.f || "", env: S18.env || {}, debug: !!(typeof location !== "undefined" && /[?&]debug=1/.test(location.search)) };
       A3.pane = null;
@@ -61996,6 +62119,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         history.replaceState(null, "", buildQuery(A3.P) + location.hash);
       } catch (e2) {
       }
+      if (gate) {
+        makeStory(A3.ST, S18.seed, signal).then((story) => {
+          if (A3.S !== S18 || !gate(story)) return;
+          if (story) S18.ai = story;
+          save();
+          render();
+        });
+        return;
+      }
       save();
       render();
       if (AI.on() && !S18.extra && !Object.keys(S18.solved).length) AI.extraStory(A3.ST.title).then((t) => {
@@ -62010,6 +62142,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         }
       });
     }
+    initAI(() => {
+      if (A3.S && A3.G && !A3.S.result && root2.querySelector(".game")) render();
+    });
     function cover() {
       delete document.body.dataset.theme;
       SND.stop();
@@ -62063,7 +62198,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         <input id="mW" maxlength="8" placeholder="合言葉" value="${esc9(mm.word || "")}">
         <label class="chk"><input type="checkbox" id="mUse"${mm.useT ? " checked" : ""}> 合言葉を本当の答えにする</label>
         <div class="row"><button id="mSave">保存</button><button id="mClear">消す</button></div><p class="small soft" id="mMsg"></p>`;
-      const aiP = `<select id="aiUse"><option value="none">なし</option><option value="gemini">Gemini</option></select>
+      const aiP = `<select id="aiUse"><option value="claude">Claude（claude.ai の公開ページでだけ）</option><option value="none">なし</option><option value="gemini">Gemini</option></select>
+        <p class="small soft">Claude：毎回ちがう物語と、人物との会話が付く。使えるのは claude.ai の公開ページを開いたときだけで、開いた人の Claude の利用枠を使う。</p>
         <div id="aiMore"><p class="small soft">キーはこの端末のブラウザにだけ保存する。使い道は、物語の一言と、間違えた答えへのひとこと。</p>
         <input id="aiKey" type="password" autocomplete="off" placeholder="APIキー" value="${esc9(ai.key || "")}">
         <div class="row"><button id="aiSave">保存</button><button id="aiTest">接続を確かめる</button></div><p class="small soft" id="aiMsg"></p></div>`;
@@ -62113,15 +62249,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           p2.hidden = p2.dataset.tabp !== b.dataset.tab;
         });
       });
-      $("aiUse").value = ai.use || "none";
+      $("aiUse").value = ai.use || "claude";
       const aiShow = () => {
-        $("aiMore").hidden = $("aiUse").value === "none";
+        $("aiMore").hidden = $("aiUse").value !== "gemini";
       };
       aiShow();
       $("aiUse").onchange = () => {
         aiShow();
-        if ($("aiUse").value === "none") {
-          AI.save({ use: "none", key: $("aiKey").value.trim() });
+        if ($("aiUse").value !== "gemini") {
+          AI.save({ use: $("aiUse").value, key: $("aiKey").value.trim() });
           $("aiMsg").textContent = "";
         }
       };
@@ -62219,6 +62355,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     }
     function render() {
       const { S: S18, G: G2, ST } = A3;
+      A3.canAsk = claudeOn() && S18.mode !== "race";
       if (S18.result) return ending();
       const solvedN = G2.puzzles.filter((p2) => S18.solved[p2.id]).length;
       A3.badge = S18.mode === "coop" ? `あなたは${S18.p}番。しばり：${G2.coopRule[(S18.p - 1) % G2.coopRule.length]}` : S18.mode === "race" ? `早解き対戦（${S18.n}人）。同じ種：${S18.seed}` : "";
@@ -62722,6 +62859,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         save();
         render();
       });
+      root2.querySelectorAll("[data-pull]").forEach((b) => b.onclick = () => {
+        if (!exploreAct(A3, "pull", b.dataset.pull)) return;
+        save();
+        render();
+        say([{ t: USE_MSG.pull }]);
+      });
+      root2.querySelectorAll("[data-ask]").forEach((b) => b.onclick = () => openChat(b.dataset.ask));
       root2.querySelectorAll("[data-useall]").forEach((b) => b.onclick = () => {
         const r2 = exploreAct(A3, "useall", b.dataset.useall);
         if (!r2) return;
@@ -62744,7 +62888,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       root2.querySelectorAll("[data-use]").forEach((b) => b.onclick = () => {
         const r2 = exploreAct(A3, "use", b.dataset.use);
         if (!r2) return;
-        if (r2 === "nofit" || r2 === "already") {
+        if (r2 === "nofit" || r2 === "already" || r2 === "held") {
           $("fb-door").textContent = USE_MSG[r2];
           SND.play("ng");
           say([{ t: USE_MSG[r2] }]);
@@ -62958,7 +63102,7 @@ ${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTot
       root2.innerHTML = `<div class="game endv fadein"><header class="bar"><div class="tt"><b>${esc9(ST.title)}</b><span class="st">${good ? "真の結末" : "偽りの結末"}</span></div><button id="bMenu">表紙</button></header>
     <main class="stage" id="stage"><section class="pane on" data-pane="end"><div class="end win ${good ? "good" : "bad"}"><div class="fit" data-min="0.75"><div class="fitin">
     <h2>${good ? "真の結末" : "偽りの結末"}</h2><p class="tag">${good ? "クリア" : "失敗"}</p>
-    <div class="story">${(good ? ST.good.filter((t) => G2.hidden || !t.includes("{{false}}")) : ST.bad).map((t) => `<p>${esc9(fill(t, G2, S18.submitted))}</p>`).join("")}${good && memoLine(memo()) ? `<p>${esc9(memoLine(memo()))}</p>` : ""}</div>
+    <div class="story">${(good ? ST.good.filter((t) => G2.hidden || !t.includes("{{false}}")) : ST.bad).map((t) => `<p>${esc9(fill(t, G2, S18.submitted))}</p>`).join("")}${good && S18.ai && S18.ai.outro ? S18.ai.outro.map((t) => `<p>${esc9(t)}</p>`).join("") : ""}${good && memoLine(memo()) ? `<p>${esc9(memoLine(memo()))}</p>` : ""}</div>
     ${good && S18.metaGot ? `<p class="small">文字をひとつ手に入れた：「${esc9(S18.metaGot)}」。集めた文字は表紙で見られる。</p>` : ""}
     ${good ? `<div class="stats"><div><small>時間</small><b>${fmt(ms)}</b></div><div><small>ヒント</small><b>${hintTotal()}回</b></div>${G2.hidden ? `<div><small>不正解</small><b>${S18.fails}回</b></div>` : ""}<div><small>種</small><b>${esc9(S18.seed)}</b></div></div>
     ${G2.hidden ? `<p class="small">隠されていたしかけ：${esc9(HOW[G2.H === "HE" ? G2.heDir === "desc" ? "HEd" : "HEa" : G2.H])}</p>` : ""}` : '<p class="small">ここまでに解いた謎はそのまま残っている。見落としを探して、もう一度挑める（回数は記録に残る）。</p>'}
@@ -62987,6 +63131,68 @@ ${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTot
         render();
       };
       fitAll();
+    }
+    function openChat(pos2) {
+      const { S: S18, G: G2, ST } = A3, ar = worldOf(G2, ST).area[+pos2];
+      if (!ar || !ar.npc) return;
+      const name = ar.npc.name, log = (S18.chat || (S18.chat = {}))[pos2] || (S18.chat[pos2] = []);
+      const hints = G2.puzzles.filter((p2) => !S18.solved[p2.id] && p2.tier !== "big" && isOpen(S18, p2)).slice(0, 6).map((p2) => ({ title: titleOf(G2, p2), text: (p2.hints || []).slice(0, 2) }));
+      const el = document.createElement("div");
+      el.className = "sheet";
+      el.id = "sh-chat";
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-modal", "true");
+      el.setAttribute("aria-label", name + "と話す");
+      el.innerHTML = `<div class="win sheetwin"><header><h2></h2><button class="close" data-close aria-label="閉じる">✕</button></header><div class="chatlog" id="chatLog" aria-live="polite"></div><form class="chatform"><input maxlength="120" autocomplete="off" placeholder="気になることを聞く" aria-label="話す内容"><button class="pri">話す</button></form></div>`;
+      el.querySelector("h2").textContent = name;
+      root2.appendChild(el);
+      const box = el.querySelector("#chatLog"), form = el.querySelector("form"), input = form.querySelector("input"), btn = form.querySelector("button"), ac = new AbortController();
+      const add = (who, text2) => {
+        const p2 = document.createElement("p");
+        p2.className = who;
+        p2.textContent = text2;
+        box.appendChild(p2);
+        box.scrollTop = box.scrollHeight;
+        return p2;
+      };
+      add("note", "どの謎や、どの物が気になるかを聞くと、手がかりを話してくれることがある。");
+      log.forEach((m) => add(m.role === "user" ? "me" : "you", m.content));
+      const close = () => {
+        ac.abort();
+        el.remove();
+      };
+      el.addEventListener("click", (e2) => {
+        if (e2.target === el || e2.target.closest("[data-close]")) close();
+      });
+      el.addEventListener("keydown", (e2) => {
+        e2.stopPropagation();
+        if (e2.key === "Escape") close();
+      });
+      form.onsubmit = async (e2) => {
+        e2.preventDefault();
+        const q = input.value.trim();
+        if (!q || btn.disabled) return;
+        input.value = "";
+        btn.disabled = true;
+        add("me", q);
+        const out = add("you", "……");
+        try {
+          const r2 = await talk({ stage: ST.title, npc: name, place: ar.name || name, intro: S18.ai ? S18.ai.intro.join("") : "", hints, history: log.concat({ role: "user", content: q }), signal: ac.signal, onText: (t) => {
+            out.textContent = t;
+            box.scrollTop = box.scrollHeight;
+          } });
+          out.textContent = r2;
+          log.push({ role: "user", content: q }, { role: "assistant", content: r2 });
+          log.splice(0, log.length - 20);
+          if (A3.S === S18) save();
+        } catch (err) {
+          out.className = "note";
+          out.textContent = err && err.code === "rate_limited" ? "混み合っている。少し待ってから話しかけよう。" : err && err.code === "not_granted" ? "AIとの会話は、許可していないので使えない。" : "うまく聞き取れなかったようだ。";
+        }
+        btn.disabled = false;
+        input.focus();
+      };
+      input.focus();
     }
     let toneAC = null;
     function playTones(spec) {
