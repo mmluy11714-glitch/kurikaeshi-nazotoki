@@ -397,7 +397,7 @@ body[data-theme] .win{border-color:color-mix(in srgb,var(--th) 35%,var(--win-lin
 .game{height:100dvh;max-width:1280px;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 body[data-theme] .game{background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--th) 24%,transparent),transparent 70%)}
-.game.fadein .stage{animation:fadein .35s ease-out}
+.game.fadein .stage{animation:fadein .15s ease-out}
 .bar{position:static;padding:4px 8px;gap:6px;border-bottom:3px solid var(--th,var(--acc));background:linear-gradient(color-mix(in srgb,var(--bg) 55%,#000),var(--bg))}
 .bar .tt b{font-size:15px}
 .bar .where{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:400;font-size:12px;color:#dccfb4}
@@ -410,7 +410,7 @@ body[data-theme] .game{background:radial-gradient(120% 70% at 50% 0%,color-mix(i
 .stage[data-n="3"]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr)}
 .stage>.pane{display:none;min-height:0;min-width:0;flex-direction:column;gap:6px}
 .stage>.pane.on{display:flex}
-.stage>.pane.fade{animation:fadein .3s ease-out}
+.stage>.pane.fade{animation:fadein .12s ease-out}
 .dock{display:grid;gap:6px;padding:10px 8px calc(6px + env(safe-area-inset-bottom))}
 .pane .card .fb:empty{display:none}
 .stage[data-n="1"] .place{display:none}
@@ -941,6 +941,9 @@ button[data-toy]{min-width:44px;min-height:44px}
 .fish-leaf{filter:hue-rotate(0deg)}.fish-comet{background:linear-gradient(#1c2340,#0f1530);border-radius:10px;color:#e8eeff}
 .cvt-memo{background:#fff4a8;color:#33290a;padding:12px 14px;border-radius:2px 2px 14px 2px;box-shadow:2px 3px 6px rgba(0,0,0,.35);transform:rotate(-.8deg)}
 .cvt-chalk{background:#2f4a3a;color:#f2f2e6;padding:12px 14px;border:5px solid #8a6a43;border-radius:4px;font-family:"Zen Kaku Gothic New",sans-serif}
+
+/* 背景の絵を読み込み中は、代わりの図（SVG）を見せない（場面の切り替えで一瞬ちらつくのを防ぐ）。絵が無いと分かって img が消えたときだけ SVG を出す */
+.back:not(.hasimg):has(>img.artimg)>svg{visibility:hidden}
 </style>
 </head>
 <body>
@@ -61557,6 +61560,36 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return "";
   }
   var USE_MSG = { nofit: "この鍵穴には合わない。", already: "それはもう差してある。", fit: "かちり。鍵穴が一つ埋まった。", open: "" };
+  var PRE = /* @__PURE__ */ new Set();
+  function preloadWorld(A3) {
+    if (typeof Image === "undefined" || !A3.G || A3.G.flow !== "explore") return;
+    const W10 = worldOf(A3.G, A3.ST), ST = A3.ST;
+    const job = () => {
+      const urls = [];
+      const grab = (html) => {
+        String(html || "").replace(/<img[^>]*src="([^"]+)"/g, (m, u2) => {
+          urls.push(u2);
+          return m;
+        });
+      };
+      grab(backHtml(ST, void 0, false));
+      grab(backHtml(ST, void 0, true));
+      (W10.area || []).forEach((ar) => {
+        if (!ar) return;
+        grab(backHtml(ST, bgOf(ST, ar), false));
+        if (ar.npc) grab(artHtml(ST, ar.npc.art || "person", "🧑", "npc"));
+        grab(artHtml(ST, ar.art, ar.icon));
+      });
+      urls.forEach((u2) => {
+        if (PRE.has(u2)) return;
+        PRE.add(u2);
+        const im = new Image();
+        im.decoding = "async";
+        im.src = u2;
+      });
+    };
+    (typeof requestIdleCallback === "function" ? requestIdleCallback : (f) => setTimeout(f, 300))(job);
+  }
 
   // src/ui/board.js
   var ORDER2 = (G2) => G2.puzzles.slice().sort((a, b) => a.unlockGroup - b.unlockGroup);
@@ -62165,6 +62198,25 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         $("aiMsg").textContent = await AI.test();
       };
     }
+    function bookCmds() {
+      const c2 = pageHtml(A3).cmds.replace(/<button class="cmd" id="bBook">手帳<small>\d*<\/small><\/button>/, '<button class="cmd pri" id="bBook">もどる</button>');
+      return c2;
+    }
+    function bookLeave() {
+      root2.querySelectorAll(".dock .cmds button:not(#bBook)").forEach((b) => {
+        b.onclick = (e2) => {
+          e2.preventDefault();
+          e2.stopImmediatePropagation();
+          const sel = b.dataset.pane ? `.dock [data-pane="${b.dataset.pane}"]` : b.dataset.step ? `.dock [data-step="${b.dataset.step}"]` : b.dataset.cmd ? `.dock [data-cmd="${b.dataset.cmd}"]` : "";
+          A3.S.view = "page";
+          A3.glow = [];
+          save();
+          render();
+          const t = sel && root2.querySelector(sel);
+          if (t) t.click();
+        };
+      });
+    }
     function render() {
       const { S: S18, G: G2, ST } = A3;
       if (S18.result) return ending();
@@ -62172,7 +62224,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       A3.badge = S18.mode === "coop" ? `あなたは${S18.p}番。しばり：${G2.coopRule[(S18.p - 1) % G2.coopRule.length]}` : S18.mode === "race" ? `早解き対戦（${S18.n}人）。同じ種：${S18.seed}` : "";
       A3.introNow = !S18.introSeen && !solvedN && S18.view !== "book" && !S18.result;
       if (A3.introNow) S18.introSeen = true;
-      const V2 = S18.view === "book" ? { html: `<section class="pane book" data-pane="book">${bookHtml(A3)}</section>`, cmds: '<div class="cmds"><button class="cmd pri" id="bBook">もどる</button></div>', msg: { key: "book", lines: [{ who: "手帳", t: "解いた謎を見返せる。「ピン」で2枚まで並べて見比べられる。" }] }, panes: ["book"], labels: {}, def: "book", wide: [] } : pageHtml(A3);
+      const V2 = S18.view === "book" ? { html: `<section class="pane book" data-pane="book">${bookHtml(A3)}</section>`, cmds: bookCmds(), msg: { key: "book", lines: [{ who: "手帳", t: "解いた謎を見返せる。「ピン」で2枚まで並べて見比べられる。" }] }, panes: ["book"], labels: {}, def: "book", wide: [] } : pageHtml(A3);
       A3.V = V2;
       setMsg(V2.msg);
       const scene2 = S18.view + ":" + (S18.pos ?? "");
@@ -62185,9 +62237,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       <footer class="dock">${msgHtml()}${V2.cmds}</footer></div>`;
       A3.scene = scene2;
       markLoaded(root2);
+      preloadWorld(A3);
       bind();
       applyPanes();
       softWrap(root2);
+      if (S18.view === "book") bookLeave();
       if (arr2) {
         const ov2 = $("arrive"), tk = A3.arrive.t, t = root2.querySelector(".tileM.dest"), st = $("stage");
         if (ov2) ov2.onclick = () => finishArrive(tk);
