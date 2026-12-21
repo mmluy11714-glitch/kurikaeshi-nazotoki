@@ -50533,6 +50533,29 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     view: (d, h) => `<button data-tones="${d.seq.map((x) => x[0] + x[1]).join(",")}">🎧 鳴らす</button>${h.share(0) ? `<div class="kbd">${d.keys.map((c2, i) => `<span data-tones="${i}" role="button"><small>${NOTE2[i]}</small>${h.esc(c2)}</span>`).join("")}</div>` : h.other()}<p class="small center soft">左の耳の音だけを使う。左の耳に聞こえた音の鍵の字を、鳴った順に読む。</p>`
   };
 
+  // src/puzzles/lr_r.js
+  var NOTE3 = ["ド", "レ", "ミ", "ファ", "ソ", "ラ", "シ", "高いド"];
+  var lr_r_default = {
+    id: "lr_r",
+    name: "右の音",
+    tier: "small",
+    needs: ["earphone"],
+    ok: (w, ctx) => okLen(3, 4)(w, ctx) && new Set(ctx.K.chars(w)).size <= 8,
+    gen(ans, R, { K: K2 }) {
+      const A3 = K2.chars(ans), set = [...new Set(A3)];
+      const keys = R.shuffle(set.concat(R.shuffle(K2.G.filter((c2) => !set.includes(c2))).slice(0, 8 - set.length)));
+      const seq = [];
+      A3.forEach((c2) => {
+        seq.push([keys.indexOf(c2), "R"]);
+        if (R() < 0.8) seq.push([R.int(0, 7), "L"]);
+      });
+      return { keys, seq };
+    },
+    solve: (d) => [d.seq.filter((x) => x[1] === "R").map((x) => d.keys[x[0]]).join("")],
+    hints: () => ["イヤホンをつけて「鳴らす」を押そう。右と左で別の音が鳴る。", "右の耳だけに聞こえる音を使い、鍵盤の字にあてはめる。鍵盤を押すと、その音が両耳で鳴る。", "右の音を、鳴った順に読む。"],
+    view: (d, h) => `<button data-tones="${d.seq.map((x) => x[0] + x[1]).join(",")}">🎧 鳴らす</button>${h.share(0) ? `<div class="kbd">${d.keys.map((c2, i) => `<span data-tones="${i}" role="button"><small>${NOTE3[i]}</small>${h.esc(c2)}</span>`).join("")}</div>` : h.other()}<p class="small center soft">右の耳の音だけを使う。右の耳に聞こえた音の鍵の字を、鳴った順に読む。</p>`
+  };
+
   // src/puzzles/ana.js
   var SEG2 = { 0: "abcdef", 1: "bc", 2: "abdeg", 3: "abcdg", 4: "bcfg", 5: "acdfg", 6: "acdefg", 7: "abc", 8: "abcdefg", 9: "abcdfg" };
   var PATH2 = { a: "M6 4H24", b: "M26 6V22", c: "M26 28V44", d: "M6 46H24", e: "M4 28V44", f: "M4 6V22", g: "M6 25H24" };
@@ -59764,6 +59787,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     koma_default,
     oto_default,
     lr_default,
+    lr_r_default,
     ana_default,
     naihou_default,
     overlap_default,
@@ -59866,6 +59890,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return opts.f === "page" ? hard ? "open" : F.pick(["seq", "open"]) : "explore";
   }
   var SHARE_TYPES = new Set(SMALL_TYPES.filter((ty) => typeof ty.view === "function" && String(ty.view).includes(".share(")).map((ty) => ty.id));
+  var SAFE_HINTS = ["問題文と盤を、ひとつずつ丁寧に見なおそう。", "どこに手がかりがあるかを探し、指示どおりに順を追っていこう。"];
+  var safeHints = (h, w) => Array.isArray(h) ? h.map((t, i) => i < 2 && w && [...w].length >= 3 && String(t).includes(w) ? SAFE_HINTS[i] : t) : h;
   var LOW_TYPES = /* @__PURE__ */ new Set(["ladder", "kakusu", "ana", "emoji_math", "konshoku", "hasami", "overlap", "kage", "akari"]);
   var PICK_TYPES = /* @__PURE__ */ new Set(["odd_one", "shibori", "shoukyo", "shimei", "shogen"]);
   var KANA = [..."あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん"];
@@ -60088,7 +60114,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       if (D3 === "normal") lv3Set.add(P6.int(1, n - 1));
       if (D3 === "hard") {
         lv3Set.add(P6.int(0, n - 1));
-        if (n >= 5 && P6() < 0.5) lv3Set.add(P6.int(0, n - 1));
+        for (let g2 = 0; g2 < 8 && lv3Set.size < Math.min(2, n); g2++) lv3Set.add(P6.int(0, n - 1));
       }
       const partsSet = /* @__PURE__ */ new Set();
       {
@@ -60099,14 +60125,17 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const forceAt = {};
       {
         const free = MX2.shuffle([...Array(n).keys()].filter((q) => !memoUser.has(q) && q !== forceSeq));
-        if (ctx.k && free.length) forceAt[free.shift()] = (ty) => ty.knowledge;
-        if (env0.earphone && free.length) forceAt[free.shift()] = (ty) => ty.id === "lr";
+        if (ctx.k && free.length) forceAt[free.shift()] = (ty) => ty.knowledge && (ty.id !== "opp_pick" || MX2() < 0.3);
+        if (env0.earphone && free.length) {
+          const q = free.shift();
+          if (MX2() < 0.7) forceAt[q] = (ty) => ty.needs && ty.needs.includes("earphone");
+        }
       }
       smalls.forEach((w, i) => {
         if (failed) return;
         const id2 = "p" + String(i + 1).padStart(2, "0");
         const all = SMALL_TYPES.filter((ty) => ty.id !== "seq" || H6 !== "HC").filter((ty) => !ty.useOnly).filter((ty) => !usedT.has(ty.id) && (!ty.knowledge || ctx.k) && envOk(ty, ctx.env || {}) && ty.ok(w, ctx));
-        const mixed = !lv3Set.has(i) && MX2() < 0.3;
+        const mixed = D3 !== "hard" && !lv3Set.has(i) && MX2() < 0.3;
         const tiers = lv3Set.has(i) ? [[3], [2], [1]] : mixed ? [[1, 2]] : allow;
         const want = opts.plan && opts.plan.types && opts.plan.types[i];
         let cands4 = i === forceSeq ? [TYPE.seq] : tiers.flatMap((ls) => P6.shuffle(all.filter((ty) => ls.includes(lv(ty)) && (D3 !== "easy" || ty.hira))));
@@ -60127,14 +60156,20 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           const wt = all.find((ty) => ty.id === want);
           if (wt) cands4 = [wt].concat(cands4.filter((ty) => ty !== wt));
         }
-        cands4 = cands4.filter((ty) => !(PICK_TYPES.has(ty.id) && usedPick)).sort((a, b) => (LOW_TYPES.has(a.id) ? 1 : 0) - (LOW_TYPES.has(b.id) ? 1 : 0));
+        const lowLast = MX2() < 0.5;
+        cands4 = cands4.filter((ty) => !(PICK_TYPES.has(ty.id) && usedPick));
+        if (lowLast) cands4 = cands4.sort((a, b) => (LOW_TYPES.has(a.id) ? 1 : 0) - (LOW_TYPES.has(b.id) ? 1 : 0));
+        if (D3 !== "hard" && !lv3Set.has(i) && i !== forceSeq && !memoUser.has(i) && K2.chars(w).length <= 3 && MX2() < 0.4) {
+          const fs = P6.shuffle(all.filter((ty) => ty.id.startsWith("f_") && !(PICK_TYPES.has(ty.id) && usedPick)));
+          cands4 = fs.concat(cands4.filter((ty) => !fs.includes(ty)));
+        }
         for (const ty of cands4) {
           let d = null;
           for (let r2 = 0; r2 < 3 && !d; r2++) d = ty.gen(w, createRng(`${seed}:${id2}:${ty.id}:${r2}`), ctx);
           if (d) {
             usedT.add(ty.id);
             if (PICK_TYPES.has(ty.id)) usedPick = true;
-            puzzles.push({ id: id2, typeId: ty.id, tier: "small", data: d, answer: w, hints: ty.hints(d, w, ctx) });
+            puzzles.push({ id: id2, typeId: ty.id, tier: "small", data: d, answer: w, hints: safeHints(ty.hints(d, w, ctx), w) });
             return;
           }
         }
