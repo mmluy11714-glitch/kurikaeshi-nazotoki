@@ -4574,7 +4574,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "icon": "🦭",
           "desc": "客席の前の水槽に、ボールと輪が置きっぱなしになっている。",
           "npc": { "strip": 9,
-            "name": "アシカのお兄さん",
+            "name": "アシカのお姉さん",
             "lines": [
               "今日の最後のショーは、うまくいったよ。",
               "輪をくぐる順番が、決まっているんだ。"
@@ -48415,7 +48415,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     gen(ans, R, { K: K2, dict }) {
       const a = K2.chars(ans), S18 = 4;
       for (let t = 0; t < 400; t++) {
-        const [dr, dc] = R.pick(NAT);
+        const [dr, dc] = R.pick(NAT.filter(([y, x]) => !(y === 0 && x > 0)));
         const r0 = R.int(0, S18 - 1), c0 = R.int(0, S18 - 1);
         const re = r0 + dr * (a.length - 1), ce = c0 + dc * (a.length - 1);
         if (re < 0 || re >= S18 || ce < 0 || ce >= S18) continue;
@@ -49347,7 +49347,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     gen(ans, R, { K: K2, dict }) {
       const rows = [];
       for (const c2 of K2.chars(ans)) {
-        const pool3 = R.shuffle(dict.list.filter((e2) => e2.len >= 3 && e2.len <= 4 && e2.kana.includes(c2)));
+        const pool3 = R.shuffle(dict.list.filter((e2) => e2.len >= 3 && e2.len <= 4 && e2.kana.includes(c2) && !e2.kana.includes(ans) && !ans.includes(e2.kana)));
         let got = null;
         for (let i = 0; i + 1 < Math.min(pool3.length, 40) && !got; i++) for (let j = i + 1; j < Math.min(pool3.length, 40) && !got; j++) {
           const pr = [pool3[i].kana, pool3[j].kana].map((w) => {
@@ -49475,11 +49475,17 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       const a = K2.chars(ans), rest = R.shuffle(K2.G.filter((c2) => !a.includes(c2)));
       const X = rest.slice(0, 8), Y = rest.slice(8, 16);
       const mk = (pool3) => {
-        const s2 = a.slice();
-        for (let k = 0; k < R.int(3, 4); k++) s2.splice(R.int(0, s2.length), 0, R.pick(pool3));
-        return s2.join("");
+        const s3 = a.slice();
+        for (let k = 0; k < R.int(3, 4); k++) s3.splice(R.int(0, s3.length), 0, R.pick(pool3));
+        return s3.join("");
       };
-      const d = { s1: mk(X), s2: mk(Y) };
+      let s1 = mk(X), s2 = mk(Y);
+      for (let t = 0; t < 20 && (s1.includes(ans) || s2.includes(ans)); t++) {
+        s1 = mk(X);
+        s2 = mk(Y);
+      }
+      if (s1.includes(ans) || s2.includes(ans)) return null;
+      const d = { s1, s2 };
       const s = this.solve(d, { K: K2 });
       return s.length === 1 && s[0] === ans ? d : null;
     },
@@ -49691,7 +49697,12 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     // 2字だと1つのくらべに答えがそのまま出るので3字から
     gen(ans, R, { K: K2 }) {
       const a = K2.chars(ans);
-      return { cmp: R.shuffle(a.slice(1).map((c2, i) => R() < 0.5 ? [c2, a[i]] : [a[i], c2, "lt"])) };
+      let cmp2;
+      for (let t = 0; t < 20; t++) {
+        cmp2 = R.shuffle(a.slice(1).map((c2, i) => R() < 0.5 ? [c2, a[i]] : [a[i], c2, "lt"]));
+        if ([...new Set(cmp2.flatMap((x) => [x[0], x[1]]))].join("") !== ans) break;
+      }
+      return { cmp: cmp2 };
     },
     solve(d) {
       const g = {};
@@ -49939,7 +49950,9 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           const v = op === "+" ? val3[i] + val3[j] : val3[i] * val3[j];
           eqs.push([i, op, j, v]);
         }
-        const d = { letters: R.shuffle(A3.map((c2, i) => i)).map((i) => A3[i]), eqs: eqs.map(([i, op, j, v]) => [A3[i], op, A3[j], v]) };
+        let order2 = R.shuffle(A3.map((c2, i) => i));
+        for (let u2 = 0; u2 < 20 && order2.every((v, i) => v === i); u2++) order2 = R.shuffle(order2);
+        const d = { letters: order2.map((i) => A3[i]), eqs: eqs.map(([i, op, j, v]) => [A3[i], op, A3[j], v]) };
         const s = this.solve(d, { K: K2 });
         if (s.length === 1 && s[0] === ans) return d;
       }
@@ -50666,14 +50679,17 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     tier: "small",
     ok: okLen(3, 5),
     gen(ans, R, { K: K2, dict }) {
-      const rows = [];
-      for (const c2 of K2.chars(ans)) {
-        const A3 = R.pick(dict.list.filter((e2) => K2.chars(e2.kana).slice(-1)[0] === c2 && e2.len >= 3)), B = R.pick(dict.list.filter((e2) => K2.chars(e2.kana)[0] === c2 && e2.len >= 3 && (!A3 || e2.kana !== A3.kana)));
-        if (!A3 || !B) return null;
-        const a = K2.chars(A3.kana), b = K2.chars(B.kana);
-        rows.push({ merged: a.concat(b.slice(1)).join(""), la: a.length, lb: b.length });
+      for (let t = 0; t < 8; t++) {
+        const rows = [];
+        for (const c2 of K2.chars(ans)) {
+          const A3 = R.pick(dict.list.filter((e2) => K2.chars(e2.kana).slice(-1)[0] === c2 && e2.len >= 3)), B = R.pick(dict.list.filter((e2) => K2.chars(e2.kana)[0] === c2 && e2.len >= 3 && (!A3 || e2.kana !== A3.kana)));
+          if (!A3 || !B) return null;
+          const a = K2.chars(A3.kana), b = K2.chars(B.kana);
+          rows.push({ merged: a.concat(b.slice(1)).join(""), la: a.length, lb: b.length });
+        }
+        if (!rows.some((r2) => r2.merged.includes(ans))) return { rows };
       }
-      return { rows };
+      return null;
     },
     solve: (d, { K: K2 }) => [d.rows.map((r2) => K2.chars(r2.merged)[r2.la - 1]).join("")],
     hints: () => ["1つの並びで、前の言葉と後の言葉の切れ目を探してみる。", "前の言葉の最後の字が、後の言葉の最初の字を兼ねている。言葉の長さは下の数字。", "重なっている字を、上から順に読む。"],
@@ -51182,6 +51198,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         const painted = new Set(ops.flatMap(([k, i]) => SH[k](i)));
         const free = [...Array(S6 * S6).keys()].filter((p2) => !painted.has(p2));
         if (free.length !== K2.chars(ans).length) continue;
+        if (new Set(free.map((p2) => Math.floor(p2 / S6))).size === 1) continue;
         const g = Array(S6 * S6).fill(null).map(() => R.pick(K2.G));
         free.forEach((p2, i) => {
           g[p2] = K2.chars(ans)[i];
@@ -53049,6 +53066,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         const sz = sizes.concat(parts2);
         const pcs = partition(sz, R);
         if (!pcs) continue;
+        if (pcs[0].some(([r2, c2]) => r2 === 0 && c2 === 0)) continue;
         const keys = pcs.map(shapeKey);
         if (new Set(keys).size < keys.length) continue;
         const others = R.shuffle([...Array(pcs.length).keys()].slice(1));
@@ -54164,7 +54182,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     ok: (w, { K: K2 }) => K2.chars(w).length >= 3 && K2.chars(w).length <= 5,
     gen(ans, R, { K: K2 }) {
       const A3 = K2.chars(ans);
-      for (let t = 0; t < 400; t++) {
+      for (let t = 0; t < 1500; t++) {
         const ps = A3.map((c2, i) => {
           const w = R.int(80, 130), h = R.int(56, 90);
           return { x: R.int(0, W3 - w), y: R.int(0, H - h), w, h, z: i + 1, c: c2 };
@@ -54174,6 +54192,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         if (!ok) continue;
         for (const p2 of ps) if (ps.some((q) => q.z > p2.z && hit(q, p2.x, p2.y, 24))) ok = false;
         if (!ok) continue;
+        if ([(p2) => p2.x + p2.y, (p2) => p2.y, (p2) => p2.x, (p2) => p2.y * 1e3 + p2.x].some((f) => ps.slice().sort((a, b) => f(a) - f(b)).map((p2) => p2.c).join("") === A3.join(""))) continue;
         const d = { papers: ps.map((p2) => ({ ...p2, hue: R.int(0, 359) })) };
         const s = this.solve(d);
         if (s.length === 1 && s[0] === ans) return d;
@@ -54450,7 +54469,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     return wall.map((wl, i) => {
       if (wl) return `<div style="${PCELL2}background:#777;"></div>`;
       const obj = i === p2 ? "🧍" : i === b ? '<img src="assets/art/puzzle/crate.webp" alt="箱" style="width:34px;height:34px;object-fit:contain;display:block">' : i === goal ? "⭐" : "", lit = trail.includes(i) ? "background:#f5d76e;" : "";
-      return `<div style="${PCELL2}${lit}">${obj}<span style="position:absolute;right:2px;bottom:0;font-size:14px;opacity:${i === p2 || i === b ? 0.45 : 1}">${esc5(letters[i])}</span></div>`;
+      return `<div style="${PCELL2}${lit}">${obj}<span style="position:absolute;right:2px;bottom:0;font-size:19px;font-weight:700;line-height:1.1;text-shadow:0 0 3px #fff,0 0 3px #fff;opacity:${i === p2 || i === b ? 0.8 : 1}">${esc5(letters[i])}</span></div>`;
     }).join("");
   }
   function pushRedraw(w) {
@@ -59919,7 +59938,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   }
   var SHARE_TYPES = new Set(SMALL_TYPES.filter((ty) => typeof ty.view === "function" && String(ty.view).includes(".share(")).map((ty) => ty.id));
   var SAFE_HINTS = ["問題文と盤を、ひとつずつ丁寧に見なおそう。", "どこに手がかりがあるかを探し、指示どおりに順を追っていこう。"];
-  var safeHints = (h, w) => Array.isArray(h) ? h.map((t, i) => i < 2 && w && [...w].length >= 3 && String(t).includes(w) ? SAFE_HINTS[i] : t) : h;
+  var safeHints = (h, w) => Array.isArray(h) ? h.map((t, i) => i < 2 && w && [...w].length >= 2 && String(t).includes(w) ? SAFE_HINTS[i] : t) : h;
   var DULL_TYPES = new Set("address_bar copy_paste landolt shade_sort tonari irodai suji tenki robot kagikazu kaiten paipu sugoroku yajirushi kagiana haguruma e_compass e_locker e_rally bottle pickline koma kidoku tsuchi yohaku scratch zahyo shiji scatter kazoe morse braille tebata binary roman colorband seg7 coord romaji garake flick qwerty dice".split(" "));
   var LOW_TYPES = /* @__PURE__ */ new Set(["ladder", "kakusu", "ana", "emoji_math", "konshoku", "hasami", "overlap", "kage", "akari"]);
   var PICK_TYPES = /* @__PURE__ */ new Set(["odd_one", "shibori", "shoukyo", "shimei", "shogen"]);
@@ -60188,8 +60207,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         const lowLast = MX2() < 0.5;
         cands4 = cands4.filter((ty) => !(PICK_TYPES.has(ty.id) && usedPick));
         if (lowLast) cands4 = cands4.sort((a, b) => (LOW_TYPES.has(a.id) ? 1 : 0) - (LOW_TYPES.has(b.id) ? 1 : 0));
-        if (D3 !== "hard" && !lv3Set.has(i) && i !== forceSeq && !memoUser.has(i) && K2.chars(w).length <= 3 && MX2() < 0.4) {
-          const fs = P6.shuffle(all.filter((ty) => ty.id.startsWith("f_") && !(PICK_TYPES.has(ty.id) && usedPick)));
+        if (D3 !== "hard" && !lv3Set.has(i) && i !== forceSeq && !memoUser.has(i) && K2.chars(w).length <= 3 && MX2() < 0.2) {
+          const fs = P6.shuffle(all.filter((ty) => ty.id.startsWith("f_") && lv(ty) < 3 && !(PICK_TYPES.has(ty.id) && usedPick)));
           cands4 = fs.concat(cands4.filter((ty) => !fs.includes(ty)));
         }
         for (const ty of cands4) {
@@ -61377,7 +61396,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   }
   function cmdHtml(A3, canTalk, nInv, solvedN, mapCmd) {
     return `<div class="cmds five">
-    <button class="cmd" data-pane="map">${mapCmd || "ちず"}</button>
+    <button class="cmd" data-pane="map">${mapCmd === "へや" ? "見取り図" : mapCmd || "ちず"}</button>
     <button class="cmd" data-cmd="look">へや</button>
     <button class="cmd" data-cmd="items">どうぐ<small>${nInv}</small></button>
     <button class="cmd" id="bBook">手帳<small>${solvedN}</small></button>
@@ -61490,7 +61509,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const it = W10.items[q.id];
       const spent = Object.values(S18.used || {}).some((u2) => u2.includes(q.id));
       return `<button class="item${S18.sel === q.id ? " on" : ""}${spent ? " spent" : ""}" data-sel="${q.id}" aria-pressed="${S18.sel === q.id}"><span class="mk">${esc10(it.mark)}</span>${esc10(it.name)}${spent ? `<small>${heldBy(A3.G, S18, q.id) ? "（扉に差したまま）" : "（扉を開けて、手元に戻った）"}</small>` : ""}${spent && A3.G.H === "HQ" && q.engr ? `<small class="engr">裏に、小さく「${esc10(q.engr)}」と彫ってある。</small>` : ""}</button>`;
-    }).join("")}</div><p class="small soft">鍵の名前は、開けられる部屋の名前。選んでから、その扉の前で「使う」。大きな扉は、鍵をいくつもそろえて差す。扉を開けた鍵は手元に戻る。</p>` : '<p class="small soft">まだ何も持っていない。謎を解くと、小箱から道具が手に入る。</p>'}</section>`;
+    }).join("")}</div><p class="small soft">鍵の名前は、最初に開けられる部屋の名前。選んでから、その扉の前で「使う」。大きな扉は、鍵をいくつもそろえて差す。扉を開けた鍵は手元に戻る。</p>` : '<p class="small soft">まだ何も持っていない。謎を解くと、小箱から道具が手に入る。</p>'}</section>`;
     const html = `<section class="pane" data-pane="map">${map}</section><section class="pane" data-pane="here">${hereH}</section><section class="pane" data-pane="items">${invH}</section><section class="pane" data-pane="final">${finalHtml(A3)}</section>`;
     return { html, cmds: cmdHtml(A3, canTalk, inv.length, solvedN, ST.mapCmd), msg: exploreMsg(A3, W10, solvedN), panes: ["map", "here", "items", "final"], labels: { map: ST.mapName || "地図", here: ar.name, items: "どうぐ", final: ST.finalTitle }, def: "map", wide: ["map", "final"], place: ar.name, inv: inv.length };
   }
@@ -62378,7 +62397,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       const left = G2.puzzles.length - solvedN;
       const arr2 = A3.arrive && G2.flow === "explore" && S18.view !== "book" ? arriveHtml(A3, A3.arrive.i) : "";
       root2.innerHTML = `<div class="game ${G2.flow === "explore" ? "ex" : "pg"}${S18.view === "book" ? " bk" : ""}${A3.scene !== scene2 && !arr2 ? " fadein" : ""}">
-      <header class="bar"><div class="tt"><b>${esc9(ST.title)}${V2.place ? `<span class="where">　${esc9(V2.place)}</span>` : ""}</b><span class="st"><span id="st"></span><button type="button" class="stc pausebtn" id="bPause" aria-label="一時停止">⏸</button>${left ? `<span class="stc quest" title="残りの謎" aria-label="残りの謎 ${left}"><i class="mk q" aria-hidden="true">!</i>あと${left}</span>` : ""}${V2.inv != null ? `<span class="stc dup" title="どうぐ">🎒${V2.inv}</span>` : ""}<span class="stc dup" title="解いた謎">📖${solvedN}</span></span></div>
+      <header class="bar"><div class="tt"><b>${esc9(ST.title)}${V2.place ? `<span class="where">　${esc9(V2.place)}</span>` : ""}</b><span class="st"><span id="st"></span><button type="button" class="stc pausebtn" id="bPause" aria-label="一時停止">Ⅱ</button>${left ? `<span class="stc quest" title="残りの謎" aria-label="残りの謎 ${left}"><i class="mk q" aria-hidden="true">!</i>あと${left}</span>` : ""}${V2.inv != null ? `<span class="stc dup" title="どうぐ">🎒${V2.inv}</span>` : ""}<span class="stc dup" title="解いた謎">📖${solvedN}</span></span></div>
       ${A3.badge ? `<button class="badge" id="bBadge" title="${esc9(A3.badge)}">${S18.mode === "coop" ? S18.p + "番" : "対戦"}</button>` : ""}<button id="bRef" aria-label="文字表（五十音・キーボード・ABC・数字）">文字表</button>${sndHtml()}<button id="bMenu">表紙</button></header>
       <main class="stage" id="stage">${V2.html}${arr2}</main>
       <footer class="dock">${msgHtml()}${V2.cmds}</footer></div>`;
