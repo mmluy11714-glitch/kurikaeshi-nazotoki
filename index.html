@@ -959,6 +959,9 @@ button[data-toy]{min-width:44px;min-height:44px}
 .chatform input{flex:1;min-width:0;font-size:16px}
 
 .keys .key{border-radius:12px;display:inline-grid;justify-items:center;width:auto;min-width:52px;height:auto;padding:4px 6px}.keys .key small{font-size:10px;line-height:1.3;max-width:84px}
+
+/* 人物の1枚絵から1コマを切り出す：正方形の枠に収める */
+.art.sheetart{container-type:size}.art.sheetart>img.prop.strip{width:min(100cqw,100cqh);height:min(100cqw,100cqh);object-fit:cover;align-self:end}
 </style>
 </head>
 <body>
@@ -2123,7 +2126,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "回転木馬の広場",
           "icon": "🎠",
           "desc": "止まった木馬が、同じ方を向いて並んでいる。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "木馬の番人",
             "lines": [
               "この木馬たちは、乗った順番を覚えているんだ。",
@@ -2151,7 +2154,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "星くずコースター",
           "icon": "🎢",
           "desc": "レールの上に、点と線の模様が描かれている。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "整備士",
             "lines": [
               "急な坂ほど、てっぺんからの見晴らしがいい。",
@@ -2179,7 +2182,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "大観覧車",
           "icon": "🎡",
           "desc": "ゴンドラに番号が振ってある。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "係のおじいさん",
             "lines": [
               "高いところから見ると、地図の形がよく分かる。",
@@ -2207,7 +2210,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "鏡の迷い館",
           "icon": "🪞",
           "desc": "鏡に映った文字は、左右が逆さまだ。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "鏡の中の声",
             "lines": [
               "逆から読んでごらん。",
@@ -2235,7 +2238,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "水しぶきボート",
           "icon": "🚣",
           "desc": "水路の看板に、矢印がいくつも描かれている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "船頭",
             "lines": [
               "流れに逆らうと、元の場所に戻ってしまう。",
@@ -2263,7 +2266,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "おばけの洋館",
           "icon": "👻",
           "desc": "暗い廊下に、額縁がずらりと並ぶ。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "白いシーツのおばけ",
             "lines": [
               "こわがらなくていいよ。ここの謎はやさしいんだ。",
@@ -2291,7 +2294,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "ショーステージ",
           "icon": "🎪",
           "desc": "幕の下りた舞台。客席に紙が落ちている。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "道化師",
             "lines": [
               "最後の幕が下りても、終わりとは限らない。",
@@ -2319,7 +2322,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "おかしの屋台",
           "icon": "🍿",
           "desc": "ポップコーンの甘いにおいが残っている。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "屋台の店主",
             "lines": [
               "おなかが空いたら、ひと休みしていきな。",
@@ -2347,7 +2350,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "森の汽車の駅",
           "icon": "🚂",
           "desc": "時刻表の文字が、ところどころ消えている。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "駅長",
             "lines": [
               "汽車は、決まった順に駅を回る。",
@@ -2375,7 +2378,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "時計塔の広場",
           "icon": "🕰️",
           "desc": "時計の針は、閉園の時刻で止まっている。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "時計職人",
             "lines": [
               "時計は、同じ数だけ進めば同じ数だけ戻せる。",
@@ -2543,7 +2546,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "甲板",
           "icon": "🌊",
           "desc": "霧の向こうに、灯台の光がかすかに見える。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "見張り番",
             "lines": [
               "灯台の光は、決まった間隔で点滅している。",
@@ -2571,7 +2574,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "機関室",
           "icon": "⚙️",
           "desc": "大きな歯車が、途中で止まっている。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "機関士",
             "lines": [
               "歯車は、一つ動けば全部が動く。",
@@ -2599,7 +2602,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "食堂",
           "icon": "🍽️",
           "desc": "テーブルに、皿が並べかけのまま。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "料理長",
             "lines": [
               "今日の献立は、文字を並べ替えると分かるよ。",
@@ -2627,7 +2630,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "図書室",
           "icon": "📚",
           "desc": "本棚の背表紙に、番号が書かれている。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "司書",
             "lines": [
               "番号の順に並んでいない本があります。",
@@ -2655,7 +2658,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "舞踏ホール",
           "icon": "💃",
           "desc": "床に、ステップの足跡が描かれている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "ダンス教師",
             "lines": [
               "右、左、右。くり返しが大事よ。",
@@ -2683,7 +2686,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "医務室",
           "icon": "🩺",
           "desc": "薬棚に、色の違うびんが並ぶ。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "船医",
             "lines": [
               "あわてずに。見落としは、たいてい足もとにある。",
@@ -2711,7 +2714,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "倉庫",
           "icon": "📦",
           "desc": "箱が積み上がり、通路は迷路のようだ。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "荷物係",
             "lines": [
               "入口から出口までの道は、一本だけだよ。",
@@ -2739,7 +2742,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "展望台",
           "icon": "🔭",
           "desc": "望遠鏡が、空の一点を向いている。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "星読み",
             "lines": [
               "星座は、点と点を結ぶと見えてくる。",
@@ -2767,7 +2770,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "客室通路",
           "icon": "🚪",
           "desc": "部屋番号の札が、いくつか外れている。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "掃除係",
             "lines": [
               "番号の札が、ばらばらに戻されているのよ。",
@@ -2794,7 +2797,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "船長室",
           "icon": "🧭",
           "desc": "机の上に、方位磁石と地図。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "船長の留守番の猫",
             "lines": [
               "にゃあ。（日誌の表紙だけ見ても、分からないよ）",
@@ -2958,7 +2961,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "書斎",
           "icon": "🖋️",
           "desc": "机の上に、書きかけの設計図。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "インク壺の精",
             "lines": [
               "設計図は、上から順に読むものさ。",
@@ -2985,7 +2988,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "温室",
           "icon": "🌿",
           "desc": "鉢植えの札に、名前が書かれている。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "庭師",
             "lines": [
               "花は、毎年同じ順に咲く。",
@@ -3013,7 +3016,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "からくり時計の間",
           "icon": "⏰",
           "desc": "文字盤の数字が、ひらがなに置き換えられている。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "時計のハト",
             "lines": [
               "ポッポー。数えるのは得意だよ。",
@@ -3041,7 +3044,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "屋根裏",
           "icon": "🕯️",
           "desc": "古いトランクが、いくつも積まれている。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "屋根裏のネズミ",
             "lines": [
               "ここにある箱は、どれも鍵がかかっているの。",
@@ -3069,7 +3072,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "地下工房",
           "icon": "🔧",
           "desc": "作業台に、歯車とばねが散らばる。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "弟子",
             "lines": [
               "先生は、印をつけた所しか見ない人だった。",
@@ -3097,7 +3100,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "台所",
           "icon": "🍳",
           "desc": "なべの中で、文字が煮込まれている。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "料理番",
             "lines": [
               "材料を並べ替えれば、料理の名前になる。",
@@ -3125,7 +3128,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "音楽室",
           "icon": "🎹",
           "desc": "ピアノの鍵盤に、点と線の楽譜。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "自動演奏のピアノ",
             "lines": [
               "♪ 短い音と、長い音。",
@@ -3152,7 +3155,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "肖像画の廊下",
           "icon": "🖼️",
           "desc": "肖像画の額に、番号の札がついている。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "絵の中の老紳士",
             "lines": [
               "わしらの番号は、並んだ順とは違うぞ。",
@@ -3179,7 +3182,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "天文台",
           "icon": "🔭",
           "desc": "天井の窓から、星図が見える。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "天文学者の日記",
             "lines": [
               "（星は、端から順に数えること）",
@@ -3207,7 +3210,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "からくり人形の工房",
           "icon": "🧸",
           "desc": "人形たちが、同じ方を指さしている。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "片目の人形",
             "lines": [
               "わたしたちが指す先を、たどってごらん。",
@@ -3385,7 +3388,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "大きな本棚",
           "icon": "📚",
           "desc": "背表紙の題名が、ところどころ色あせている。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "本の虫",
             "lines": [
               "ここの本は、全部読んだよ。",
@@ -3412,7 +3415,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "書き物机",
           "icon": "🗄️",
           "desc": "インクのしみがついた、古い机。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "万年筆",
             "lines": [
               "書いたものは、消しても跡が残るのさ。",
@@ -3439,7 +3442,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "地球儀",
           "icon": "🌐",
           "desc": "くるりと回すと、きしんだ音がする。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "地球儀の小人",
             "lines": [
               "北から読むか、南から読むか。",
@@ -3466,7 +3469,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "暖炉",
           "icon": "🔥",
           "desc": "火は消えているが、まだ少しあたたかい。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "すすの精",
             "lines": [
               "灰の下には、たいてい何か落ちている。",
@@ -3493,7 +3496,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "窓辺の長いす",
           "icon": "🛋️",
           "desc": "クッションが三つ並んでいる。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "クッション",
             "lines": [
               "すわる前に、すき間を見てごらん。",
@@ -3520,7 +3523,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "小部屋の鏡台",
           "icon": "🪞",
           "desc": "続きの小部屋。鏡が少しくもっている。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "鏡の中の声",
             "lines": [
               "映った文字は、左右が逆さま。",
@@ -3547,7 +3550,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "小部屋の衣装だんす",
           "icon": "🚪",
           "desc": "樟脳のにおいがする。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "古い外套",
             "lines": [
               "ポケットは、全部さわってみた？",
@@ -3574,7 +3577,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "柱時計の前",
           "icon": "🕰️",
           "desc": "振り子が、ゆっくりと揺れている。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "時計番",
             "lines": [
               "同じ数だけ進めれば、同じ数だけ戻せる。",
@@ -3601,7 +3604,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "天井の天窓",
           "icon": "🪟",
           "desc": "星が一つ、四角く切り取られて見える。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "はしごの上の声",
             "lines": [
               "高いところから見ると、部屋の形がよく分かる。",
@@ -3628,7 +3631,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "床の敷物",
           "icon": "🧶",
           "desc": "模様の一か所だけ、色がちがう。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "敷物の模様",
             "lines": [
               "端から順に、ね。",
@@ -3855,7 +3858,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "画架とキャンバス",
           "icon": "🖼️",
           "desc": "描きかけの絵。空だけが塗られている。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "描きかけの人物画",
             "lines": [
               "わたしの顔、まだ描いてもらえないの。",
@@ -3882,7 +3885,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "絵の具の棚",
           "icon": "🎨",
           "desc": "使いかけのチューブが、色の順に並んでいる。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "白の絵の具",
             "lines": [
               "どの色も、混ぜれば別の色になる。",
@@ -3909,7 +3912,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "天窓の下",
           "icon": "🪟",
           "desc": "光がまっすぐ床に落ちている。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "光のすじ",
             "lines": [
               "影は、いつも反対側にできる。",
@@ -3936,7 +3939,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "古いトランク",
           "icon": "🧳",
           "desc": "旅のステッカーがたくさん貼ってある。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "トランク",
             "lines": [
               "あちこち旅をしたもんだ。",
@@ -3963,7 +3966,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "作業台",
           "icon": "🪚",
           "desc": "彫刻刀と、木くず。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "木くず",
             "lines": [
               "削ったものは、もとには戻らない。",
@@ -3990,7 +3993,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "物置のたる",
           "icon": "🛢️",
           "desc": "となりの物置。たるが三つ並んでいる。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "たるの中の声",
             "lines": [
               "空っぽのたるほど、よく響く。",
@@ -4017,7 +4020,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "物置の帽子かけ",
           "icon": "🎩",
           "desc": "帽子が一つだけかかっている。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "シルクハット",
             "lines": [
               "帽子の中から出てくるのは、鳩とはかぎらない。",
@@ -4044,7 +4047,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "石こう像",
           "icon": "🗿",
           "desc": "目を閉じた像。台座に番号がある。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "石こう像",
             "lines": [
               "……（像は、何も言わない）",
@@ -4071,7 +4074,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "風見鶏の小窓",
           "icon": "🐓",
           "desc": "小窓から、屋根の上の風見鶏が見える。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "風見鶏",
             "lines": [
               "こけこっこう。風は、いつもどこかから吹く。",
@@ -4098,7 +4101,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "すみの暗がり",
           "icon": "🕸️",
           "desc": "くもの巣が張っている。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "くも",
             "lines": [
               "巣の糸は、全部つながっているんだ。",
@@ -4318,7 +4321,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "大水槽",
           "icon": "🐠",
           "desc": "青い光の大きな水槽を、魚の群れがゆっくり回っている。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "水槽の掃除係",
             "lines": [
               "魚たちは、いつも同じ向きに回っているんだ。",
@@ -4346,7 +4349,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "クラゲの水槽",
           "icon": "🪼",
           "desc": "丸い水槽の中で、クラゲがふわふわと浮かんでいる。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "クラゲ係の女の人",
             "lines": [
               "光る色が、ゆっくり順番に変わるの。",
@@ -4374,7 +4377,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "ペンギンの岩場",
           "icon": "🐧",
           "desc": "岩の上に、ペンギンの像のような影が整列している。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "ペンギン係",
             "lines": [
               "ペンギンは、朝になると同じ順で泳ぎ出すよ。",
@@ -4402,7 +4405,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "イルカのプール",
           "icon": "🐬",
           "desc": "丸いプールに、ボールがぷかぷか浮かんでいる。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "イルカのトレーナー",
             "lines": [
               "ボールには、番号が書いてあるんだ。",
@@ -4430,7 +4433,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "さわれる水辺",
           "icon": "🦀",
           "desc": "浅い水槽に、ヒトデやカニが集まっている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "体験コーナーの係",
             "lines": [
               "やさしく、指一本でさわってね。",
@@ -4458,7 +4461,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "深海の部屋",
           "icon": "🦑",
           "desc": "暗い部屋で、光る魚だけが水槽の奥に見える。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "深海の研究員",
             "lines": [
               "深いところほど、光は少なくなるんだ。",
@@ -4486,7 +4489,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "海の売店",
           "icon": "🛍️",
           "desc": "ぬいぐるみやお菓子の棚に、値札がずれて並んでいる。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "売店の店員さん",
             "lines": [
               "閉店後だけど、棚の整理がまだ終わらなくてね。",
@@ -4514,7 +4517,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "トンネル水槽",
           "icon": "🦈",
           "desc": "頭の上を、大きな魚の影がゆっくり通りすぎる。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "見回りの警備員",
             "lines": [
               "上を泳ぐ魚を、下から見上げるんだよ。",
@@ -4542,7 +4545,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "えさの準備室",
           "icon": "🪣",
           "desc": "バケツと長靴が並び、えさの表が壁に貼ってある。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "えさ係",
             "lines": [
               "魚ごとに、えさの量が決まっているんだ。",
@@ -4570,7 +4573,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "アシカショーのステージ",
           "icon": "🦭",
           "desc": "客席の前の水槽に、ボールと輪が置きっぱなしになっている。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "アシカのお兄さん",
             "lines": [
               "今日の最後のショーは、うまくいったよ。",
@@ -4742,7 +4745,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "カウンター席",
           "icon": "☕",
           "desc": "木のカウンターに、カップがひとつ伏せてある。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "マスター",
             "lines": [
               "注文は、ゆっくり決めていいよ。",
@@ -4769,7 +4772,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "窓ぎわの席",
           "icon": "🌧️",
           "desc": "窓ガラスを、雨つぶが伝っている。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "窓の雨つぶ",
             "lines": [
               "つぶの数は、数えるたびに変わるよ。",
@@ -4796,7 +4799,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "レコードプレーヤー",
           "icon": "🎵",
           "desc": "盤が、ゆっくりまわっている。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "レコード盤",
             "lines": [
               "同じところを、ぐるぐるまわるのが仕事。",
@@ -4823,7 +4826,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "メニュー黒板",
           "icon": "📝",
           "desc": "白いチョークで、今日のおすすめが書いてある。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "黒板のチョーク",
             "lines": [
               "消された字にも、うっすら跡が残る。",
@@ -4850,7 +4853,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "キッチン",
           "icon": "🍳",
           "desc": "なべから、ほかほかと湯気が上がっている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "なべの湯気",
             "lines": [
               "ひと煮立ちしたら、ふたを開けてね。",
@@ -4877,7 +4880,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "ケーキのショーケース",
           "icon": "🍰",
           "desc": "ガラスの中に、ケーキが三つ並んでいる。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "いちごのケーキ",
             "lines": [
               "わたしは、いちばん上にのっているよ。",
@@ -4904,7 +4907,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "入口の傘立て",
           "icon": "☂️",
           "desc": "ぬれた傘が、一本だけ立てかけてある。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "赤い傘",
             "lines": [
               "雨があがるまで、ここで待っているよ。",
@@ -4931,7 +4934,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "大きな植木",
           "icon": "🪴",
           "desc": "葉っぱに、雨のしずくがのっている。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "植木の葉",
             "lines": [
               "水のやりすぎは、よくないんだ。",
@@ -4958,7 +4961,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "壁の絵と時計",
           "icon": "🕰️",
           "desc": "古い絵のとなりで、時計が静かに時を刻む。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "時計の針",
             "lines": [
               "針が進むたびに、店のどこかが動くよ。",
@@ -4985,7 +4988,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "奥の本だな",
           "icon": "📚",
           "desc": "雑誌やマンガが、ゆるく積まれている。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "雑誌の山",
             "lines": [
               "ページの角が折ってあるところ、気になるね。",
@@ -5224,7 +5227,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "背の高い書架",
           "icon": "📚",
           "desc": "背表紙の文字が、ところどころかすれている。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "本棚の虫",
             "lines": [
               "ここの本は、全部さわってみたよ。",
@@ -5251,7 +5254,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "貸出カウンター",
           "icon": "🗂️",
           "desc": "貸出カードの箱が、ずらりと並んでいる。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "カードの精",
             "lines": [
               "借りた人の名前は、全部覚えているよ。",
@@ -5278,7 +5281,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "閲覧机",
           "icon": "💡",
           "desc": "緑のランプが、ひとつだけついている。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "机のランプ",
             "lines": [
               "静かに。でも、考えごとは大きくていいよ。",
@@ -5305,7 +5308,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "読み聞かせコーナー",
           "icon": "🧸",
           "desc": "小さないすと、ふかふかのじゅうたんがある。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "くまのぬいぐるみ",
             "lines": [
               "お話は、いつも最初のページからだよ。",
@@ -5332,7 +5335,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "返却ポスト",
           "icon": "📮",
           "desc": "口から、本が一冊はみ出している。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "ポストの声",
             "lines": [
               "まとめて入れないで。一冊ずつね。",
@@ -5359,7 +5362,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "古い辞書の台",
           "icon": "📖",
           "desc": "大きな辞書が、ひらいたまま置いてある。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "辞書のおじいさん",
             "lines": [
               "言葉は、並べ方しだいで意味が変わる。",
@@ -5386,7 +5389,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "高いところのはしご",
           "icon": "🪜",
           "desc": "棚に立てかけたはしごが、少しゆれている。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "はしごの上の声",
             "lines": [
               "上から見ると、本の並びがよく分かるよ。",
@@ -5413,7 +5416,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "地図と地球儀の棚",
           "icon": "🌍",
           "desc": "地球儀の横に、古い地図が丸めてある。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "地球儀",
             "lines": [
               "くるっと回せば、世界一周。",
@@ -5440,7 +5443,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "壁の大きな時計",
           "icon": "🕰️",
           "desc": "針は、閉館の時刻をさしている。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "時計守",
             "lines": [
               "針が進むたびに、館内の何かが動くよ。",
@@ -5467,7 +5470,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "窓ぎわの新聞台",
           "icon": "📰",
           "desc": "古い新聞が、ひもでとじてある。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "新聞のとじ",
             "lines": [
               "昨日のことも、ここにはちゃんと残っている。",
@@ -5689,7 +5692,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "白い灯台",
           "icon": "🗼",
           "desc": "白い灯台のてっぺんの灯りが、霧の中でぼんやり光っている。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "灯台守",
             "lines": [
               "毎晩、同じ時刻に灯りをまわすんだ。",
@@ -5717,7 +5720,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "朝の漁港",
           "icon": "🐟",
           "desc": "木箱が並び、それぞれに魚の絵札がついている。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "漁師のおじさん",
             "lines": [
               "魚は種類ごとに、箱を分けておくのさ。",
@@ -5745,7 +5748,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "パン屋",
           "icon": "🥖",
           "desc": "焼きたてのパンの香りが、霧の中まで流れてくる。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "パン屋のおかみさん",
             "lines": [
               "今日のパンは、ぜんぶ数が決まっているの。",
@@ -5773,7 +5776,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "郵便局",
           "icon": "📮",
           "desc": "赤いポストの口から、手紙が一通のぞいている。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "郵便配達員",
             "lines": [
               "宛名の読めない手紙が、ときどき届くんだ。",
@@ -5801,7 +5804,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "船着き場",
           "icon": "⛵",
           "desc": "小さな船が、ロープで杭につながれている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "船乗りのおばあさん",
             "lines": [
               "ロープの結び目には、それぞれ名前があるの。",
@@ -5829,7 +5832,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "町の鐘楼",
           "icon": "🔔",
           "desc": "古い鐘が一つ、ひもを垂らしたまま止まっている。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "鐘つきの少年",
             "lines": [
               "朝と夕方に、決まった回数だけ鳴らすんだ。",
@@ -5857,7 +5860,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "朝市の広場",
           "icon": "🧺",
           "desc": "屋台に値札が並んでいるが、数字が一つずつずれている。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "八百屋のおじさん",
             "lines": [
               "今日はりんごが安いよ。……あれ、値札がずれてるな。",
@@ -5885,7 +5888,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "海辺の食堂",
           "icon": "🍽️",
           "desc": "窓ぎわのテーブルに、メニューが開いたまま置いてある。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "食堂のコック",
             "lines": [
               "名物は、貝のスープさ。",
@@ -5913,7 +5916,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "砂浜",
           "icon": "🐚",
           "desc": "砂の上に、足あとが一列に続いている。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "貝ひろいの子",
             "lines": [
               "きれいな貝を、いくつ集めたか数えてるの。",
@@ -5941,7 +5944,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "岬の見晴らし台",
           "icon": "🔭",
           "desc": "望遠鏡が、霧の晴れた一点をのぞいている。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "望遠鏡の管理人",
             "lines": [
               "遠くを見るときは、焦点を合わせるんだ。",
@@ -6120,7 +6123,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "恐竜の展示室",
           "icon": "🦖",
           "desc": "大きな骨格標本が、天井まで届いている。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "骨の研究者",
             "lines": [
               "いちばん古い骨は、いちばん下に埋まっていたんだ。",
@@ -6148,7 +6151,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "古い時計の部屋",
           "icon": "🕰️",
           "desc": "壁じゅうの時計が、それぞれ違う時刻を指している。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "時計の修理屋",
             "lines": [
               "どの時計も、同じ速さで進むはずなんだがね。",
@@ -6176,7 +6179,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "世界の楽器の部屋",
           "icon": "🪘",
           "desc": "ガラスケースに、見たことのない楽器が並んでいる。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "楽器の先生",
             "lines": [
               "音の高さは、弦の長さで変わるんだよ。",
@@ -6204,7 +6207,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "標本室",
           "icon": "🦋",
           "desc": "ピンで留められた蝶が、ずらりと並んでいる。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "標本づくりの人",
             "lines": [
               "一つひとつに、名前の札がついているんだ。",
@@ -6232,7 +6235,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "売店",
           "icon": "🧸",
           "desc": "閉まった売店に、お土産が少しだけ残っている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "売店のお姉さん",
             "lines": [
               "閉店したけど、レジの横に忘れものがあるよ。",
@@ -6260,7 +6263,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "収蔵庫",
           "icon": "📦",
           "desc": "棚に木箱が積まれ、箱ごとに番号が振ってある。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "倉庫番",
             "lines": [
               "出していないものの方が、ずっと多いんだ。",
@@ -6288,7 +6291,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "鉱物の展示室",
           "icon": "💎",
           "desc": "暗い部屋で、石がほんのり光っている。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "石ひろいの老人",
             "lines": [
               "光の色で、石の名前が分かるんだ。",
@@ -6316,7 +6319,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "絵画の回廊",
           "icon": "🖼️",
           "desc": "長い廊下に、額縁の絵が順に並んでいる。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "画家の卵",
             "lines": [
               "絵は、右から左へ見ていくのが好きでね。",
@@ -6344,7 +6347,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "宇宙の部屋",
           "icon": "🪐",
           "desc": "丸い天井に、星と惑星が浮かんでいる。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "天文ガイド",
             "lines": [
               "太陽に近い順に、名前を言えるかい？",
@@ -6372,7 +6375,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "事務室",
           "icon": "🗝️",
           "desc": "机の上に、鍵束と日誌が置いてある。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "警備員さん",
             "lines": [
               "夜の見回りは、毎日同じ順に回るんだ。",
@@ -6539,7 +6542,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "離れ",
           "icon": "🏯",
           "desc": "庭の奥にある、静かな離れ。縁側に座ぶとんが並んでいる。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "離れの仲居さん",
             "lines": [
               "ここは、いちばん静かなお部屋なんですよ。",
@@ -6567,7 +6570,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "長い廊下",
           "icon": "🏮",
           "desc": "ずっと先まで続く木の廊下。ちょうちんが等間かくに下がっている。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "廊下の掃除係",
             "lines": [
               "この廊下、端から端まで歩くと百歩あるんだよ。",
@@ -6595,7 +6598,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "大浴場",
           "icon": "♨️",
           "desc": "湯気のたつ大きな浴場。湯ぶねの縁に、番号の札がついている。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "湯守",
             "lines": [
               "湯かげんは、いつも同じ温度に保ってあるよ。",
@@ -6623,7 +6626,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "庭",
           "icon": "⛲",
           "desc": "石灯籠と池のある日本庭園。飛び石が一列に並んでいる。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "庭師",
             "lines": [
               "飛び石は、七つ目だけ色が違うんだ。",
@@ -6651,7 +6654,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "売店",
           "icon": "🛍️",
           "desc": "おみやげがぎっしりの売店。温泉まんじゅうの箱が積まれている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "売店のおばあさん",
             "lines": [
               "まんじゅうは、できたてがいちばんだよ。",
@@ -6679,7 +6682,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "卓球場",
           "icon": "🏓",
           "desc": "古い卓球台がひとつ。ラケットとボールが置きっぱなしになっている。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "浴衣のお客さん",
             "lines": [
               "湯上がりの一勝負が、いちばん楽しいのさ。",
@@ -6707,7 +6710,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "帳場",
           "icon": "🔔",
           "desc": "宿の帳場。大きな帳面と、鍵のかかった金庫がある。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "番頭さん",
             "lines": [
               "宿帳には、泊まった順に名前が書いてあります。",
@@ -6735,7 +6738,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "お座敷",
           "icon": "🍵",
           "desc": "畳の広いお座敷。ちゃぶ台に湯のみが並んでいる。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "お座敷のおじいさん",
             "lines": [
               "お茶でも飲んで、ひと休みしなされ。",
@@ -6763,7 +6766,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "足湯",
           "icon": "🦶",
           "desc": "宿の前の足湯。湯の中に、小さな石が沈んでいる。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "足湯の子ども",
             "lines": [
               "あったかいよ！ 石を数えてみて。",
@@ -6791,7 +6794,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "厨房",
           "icon": "🍳",
           "desc": "湯気が立つ宿の台所。なべの数だけ、湯のみが並んでいる。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "料理長",
             "lines": [
               "だしの味は、順序がだいじなんだ。",
@@ -6971,7 +6974,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "教室",
           "icon": "🏫",
           "desc": "黒板に、消し忘れたチョークの文字が残っている。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "日直",
             "lines": [
               "黒板は消したつもりでも、跡は残るものさ。",
@@ -6999,7 +7002,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "理科室",
           "icon": "🧪",
           "desc": "棚のビーカーに、色のついた水が入っている。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "理科の先生",
             "lines": [
               "実験は、順番を守らないと失敗するんだ。",
@@ -7027,7 +7030,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "音楽室",
           "icon": "🎹",
           "desc": "ピアノの上に、楽譜が開いたままになっている。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "合唱部の子",
             "lines": [
               "ドから順に、きれいに並べて弾くと気持ちいいよ。",
@@ -7055,7 +7058,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "図書室",
           "icon": "📚",
           "desc": "本棚の背表紙に、番号の札が貼ってある。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "図書委員",
             "lines": [
               "本は、番号の順に棚へ戻すきまりなんだ。",
@@ -7083,7 +7086,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "体育館",
           "icon": "🏀",
           "desc": "床のラインの上に、ボールがひとつ転がっている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "バスケ部の子",
             "lines": [
               "ラインの色が、それぞれ違う競技の印なんだ。",
@@ -7111,7 +7114,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "校庭",
           "icon": "⚽",
           "desc": "白線の引かれた地面に、足あとが続いている。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "用務員さん",
             "lines": [
               "線は毎朝、わたしが引いているよ。",
@@ -7139,7 +7142,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "屋上",
           "icon": "🌇",
           "desc": "夕焼けの空の下、フェンスの前に望遠鏡が置いてある。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "天文部の子",
             "lines": [
               "夕方の空は、色が少しずつ変わっていくんだ。",
@@ -7167,7 +7170,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "職員室前",
           "icon": "📋",
           "desc": "掲示板に、プリントが何枚も貼られている。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "見回りの先生",
             "lines": [
               "古いお知らせの下に、大事な紙が隠れていることもあるよ。",
@@ -7194,7 +7197,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "保健室",
           "icon": "🩹",
           "desc": "ベッドのカーテンが、少しだけ開いている。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "保健の先生",
             "lines": [
               "具合が悪いときは、ゆっくり休むのがいちばんよ。",
@@ -7222,7 +7225,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "下駄箱",
           "icon": "👟",
           "desc": "名札のついた靴箱が、きれいに並んでいる。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "靴箱のそばの子",
             "lines": [
               "自分の靴箱は、毎日同じ場所だよ。",
@@ -8250,7 +8253,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "ホーム",
           "icon": "🛤️",
           "desc": "レールが森の奥へ消えていく、屋根のないホーム。ベンチに落ち葉が積もっている。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "ホームの番人",
             "lines": [
               "ここから先は、レールが一本きりなんだ。",
@@ -8278,7 +8281,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "森の小道",
           "icon": "🌲",
           "desc": "木もれ日の差す細い道。木の杭が一定の間かくで並んでいる。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "きこり",
             "lines": [
               "この道は、杭を数えながら歩くと迷わない。",
@@ -8306,7 +8309,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "古い貨車",
           "icon": "🚃",
           "desc": "草に埋もれた古い貨車。扉に番号の札がかかっている。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "貨車の住人",
             "lines": [
               "中は荷物でいっぱいさ。番号の順に積んである。",
@@ -8334,7 +8337,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "踏切",
           "icon": "🚧",
           "desc": "遮断機が上がったままの小さな踏切。警報機の下に、矢印の板がある。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "踏切番",
             "lines": [
               "カンカンカンと鳴っても、列車は来ないんだ。",
@@ -8362,7 +8365,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "駅前の商店",
           "icon": "🏪",
           "desc": "古い木の商店。棚に、ラムネと駄菓子が並んでいる。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "商店のおばさん",
             "lines": [
               "ラムネはいかが？ 冷たいよ。",
@@ -8389,7 +8392,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "時刻表の看板",
           "icon": "🕰️",
           "desc": "大きな時刻表の看板。数字の一部が、はがれて読めない。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "旅の人",
             "lines": [
               "次の列車まで、まだずいぶんあるね。",
@@ -8416,7 +8419,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "給水塔",
           "icon": "🗼",
           "desc": "蒸気機関車に水を入れる、背の高い給水塔。はしごが途中まで伸びている。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "給水係",
             "lines": [
               "上まで登ると、森の全部が見渡せるよ。",
@@ -8444,7 +8447,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "鉄橋",
           "icon": "🌉",
           "desc": "谷にかかる古い鉄橋。まくら木に、白い印がついている。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "橋の見回り",
             "lines": [
               "渡るときは、まくら木を踏みはずさないように。",
@@ -8472,7 +8475,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "切り株の広場",
           "icon": "🪵",
           "desc": "木を切った広場。大きさの違う切り株が、輪になって並んでいる。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "森のこびと",
             "lines": [
               "年輪の数は、その木が生きた年の数なんだ。",
@@ -8500,7 +8503,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "信号小屋",
           "icon": "🚦",
           "desc": "線路わきの小さな信号小屋。レバーが何本も並んでいる。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "信号係",
             "lines": [
               "赤と青、順番を間違えないでね。",
@@ -8679,7 +8682,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "カウンター席",
           "icon": "☕",
           "desc": "木のカウンターに、カップがひとつ伏せてある。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "マスター",
             "lines": [
               "注文は、ゆっくり決めていいよ。",
@@ -8733,7 +8736,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "レコードプレーヤー",
           "icon": "🎵",
           "desc": "盤が、ゆっくりまわっている。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "レコード盤",
             "lines": [
               "同じところを、ぐるぐるまわるのが仕事。",
@@ -8760,7 +8763,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "メニュー黒板",
           "icon": "📝",
           "desc": "白いチョークで、今日のおすすめが書いてある。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "黒板のチョーク",
             "lines": [
               "消された字にも、うっすら跡が残る。",
@@ -8787,7 +8790,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "キッチン",
           "icon": "🍳",
           "desc": "なべから、ほかほかと湯気が上がっている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "なべの湯気",
             "lines": [
               "ひと煮立ちしたら、ふたを開けてね。",
@@ -8814,7 +8817,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "ケーキのショーケース",
           "icon": "🍰",
           "desc": "ガラスの中に、ケーキが三つ並んでいる。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "いちごのケーキ",
             "lines": [
               "わたしは、いちばん上にのっているよ。",
@@ -8841,7 +8844,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "入口の傘立て",
           "icon": "☂️",
           "desc": "乾いた傘が、一本だけ立てかけてある。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "赤い傘",
             "lines": [
               "日がのぼりきるまで、ここで待っているよ。",
@@ -8868,7 +8871,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "大きな植木",
           "icon": "🪴",
           "desc": "葉っぱに、朝露がのっている。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "植木の葉",
             "lines": [
               "水のやりすぎは、よくないんだ。",
@@ -8895,7 +8898,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "壁の絵と時計",
           "icon": "🕰️",
           "desc": "古い絵のとなりで、時計が静かに時を刻む。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "時計の針",
             "lines": [
               "針が進むたびに、店のどこかが動くよ。",
@@ -8922,7 +8925,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "奥の本だな",
           "icon": "📚",
           "desc": "雑誌やマンガが、ゆるく積まれている。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "雑誌の山",
             "lines": [
               "ページの角が折ってあるところ、気になるね。",
@@ -9146,7 +9149,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "白い灯台",
           "icon": "🗼",
           "desc": "白い灯台のてっぺんに、夕日の色がやわらかく当たっている。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "灯台守",
             "lines": [
               "毎日、日が暮れると灯りをまわすんだ。",
@@ -9173,7 +9176,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "夕方の漁港",
           "icon": "🐟",
           "desc": "木箱が並び、それぞれに魚の絵札がついている。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "漁師のおじさん",
             "lines": [
               "魚は種類ごとに、箱を分けておくのさ。",
@@ -9200,7 +9203,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "パン屋",
           "icon": "🥖",
           "desc": "焼きたてのパンの香りが、夕風に乗って流れてくる。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "パン屋のおかみさん",
             "lines": [
               "今日のパンは、ぜんぶ数が決まっているの。",
@@ -9227,7 +9230,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "郵便局",
           "icon": "📮",
           "desc": "赤いポストの口から、手紙が一通のぞいている。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "郵便配達員",
             "lines": [
               "宛名の読めない手紙が、ときどき届くんだ。",
@@ -9254,7 +9257,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "船着き場",
           "icon": "⛵",
           "desc": "小さな船が、ロープで杭につながれている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "船乗りのおばあさん",
             "lines": [
               "ロープの結び目には、それぞれ名前があるの。",
@@ -9281,7 +9284,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "町の鐘楼",
           "icon": "🔔",
           "desc": "古い鐘が一つ、ひもを垂らしたまま止まっている。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "鐘つきの少年",
             "lines": [
               "夕方に、決まった回数だけ鳴らすんだ。",
@@ -9308,7 +9311,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "夕市の広場",
           "icon": "🧺",
           "desc": "屋台に値札が並んでいるが、数字が一つずつずれている。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "八百屋のおじさん",
             "lines": [
               "今日はりんごが安いよ。……あれ、値札がずれてるな。",
@@ -9335,7 +9338,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "海辺の食堂",
           "icon": "🍽️",
           "desc": "窓ぎわのテーブルに、メニューが開いたまま置いてある。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "食堂のコック",
             "lines": [
               "名物は、貝のスープさ。",
@@ -9362,7 +9365,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "砂浜",
           "icon": "🐚",
           "desc": "砂の上に、足あとが一列に続いている。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "貝ひろいの子",
             "lines": [
               "きれいな貝を、いくつ集めたか数えてるの。",
@@ -9389,7 +9392,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "岬の見晴らし台",
           "icon": "🔭",
           "desc": "望遠鏡が、夕焼けの空の一点をのぞいている。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "望遠鏡の管理人",
             "lines": [
               "遠くを見るときは、焦点を合わせるんだ。",
@@ -9557,7 +9560,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "離れ",
           "icon": "🏯",
           "desc": "庭の奥にある、静かな離れ。縁側に座ぶとんが並んでいる。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "離れの仲居さん",
             "lines": [
               "ここは、いちばん静かなお部屋なんですよ。",
@@ -9584,7 +9587,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "長い廊下",
           "icon": "🏮",
           "desc": "ずっと先まで続く木の廊下。あんどんが等間かくに置かれている。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "廊下の掃除係",
             "lines": [
               "この廊下、端から端まで歩くと百歩あるんだよ。",
@@ -9611,7 +9614,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "大浴場",
           "icon": "♨️",
           "desc": "湯気のたつ大きな浴場。湯ぶねの縁に、番号の札がついている。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "湯守",
             "lines": [
               "湯かげんは、いつも同じ温度に保ってあるよ。",
@@ -9638,7 +9641,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "庭",
           "icon": "⛲",
           "desc": "雪をかぶった石灯籠と池のある日本庭園。飛び石が一列に並んでいる。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "庭師",
             "lines": [
               "飛び石は、七つ目だけ色が違うんだ。",
@@ -9665,7 +9668,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "売店",
           "icon": "🛍️",
           "desc": "おみやげがぎっしりの売店。温泉まんじゅうの箱が積まれている。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "売店のおばあさん",
             "lines": [
               "まんじゅうは、できたてがいちばんだよ。",
@@ -9692,7 +9695,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "卓球場",
           "icon": "🏓",
           "desc": "古い卓球台がひとつ。ラケットとボールが置きっぱなしになっている。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "浴衣のお客さん",
             "lines": [
               "湯上がりの一勝負が、いちばん楽しいのさ。",
@@ -9719,7 +9722,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "帳場",
           "icon": "🔔",
           "desc": "宿の帳場。大きな帳面と、鍵のかかった金庫がある。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "番頭さん",
             "lines": [
               "宿帳には、泊まった順に名前が書いてあります。",
@@ -9746,7 +9749,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "お座敷",
           "icon": "🍵",
           "desc": "畳の広いお座敷。ちゃぶ台に湯のみが並んでいる。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "お座敷のおじいさん",
             "lines": [
               "お茶でも飲んで、ひと休みしなされ。",
@@ -9773,7 +9776,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "足湯",
           "icon": "🦶",
           "desc": "宿の前の足湯。湯の中に、小さな石が沈んでいる。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "足湯の子ども",
             "lines": [
               "あったかいよ！ 石を数えてみて。",
@@ -9800,7 +9803,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "厨房",
           "icon": "🍳",
           "desc": "湯気が立つ宿の台所。なべの数だけ、湯のみが並んでいる。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "料理長",
             "lines": [
               "だしの味は、順序がだいじなんだ。",
@@ -10395,7 +10398,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "ホーム",
           "icon": "🛤️",
           "desc": "レールが森の奥へ消えていく、屋根のないホーム。ベンチに若葉が散っている。",
-          "npc": {
+          "npc": { "strip": 0,
             "name": "ホームの番人",
             "lines": [
               "ここから先は、レールが一本きりなんだ。",
@@ -10422,7 +10425,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "森の小道",
           "icon": "🌲",
           "desc": "木もれ日の差す細い道。木の杭が一定の間かくで並んでいる。",
-          "npc": {
+          "npc": { "strip": 1,
             "name": "きこり",
             "lines": [
               "この道は、杭を数えながら歩くと迷わない。",
@@ -10449,7 +10452,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "古い貨車",
           "icon": "🚃",
           "desc": "草に埋もれた古い貨車。扉に番号の札がかかっている。",
-          "npc": {
+          "npc": { "strip": 2,
             "name": "貨車の住人",
             "lines": [
               "中は荷物でいっぱいさ。番号の順に積んである。",
@@ -10476,7 +10479,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "踏切",
           "icon": "🚧",
           "desc": "遮断機が上がったままの小さな踏切。警報機の下に、矢印の板がある。",
-          "npc": {
+          "npc": { "strip": 3,
             "name": "踏切番",
             "lines": [
               "カンカンカンと鳴っても、列車は来ないんだ。",
@@ -10503,7 +10506,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "駅前の商店",
           "icon": "🏪",
           "desc": "古い木の商店。棚に、ラムネと駄菓子が並んでいる。",
-          "npc": {
+          "npc": { "strip": 4,
             "name": "商店のおばさん",
             "lines": [
               "ラムネはいかが？ 冷たいよ。",
@@ -10530,7 +10533,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "時刻表の看板",
           "icon": "🕰️",
           "desc": "大きな時刻表の看板。数字の一部が、はがれて読めない。",
-          "npc": {
+          "npc": { "strip": 5,
             "name": "旅の人",
             "lines": [
               "次の列車まで、まだずいぶんあるね。",
@@ -10557,7 +10560,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "給水塔",
           "icon": "🗼",
           "desc": "蒸気機関車に水を入れる、背の高い給水塔。はしごが途中まで伸びている。",
-          "npc": {
+          "npc": { "strip": 6,
             "name": "給水係",
             "lines": [
               "上まで登ると、森の全部が見渡せるよ。",
@@ -10584,7 +10587,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "鉄橋",
           "icon": "🌉",
           "desc": "谷にかかる古い鉄橋。まくら木に、白い印がついている。",
-          "npc": {
+          "npc": { "strip": 7,
             "name": "橋の見回り",
             "lines": [
               "渡るときは、まくら木を踏みはずさないように。",
@@ -10611,7 +10614,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "切り株の広場",
           "icon": "🪵",
           "desc": "木を切った広場。大きさの違う切り株が、輪になって並んでいる。",
-          "npc": {
+          "npc": { "strip": 8,
             "name": "森のこびと",
             "lines": [
               "年輪の数は、その木が生きた年の数なんだ。",
@@ -10638,7 +10641,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "name": "信号小屋",
           "icon": "🚦",
           "desc": "線路わきの小さな信号小屋。レバーが何本も並んでいる。",
-          "npc": {
+          "npc": { "strip": 9,
             "name": "信号係",
             "lines": [
               "赤と青、順番を間違えないでね。",
@@ -47562,6 +47565,13 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     const exts = a.ext ? [a.ext] : EXTS;
     return `<img class="artimg ${cls || ""}" src="${LOADED.get(id2) || id2 + "." + exts[0]}" data-k="${id2}" data-ext="${LOADED.has(id2) ? "" : exts.slice(1).join(",")}" alt="" decoding="${LOADED.has(id2) ? "sync" : "async"}" onload="this.parentNode&&this.parentNode.classList.add('hasimg');window.__nazoLoad&&window.__nazoLoad(this)" onerror="__nazoArt(this)">`;
   }
+  function npcHtml(ST, npc) {
+    const a = ST && ST.art;
+    if (!npc || npc.strip == null || !a || a.images === false) return artHtml(ST, npc && npc.art || "person", "🧑", "npc");
+    const id2 = (a.share ? "assets/art/" + a.share : a.dir || "assets/art/" + ST.id).replace(/\/$/, "") + "/npcs";
+    if (MISS.has(id2)) return artHtml(ST, "person", "🧑", "npc");
+    return `<span class="art sheetart"><span class="emo">🧑</span><img class="artimg prop strip" src="${LOADED.get(id2) || id2 + ".webp"}" data-k="${id2}" data-ext="" style="object-position:${(npc.strip / 9 * 100).toFixed(3)}% 50%" alt="" decoding="${LOADED.has(id2) ? "sync" : "async"}" onload="this.parentNode&&this.parentNode.classList.add('hasimg');window.__nazoLoad&&window.__nazoLoad(this)" onerror="__nazoArt(this)"></span>`;
+  }
   function artHtml(ST, k, emoji, kind) {
     const svg2 = propSvg(k), img2 = k ? artImg(ST, (kind || "area") + "_" + k, "prop") : "";
     if (!svg2 && !img2) return `<span class="art emo">${emoji || ""}</span>`;
@@ -61437,7 +61447,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     if (here.kind !== "puzzle") {
       canTalk = true;
       const npc = ar.npc || {};
-      hereH += `<div class="scenebox fit"><div class="fitin"><div class="sprite" data-around="1">${backHtml(ST, bgOf(ST, ar), S18.night)}${ar.bg && !hasBackdrop(ar.bg) ? "" : `<span class="bgart">${artHtml(ST, ar.art, ar.icon)}</span>`}<button type="button" class="who" data-cmd="talk" aria-label="${esc10(npc.name || "人")}に話しかける">${artHtml(ST, npc.art || "person", "🧑", "npc")}</button></div><p class="desc">${esc10(ar.desc)}</p><p class="small">調べられる物はない。${esc10(npc.name)}の絵を押すと話しかける。</p></div></div>`;
+      hereH += `<div class="scenebox fit"><div class="fitin"><div class="sprite" data-around="1">${backHtml(ST, bgOf(ST, ar), S18.night)}${ar.bg && !hasBackdrop(ar.bg) ? "" : `<span class="bgart">${artHtml(ST, ar.art, ar.icon)}</span>`}<button type="button" class="who" data-cmd="talk" aria-label="${esc10(npc.name || "人")}に話しかける">${npcHtml(ST, npc)}</button></div><p class="desc">${esc10(ar.desc)}</p><p class="small">調べられる物はない。${esc10(npc.name)}の絵を押すと話しかける。</p></div></div>`;
       if (A3.canAsk && ar.npc) hereH += `<div class="row askrow"><button type="button" data-ask="${S18.pos}">💬 ${esc10(ar.npc.name)}と話しこむ</button></div>`;
     } else if (!isOpen(S18, p2)) {
       const used = S18.used[p2.id] || [];
@@ -61622,7 +61632,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       (W10.area || []).forEach((ar) => {
         if (!ar) return;
         grab(backHtml(ST, bgOf(ST, ar), false));
-        if (ar.npc) grab(artHtml(ST, ar.npc.art || "person", "🧑", "npc"));
+        if (ar.npc) grab(npcHtml(ST, ar.npc));
         grab(artHtml(ST, ar.art, ar.icon));
       });
       ["lockdoor", "safe", "safeopen"].forEach((k) => grab(artHtml(ST, k, "", "furniture")));
