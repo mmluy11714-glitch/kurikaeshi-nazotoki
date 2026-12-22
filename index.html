@@ -412,7 +412,7 @@ body[data-theme] .game{background:radial-gradient(120% 70% at 50% 0%,color-mix(i
 .stage>.pane.on{display:flex}
 .stage>.pane.fade{animation:fadein .12s ease-out}
 .dock{display:grid;gap:6px;padding:10px 8px calc(6px + env(safe-area-inset-bottom))}
-.pane .card .fb:empty{display:none}
+.pane .card .fb:empty{display:none}#fb-final.fb:empty{display:block}
 .stage[data-n="1"] .place{display:none}
 
 /* ---- 札（謎）：見出し／盤（縮む）／答え欄 ---- */
@@ -466,7 +466,7 @@ button.wide{width:100%;flex:none;margin-top:6px}
 .maphead{gap:6px;margin-bottom:4px}
 .maphead .announce{flex:1;min-width:0;margin:0;padding:2px 8px;font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:6px}
 .daynight{min-height:44px}
-.mapwrap .fitin{display:grid;place-items:center;min-height:100%}
+.mapwrap .fitin{display:grid;place-items:center;min-height:100%;padding:12px 10px 8px;box-sizing:border-box}
 .map.board .tileM{width:96px;min-height:70px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 .tileM .me{position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--acc);animation:blink 1s steps(2) infinite}
 .tileM:focus-visible{outline:3px solid var(--gold)}
@@ -475,7 +475,7 @@ button.wide{width:100%;flex:none;margin-top:6px}
 .place{flex:none;display:flex;gap:8px;align-items:center;color:#f3efe6;padding:0 2px}
 .place h3{margin:0;font-size:17px;font-family:"Zen Old Mincho",serif}
 .place .ic{font-size:24px;line-height:1}
-.scenebox{border-radius:10px;background:linear-gradient(color-mix(in srgb,var(--th,#4a7fb5) 30%,#34261b),#21180f 70%);color:#f3efe6;box-shadow:0 0 0 2px var(--win-edge),inset 0 -40px 0 rgba(0,0,0,.25);padding:10px;text-align:center}
+.scenebox{border-radius:10px;background:linear-gradient(color-mix(in srgb,var(--th,#4a7fb5) 30%,#34261b),#21180f 70%);color:#f3efe6;box-shadow:0 0 0 2px var(--win-edge);padding:10px;text-align:center}
 .scenebox .sprite{position:relative;height:130px;display:grid;place-items:center}
 .scenebox .sprite .bg{position:absolute;font-size:96px;opacity:.3;filter:saturate(.6)}
 .scenebox .sprite .who{position:relative;font-size:60px;animation:bob 1.4s steps(2) infinite}
@@ -548,7 +548,7 @@ button.wide{width:100%;flex:none;margin-top:6px}
 
 /* ---- 小さい画面・背の低い画面 ---- */
 @media (max-width:420px){.cmd{font-size:13px;padding-left:10px}.bar .tt b{font-size:14px}.pane .card header h3{font-size:16px}.map.board .tileM{width:84px;min-height:64px}}
-@media (max-height:720px){.msgwin{height:calc(2 * 1.55em + 16px);font-size:14.5px;line-height:1.55}.msgwin .say{font-size:14.5px}.scenebox .sprite{height:100px}.pane .card header{margin-bottom:4px}}
+@media (max-height:720px){.msgwin{height:calc(2 * 1.55em + 21px);font-size:14.5px;line-height:1.55}.msgwin .say{font-size:14.5px}.scenebox .sprite{height:100px}.pane .card header{margin-bottom:4px}}
 @media (max-height:600px){.cmd{min-height:44px}.scenebox .sprite{height:80px}}
 @media (prefers-reduced-motion:reduce){.stage>.pane.fade,.game.fadein .stage,.sheetwin,.scenebox .sprite .who,.tileM .me{animation:none}}
 /* 印刷：面をすべて出し、縮めずに紙へ（地図・帯・窓は出さない） */
@@ -632,7 +632,7 @@ button.wide{width:100%;flex:none;margin-top:6px}
 .mk{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 13px/1 "Zen Kaku Gothic New",sans-serif;color:#fff;box-shadow:0 0 0 2px var(--win-edge);flex:none}
 .mk.q{background:#e0412c;animation:mkpulse 1.2s ease-in-out infinite}
 .mk.ok{background:#2f8a57}
-.mk.lk{background:#3b3445;font-size:10px}
+.mk.lk{background:#3b3445;font-size:10px}.mk.go{background:#2f6fb5}
 .mk.get{background:#e8b84a;color:#3a2a00}
 @keyframes mkpulse{50%{transform:scale(1.2);box-shadow:0 0 0 2px var(--win-edge),0 0 10px 3px rgba(255,120,80,.8)}}
 @keyframes questglow{50%{box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 0 3px #ffcf4a,0 0 16px 4px rgba(255,207,74,.55)}}
@@ -674,6 +674,8 @@ button.wide{width:100%;flex:none;margin-top:6px}
 .scenebox .sprite .bgart{position:absolute;left:10%;bottom:6px;width:42%;height:72%;font-size:72px;display:grid;place-items:end center}
 .scenebox .sprite .who{position:absolute;right:12%;bottom:4px;width:30%;height:64%;font-size:56px;display:grid;place-items:end center;animation:bob 1.4s steps(2) infinite}
 .scenebox .desc,.scenebox .small{padding:0 10px}
+/* 背景を何か所かで共用する舞台では、その場所の絵（地図の札と同じ絵）を下に出す */
+.placeart{display:grid;place-items:center;line-height:0;width:min(150px,17vh);height:min(110px,14vh);margin:6px auto 2px;font-size:56px;background:#fffdf6;border:3px solid #b99b66;border-radius:8px;padding:4px;box-sizing:border-box}.placeart .art{display:block;position:relative;width:92%;height:88%;margin:0}.placeart .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 
 /* 部屋：背景の上に家具。謎の家具は光る枠と ! */
 .pane .room{position:relative;overflow:hidden;background:#2a2230;isolation:isolate}
@@ -788,7 +790,7 @@ body{line-break:strict;word-break:auto-phrase}
 .tileM .nm,.opening .optitle,.arrcard small{text-wrap:balance;word-break:auto-phrase}
 /* 使い終えた道具は暗くする */
 .item.spent{opacity:.85}
-.item.spent small{display:block;font-size:10px;font-weight:400}
+.item.spent small{display:block;font-size:12px;font-weight:400}.book .story .mk{display:none}.story .soft{color:inherit;opacity:.8}
 .paintable b,.paintable .tile{cursor:pointer;-webkit-user-select:none;user-select:none}
 .paintable b.painted,.paintable .tile.painted{background:#f6d27a !important;color:#2a2418 !important;border-radius:4px;box-shadow:0 0 0 2px #f6d27a}
 .paintable b.crossed,.paintable .tile.crossed{opacity:.35;text-decoration:line-through;text-decoration-thickness:2px}
@@ -989,17 +991,18 @@ button[data-toy]{min-width:44px;min-height:44px}
 .cs-nos{display:grid;grid-template-columns:1fr 1fr;gap:5px}.cs-no{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:4px 10px;font-size:15px;line-height:1.25;text-align:left}.cs-no b{font-size:20px;color:var(--acc2)}.cs-no.dup b{color:#c43d2f;text-decoration:underline wavy}
 .cs-letter{margin:4px 0 8px;padding:12px;background:#fbf3dc;color:#3a2a18;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.25);font-family:"Zen Old Mincho",serif;font-size:16px}
 .cs-tl{display:grid;gap:5px;margin:8px auto;max-width:340px}
-.cs-tag{display:grid;grid-template-columns:72px 1fr 34px;align-items:center;gap:6px;padding:4px 8px;background:#fffdf6;color:#22262e;border:1px solid #b99b66;border-radius:5px;line-height:1.2}.cs-tag .no{font-size:14px;color:#6b5d4b;white-space:nowrap}.cs-tag b{font-size:18px;text-align:left;letter-spacing:.12em}.cs-tag b i{font-style:normal}.cs-tag .st{display:grid;place-items:center;width:30px;height:30px;border:2px solid #c0392b;border-radius:50%;color:#c0392b;font-weight:700;font-size:17px}.cs-tag.none{opacity:.55}.cs-tag.none .st{border-style:dashed}.cs-tag.none b{font-size:14px;font-weight:400}
+.cs-tag{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:6px;padding:2px 8px;background:#fffdf6;color:#22262e;border:1px solid #b99b66;border-radius:5px;line-height:1.2}.cs-tag .no{font-size:14px;color:#6b5d4b;white-space:nowrap}.cs-tag b{font-size:18px;text-align:left;letter-spacing:.12em}.cs-tag b i{font-style:normal}.cs-tag .st{display:grid;place-items:center;width:38px;height:38px;border:2px solid #c0392b;border-radius:50%;color:#c0392b;font-weight:700;font-size:17px}.cs-tag.none{opacity:.55}.cs-tag.none .st{border-style:dashed}.cs-tag.none b{font-size:14px;font-weight:400}
 
 /* 本編の謎の画面は、盤を大きく見せる：台詞の窓は上に重ねて出し、読み終えたら消す。メモは見出しの横に置く */
 @media (max-width:899px){.game:has(.pane.on>.cscard:not(.solved)) .dock{position:relative}}
 @media (max-width:899px){.game:has(.pane.on>.cscard:not(.solved)) .msgwin{position:absolute;left:8px;right:8px;bottom:calc(100% - 8px);z-index:6;margin:0;box-shadow:0 0 0 2px var(--win-edge),0 6px 24px rgba(0,0,0,.55)}}
 @media (max-width:899px){.game:has(.pane.on>.cscard:not(.solved)) .msgwin.closed{display:none}}
-.pane:has(>.cscard) .room.slim{padding:4px 8px}.pane:has(>.cscard) .room.slim>.furn{min-height:44px;padding:2px 6px}.pane:has(>.cscard) .room.slim>.furn .nm{white-space:nowrap}
+.pane:has(>.cscard) .room.slim{padding:4px 8px}.pane:has(>.cscard) .room.slim>.furn{min-height:44px;padding:2px 6px}.pane:has(>.cscard) .room.slim>.furn .nm{white-space:normal;text-wrap:balance;min-width:0}
 .pane:has(>.cscard) .room.slim>.furn>.mk{top:0;right:0}
 .cscard{position:relative}
 .cscard>.memo-d{position:absolute;top:14px;right:84px;margin:0;padding:0;border:0;z-index:4}.cscard>.memo-d>summary{min-height:36px;display:flex;align-items:center;padding:0 8px;font-size:14px}
 .cscard>.memo-d[open]{left:12px;right:12px;top:60px;padding:6px;background:var(--box);border:1.5px solid var(--acc2);border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.cscard:not(:has(>header :is([data-hint],[data-guide])))>.memo-d:not([open]){top:4px;right:10px}.cscard:has(>header [data-guide])>.memo-d:not([open]){right:120px}
 .cscard>header h3{margin-right:64px}.cscard:has(>header .pg)>.memo-d{right:118px}
 .cscard .pairs:has(.tbrow){grid-template-columns:1fr 1fr}.cscard .tbrow{margin:0;padding:4px}.cscard .tbtag{font-size:18px;min-width:28px;padding:3px 5px}
 .tblmore>summary{min-height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--sub);text-decoration:underline}
@@ -1062,8 +1065,8 @@ button:active:not(:disabled),summary:active{scale:.96;filter:brightness(.88)}
 .cs-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cs-photos figure{margin:0;padding:5px 5px 2px;background:#fffdf6;border:1px solid #cbb892;color:#22262e}.cs-photos figure>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 0;background:linear-gradient(#bfe0ee,#e6f2dd);padding:4px 0}.cs-photos span{display:grid;justify-items:center}.cs-photos svg{width:34px;height:37px}.cs-photos b{font-size:16px;line-height:1.2}.cs-photos figcaption{font-size:13px;line-height:1.5}
 .cs-doll{display:flex;align-items:center;justify-content:center;gap:10px}.cs-doll .dl{font-size:48px;line-height:1.1}.cs-doll .bub{margin:0;padding:8px 14px;border-radius:14px;background:#fffdf6;color:#22262e;border:1.5px solid #b99b66;font-size:21px;font-weight:700}
 .cs-said{list-style:none;margin:6px 0;padding:0;min-height:96px;font-size:18px}.cs-said li{display:flex;justify-content:center;gap:12px;line-height:32px}.cs-said i{font-style:normal;color:var(--sub)}.cs-said span,.cs-said b{min-width:6em;text-align:right}.cs-said b{text-align:left}
-.cs-night{padding:8px;border-radius:10px;background:#141c3c}.cs-night .cs-no{background:#1f2a55;color:#f3efe6;border-color:#4a5894;gap:6px}.cs-night .cs-no span{flex:1}.cs-night .cs-no b{color:#ffd97a}.cs-night svg{flex:none}
-.cs-tix{display:flex;justify-content:center;gap:4px}.cs-tix span{display:grid;justify-items:center;min-width:58px;padding:2px 4px;background:#fffdf6;color:#22262e;border:1px solid #b99b66;border-radius:5px;line-height:1.3}.cs-tix small{font-size:13px;white-space:nowrap}
+.cs-night{padding:8px;border-radius:10px;background:#141c3c}.cs-night .cs-no{background:#1f2a55;color:#f3efe6;border-color:#4a5894;gap:6px}.cs-night .cs-no span{flex:1;min-width:0;word-break:keep-all}.cs-night .cs-no{padding:4px 6px}.cs-night .cs-no b{flex:none}.cs-night .cs-no b{color:#ffd97a}.cs-night svg{flex:none;overflow:visible}.cs-pre{margin:0 0 6px;font-size:14px;line-height:1.5;color:#5d5140;text-align:left}
+.cs-tix{display:flex;justify-content:center;gap:4px}.cs-tix span{display:grid;justify-items:center;min-width:58px;padding:2px 4px;background:#fffdf6;color:#22262e;border:1px solid #b99b66;border-radius:5px;line-height:1.3}.cs-tix small{font-size:13px;white-space:nowrap}.cs-tix .cs-ar+small{font-size:11.5px;letter-spacing:-.03em}
 .cs-tag .st .cs-ar{display:block}
 .tileM.lit{box-shadow:0 0 0 2px #ffcf4a,0 0 16px 5px rgba(255,207,74,.75)!important}
 @media (min-width:900px) and (max-height:900px){.cs:has(>.cs-signs),.cs:has(>.cs-merry),.cs:has(>.cs-house),.cs-big{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:center;max-width:680px}.cs:has(>.cs-signs)>.cs-say,.cs:has(>.cs-merry)>.cs-say,.cs:has(>.cs-house)>.cs-say,.cs-big>.cs-letter{grid-column:1/-1}.cs-merry{grid-row:2/4}.cs-big>.cs-tix{flex-wrap:wrap}.cs:has(>.cs-photos),.cs:has(>.cs-rcps){max-width:460px}}
@@ -1083,7 +1086,7 @@ button:active:not(:disabled),summary:active{scale:.96;filter:brightness(.88)}
 @media (max-width:899px){.cs-frames:not(.ex){gap:6px}.cs-frames:not(.ex) .pic{width:59px;height:58px;font-size:35px;border-width:4px}.cs-frames:not(.ex) .cs-mir.in .pic{width:56px}}
 @media (max-width:899px) and (max-height:690px){.cs-frames{margin-top:6px;gap:6px}.cs-frames.ex{padding-bottom:6px}.cs-frames.ex .pic{width:62px;height:58px;font-size:36px}.cs-frames.ex .cs-mir.in .pic{width:56px}}
 /* 道しるべ（上に屋根、下に草）・記念写真（2枚を上下に、大きく）・ろうそく・切符の矢印・小箱の中の鍵 */
-.cs-signs{gap:3px}.cs-sign{width:53px;height:57px;flex:none}
+.cs-signs{gap:3px}.cs-sign{width:62px;height:66px;flex:none}
 .cs-photos{grid-template-columns:1fr;gap:6px}.cs-photos figure>div{grid-template-columns:repeat(6,1fr);gap:2px 0;padding:3px 0}.cs-photos svg{width:44px;height:48px}.cs-photos figure{display:grid;grid-template-columns:20px 1fr;align-items:center;padding:4px 5px 4px 2px}.cs-photos figcaption{writing-mode:vertical-rl;grid-row:1;grid-column:1;text-align:center;line-height:18px}
 .cs-wins .g:has(em){gap:4px;font-size:20px}.cs-wins em{grid-template-columns:repeat(3,6px);gap:3px 4px}.cs-wins u{width:6px;height:11px}.cs-wins u::before{width:6px}
 .cs-tix span{min-width:62px}.cs-tix .cs-ar{width:52px;height:52px;margin:-3px 0}
@@ -1111,13 +1114,14 @@ button:active:not(:disabled),summary:active{scale:.96;filter:brightness(.88)}
 .cs-ovl .c0{clip-path:polygon(26px 0,100% 0,100% 100%,0 100%,0 26px)}.cs-ovl .c1{clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}.cs-ovl .c2{clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)}.cs-ovl .c3{clip-path:polygon(0 0,100% 0,100% 100%,26px 100%,0 calc(100% - 26px))}
 .cs-ovl.on{gap:0}.cs-ovl.on .sh{position:absolute;left:50%;top:50%;margin:-96px;scale:1}
 .cs-bulbs{display:flex;justify-content:center;gap:12px;margin:6px 0 12px}.cs-bulbs i{width:32px;height:32px;border-radius:50%;background:#5b6072;border:3px solid #3a3f4e}.cs-bulbs i.on{background:#ffcf4a;border-color:#b5782a;box-shadow:0 0 10px 3px rgba(255,207,74,.7)}
+.cs-keys.four{grid-template-columns:repeat(4,64px)}.cs-bulbs.keep{gap:7px}.cs-bulbs.keep i{box-sizing:border-box}.cs-bulbs.all i{box-shadow:0 0 14px 6px rgba(255,220,110,.95)}
 .cs-keys{display:grid;grid-template-columns:repeat(3,72px);gap:9px;justify-content:center}.cs-keys button,.cs-wts button{font:inherit;font-weight:700;font-size:21px;color:#22262e;background:#fffdf6;border:2px solid #a5824e;border-bottom-width:5px;border-radius:9px;min-height:46px;padding:0}.cs-keys .now,.cs-wts .now{background:#ffe08a}
 .cs-scale{position:relative;width:280px;height:136px;margin:0 auto}.cs-scale .bm{position:absolute;left:30px;right:30px;top:26px;height:6px;background:#7a5a1a;border-radius:3px;transition:rotate .35s}.cs-scale[data-t="-1"] .bm{rotate:-9deg}.cs-scale[data-t="1"] .bm{rotate:9deg}.cs-scale .pan{position:absolute;top:4px;width:66px;height:46px;border:3px solid #7a5a1a;border-top:0;border-radius:0 0 33px 33px;background:#f3e3bb;display:grid;place-items:center;font-size:21px;font-weight:700;color:#22262e;transition:rotate .35s}.cs-scale .l{left:-30px}.cs-scale .r{right:-30px}.cs-scale[data-t="-1"] .pan{rotate:9deg}.cs-scale[data-t="1"] .pan{rotate:-9deg}.cs-scale .po{position:absolute;left:137px;top:18px;width:7px;height:92px;background:#7a5a1a;border-radius:3px}.cs-scale .pl{position:absolute;left:90px;top:108px;width:100px;margin:0;font-size:14px;text-align:center;color:#fff;background:#7a5a1a;border-radius:4px;line-height:1.6}
 .cs-wts{display:flex;justify-content:center;align-items:flex-end;gap:9px;margin:8px 0 0;height:66px}.cs-wts button{width:50px;border-radius:12px 12px 7px 7px}.cs-wts .z0{min-height:44px;width:44px}.cs-wts .z2{min-height:51px}.cs-wts .z3{min-height:57px;width:54px}.cs-wts .z4{min-height:64px;width:56px}
 .cs-note{list-style:none;margin:4px auto;padding:9px 12px;width:290px;background:#fffbe6;border:1px solid #d9c27a;border-radius:4px;box-shadow:2px 3px 0 #e4d4a0}.cs-note li{display:flex;align-items:baseline;gap:10px;padding:5px 0;border-bottom:1px dashed #d9c27a;font-size:17px;color:#22262e;text-align:left}.cs-note li:last-child{border:0}.cs-note small{flex:none;width:48px;font-size:14px;color:#6b5a3a;text-align:right}
 .cs-winds{display:grid;grid-template-columns:repeat(4,60px);grid-auto-rows:54px;gap:5px;justify-content:center;margin:4px 0}.cs-winds span{display:flex;align-items:center;justify-content:center;gap:4px;background:#eef4e6;border:1.5px solid #9db287;border-radius:8px}.cs-winds b{font-size:20px;color:#22262e}.cs-winds .x{background:none;border-style:dotted}.cs-winds .g{background:#fff2c4;border-color:#c9a24e}.cs-winds .g i{font-style:normal;font-size:25px}.cs-winds .s{border:3px solid #c4513a}
 .cs-bldg{width:306px;margin:6px auto;color:#22262e}.cs-bldg .rf{display:block;height:22px;background:var(--c);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}.cs-bldg>div{display:grid;grid-template-columns:repeat(10,1fr);gap:5px 4px;padding:9px 8px 12px;background:#e7d6b4;border:2px solid #8a6d43;border-top:0}.cs-bldg u,.cs-bldg s{height:29px;text-decoration:none;display:grid;place-items:center;font-size:17px;font-weight:700}.cs-bldg u{background:#4b5a70;border:1.5px solid #2f3a4c;border-radius:2px}.cs-bldg u.on{background:#ffdf6a;border-color:#a8731f}.cs-bldg p{display:flex;justify-content:flex-end;margin:0!important;padding:0 8px}.cs-bldg em{width:28px;text-align:center;font-style:normal;font-size:15px}
-.cs-torn{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0;margin:16px auto;max-width:328px}.cs-torn button{border:0;background:none;padding:0;margin:0 -5px;width:52px;height:60px}.cs-torn svg{overflow:visible;display:block}.cs-torn .now{translate:0 -9px;filter:drop-shadow(0 6px 3px rgba(0,0,0,.35))}
+.cs-torn{display:flex;flex-wrap:wrap;gap:14px 0;margin:16px auto}.cs-torn button{border:0;background:none;padding:0;margin:0 -1px;width:52px;height:60px}.cs-torn svg{overflow:visible;display:block}.cs-torn .now{translate:0 -9px;filter:drop-shadow(0 6px 3px rgba(0,0,0,.35))}
 .cs-gone{display:flex;align-items:center;gap:6px;margin:4px auto;width:318px}.cs-gone>small{flex:none;width:32px;font-size:14px;color:#4a3a2a}.cs-gone>div{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px 0;background:#f3e3c2;border-radius:7px;border-bottom:5px solid #a5764a}.cs-gone span{display:grid;justify-items:center;min-height:45px;align-content:center}.cs-gone i{font-style:normal;font-size:26px;line-height:1.2}.cs-gone small i{font-size:0}
 @media (max-width:899px) and (max-height:690px){.cs-kb b{height:36px}.cs-stones b,.cs-stones i{height:39px}.cs-note li{padding:3px 0}.cs-winds{grid-auto-rows:47px}}
 .cs-night.day{background:#d9c39a}.cs-night.day .cs-no{background:#fffdf6;border-color:#a5824e;color:#22262e}.cs-night.day .cs-no b{color:#a8432f}
@@ -1129,6 +1133,9 @@ button:active:not(:disabled),summary:active{scale:.96;filter:brightness(.88)}
 .cs:has(>.cs-ovl){display:grid;grid-template-columns:326px max-content;justify-content:center;gap:0 18px;align-items:center}.cs:has(>.cs-ovl)>.cs-say{grid-column:1/-1}.cs:has(>.cs-ovl){max-width:none}.cs-ob{display:grid;gap:10px}.cs-ob button{white-space:nowrap}
 .cs-winds{grid-auto-rows:45px;gap:4px}.cs-note li{padding:3px 0}.cs-bldg{margin:2px auto}.cs-bldg u,.cs-bldg s{height:27px}.cs-gone span{min-height:41px}
 }
+
+/* 横長の画面：番号決めは、文の幅を広げて札を3列にする（前置きの文を足しても、下の説明まで収まる） */
+@media (min-width:900px) and (max-height:900px){.cs:has(>.cs-nos){width:100%;max-width:640px;margin-inline:auto}.cs>.cs-nos{grid-template-columns:repeat(3,1fr);max-width:none}.cs:has(>.cs-nos)>.cs-pre{text-align:center}}
 </style>
 </head>
 <body>
@@ -1136,6 +1143,7 @@ button:active:not(:disabled),summary:active{scale:.96;filter:brightness(.88)}
 <script>
 // ファイルを直接開いた（file://）ときは部品を読み込めないので、案内を出す
 setTimeout(function () { if (!window.__NAZO_READY__ && location.protocol === 'file:') { var p = document.getElementById('loading'); if (p) p.textContent = 'ファイルを直接開いたときは、同じフォルダーの play_bundle.html を開いてほしい。'; } }, 1500);
+setTimeout(function () { var p = document.getElementById('loading'); if (!window.__NAZO_READY__ && p && location.protocol !== 'file:') p.textContent = '読み込みに時間がかかっている。進まないときは、ページを開き直してほしい。'; }, 20000);
 </script>
 <script>
 window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdict dictionary files in accordance with the licence provisions of the Electronic Dictionaries Research Group (EDRDG). JMdict is licensed under CC BY-SA 4.0. See https://www.edrdg.org/edrdg/licence.html ／ この辞書ファイルは EDRDG の JMdict を CC BY-SA 4.0 のもとで使っている。","_meta":{"source":"JMdict via jmdict-simplified 3.6.2 (new entries from common entries; existence checked against the full file)","dictDate":"2026-12-15","license":"CC BY-SA 4.0","attribution":"Electronic Dictionaries Research Group (EDRDG)"},"items":[{"kana":"あお","len":2,"tags":["ことば"],"level":1},{"kana":"あか","len":2,"tags":["ことば"],"level":1},{"kana":"いのり","len":3,"tags":["ことば"],"level":1},{"kana":"いみ","len":2,"tags":["ことば"],"level":1},{"kana":"うた","len":2,"tags":["ことば"],"level":1},{"kana":"おと","len":2,"tags":["ことば"],"level":1},{"kana":"かたかな","len":4,"tags":["ことば"],"level":1},{"kana":"かていか","len":4,"tags":["ことば"],"level":1},{"kana":"きいろ","len":3,"tags":["ことば"],"level":1},{"kana":"きせき","len":3,"tags":["ことば"],"level":1},{"kana":"きせつ","len":3,"tags":["ことば"],"level":1},{"kana":"くに","len":2,"tags":["ことば"],"level":1},{"kana":"くろ","len":2,"tags":["ことば"],"level":1},{"kana":"こえ","len":2,"tags":["ことば"],"level":1},{"kana":"こたえ","len":3,"tags":["ことば"],"level":1},{"kana":"さんすう","len":4,"tags":["ことば"],"level":1},{"kana":"しるし","len":3,"tags":["ことば"],"level":1},{"kana":"せかい","len":3,"tags":["ことば"],"level":1},{"kana":"たいいく","len":4,"tags":["ことば"],"level":1},{"kana":"たから","len":3,"tags":["ことば"],"level":1},{"kana":"ちえ","len":2,"tags":["ことば"],"level":1},{"kana":"ちり","len":2,"tags":["ことば"],"level":1},{"kana":"てんすう","len":4,"tags":["ことば"],"level":1},{"kana":"とかい","len":3,"tags":["ことば"],"level":1},{"kana":"なかま","len":3,"tags":["ことば"],"level":1},{"kana":"なまえ","len":3,"tags":["ことば"],"level":1},{"kana":"ひみつ","len":3,"tags":["ことば"],"level":1},{"kana":"ひんと","len":3,"tags":["ことば"],"level":1},{"kana":"ほうそく","len":4,"tags":["ことば"],"level":1},{"kana":"まほう","len":3,"tags":["ことば"],"level":1},{"kana":"やくそく","len":4,"tags":["ことば"],"level":1},{"kana":"ゆうき","len":3,"tags":["ことば"],"level":1},{"kana":"ゆめ","len":2,"tags":["ことば"],"level":1},{"kana":"りか","len":2,"tags":["ことば"],"level":1},{"kana":"れきし","len":3,"tags":["ことば"],"level":1},{"kana":"わらい","len":3,"tags":["ことば"],"level":1},{"kana":"あいろん","len":4,"tags":["もの"],"level":1},{"kana":"あみ","len":2,"tags":["もの"],"level":1},{"kana":"いかり","len":3,"tags":["もの"],"level":1,"emoji":"⚓"},{"kana":"いす","len":2,"tags":["もの"],"level":1,"emoji":"🪑"},{"kana":"いと","len":2,"tags":["もの"],"level":1,"emoji":"🧵"},{"kana":"うちわ","len":3,"tags":["もの"],"level":1},{"kana":"えあこん","len":4,"tags":["もの"],"level":1},{"kana":"えほん","len":3,"tags":["もの"],"level":1},{"kana":"おけ","len":2,"tags":["もの"],"level":1},{"kana":"おさら","len":3,"tags":["もの"],"level":1,"uncommon":true},{"kana":"おたま","len":3,"tags":["もの"],"level":1,"uncommon":true},{"kana":"おの","len":2,"tags":["もの"],"level":1,"uncommon":true},{"kana":"おもり","len":3,"tags":["もの"],"level":1,"uncommon":true},{"kana":"かかし","len":3,"tags":["もの"],"level":1,"uncommon":true},{"kana":"かさ","len":2,"tags":["もの"],"level":1,"emoji":"☂️"},{"kana":"かね","len":2,"tags":["もの"],"level":1},{"kana":"かみ","len":2,"tags":["もの"],"level":1},{"kana":"かめら","len":3,"tags":["もの"],"level":1,"emoji":"📷"},{"kana":"きかい","len":3,"tags":["もの"],"level":1},{"kana":"きき","len":2,"tags":["もの"],"level":2},{"kana":"きもの","len":3,"tags":["もの"],"level":1,"emoji":"👘"},{"kana":"くし","len":2,"tags":["もの"],"level":1},{"kana":"くつ","len":2,"tags":["もの"],"level":1,"emoji":"👟"},{"kana":"くつした","len":4,"tags":["もの"],"level":1,"emoji":"🧦"},{"kana":"くるま","len":3,"tags":["もの"],"level":1,"emoji":"🚗"},{"kana":"くわ","len":2,"tags":["もの"],"level":2},{"kana":"けん","len":2,"tags":["もの"],"level":1},{"kana":"こけし","len":3,"tags":["もの"],"level":1,"uncommon":true},{"kana":"こたつ","len":3,"tags":["もの"],"level":1},{"kana":"こま","len":2,"tags":["もの"],"level":1,"emoji":"♟️"},{"kana":"さいふ","len":3,"tags":["もの"],"level":1,"emoji":"💰"},{"kana":"さら","len":2,"tags":["もの"],"level":1},{"kana":"すいとう","len":4,"tags":["もの"],"level":1},{"kana":"すいはんき","len":5,"tags":["もの"],"level":1},{"kana":"すまほ","len":3,"tags":["もの"],"level":1,"emoji":"📱"},{"kana":"せんす","len":3,"tags":["もの"],"level":1},{"kana":"せんたくき","len":5,"tags":["もの"],"level":1},{"kana":"そうち","len":3,"tags":["もの"],"level":2},{"kana":"そり","len":2,"tags":["もの"],"level":1,"emoji":"🛷","uncommon":true},{"kana":"たいこ","len":3,"tags":["もの"],"level":1,"emoji":"🥁"},{"kana":"たおる","len":3,"tags":["もの"],"level":1},{"kana":"たて","len":2,"tags":["もの"],"level":1,"emoji":"🛡️"},{"kana":"たな","len":2,"tags":["もの"],"level":1},{"kana":"たんす","len":3,"tags":["もの"],"level":1},{"kana":"ちかてつ","len":4,"tags":["もの"],"level":1,"emoji":"🚇"},{"kana":"ちりとり","len":4,"tags":["もの"],"level":1},{"kana":"つえ","len":2,"tags":["もの"],"level":1},{"kana":"つくえ","len":3,"tags":["もの"],"level":1},{"kana":"つるはし","len":4,"tags":["もの"],"level":2,"emoji":"⛏️","uncommon":true},{"kana":"とけい","len":3,"tags":["もの"],"level":1,"emoji":"🕰️"},{"kana":"ないふ","len":3,"tags":["もの"],"level":1,"emoji":"🔪"},{"kana":"なわ","len":2,"tags":["もの"],"level":1},{"kana":"ぬの","len":2,"tags":["もの"],"level":1},{"kana":"ねくたい","len":4,"tags":["もの"],"level":1,"emoji":"👔"},{"kana":"はかり","len":3,"tags":["もの"],"level":1,"emoji":"⚖️"},{"kana":"はこ","len":2,"tags":["もの"],"level":1,"emoji":"📦"},{"kana":"はさみ","len":3,"tags":["もの"],"level":1,"emoji":"✂️"},{"kana":"はし","len":2,"tags":["もの"],"level":1,"emoji":"🌉"},{"kana":"はり","len":2,"tags":["もの"],"level":1},{"kana":"はんかち","len":4,"tags":["もの"],"level":1},{"kana":"ひこうき","len":4,"tags":["もの"],"level":1,"emoji":"✈️"},{"kana":"ひも","len":2,"tags":["もの"],"level":1},{"kana":"ふうせん","len":4,"tags":["もの"],"level":1,"emoji":"🎈"},{"kana":"ふえ","len":2,"tags":["もの"],"level":1},{"kana":"ふく","len":2,"tags":["もの"],"level":1},{"kana":"ふくろ","len":3,"tags":["もの"],"level":1},{"kana":"ふた","len":2,"tags":["もの"],"level":1},{"kana":"ふとん","len":3,"tags":["もの"],"level":1},{"kana":"ふね","len":2,"tags":["もの"],"level":1,"emoji":"🚢"},{"kana":"ふろしき","len":4,"tags":["もの"],"level":1},{"kana":"ほうき","len":3,"tags":["もの"],"level":1,"emoji":"🧹"},{"kana":"ほうせき","len":4,"tags":["もの"],"level":1,"emoji":"💎"},{"kana":"ほん","len":2,"tags":["もの"],"level":1,"emoji":"📕"},{"kana":"まくら","len":3,"tags":["もの"],"level":1},{"kana":"ますく","len":3,"tags":["もの"],"level":1},{"kana":"まと","len":2,"tags":["もの"],"level":1,"emoji":"🎯","uncommon":true},{"kana":"まないた","len":4,"tags":["もの"],"level":1},{"kana":"まり","len":2,"tags":["もの"],"level":1,"uncommon":true},{"kana":"もうふ","len":3,"tags":["もの"],"level":1},{"kana":"やかん","len":3,"tags":["もの"],"level":1},{"kana":"やり","len":2,"tags":["もの"],"level":1},{"kana":"ゆか","len":2,"tags":["もの"],"level":1},{"kana":"ゆかた","len":3,"tags":["もの"],"level":1,"emoji":"👘"},{"kana":"ゆみ","len":2,"tags":["もの"],"level":1,"emoji":"🏹"},{"kana":"らんたん","len":4,"tags":["もの"],"level":1,"uncommon":true},{"kana":"りもこん","len":4,"tags":["もの"],"level":1},{"kana":"れんち","len":3,"tags":["もの"],"level":2,"emoji":"🔧","uncommon":true},{"kana":"ろうそく","len":4,"tags":["もの"],"level":1,"emoji":"🕯️"},{"kana":"わな","len":2,"tags":["もの"],"level":1},{"kana":"おせろ","len":3,"tags":["スポーツ"],"level":1,"uncommon":true},{"kana":"からて","len":3,"tags":["スポーツ"],"level":1,"emoji":"🥋"},{"kana":"かるた","len":3,"tags":["スポーツ"],"level":1},{"kana":"すいえい","len":4,"tags":["スポーツ"],"level":1},{"kana":"すもう","len":3,"tags":["スポーツ"],"level":1},{"kana":"つみき","len":3,"tags":["スポーツ"],"level":1,"uncommon":true},{"kana":"てにす","len":3,"tags":["スポーツ"],"level":1,"emoji":"🎾"},{"kana":"まらそん","len":4,"tags":["スポーツ"],"level":1},{"kana":"あに","len":2,"tags":["人"],"level":1},{"kana":"あね","len":2,"tags":["人"],"level":1},{"kana":"いとこ","len":3,"tags":["人"],"level":1},{"kana":"いもうと","len":4,"tags":["人"],"level":1},{"kana":"おとうと","len":4,"tags":["人"],"level":1},{"kana":"おとこ","len":3,"tags":["人"],"level":1},{"kana":"おとな","len":3,"tags":["人"],"level":1},{"kana":"おんな","len":3,"tags":["人"],"level":1},{"kana":"こうはい","len":4,"tags":["人"],"level":1},{"kana":"そふ","len":2,"tags":["人"],"level":1},{"kana":"ちち","len":2,"tags":["人"],"level":1},{"kana":"はは","len":2,"tags":["人"],"level":1},{"kana":"ひと","len":2,"tags":["人"],"level":1},{"kana":"せんせい","len":4,"tags":["仕事"],"level":1},{"kana":"のうか","len":3,"tags":["仕事"],"level":1},{"kana":"はいゆう","len":4,"tags":["仕事"],"level":1},{"kana":"あし","len":2,"tags":["体"],"level":1,"emoji":"🦶"},{"kana":"あたま","len":3,"tags":["体"],"level":1},{"kana":"うて","len":2,"tags":["体"],"level":1,"nojm":true},{"kana":"おなか","len":3,"tags":["体"],"level":1},{"kana":"かお","len":2,"tags":["体"],"level":1},{"kana":"かかと","len":3,"tags":["体"],"level":1},{"kana":"かた","len":2,"tags":["体"],"level":1},{"kana":"かみのけ","len":4,"tags":["体"],"level":1},{"kana":"くち","len":2,"tags":["体"],"level":1,"emoji":"👄"},{"kana":"こころ","len":3,"tags":["体"],"level":1},{"kana":"こし","len":2,"tags":["体"],"level":1},{"kana":"した","len":2,"tags":["体"],"level":1,"emoji":"👅"},{"kana":"せなか","len":3,"tags":["体"],"level":1},{"kana":"つめ","len":2,"tags":["体"],"level":1},{"kana":"てのひら","len":4,"tags":["体"],"level":1},{"kana":"のう","len":2,"tags":["体"],"level":1,"emoji":"🧠"},{"kana":"はい","len":2,"tags":["体"],"level":1},{"kana":"ひたい","len":3,"tags":["体"],"level":1},{"kana":"ほね","len":2,"tags":["体"],"level":1,"emoji":"🦴"},{"kana":"ほほ","len":2,"tags":["体"],"level":1},{"kana":"まゆ","len":2,"tags":["体"],"level":1},{"kana":"みみ","len":2,"tags":["体"],"level":1,"emoji":"👂"},{"kana":"むね","len":2,"tags":["体"],"level":1},{"kana":"あしか","len":3,"tags":["動物"],"level":1,"uncommon":true},{"kana":"あひる","len":3,"tags":["動物"],"level":1,"emoji":"🦆"},{"kana":"あり","len":2,"tags":["動物"],"level":1,"emoji":"🐜"},{"kana":"ありくい","len":4,"tags":["動物"],"level":1,"uncommon":true},{"kana":"いぬ","len":2,"tags":["動物"],"level":1,"emoji":"🐶"},{"kana":"いのしし","len":4,"tags":["動物"],"level":1,"emoji":"🐗"},{"kana":"いもり","len":3,"tags":["動物"],"level":2,"uncommon":true},{"kana":"いるか","len":3,"tags":["動物"],"level":1,"emoji":"🐬"},{"kana":"いんこ","len":3,"tags":["動物"],"level":1,"emoji":"🦜","uncommon":true},{"kana":"うし","len":2,"tags":["動物"],"level":1,"emoji":"🐮"},{"kana":"うま","len":2,"tags":["動物"],"level":1,"emoji":"🐴"},{"kana":"おうむ","len":3,"tags":["動物"],"level":1,"emoji":"🦜","uncommon":true},{"kana":"おおかみ","len":4,"tags":["動物"],"level":1,"emoji":"🐺"},{"kana":"かい","len":2,"tags":["動物"],"level":1,"emoji":"🐚"},{"kana":"かえる","len":3,"tags":["動物"],"level":1,"emoji":"🐸"},{"kana":"かたつむり","len":5,"tags":["動物"],"level":1,"emoji":"🐌","uncommon":true},{"kana":"かつお","len":3,"tags":["動物"],"level":1,"uncommon":true},{"kana":"かに","len":2,"tags":["動物"],"level":1,"emoji":"🦀"},{"kana":"かまきり","len":4,"tags":["動物"],"level":1,"uncommon":true},{"kana":"かめ","len":2,"tags":["動物"],"level":1,"emoji":"🐢"},{"kana":"かめれおん","len":5,"tags":["動物"],"level":1},{"kana":"かも","len":2,"tags":["動物"],"level":1,"emoji":"🦆"},{"kana":"からす","len":3,"tags":["動物"],"level":1},{"kana":"かわうそ","len":4,"tags":["動物"],"level":2,"uncommon":true},{"kana":"きつつき","len":4,"tags":["動物"],"level":2,"uncommon":true},{"kana":"きつね","len":3,"tags":["動物"],"level":1,"emoji":"🦊"},{"kana":"きりん","len":3,"tags":["動物"],"level":1,"emoji":"🦒"},{"kana":"くま","len":2,"tags":["動物"],"level":1,"emoji":"🐻"},{"kana":"くも","len":2,"tags":["動物"],"level":1,"emoji":"☁️"},{"kana":"こあら","len":3,"tags":["動物"],"level":1,"emoji":"🐨"},{"kana":"こい","len":2,"tags":["動物"],"level":1},{"kana":"こうもり","len":4,"tags":["動物"],"level":1,"emoji":"🦇","uncommon":true},{"kana":"さい","len":2,"tags":["動物"],"level":1,"emoji":"🦏"},{"kana":"さかな","len":3,"tags":["動物"],"level":1,"emoji":"🐠"},{"kana":"さめ","len":2,"tags":["動物"],"level":1,"emoji":"🦈"},{"kana":"さる","len":2,"tags":["動物"],"level":1,"emoji":"🐵"},{"kana":"しか","len":2,"tags":["動物"],"level":1,"emoji":"🦌"},{"kana":"しまうま","len":4,"tags":["動物"],"level":1,"emoji":"🦓","uncommon":true},{"kana":"しろくま","len":4,"tags":["動物"],"level":1},{"kana":"せいうち","len":4,"tags":["動物"],"level":2,"uncommon":true},{"kana":"せみ","len":2,"tags":["動物"],"level":1},{"kana":"たか","len":2,"tags":["動物"],"level":1,"emoji":"🦅"},{"kana":"たぬき","len":3,"tags":["動物"],"level":1,"emoji":"🦝"},{"kana":"つる","len":2,"tags":["動物"],"level":1},{"kana":"とら","len":2,"tags":["動物"],"level":1,"emoji":"🐯"},{"kana":"とり","len":2,"tags":["動物"],"level":1,"emoji":"🐦"},{"kana":"なまけもの","len":5,"tags":["動物"],"level":1},{"kana":"なまこ","len":3,"tags":["動物"],"level":1,"uncommon":true},{"kana":"にわとり","len":4,"tags":["動物"],"level":1,"emoji":"🐔"},{"kana":"ねこ","len":2,"tags":["動物"],"level":1,"emoji":"🐱"},{"kana":"はえ","len":2,"tags":["動物"],"level":1},{"kana":"はち","len":2,"tags":["動物"],"level":1,"emoji":"🐝"},{"kana":"はと","len":2,"tags":["動物"],"level":1,"emoji":"🕊️"},{"kana":"ひよこ","len":3,"tags":["動物"],"level":1,"emoji":"🐤"},{"kana":"ふくろう","len":4,"tags":["動物"],"level":1,"emoji":"🦉"},{"kana":"ふな","len":2,"tags":["動物"],"level":1,"uncommon":true},{"kana":"ほたる","len":3,"tags":["動物"],"level":1},{"kana":"やもり","len":3,"tags":["動物"],"level":2,"uncommon":true},{"kana":"らいおん","len":4,"tags":["動物"],"level":1,"emoji":"🦁"},{"kana":"りす","len":2,"tags":["動物"],"level":1,"emoji":"🐿️"},{"kana":"わし","len":2,"tags":["動物"],"level":1,"emoji":"🦅"},{"kana":"わに","len":2,"tags":["動物"],"level":1,"emoji":"🐊","uncommon":true},{"kana":"いえ","len":2,"tags":["場所"],"level":1,"emoji":"🏠"},{"kana":"うえ","len":2,"tags":["場所"],"level":1},{"kana":"うけつけ","len":4,"tags":["場所"],"level":1},{"kana":"うら","len":2,"tags":["場所"],"level":1},{"kana":"えき","len":2,"tags":["場所"],"level":1,"emoji":"🚉"},{"kana":"おてら","len":3,"tags":["場所"],"level":1,"uncommon":true},{"kana":"おもて","len":3,"tags":["場所"],"level":1},{"kana":"くうこう","len":4,"tags":["場所"],"level":1},{"kana":"くら","len":2,"tags":["場所"],"level":1},{"kana":"くれよん","len":4,"tags":["場所"],"level":1,"emoji":"🖍️","uncommon":true},{"kana":"こうえん","len":4,"tags":["場所"],"level":1},{"kana":"こうさてん","len":5,"tags":["場所"],"level":1},{"kana":"こうてい","len":4,"tags":["場所"],"level":1},{"kana":"こや","len":2,"tags":["場所"],"level":1},{"kana":"さうな","len":3,"tags":["場所"],"level":1},{"kana":"さかなや","len":4,"tags":["場所"],"level":1},{"kana":"しろ","len":2,"tags":["場所"],"level":1,"emoji":"🏯"},{"kana":"せんとう","len":4,"tags":["場所"],"level":1},{"kana":"そうこ","len":3,"tags":["場所"],"level":1},{"kana":"そと","len":2,"tags":["場所"],"level":1},{"kana":"ちかしつ","len":4,"tags":["場所"],"level":1},{"kana":"てすと","len":3,"tags":["場所"],"level":1},{"kana":"てら","len":2,"tags":["場所"],"level":1},{"kana":"とこや","len":3,"tags":["場所"],"level":1},{"kana":"とんねる","len":4,"tags":["場所"],"level":1},{"kana":"なか","len":2,"tags":["場所"],"level":1},{"kana":"にわ","len":2,"tags":["場所"],"level":1},{"kana":"はなや","len":3,"tags":["場所"],"level":1},{"kana":"ふうとう","len":4,"tags":["場所"],"level":1,"emoji":"✉️"},{"kana":"へや","len":2,"tags":["場所"],"level":1},{"kana":"ほけんしつ","len":5,"tags":["場所"],"level":1,"uncommon":true},{"kana":"ほてる","len":3,"tags":["場所"],"level":1,"emoji":"🏨"},{"kana":"ほんや","len":3,"tags":["場所"],"level":1},{"kana":"まち","len":2,"tags":["場所"],"level":1},{"kana":"みせ","len":2,"tags":["場所"],"level":1,"emoji":"🏪"},{"kana":"みち","len":2,"tags":["場所"],"level":1},{"kana":"みなと","len":3,"tags":["場所"],"level":1},{"kana":"むら","len":2,"tags":["場所"],"level":1},{"kana":"やかた","len":3,"tags":["場所"],"level":1,"uncommon":true},{"kana":"やね","len":2,"tags":["場所"],"level":1},{"kana":"ゆうえんち","len":5,"tags":["場所"],"level":1},{"kana":"れすとらん","len":5,"tags":["場所"],"level":1},{"kana":"ろうか","len":3,"tags":["場所"],"level":1},{"kana":"さんかく","len":4,"tags":["形"],"level":1},{"kana":"しかく","len":3,"tags":["形"],"level":1},{"kana":"まる","len":2,"tags":["形"],"level":1,"emoji":"⭕"},{"kana":"あした","len":3,"tags":["時間"],"level":1},{"kana":"かこ","len":2,"tags":["時間"],"level":1},{"kana":"きのう","len":3,"tags":["時間"],"level":1},{"kana":"ことし","len":3,"tags":["時間"],"level":1},{"kana":"ふん","len":2,"tags":["時間"],"level":1},{"kana":"まいにち","len":4,"tags":["時間"],"level":1},{"kana":"みらい","len":3,"tags":["時間"],"level":1},{"kana":"らいねん","len":4,"tags":["時間"],"level":1},{"kana":"あい","len":2,"tags":["気持ち"],"level":1,"emoji":"❤️"},{"kana":"あんしん","len":4,"tags":["気持ち"],"level":1},{"kana":"いのち","len":3,"tags":["気持ち"],"level":1},{"kana":"うそ","len":2,"tags":["気持ち"],"level":1},{"kana":"えいえん","len":4,"tags":["気持ち"],"level":2},{"kana":"かなしみ","len":4,"tags":["気持ち"],"level":1},{"kana":"きおく","len":3,"tags":["気持ち"],"level":1},{"kana":"きもち","len":3,"tags":["気持ち"],"level":1},{"kana":"けんこう","len":4,"tags":["気持ち"],"level":1},{"kana":"しあわせ","len":4,"tags":["気持ち"],"level":1},{"kana":"つかれ","len":3,"tags":["気持ち"],"level":1},{"kana":"ねむけ","len":3,"tags":["気持ち"],"level":1},{"kana":"ふあん","len":3,"tags":["気持ち"],"level":1},{"kana":"へいわ","len":3,"tags":["気持ち"],"level":1},{"kana":"ほんとう","len":4,"tags":["気持ち"],"level":1},{"kana":"くさり","len":3,"tags":["素材"],"level":1,"emoji":"⛓️"},{"kana":"けいと","len":3,"tags":["素材"],"level":1,"emoji":"🧶"},{"kana":"てつ","len":2,"tags":["素材"],"level":1},{"kana":"あき","len":2,"tags":["自然"],"level":1},{"kana":"あさ","len":2,"tags":["自然"],"level":1},{"kana":"あさひ","len":3,"tags":["自然"],"level":1},{"kana":"あさやけ","len":4,"tags":["自然"],"level":1,"uncommon":true},{"kana":"あらし","len":3,"tags":["自然"],"level":1},{"kana":"いけ","len":2,"tags":["自然"],"level":1},{"kana":"いし","len":2,"tags":["自然"],"level":1},{"kana":"いなか","len":3,"tags":["自然"],"level":1},{"kana":"いなほ","len":3,"tags":["自然"],"level":1},{"kana":"いわ","len":2,"tags":["自然"],"level":1},{"kana":"うみ","len":2,"tags":["自然"],"level":1,"emoji":"🌊"},{"kana":"うめ","len":2,"tags":["自然"],"level":1},{"kana":"おか","len":2,"tags":["自然"],"level":1},{"kana":"おんせん","len":4,"tags":["自然"],"level":1},{"kana":"かせい","len":3,"tags":["自然"],"level":1},{"kana":"かみなり","len":4,"tags":["自然"],"level":1,"emoji":"⚡"},{"kana":"かわ","len":2,"tags":["自然"],"level":1},{"kana":"きく","len":2,"tags":["自然"],"level":1},{"kana":"きた","len":2,"tags":["自然"],"level":1},{"kana":"きのこ","len":3,"tags":["自然"],"level":1,"emoji":"🍄"},{"kana":"きり","len":2,"tags":["自然"],"level":1},{"kana":"くさ","len":2,"tags":["自然"],"level":1,"emoji":"🌿"},{"kana":"けむり","len":3,"tags":["自然"],"level":1},{"kana":"こおり","len":3,"tags":["自然"],"level":1},{"kana":"こけ","len":2,"tags":["自然"],"level":1},{"kana":"こすもす","len":4,"tags":["自然"],"level":1},{"kana":"さか","len":2,"tags":["自然"],"level":1},{"kana":"さくら","len":3,"tags":["自然"],"level":1,"emoji":"🌸"},{"kana":"しま","len":2,"tags":["自然"],"level":1,"emoji":"🏝️"},{"kana":"しも","len":2,"tags":["自然"],"level":1},{"kana":"すいせい","len":4,"tags":["自然"],"level":2,"emoji":"☄️"},{"kana":"すいせん","len":4,"tags":["自然"],"level":2},{"kana":"すすき","len":3,"tags":["自然"],"level":1,"uncommon":true},{"kana":"すな","len":2,"tags":["自然"],"level":1},{"kana":"すみれ","len":3,"tags":["自然"],"level":1,"uncommon":true},{"kana":"そら","len":2,"tags":["自然"],"level":1},{"kana":"たいふう","len":4,"tags":["自然"],"level":1},{"kana":"たいよう","len":4,"tags":["自然"],"level":1,"emoji":"☀️"},{"kana":"たき","len":2,"tags":["自然"],"level":1},{"kana":"たけ","len":2,"tags":["自然"],"level":1,"emoji":"🎋"},{"kana":"たに","len":2,"tags":["自然"],"level":1},{"kana":"たね","len":2,"tags":["自然"],"level":1},{"kana":"つき","len":2,"tags":["自然"],"level":1,"emoji":"🌙"},{"kana":"つくし","len":3,"tags":["自然"],"level":1,"uncommon":true},{"kana":"つち","len":2,"tags":["自然"],"level":1},{"kana":"つゆ","len":2,"tags":["自然"],"level":1},{"kana":"つらら","len":3,"tags":["自然"],"level":1,"uncommon":true},{"kana":"なつ","len":2,"tags":["自然"],"level":1},{"kana":"なみ","len":2,"tags":["自然"],"level":1,"emoji":"🌊"},{"kana":"にし","len":2,"tags":["自然"],"level":1},{"kana":"ぬま","len":2,"tags":["自然"],"level":1},{"kana":"のはら","len":3,"tags":["自然"],"level":1},{"kana":"はたけ","len":3,"tags":["自然"],"level":1},{"kana":"はな","len":2,"tags":["自然"],"level":1,"emoji":"🌼"},{"kana":"はやし","len":3,"tags":["自然"],"level":1},{"kana":"はる","len":2,"tags":["自然"],"level":1},{"kana":"ひかり","len":3,"tags":["自然"],"level":1},{"kana":"ひのき","len":3,"tags":["自然"],"level":2,"uncommon":true},{"kana":"ひまわり","len":4,"tags":["自然"],"level":1,"emoji":"🌻","uncommon":true},{"kana":"ひる","len":2,"tags":["自然"],"level":1},{"kana":"ふゆ","len":2,"tags":["自然"],"level":1},{"kana":"ほし","len":2,"tags":["自然"],"level":1,"emoji":"⭐"},{"kana":"まつ","len":2,"tags":["自然"],"level":1,"emoji":"🎍"},{"kana":"みき","len":2,"tags":["自然"],"level":1},{"kana":"みさき","len":3,"tags":["自然"],"level":2},{"kana":"みなみ","len":3,"tags":["自然"],"level":1},{"kana":"もり","len":2,"tags":["自然"],"level":1},{"kana":"やま","len":2,"tags":["自然"],"level":1,"emoji":"⛰️"},{"kana":"ゆうひ","len":3,"tags":["自然"],"level":1},{"kana":"ゆうやけ","len":4,"tags":["自然"],"level":1},{"kana":"ゆき","len":2,"tags":["自然"],"level":1,"emoji":"❄️"},{"kana":"ゆり","len":2,"tags":["自然"],"level":1},{"kana":"よる","len":2,"tags":["自然"],"level":1},{"kana":"はいいろ","len":4,"tags":["色"],"level":1},{"kana":"むらさき","len":4,"tags":["色"],"level":1},{"kana":"えんそく","len":4,"tags":["行事"],"level":1},{"kana":"おつきみ","len":4,"tags":["行事"],"level":1,"nojm":true},{"kana":"ひなまつり","len":5,"tags":["行事"],"level":1},{"kana":"まつり","len":3,"tags":["行事"],"level":1},{"kana":"あんない","len":4,"tags":["行動"],"level":1},{"kana":"おうえん","len":4,"tags":["行動"],"level":1},{"kana":"かいもの","len":4,"tags":["行動"],"level":1},{"kana":"かんさつ","len":4,"tags":["行動"],"level":1},{"kana":"きろく","len":3,"tags":["行動"],"level":1},{"kana":"けいさん","len":4,"tags":["行動"],"level":1},{"kana":"けんさく","len":4,"tags":["行動"],"level":1},{"kana":"さつえい","len":4,"tags":["行動"],"level":1},{"kana":"しあい","len":3,"tags":["行動"],"level":1},{"kana":"すいみん","len":4,"tags":["行動"],"level":1},{"kana":"せいこう","len":4,"tags":["行動"],"level":1},{"kana":"せいり","len":3,"tags":["行動"],"level":1},{"kana":"せんたく","len":4,"tags":["行動"],"level":1},{"kana":"はつめい","len":4,"tags":["行動"],"level":1},{"kana":"あいす","len":3,"tags":["食べ物"],"level":1,"emoji":"🍨"},{"kana":"あさり","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"あめ","len":2,"tags":["食べ物"],"level":1,"emoji":"🍬"},{"kana":"あゆ","len":2,"tags":["食べ物"],"level":1},{"kana":"あられ","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"あんこ","len":3,"tags":["食べ物"],"level":1},{"kana":"いか","len":2,"tags":["食べ物"],"level":1,"emoji":"🦑"},{"kana":"いくら","len":3,"tags":["食べ物"],"level":1},{"kana":"いも","len":2,"tags":["食べ物"],"level":1},{"kana":"いわし","len":3,"tags":["食べ物"],"level":1},{"kana":"ういろう","len":4,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"うに","len":2,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"えのき","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"おかゆ","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"おから","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"おくら","len":3,"tags":["食べ物"],"level":1},{"kana":"おむらいす","len":5,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"かき","len":2,"tags":["食べ物"],"level":1,"emoji":"🦪"},{"kana":"かすてら","len":4,"tags":["食べ物"],"level":1},{"kana":"からし","len":3,"tags":["食べ物"],"level":1},{"kana":"かれい","len":3,"tags":["食べ物"],"level":1},{"kana":"かんてん","len":4,"tags":["食べ物"],"level":1},{"kana":"きうい","len":3,"tags":["食べ物"],"level":1,"emoji":"🥝"},{"kana":"きなこ","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"きむち","len":3,"tags":["食べ物"],"level":1},{"kana":"くり","len":2,"tags":["食べ物"],"level":1,"emoji":"🌰"},{"kana":"くるみ","len":3,"tags":["食べ物"],"level":1},{"kana":"くろみつ","len":4,"tags":["食べ物"],"level":2,"uncommon":true},{"kana":"ここあ","len":3,"tags":["食べ物"],"level":1},{"kana":"こめ","len":2,"tags":["食べ物"],"level":1,"emoji":"🌾"},{"kana":"さけ","len":2,"tags":["食べ物"],"level":1},{"kana":"さしみ","len":3,"tags":["食べ物"],"level":1},{"kana":"さつまいも","len":5,"tags":["食べ物"],"level":1,"emoji":"🍠"},{"kana":"さといも","len":4,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"さとう","len":3,"tags":["食べ物"],"level":1},{"kana":"さんま","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"しいたけ","len":4,"tags":["食べ物"],"level":1},{"kana":"しお","len":2,"tags":["食べ物"],"level":1},{"kana":"しそ","len":2,"tags":["食べ物"],"level":2,"uncommon":true},{"kana":"しらす","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"すいか","len":3,"tags":["食べ物"],"level":1,"emoji":"🍉"},{"kana":"すいとん","len":4,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"すきやき","len":4,"tags":["食べ物"],"level":1},{"kana":"すし","len":2,"tags":["食べ物"],"level":1,"emoji":"🍣"},{"kana":"すもも","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"せろり","len":3,"tags":["食べ物"],"level":1},{"kana":"そうめん","len":4,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"そらまめ","len":4,"tags":["食べ物"],"level":2,"uncommon":true},{"kana":"たい","len":2,"tags":["食べ物"],"level":1},{"kana":"たいやき","len":4,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"たくあん","len":4,"tags":["食べ物"],"level":2,"uncommon":true},{"kana":"たけのこ","len":4,"tags":["食べ物"],"level":1},{"kana":"たこ","len":2,"tags":["食べ物"],"level":1,"emoji":"🐙"},{"kana":"たこやき","len":4,"tags":["食べ物"],"level":1},{"kana":"たると","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"ちくわ","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"ちまき","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"つけもの","len":4,"tags":["食べ物"],"level":1},{"kana":"つな","len":2,"tags":["食べ物"],"level":1},{"kana":"とうふ","len":3,"tags":["食べ物"],"level":1},{"kana":"とまと","len":3,"tags":["食べ物"],"level":1,"emoji":"🍅"},{"kana":"とんかつ","len":4,"tags":["食べ物"],"level":1},{"kana":"なし","len":2,"tags":["食べ物"],"level":1,"emoji":"🍐"},{"kana":"なす","len":2,"tags":["食べ物"],"level":1,"emoji":"🍆"},{"kana":"なめこ","len":3,"tags":["食べ物"],"level":2,"uncommon":true},{"kana":"にら","len":2,"tags":["食べ物"],"level":2,"uncommon":true},{"kana":"にんにく","len":4,"tags":["食べ物"],"level":1,"emoji":"🧄"},{"kana":"のり","len":2,"tags":["食べ物"],"level":1},{"kana":"のりまき","len":4,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"はくさい","len":4,"tags":["食べ物"],"level":1,"emoji":"🥬"},{"kana":"はちみつ","len":4,"tags":["食べ物"],"level":1,"emoji":"🍯"},{"kana":"はむ","len":2,"tags":["食べ物"],"level":1},{"kana":"ひもの","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"まいたけ","len":4,"tags":["食べ物"],"level":2,"uncommon":true},{"kana":"まかろん","len":4,"tags":["食べ物"],"level":2,"uncommon":true},{"kana":"ます","len":2,"tags":["食べ物"],"level":1},{"kana":"まつたけ","len":4,"tags":["食べ物"],"level":2,"uncommon":true},{"kana":"まめ","len":2,"tags":["食べ物"],"level":1},{"kana":"みかん","len":3,"tags":["食べ物"],"level":1,"emoji":"🍊"},{"kana":"みそ","len":2,"tags":["食べ物"],"level":1},{"kana":"みそしる","len":4,"tags":["食べ物"],"level":1},{"kana":"みたらし","len":4,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"みるく","len":3,"tags":["食べ物"],"level":1,"emoji":"🥛"},{"kana":"めろん","len":3,"tags":["食べ物"],"level":1,"emoji":"🍈"},{"kana":"もち","len":2,"tags":["食べ物"],"level":1},{"kana":"もも","len":2,"tags":["食べ物"],"level":1,"emoji":"🍑"},{"kana":"もやし","len":3,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"やきいも","len":4,"tags":["食べ物"],"level":1,"emoji":"🍠"},{"kana":"やきとり","len":4,"tags":["食べ物"],"level":1},{"kana":"ようかん","len":4,"tags":["食べ物"],"level":2,"uncommon":true},{"kana":"らいむ","len":3,"tags":["食べ物"],"level":2},{"kana":"れたす","len":3,"tags":["食べ物"],"level":1,"emoji":"🥬"},{"kana":"れもん","len":3,"tags":["食べ物"],"level":1,"emoji":"🍋"},{"kana":"れんこん","len":4,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"わかめ","len":3,"tags":["食べ物"],"level":1},{"kana":"わたあめ","len":4,"tags":["食べ物"],"level":1,"uncommon":true},{"kana":"ものさし","len":4,"tags":["学校"],"level":1},{"kana":"たいそう","len":4,"tags":["学校"],"level":1},{"kana":"しけん","len":3,"tags":["学校"],"level":1},{"kana":"ひるやすみ","len":5,"tags":["学校"],"level":1},{"kana":"ほうそう","len":4,"tags":["学校"],"level":1},{"kana":"りかしつ","len":4,"tags":["学校"],"level":1},{"kana":"たわし","len":3,"tags":["日用品"],"level":1},{"kana":"ふうりん","len":4,"tags":["日用品"],"level":1},{"kana":"こうそくせん","len":6,"tags":["乗り物"],"level":1},{"kana":"しんかんせん","len":6,"tags":["乗り物"],"level":1},{"kana":"ひこうせん","len":5,"tags":["乗り物"],"level":1},{"kana":"くるまいす","len":5,"tags":["乗り物"],"level":1},{"kana":"ちかみち","len":4,"tags":["乗り物"],"level":1},{"kana":"せんろ","len":3,"tags":["乗り物"],"level":1},{"kana":"ていきけん","len":5,"tags":["乗り物"],"level":1},{"kana":"うんてんし","len":5,"tags":["乗り物"],"level":1},{"kana":"とんかち","len":4,"tags":["道具"],"level":1},{"kana":"すいへいせん","len":6,"tags":["自然"],"level":1},{"kana":"つきあかり","len":5,"tags":["自然"],"level":1},{"kana":"めいろ","len":3,"tags":["場所"],"level":1},{"kana":"やおや","len":3,"tags":["場所"],"level":1},{"kana":"にくや","len":3,"tags":["場所"],"level":1},{"kana":"ゆや","len":2,"tags":["場所"],"level":1},{"kana":"たいいくかん","len":6,"tags":["場所"],"level":1},{"kana":"えきまえ","len":4,"tags":["場所"],"level":1},{"kana":"ふみきり","len":4,"tags":["場所"],"level":1},{"kana":"やさい","len":3,"tags":["食べ物"],"level":1},{"kana":"ほたて","len":3,"tags":["食べ物"],"level":1},{"kana":"おもち","len":3,"tags":["食べ物"],"level":1},{"kana":"ところてん","len":5,"tags":["食べ物"],"level":1},{"kana":"うみねこ","len":4,"tags":["動物"],"level":1},{"kana":"かもめ","len":3,"tags":["動物"],"level":1},{"kana":"てんとうむし","len":6,"tags":["動物"],"level":1},{"kana":"よなか","len":3,"tags":["時間"],"level":1},{"kana":"ついたち","len":4,"tags":["時間"],"level":1},{"kana":"きれ","len":2,"tags":["もの"],"level":1},{"kana":"はた","len":2,"tags":["もの"],"level":1},{"kana":"よろい","len":3,"tags":["もの"],"level":1},{"kana":"ふりこ","len":3,"tags":["もの"],"level":1},{"kana":"ゆのみ","len":3,"tags":["もの"],"level":1},{"kana":"たらい","len":3,"tags":["もの"],"level":1},{"kana":"ふろ","len":2,"tags":["もの"],"level":1}]},tables:{
@@ -2685,19 +2693,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "lines": [
             "地図のとなりの部屋を押すと、そこへ歩けます。",
             "開かない扉は、道具で開くことがあります。",
-            "鍵箱は甲板の端にあります。いつでも試せますよ。"
+            "鍵箱は乗船口にあります。いつでも試せますよ。"
           ],
           "art": "steward",
           "linesAlt": [
             [
               "地図でとなりの部屋を押せば、そこまで歩いて行けます。",
               "開かない扉は、見つけた道具で開くことがありますよ。",
-              "鍵箱は甲板のすみにあります。いつでもお試しください。"
+              "鍵箱は乗船口にあります。いつでもお試しください。"
             ],
             [
               "行きたい部屋を地図で押すと、歩いて向かえます。",
               "扉が開かないときは、手に入れた道具を使ってみてください。",
-              "甲板の端の鍵箱は、いつでも使えますよ。"
+              "乗船口の鍵箱は、いつでも使えますよ。"
             ]
           ]
         },
@@ -4401,7 +4409,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       },
       "intros": [
         {
-          "text": "亡くなった画家の家の、屋根裏のアトリエ。はしごを上ったとたん、降り口のふたがばたんと閉まった。",
+          "text": "ある画家の家の、屋根裏のアトリエ。はしごを上ったとたん、降り口のふたがばたんと閉まった。",
           "gives": []
         },
         {
@@ -50988,10 +50996,10 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     ok: okLen(3, 5),
     gen(ans, R, { K: K2, dict }) {
       const [a, b] = R.shuffle(Object.keys(OPS2)).slice(0, 2);
-      const run2 = (w) => OPS2[b](OPS2[a](K2.chars(w), K2), K2).join("");
+      const run3 = (w) => OPS2[b](OPS2[a](K2.chars(w), K2), K2).join("");
       const ex = R.pick(dict.list.filter((e2) => e2.kana !== ans && e2.len === K2.chars(ans).length));
       const exA = R.pick(dict.list.filter((e2) => e2.kana !== ans)), exB = R.pick(dict.list.filter((e2) => e2.kana !== ans));
-      return { a, b, out: run2(ans), exA: [exA.kana, OPS2[a](K2.chars(exA.kana), K2).join("")], exB: [exB.kana, OPS2[b](K2.chars(exB.kana), K2).join("")], ex: [ex.kana, run2(ex.kana)] };
+      return { a, b, out: run3(ans), exA: [exA.kana, OPS2[a](K2.chars(exA.kana), K2).join("")], exB: [exB.kana, OPS2[b](K2.chars(exB.kana), K2).join("")], ex: [ex.kana, run3(ex.kana)] };
     },
     solve: (d, { K: K2 }) => [INV2[d.a](INV2[d.b](K2.chars(d.out), K2), K2).join("")],
     hints: (d) => ["機械Aと機械Bの見本で、それぞれの変え方を見つけよう。", `Aは「${NAME2[d.a]}」、Bは「${NAME2[d.b]}」。`, "結果から、Bの逆、Aの逆の順に戻す。"],
@@ -61560,7 +61568,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const small = d.cs.map((k, i) => `<div class="cs-ck">${svg2(64, 64, `<circle cx="32" cy="32" r="29" fill="#fffdf6" stroke="#5a3a24" stroke-width="3"/>${[...Array(12).keys()].map((q) => {
         const a = q * Math.PI / 6;
         return `<circle cx="${(32 + Math.sin(a) * 23).toFixed(1)}" cy="${(32 - Math.cos(a) * 23).toFixed(1)}" r="${q % 3 ? 1.2 : 2.2}" fill="#5a3a24"/>`;
-      }).join("")}${hand(32, 32, k.h * 30, 14, 4.5)}${hand(32, 32, 0, 22, 2.5)}`, `${i + 1}つめの時計 ${k.h || 12}時`)}<small>${k.off === 0 ? "正しい" : `${Math.abs(k.off)}時間<br>${k.off > 0 ? "進み" : "おくれ"}`}</small></div>`).join("");
+      }).join("")}${hand(32, 32, k.h * 30, 14, 4.5)}${hand(32, 32, 0, 22, 2.5)}`, `${i + 1}つめの時計`)}<small>${k.off === 0 ? "正しい" : `${Math.abs(k.off)}時間<br>${k.off > 0 ? "進み" : "おくれ"}`}</small></div>`).join("");
       return say(th.ask || "左の時計から順に、本当の時刻を読む。") + svg2(196, 196, o.join(""), "字の書かれた大きな文字盤") + `<div class="cs-cks">${small}</div>`;
     }
   };
@@ -61601,8 +61609,6 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const p2 = pat2 === 0 ? "" : pat2 === 1 ? [[16, 18], [44, 18], [22, 36], [38, 36], [30, 26]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#fffdf6"/>`).join("") : `<g stroke="#fffdf6" stroke-width="3">${[12, 22, 32, 42].map((y) => `<path d="M0 ${y}H60"/>`).join("")}</g>`;
     return `<svg viewBox="0 0 60 54" width="52" height="46" aria-hidden="true"><defs><clipPath id="${id2}">${body}</clipPath></defs><g fill="${f}" stroke="${ink}" stroke-width="1.6">${body}</g><g clip-path="url(#${id2})">${p2}</g></svg>`;
   }
-  var PATN = ["無地", "水玉", "しま"];
-  var COLN = ["赤", "青", "黄", "緑"];
   var tokN = 0;
   var singles = {
     id: "singles",
@@ -61635,7 +61641,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     hints: (d, ans) => ["よく似ていても、色と柄の両方がそろわなければ、同じ仲間ではない。", "同じ物が2つある組を消していく（押すと印がつく）。相手のいない物だけが残る。", head(ans)],
     view(d, h, th) {
-      return say(th.ask || "仲間のいないものだけを、上の段の左から。") + `<div class="cs-grid4">${d.cells.map((x) => `<button type="button" class="cs-tok" data-toy="cs_dim" aria-label="${COLN[x.c]}の${PATN[x.p]} ${h.esc(x.ch)}">${token(th.shape || "wing", x.c, x.p, "tk" + tokN++)}<b>${h.esc(x.ch)}</b></button>`).join("")}</div>`;
+      return say(th.ask || "仲間のいないものだけを、上の段の左から。") + `<div class="cs-grid4">${d.cells.map((x) => `<button type="button" class="cs-tok" data-toy="cs_dim" aria-label="飾り ${h.esc(x.ch)}">${token(th.shape || "wing", x.c, x.p, "tk" + tokN++)}<b>${h.esc(x.ch)}</b></button>`).join("")}</div>`;
     }
   };
   TOYS.cs_dim = (el) => el.classList.toggle("dim");
@@ -61734,8 +61740,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     el.setAttribute("aria-pressed", String(on));
     box.querySelectorAll(`.cs-lgrid [data-c="${el.dataset.c}"]`).forEach((x) => x.classList.toggle("gone", on));
   };
-  var PIC2 = Object.entries({ "りんご": "🍎", "ねこ": "🐱", "いぬ": "🐶", "さかな": "🐟", "さくら": "🌸", "いちご": "🍓", "らいおん": "🦁", "うさぎ": "🐰", "くるま": "🚗", "かめ": "🐢", "たこ": "🐙", "かに": "🦀", "すいか": "🍉", "ばなな": "🍌", "かえる": "🐸", "さる": "🐵", "うし": "🐮", "にわとり": "🐔", "きりん": "🦒", "めがね": "👓", "つき": "🌙", "ほし": "⭐", "ゆきだるま": "⛄", "はさみ": "✂️", "くつ": "👟", "ひこうき": "✈️", "きのこ": "🍄", "おにぎり": "🍙", "とまと": "🍅", "にんじん": "🥕", "なす": "🍆", "ふくろう": "🦉", "はち": "🐝", "かたつむり": "🐌", "れもん": "🍋", "みみ": "👂", "くつした": "🧦", "たいよう": "☀️", "ひまわり": "🌻", "みかん": "🍊", "もも": "🍑", "いす": "🪑", "はしご": "🪜", "しか": "🦌", "おおかみ": "🐺", "うま": "🐴", "ひつじ": "🐑", "とら": "🐯", "ねずみ": "🐭", "きつね": "🦊", "いのしし": "🐗", "くり": "🌰", "えび": "🦐", "いか": "🦑", "くじら": "🐳", "いるか": "🐬", "おうかん": "👑", "ふね": "🚢", "ろけっと": "🚀", "ろぼっと": "🤖", "てがみ": "✉️", "やま": "⛰️", "あり": "🐜", "ほん": "📕", "むし": "🐛", "せっけん": "🧼", "そり": "🛷", "へび": "🐍", "めだま": "👀", "よっと": "⛵", "えんぴつ": "✏️", "けーき": "🍰", "ちょう": "🦋", "まめ": "🫘", "なみ": "🌊", "こおり": "🧊", "てぶくろ": "🧤", "はーと": "❤️", "ひよこ": "🐤", "こあら": "🐨", "わに": "🐊", "ろうそく": "🕯️", "くま": "🐻", "かさ": "☂️", "ゆびわ": "💍", "さぼてん": "🌵", "ふうせん": "🎈", "でんわ": "☎️", "とうもろこし": "🌽", "へりこぷたー": "🚁", "めろん": "🍈", "ぶどう": "🍇", "らくだ": "🐪", "ぴあの": "🎹", "ちーず": "🧀", "りす": "🐿️", "あし": "🦶", "ぺんぎん": "🐧" }).filter(([k]) => !["まめ", "ほし", "ひまわり", "たいよう", "つき", "はさみ", "みかん", "めだま", "くり", "なみ", "こおり", "ほん", "むし", "せっけん", "へび", "めがね", "くるま", "うま", "おおかみ", "おうかん", "てがみ", "よっと", "くつ", "はち", "ちょう", "はしご", "さくら", "えんぴつ", "にんじん", "ひこうき", "ろけっと", "めろん", "ちーず", "あり", "れもん", "しか", "にわとり"].includes(k));
-  var picLen = (w) => `<small class="cs-len" aria-label="名前は${[...w].length}文字">${"<i></i>".repeat([...w].length)}</small>`;
+  var PIC2 = Object.entries({ "りんご": "🍎", "ねこ": "🐱", "いぬ": "🐶", "さかな": "🐟", "さくら": "🌸", "いちご": "🍓", "らいおん": "🦁", "うさぎ": "🐰", "くるま": "🚗", "かめ": "🐢", "たこ": "🐙", "かに": "🦀", "すいか": "🍉", "ばなな": "🍌", "かえる": "🐸", "さる": "🐵", "うし": "🐮", "にわとり": "🐔", "きりん": "🦒", "めがね": "👓", "つき": "🌙", "ほし": "⭐", "ゆきだるま": "⛄", "はさみ": "✂️", "くつ": "👟", "ひこうき": "✈️", "きのこ": "🍄", "おにぎり": "🍙", "とまと": "🍅", "にんじん": "🥕", "なす": "🍆", "ふくろう": "🦉", "はち": "🐝", "かたつむり": "🐌", "れもん": "🍋", "みみ": "👂", "くつした": "🧦", "たいよう": "☀️", "ひまわり": "🌻", "みかん": "🍊", "もも": "🍑", "いす": "🪑", "はしご": "🪜", "しか": "🦌", "おおかみ": "🐺", "うま": "🐴", "ひつじ": "🐑", "とら": "🐯", "ねずみ": "🐭", "きつね": "🦊", "いのしし": "🐗", "くり": "🌰", "えび": "🦐", "いか": "🦑", "くじら": "🐳", "いるか": "🐬", "おうかん": "👑", "ふね": "🚢", "ろけっと": "🚀", "ろぼっと": "🤖", "てがみ": "✉️", "やま": "⛰️", "あり": "🐜", "ほん": "📕", "むし": "🐛", "せっけん": "🧼", "そり": "🛷", "へび": "🐍", "めだま": "👀", "よっと": "⛵", "えんぴつ": "✏️", "けーき": "🍰", "ちょう": "🦋", "まめ": "🫘", "なみ": "🌊", "こおり": "🧊", "てぶくろ": "🧤", "はーと": "❤️", "ひよこ": "🐤", "こあら": "🐨", "わに": "🐊", "ろうそく": "🕯️", "くま": "🐻", "かさ": "☂️", "ゆびわ": "💍", "さぼてん": "🌵", "ふうせん": "🎈", "でんわ": "☎️", "とうもろこし": "🌽", "へりこぷたー": "🚁", "めろん": "🍈", "ぶどう": "🍇", "らくだ": "🐪", "ぴあの": "🎹", "ちーず": "🧀", "りす": "🐿️", "ぺんぎん": "🐧" }).filter(([k]) => !["まめ", "ほし", "ひまわり", "たいよう", "つき", "はさみ", "みかん", "めだま", "くり", "なみ", "こおり", "ほん", "むし", "せっけん", "へび", "めがね", "くるま", "うま", "おおかみ", "おうかん", "てがみ", "よっと", "くつ", "はち", "ちょう", "はしご", "さくら", "えんぴつ", "にんじん", "ひこうき", "ろけっと", "めろん", "ちーず", "あり", "れもん", "しか", "にわとり"].includes(k));
+  var picLen = (w) => `<small class="cs-len" aria-hidden="true">${"<i></i>".repeat([...w].length)}</small>`;
   var picCh = (w, up) => up ? [...w][0] : [...w].pop();
   var frames = {
     id: "frames",
@@ -61761,7 +61767,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     solve: (d) => [d.pics.map((p2) => picCh(p2.w, p2.up)).join("")],
     hints: (d, ans) => ["上の見本は、同じ絵なのに字がちがう。ちがうのは、絵のかけ方だけ。", "絵の名前を思い浮かべる（丸の数が、名前の字数）。まっすぐな絵は名前の最初の字、さかさの絵は最後の字。", head(ans)],
     view(d, h, th) {
-      const fr2 = (e2, up, t, w) => `<div class="cs-frame"><span class="pic${up ? "" : " flip"}"${w ? ` role="img" aria-label="${w}の絵${up ? "" : "（さかさ）"}"` : ""}>${e2}</span>${picLen(w)}<b>${t}</b></div>`;
+      const fr2 = (e2, up, t, w) => `<div class="cs-frame"><span class="pic${up ? "" : " flip"}"${w ? ` role="img" aria-label="額の絵"` : ""}>${e2}</span>${picLen(w)}<b>${t}</b></div>`;
       return say(th.ask || "題名の落ちた絵が、並んでいる。") + `<div class="cs-frames ex">${fr2(d.ex.e, 1, h.esc(picCh(d.ex.w, 1)), d.ex.w)}${fr2(d.ex.e, 0, h.esc(picCh(d.ex.w, 0)), d.ex.w)}</div><div class="cs-frames">${d.pics.map((p2) => fr2(p2.e, p2.up, "？", p2.w)).join("")}</div>`;
     }
   };
@@ -61884,13 +61890,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var fill3 = (R, K2, ban, n) => R.shuffle(K2.G.slice(0, 45).filter((c2) => !ban.includes(c2))).slice(0, n);
   var say2 = (d, th, t) => `<p class="cs-say">${d.lv === 1 && th.easy || th.ask || t}</p>`;
   var G50 = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん";
-  var DIR2 = ["真上", "上の少し右", "右の少し上", "右", "右の少し下", "下の少し右", "下", "下の少し左", "左の少し下", "左", "左の少し上", "上の少し左"];
   var arrows = (h, size = 60, one = false) => {
     const c2 = 32, ar = (deg, l, w, hd, col = "#3a2a18") => {
       const a = (deg - 90) * Math.PI / 180, x = c2 + Math.cos(a) * l, y = c2 + Math.sin(a) * l, p2 = (s) => `${(x - Math.cos(a + s) * hd).toFixed(1)} ${(y - Math.sin(a + s) * hd).toFixed(1)}`;
       return `<path d="M${c2} ${c2}L${x.toFixed(1)} ${y.toFixed(1)}M${p2(0.6)}L${x.toFixed(1)} ${y.toFixed(1)}L${p2(-0.6)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
     };
-    return `<svg class="cs-ar" viewBox="0 0 64 64" width="${size}" height="${size}" role="img" aria-label="${one ? "矢印が1本" : `長い矢印は真上、短い矢印は${DIR2[(h || 12) % 12]}`}">${one ? ar(h * 30, 25, 4, 9) : ar(0, 29, 2.6, 7, "#8a6238") + ar(h * 30, 19, 5.5, 9)}</svg>`;
+    return `<svg class="cs-ar" viewBox="0 0 64 64" width="${size}" height="${size}" role="img" aria-label="矢印の絵">${one ? ar(h * 30, 25, 4, 9) : ar(0, 29, 2.6, 7, "#8a6238") + ar(h * 30, 19, 5.5, 9)}</svg>`;
   };
   var ring12 = (chs, h, o = {}) => {
     const c2 = 110, r2 = 84, col = ["#e58aa0", "#e9b44c", "#8fb7dd", "#b79ad6"];
@@ -61905,13 +61910,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var sign = (s) => {
     if (s.one) {
       const L2 = s.h === 9;
-      return `<svg viewBox="0 0 54 58" class="cs-sign" role="img" aria-label="観覧車の絵がついた道案内"><path d="M24 40h6v13h-6z" fill="#8a6536"/><path d="M14 56q3-7 6-1q2-9 5-1q3-8 5 0q4-6 6 2z" fill="#6f9a4f"/><path d="${L2 ? "M50 12H16L3 26l13 14h34z" : "M4 12h34l13 14-13 14H4z"}" fill="#f6edd8" stroke="#8a6536" stroke-width="2"/><text x="${L2 ? 31 : 23}" y="34" font-size="21" text-anchor="middle">🎡</text></svg>`;
+      return `<svg viewBox="0 0 54 58" class="cs-sign" role="img" aria-label="道しるべの絵"><path d="M24 40h6v13h-6z" fill="#8a6536"/><path d="M14 56q3-7 6-1q2-9 5-1q3-8 5 0q4-6 6 2z" fill="#6f9a4f"/><path d="${L2 ? "M50 12H16L3 26l13 14h34z" : "M4 12h34l13 14-13 14H4z"}" fill="#f6edd8" stroke="#8a6536" stroke-width="2"/><text x="${L2 ? 31 : 23}" y="34" font-size="21" text-anchor="middle">🎡</text></svg>`;
     }
     const a = (s.h * 30 - 90) * Math.PI / 180, ar = (x, y, l, w, hd, col) => {
       const X = 27 + x * l, Y = 28 + y * l, t = Math.atan2(y, x), q = (z) => `${(X - Math.cos(t + z) * hd).toFixed(1)} ${(Y - Math.sin(t + z) * hd).toFixed(1)}`;
       return `<path d="M27 28L${X.toFixed(1)} ${Y.toFixed(1)}M${q(0.6)}L${X.toFixed(1)} ${Y.toFixed(1)}L${q(-0.6)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
     };
-    return `<svg viewBox="0 0 54 58" class="cs-sign"${s.q ? ` style="rotate:${s.q * 90}deg"` : ""} role="img" aria-label="${s.q ? "倒れた道しるべ。起こすと、" : ""}長い矢印は真上、短い矢印は${DIR2[s.h % 12]}"><path d="M24 44h6v11h-6z" fill="#8a6536"/><path d="M14 57q3-7 6-1q2-9 5-1q3-8 5 0q4-6 6 2z" fill="#6f9a4f"/><rect x="7" y="8" width="40" height="38" rx="3" fill="#e9d1a4" stroke="#8a6536" stroke-width="2"/><path d="M2 11L27 1l25 10z" fill="#a8483a"/>${ar(0, -1, 14, 2.4, 6, "#8a6238")}${ar(Math.cos(a), Math.sin(a), 11, 4.6, 7, "#3a2a18")}</svg>`;
+    return `<svg viewBox="0 0 54 58" class="cs-sign"${s.q ? ` style="rotate:${s.q * 90}deg"` : ""} role="img" aria-label="道しるべの絵"><path d="M24 44h6v11h-6z" fill="#8a6536"/><path d="M14 57q3-7 6-1q2-9 5-1q3-8 5 0q4-6 6 2z" fill="#6f9a4f"/><rect x="7" y="8" width="40" height="38" rx="3" fill="#e9d1a4" stroke="#8a6536" stroke-width="2"/><path d="M2 11L27 1l25 10z" fill="#a8483a"/>${ar(0, -1, 15.5, 2.2, 5, "#a87a48")}${ar(Math.cos(a), Math.sin(a), 12.5, 3.8, 6, "#2a1c10")}<circle cx="27" cy="28" r="2.6" fill="#2a1c10"/></svg>`;
   };
   var hands = {
     id: "hands",
@@ -61926,7 +61931,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return { lv, face, sg, fall };
     },
     solve: (d) => [d.sg.filter((s) => !s.one).map((s) => d.face[s.h]).join("")],
-    hints: (d, ans) => [`${d.fall ? "起こして見れば、" : ""}どの道しるべも、長い矢印は真上を向いている。長いものと短いもの。花時計から無くなった物は、何だろう。`, `${d.fall ? "倒れた道しるべは、頭の中で起こす。" : ""}2本の矢印は、時計の針。短いほうが、時の針。花時計のいちばん上を12時として、針のさす字を左から読む。${d.sg.some((s) => s.one) ? "観覧車の絵がついた板は、ただの道案内。" : ""}`, head(ans)],
+    hints: (d, ans) => [`${d.fall ? "起こして見れば、" : ""}どの道しるべも、長い矢印は真上を向いている。長い矢印と、短い矢印の2本組。花時計から無くなった物も、2本。`, `${d.fall ? "倒れた道しるべは、頭の中で起こす。" : ""}2本の矢印は、時計の針。短いほうが、時の針。花時計のいちばん上を12時として、針のさす字を左から読む。${d.sg.some((s) => s.one) ? "観覧車の絵がついた板は、ただの道案内。" : ""}`, head(ans)],
     view: (d, h, th) => say2(d, d.fall ? { ask: "花時計の、針が2本ともない。そばの道しるべは、風で倒れたものもある。" } : th, "針のない花時計と、おかしな道しるべ。") + ring12(d.face, h, { size: 200, label: "字の書かれた、針のない花時計" }) + `<div class="cs-signs">${d.sg.map((s) => sign(s)).join("")}</div>`
   };
   var fr = MECH.frames;
@@ -61939,9 +61944,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return d && { ...d, lv };
     },
     solve: (d) => fr.solve(d),
-    hints: (d, ans, th = {}) => [`上の見本は、同じ絵なのに字がちがう。ちがうのは、${th.nm || "鏡"}に映っているかどうかだけ。`, `${th.nm || "鏡"}の中では、前とうしろが入れかわる。${th.nm || "鏡"}に映った絵は、名前もうしろが先頭になる。丸の数が、名前の字数。`, head(ans)],
+    hints: (d, ans, th = {}) => [`上の見本は、同じ絵なのに字がちがう。ちがうのは、${th.nm || "鏡"}に映っているかどうかだけ。`, `${th.nm || "鏡"}の中では、前とうしろが入れかわる。${th.nm || "鏡"}に映った絵は、名前もうしろから読む。そのうえで、それぞれの絵の名前の、先頭の1字だけを読む。丸の数が、名前の字数。`, head(ans)],
     view(d, h, th) {
-      const f = (p2, up, t) => `<div class="cs-mir${up ? "" : " in"}"><span class="pic" role="img" aria-label="${p2.w}の絵${up ? "" : "（鏡の中）"}"><i>${p2.e}</i></span>${picLen(p2.w)}<b>${t}</b></div>`;
+      const f = (p2, up, t) => `<div class="cs-mir${up ? "" : " in"}"><span class="pic" role="img" aria-label="額の絵"><i>${p2.e}</i></span>${picLen(p2.w)}<b>${t}</b></div>`;
       return say2(d, th, "鏡の間に、絵が並んでいる。") + `<div class="cs-frames ex">${f(d.ex, 1, h.esc(picCh2(d.ex.w, 1)))}${f(d.ex, 0, h.esc(picCh2(d.ex.w, 0)))}</div><div class="cs-frames">${d.pics.map((p2) => f(p2, p2.up, "？")).join("")}</div>`;
     }
   };
@@ -61971,7 +61976,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return [(d.lv === 1 ? g : g.slice().sort((x, y) => x.g - y.g)).map((x) => x.ch).join("")];
     },
     hints: (d, ans, th = {}) => ["明るいときと、暗いとき。見える物が、まるでちがう。どちらか片方だけでは、足りない。", `暗くして、${th.nm || "おばけのいる窓"}を覚える。明かりをつけて、同じ${th.w || "窓"}の字を読む。${d.lv === 1 ? "順番は、上の段の左から。" : `順番は、${th.cnt || "おばけが持つろうそく"}の数。`}`, head(ans)],
-    view: (d, h, th) => say2(d, th, "洋館の窓。明かりのひもが下がっている。") + `<div class="cs-house"><div class="cs-wins">${d.cells.map((x, i) => `<span class="w"><b>${h.esc(x.ch)}</b>${x.g ? `<i class="g" role="img" aria-label="${i + 1}番目に${th.em || "おばけ"}${d.lv === 1 ? "" : `、小さな灯り${x.g}つ`}">${th.em || "👻"}${d.lv === 1 ? "" : `<em>${"<u></u>".repeat(x.g)}</em>`}</i>` : ""}</span>`).join("")}</div></div><p class="cs-c"><button type="button" class="cs-btn" data-toy="cs_cord" aria-pressed="false">${th.cord || "明かりのひもを引く"}</button></p>`
+    view: (d, h, th) => say2(d, th, "洋館の窓。明かりのひもが下がっている。") + `<div class="cs-house"><div class="cs-wins">${d.cells.map((x, i) => `<span class="w"><b>${h.esc(x.ch)}</b>${x.g ? `<i class="g" role="img" aria-label="窓のしるし">${th.em || "👻"}${d.lv === 1 ? "" : `<em>${"<u></u>".repeat(x.g)}</em>`}</i>` : ""}</span>`).join("")}</div></div><p class="cs-c"><button type="button" class="cs-btn" data-toy="cs_cord" aria-pressed="false">${th.cord || "明かりのひもを引く"}</button></p>`
   };
   TOYS.cs_cord = (el) => {
     const on = el.closest(".cs").querySelector(".cs-house").classList.toggle("dark");
@@ -62019,7 +62024,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     solve: turnSols,
     hints: (d, ans, th = {}) => {
       const u2 = th.u || "頭", g = d.st.slice(1).map((x, i) => (x - d.st[i] + 12) % 12), c2 = g.every((x) => x === g[0]);
-      return ["ばねが切れるまでの動きには、決まりがある。1回でいくつぶん進むかを、数えてみる。", c2 ? `1回ごとに、${g[0]}${u2}ぶん進んでいる。続きも同じように進んだとして、灯りの数だけ字を読む。` : `${g.join(`${u2}、次は`)}${u2}と、進む数が1つずつ増えている。続きも同じように進んだとして、灯りの数だけ字を読む。`, head(ans)];
+      return ["ばねが切れるまでの動きには、決まりがある。1回でいくつぶん進むかを、数えてみる。", c2 ? `1回ごとに、${g[0]}${u2}ぶん進んでいる。続きも同じように進んだとして、灯りの数（${[...ans].length}つ）だけ、旗の前に来る字を読む。` : `${g.join(`${u2}、次は`)}${u2}と、進む数が1つずつ増えている。続きも同じように進んだとして、灯りの数（${[...ans].length}つ）だけ、旗の前に来る字を読む。`, head(ans)];
     },
     view(d, h, th) {
       return say2(d, th, "木馬を動かすと、旗の前で止まる。") + `<div class="cs-merry" data-nm="${th.nm || "木馬"}" data-st="${d.st.join()}" data-n="${d.n}" data-i="0"><span class="flag" aria-hidden="true">🚩</span>${d.ring.map((c2, i) => `<span class="h" data-k="${i}" style="transform:rotate(${(i - d.st[0]) * 30}deg) translateY(-94px) rotate(${(d.st[0] - i) * 30}deg)">${h.esc(c2)}</span>`).join("")}<button type="button" class="cs-btn" data-toy="cs_merry">動かす</button></div><div class="cs-lamps">${[...Array(d.n).keys()].map((i) => `<b class="${i ? "" : "on"}">${i ? "" : h.esc(d.ring[d.st[0]])}</b>`).join("")}</div><p class="cs-lab cs-mnote">灯りは、${th.nm || "木馬"}が止まる回数だけある。</p>`;
@@ -62108,7 +62113,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return d;
     },
     solve: (d) => [d.before.filter((p2) => p2.off).map((p2) => p2.ch).join("")],
-    hints: (d, ans) => ["2枚の写真を、同じ服・同じ髪の人どうしで見くらべる。", `空の上で、帽子を飛ばされた人がいる。その人が出発のときに座っていた席の字を、上の段の左から読む。${d.flip ? "到着の写真は前から撮ったので、席の並びが逆になっている。" : ""}`, head(ans)],
+    hints: (d, ans) => ["2枚の写真を、同じ服・同じ髪の人どうしで見くらべる。出発のときにあって、到着のときに無い物はないだろうか。", `空の上で、帽子を飛ばされた人がいる。その人が出発のときに座っていた席の字を、上の段の左から読む。${d.flip ? "到着の写真は前から撮ったので、席の並びが逆になっている。" : ""}`, head(ans)],
     view(d, h, th) {
       const seat = (i) => d.flip ? 11 - i : i;
       return say2(d, th, "コースターの記念写真が2枚。") + `<div class="cs-photos"><figure><div>${d.before.map((p2) => `<span>${person(p2, 1, d.flip)}<b>${h.esc(p2.ch)}</b></span>`).join("")}</div><figcaption>出発${d.flip ? "（うしろから）" : ""}</figcaption></figure><figure><div>${d.before.map((_, i) => `<span>${person(d.before[seat(i)], !d.before[seat(i)].off, 0)}<b>&nbsp;</b></span>`).join("")}</div><figcaption>到着${d.flip ? "（前から）" : ""}</figcaption></figure></div>`;
@@ -62171,7 +62176,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       v.push(1, 0.12);
       k.push(i * 2 * on / T3, (i * 2 + 1) * on / T3);
     }
-    return `<svg viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="${n}回またたく灯り"><circle cx="12" cy="12" r="11" fill="#ffcf4a" opacity=".35"><animate attributeName="opacity" calcMode="discrete" dur="${T3}s" repeatCount="indefinite" values="${v.map((x) => x === 1 ? 0.55 : 0).join(";")}" keyTimes="${k.map((x) => x.toFixed(4)).join(";")}"/></circle><circle cx="12" cy="12" r="7" fill="#ffcf4a" stroke="#7a5a1a" stroke-width="1.5"><animate attributeName="opacity" calcMode="discrete" dur="${T3}s" repeatCount="indefinite" values="${v.join(";")}" keyTimes="${k.map((x) => x.toFixed(4)).join(";")}"/></circle></svg>`;
+    return `<svg viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="またたく灯り"><circle cx="12" cy="12" r="11" fill="#ffcf4a" opacity=".35"><animate attributeName="opacity" calcMode="discrete" dur="${T3}s" repeatCount="indefinite" values="${v.map((x) => x === 1 ? 0.55 : 0).join(";")}" keyTimes="${k.map((x) => x.toFixed(4)).join(";")}"/></circle><circle cx="12" cy="12" r="7" fill="#ffcf4a" stroke="#7a5a1a" stroke-width="1.5"><animate attributeName="opacity" calcMode="discrete" dur="${T3}s" repeatCount="indefinite" values="${v.join(";")}" keyTimes="${k.map((x) => x.toFixed(4)).join(";")}"/></circle></svg>`;
   };
 
   // src/cases/lines.js
@@ -62243,9 +62248,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         const at3 = R.shuffle([...Array(16).keys()]).slice(0, L2).sort((x, y) => x - y), dc = fill4(R, K2, a, 16 - L2);
         if (at3[L2 - 1] - at3[0] < L2 + 2) continue;
         let k = 0;
-        const face = [...Array(16).keys()].map((i) => at3.includes(i) ? a[at3.indexOf(i)] : dc[k++]), q = R.int(1, 3), cut = R.int(0, 3);
+        const face = [...Array(16).keys()].map((i) => at3.includes(i) ? a[at3.indexOf(i)] : dc[k++]), q = R.int(1, 3), cut2 = R.int(0, 3);
         const inv = (4 - q) % 4, holes = at3.map((i) => rotI(i, inv));
-        return { lv, face, holes, cut, hcut: (cut + inv) % 4 };
+        return { lv, face, holes, cut: cut2, hcut: (cut2 + inv) % 4 };
       }
       return null;
     },
@@ -62268,26 +62273,79 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       el.setAttribute("aria-pressed", String(on));
     }
   };
+  var ALL8 = 255;
+  var bits2 = (p2) => p2.reduce((s, i) => s | 1 << i, 0);
+  var litSets = (keys) => {
+    const B2 = keys.map((k) => bits2(k.p)), out = [];
+    for (let m = 1; m < 1 << keys.length; m++) {
+      let x = 0;
+      for (let i = 0; i < keys.length; i++) if (m >> i & 1) x ^= B2[i];
+      if (x === ALL8) out.push(keys.filter((_, i) => m >> i & 1));
+    }
+    return out;
+  };
+  var run2 = (s, n) => [...Array(n).keys()].map((i) => s + i);
   var bulbs = {
     id: "bulbs",
     ok: uq(3, 6),
     gen(ans, R, { K: K2 }, lv) {
-      const a = [...ans], L2 = a.length, dc = fill4(R, K2, a, 9 - L2), inv = lv > 1 && R.int(0, 1) === 1;
-      const pair = () => R.shuffle([...Array(L2).keys()]).slice(0, 2);
-      return { lv, n: L2, inv, keys: R.shuffle(a.map((c2, i) => ({ c: c2, p: [i] })).concat(dc.map((c2) => ({ c: c2, p: lv === 1 ? [] : R.int(0, 2) ? pair() : [] })))) };
+      const a = [...ans], L2 = a.length, dc = fill4(R, K2, a, (lv === 1 ? 9 : 8) - L2);
+      if (lv === 1) return { lv, n: L2, keys: R.shuffle(a.map((c2, i) => ({ c: c2, p: [i] })).concat(dc.map((c2) => ({ c: c2, p: [] })))) };
+      for (let t = 0; t < 400; t++) {
+        const w = Array(L2).fill(1);
+        for (let q = L2; q < 8; q++) {
+          const o = [...w.keys()].filter((i) => w[i] < 4);
+          w[R.pick(o)]++;
+        }
+        let s = 0;
+        const real = a.map((c2, i) => {
+          const p2 = run2(s, w[i]);
+          s += w[i];
+          return { c: c2, p: p2 };
+        }), seen = new Set(real.map((k) => k.p.join()));
+        const fake = [];
+        for (let q = 0; q < 60 && fake.length < dc.length; q++) {
+          const n = R.int(1, 4), p2 = run2(R.int(0, 8 - n), n);
+          if (seen.has(p2.join())) continue;
+          seen.add(p2.join());
+          fake.push({ c: dc[fake.length], p: p2 });
+        }
+        if (fake.length < dc.length) continue;
+        const keys = R.shuffle(real.concat(fake));
+        if (litSets(keys).length === 1) return { lv, n: 8, keys };
+      }
+      return null;
     },
     solve: (d) => {
-      const o = [...Array(d.n).keys()].map((i) => d.keys.filter((k) => k.p.length === 1 && k.p[0] === i).map((k) => k.c));
-      return o.every((x) => x.length === 1) ? [o.map((x) => x[0]).join("")] : [];
+      if (d.lv === 1) {
+        const o = [...Array(d.n).keys()].map((i) => d.keys.filter((k) => k.p.length === 1 && k.p[0] === i).map((k) => k.c));
+        return o.every((x) => x.length === 1) ? [o.map((x) => x[0]).join("")] : [];
+      }
+      return litSets(d.keys).map((s) => s.slice().sort((x, y) => x.p[0] - y.p[0]).map((k) => k.c).join(""));
     },
-    hints: (d, ans) => [`字を1つずつ押して、灯りの変わり方を全部見てみる。灯りが1つだけ${d.inv ? "消える" : "つく"}字と、そうでない字がある。`, `灯りが1つだけ${d.inv ? "消える" : "つく"}字だけを使う。左から何番目の灯りかが、その字の順番。`, head(ans)],
-    view: (d, h, th) => say3(d, th, "字のボタンが9つと、並んだ灯り。") + `<div class="cs-bulbs${d.inv ? " inv" : ""}" data-n="${d.n}">${[...Array(d.n).keys()].map(() => `<i class="${d.inv ? "on" : ""}"></i>`).join("")}</div><div class="cs-keys">${d.keys.map((k) => `<button type="button" data-toy="cs_bulb" data-p="${k.p.join()}">${h.esc(k.c)}</button>`).join("")}</div><p class="cs-lab" aria-live="polite">字を押すと、灯りが変わる。</p>`
+    hints: (d, ans) => (d.lv === 1 ? ["字を1つずつ押して、灯りの変わり方を全部見てみる。灯りがつく字と、つかない字がある。", "灯りがつく字だけを使う。左から何番目の灯りかが、その字の順番。"] : ["押した字の灯りは、つけたままにできる。もう一度押すと、もとに戻る。同じ灯りが重なると、消えてしまう。灯りを、残らずつけられないだろうか。", "8つの灯りが全部つく字の組み合わせは、1とおりだけ。重ならず、すき間もないように字を選ぶ。選んだ字を、受け持つ灯りの左から順に読む。"]).concat([head(ans)]),
+    view: (d, h, th) => say3(d, th, "字のボタンと、並んだ灯り。") + `<div class="cs-bulbs${d.lv === 1 ? "" : " keep"}" data-n="${d.n}">${[...Array(d.n).keys()].map(() => "<i></i>").join("")}</div><div class="cs-keys${d.lv === 1 ? "" : " four"}">${d.keys.map((k) => `<button type="button" data-toy="cs_bulb" data-p="${k.p.join()}"${d.lv === 1 ? "" : ' aria-pressed="false"'}>${h.esc(k.c)}</button>`).join("")}</div><p class="cs-lab" aria-live="polite">字を押すと、灯りが変わる。</p>`
   };
   TOYS.cs_bulb = (el) => {
-    const cs2 = el.closest(".cs"), b = cs2.querySelector(".cs-bulbs"), inv = b.classList.contains("inv"), p2 = el.dataset.p ? el.dataset.p.split(",").map(Number) : [];
-    [...b.children].forEach((x, i) => x.classList.toggle("on", p2.includes(i) !== inv));
-    cs2.querySelectorAll(".cs-keys button").forEach((x) => x.classList.toggle("now", x === el));
-    cs2.querySelector(".cs-lab").textContent = `「${el.textContent}」を押した。${p2.length ? `左から${p2.slice().sort().map((i) => i + 1).join("番目と")}番目の灯りが${inv ? "消えた" : "ついた"}。` : "灯りは変わらない。"}`;
+    const cs2 = el.closest(".cs"), b = cs2.querySelector(".cs-bulbs"), keep = b.classList.contains("keep"), ks = [...cs2.querySelectorAll(".cs-keys button")], at3 = (x2) => x2.dataset.p ? x2.dataset.p.split(",").map(Number) : [], lab2 = cs2.querySelector(".cs-lab");
+    if (!keep) {
+      const p3 = at3(el);
+      [...b.children].forEach((x2, i) => x2.classList.toggle("on", p3.includes(i)));
+      ks.forEach((x2) => x2.classList.toggle("now", x2 === el));
+      lab2.textContent = `「${el.textContent}」を押した。${p3.length ? `左から${p3.map((i) => i + 1).join("番目と")}番目の灯りがついた。` : "灯りは変わらない。"}`;
+      return;
+    }
+    const on = el.classList.toggle("now");
+    el.setAttribute("aria-pressed", String(on));
+    let x = 0;
+    ks.filter((k) => k.classList.contains("now")).forEach((k) => {
+      x ^= bits2(at3(k));
+    });
+    [...b.children].forEach((l, i) => l.classList.toggle("on", !!(x >> i & 1)));
+    const all = x === ALL8;
+    b.classList.toggle("all", all);
+    const p2 = at3(el), rg = p2.length > 1 ? `${p2[0] + 1}〜${p2[p2.length - 1] + 1}` : p2[0] + 1;
+    lab2.textContent = all ? `灯りが、残らずついた。${ks.length > 1 ? "押した字を並べると、言葉になりそうだ。" : ""}` : `「${el.textContent}」を${on ? "押した" : "もとに戻した"}。左から${rg}番目の灯りが変わった。`;
   };
   var scale2 = {
     id: "scale",
@@ -62323,7 +62381,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     s.dataset.t = t;
     cs2.querySelector(".cs-lab").textContent = w.length < 2 ? w.length ? "もう1つえらぶ。" : "おもりを2つえらぶ。" : `「${pn[t < 0 ? 0 : 1].textContent}」のほうが、「${pn[t < 0 ? 1 : 0].textContent}」より重い。`;
   };
-  var TM = ["夜明け", "朝", "昼", "夕方", "夜", "真夜中"];
+  var TM = ["夜明け", "朝", "昼", "夕方", "夜", "夜ふけ"];
   var note5 = {
     id: "note",
     ok: (w, c2) => len4(3, 6)(w, c2) && [...w].every((x) => LINES2[x]),
@@ -62343,7 +62401,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return null;
     },
     solve: (d) => [d.ls.slice().sort((x, y) => x.t - y.t).map((l) => l.s[0]).join("")],
-    hints: (d, ans) => ["書いてあることは、どれも何でもない一日の話。大事なのは、話の中身ではないのかもしれない。", d.lv === 1 ? "それぞれの文の、いちばん初めの字だけを、上から読む。" : "夜明けから真夜中まで、時刻の順に並べなおす。それから、それぞれの文のいちばん初めの字だけを読む。", head(ans)],
+    hints: (d, ans) => ["書いてあることは、どれも何でもない一日の話。ただ、どの文にも、いつのことか分かる言葉が入っている。", d.lv === 1 ? "それぞれの文の、いちばん初めの字だけを、上から読む。" : "一日の始まりの夜明けから、夜ふけまで、時刻の順に並べなおす。それから、それぞれの文のいちばん初めの字だけを読む。", head(ans)],
     view: (d, h, th) => say3(d, th, "だれかの書き置き。") + `<ul class="cs-note">${d.ls.map((l) => `<li><small>${TM[l.t]}</small><span>${h.esc(l.s)}</span></li>`).join("")}</ul>`
   };
   var RT = [0, 90, 180, 270];
@@ -62407,7 +62465,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return [o.join("")];
     },
     hints: (d, ans) => ["どのマスから始めても、旗に着くわけではない。旗のほうから、うしろ向きに考えてみる。", `${d.lv === 1 ? "" : "矢じりが2つの矢印は、2マス先へ進む。"}旗のマスへ入る矢印は、1つだけ。その前、そのまた前とさかのぼり、もう入ってくる矢印のないマスが出発点。そこから旗まで、通るマスの字を順に読む。`, head(ans)],
-    view: (d, h, th) => say3(d, th, "風の向きを書いた板。") + `<div class="cs-winds">${d.cl.map((x, i) => i === d.goal ? '<span class="g"><i role="img" aria-label="旗">🚩</i></span>' : x.q < 0 ? '<span class="x"></span>' : `<span class="${i === d.st ? "s" : ""}"><b>${h.esc(x.c)}</b><svg viewBox="0 0 20 20" width="18" height="18" style="rotate:${RT[x.q]}deg" role="img" aria-label="${["上", "右", "下", "左"][x.q]}へ${x.n}マスの矢印"><path d="M10 19V${x.n === 2 ? 9 : 4}M4 ${x.n === 2 ? 9 : 10}l6-6 6 6${x.n === 2 ? "M4 15l6-6 6 6" : ""}" fill="none" stroke="#c4513a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`).join("")}</div>`
+    view: (d, h, th) => say3(d, th, "風の向きを書いた板。") + `<div class="cs-winds">${d.cl.map((x, i) => i === d.goal ? '<span class="g"><i role="img" aria-label="旗">🚩</i></span>' : x.q < 0 ? '<span class="x"></span>' : `<span class="${i === d.st ? "s" : ""}"><b>${h.esc(x.c)}</b><svg viewBox="0 0 20 20" width="18" height="18" style="rotate:${RT[x.q]}deg" role="img" aria-label="矢印"><path d="M10 19V${x.n === 2 ? 9 : 4}M4 ${x.n === 2 ? 9 : 10}l6-6 6 6${x.n === 2 ? "M4 15l6-6 6 6" : ""}" fill="none" stroke="#c4513a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`).join("")}</div>`
   };
   var GR = ["あいうえお", "かきくけこ", "さしすせそ", "たちつてと", "なにぬねの", "はひふへほ", "まみむめも", "や　ゆ　よ", "らりるれろ", "わ　を　ん"];
   var gpos = (c2) => {
@@ -62427,26 +62485,41 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return [...GR[x]][y] === "　" ? "<s></s>" : `<u class="${n < 0 ? "" : "on"}">${n < 0 ? "" : n + 1}</u>`;
     }).join("")).join("")}</div>${d.lv === 1 ? "<p><em>…</em><em>さ</em><em>か</em><em>あ</em></p>" : ""}</div>`
   };
-  var ED = [16, 30, 44];
+  var ED = [18, 42, 18, 42];
+  var alts = (ctx, a) => {
+    const L2 = a.length, out = [];
+    for (const w of new Set([...ctx.words || []].concat((ctx.dict && ctx.dict.list || []).map((e2) => e2.kana)))) {
+      const b = [...w];
+      if (b.length !== L2 || uniq3(b).length !== L2 || !ctx.K.ok(w)) continue;
+      const no = b.filter((c2) => !a.includes(c2));
+      if (no.length === 1 || no.length === 2) out.push(no);
+    }
+    return out;
+  };
+  var altMemo = /* @__PURE__ */ new Map();
   var torn = {
     id: "torn",
     ok: uq(4, 6),
-    gen(ans, R, { K: K2 }, lv) {
-      const a = [...ans], L2 = a.length, codes = R.shuffle([0, 1, 2].flatMap((y) => [1, -1].map((s) => y * 2 + (s > 0 ? 1 : 0)))).slice(0, L2 - 1), ps = a.map((c2, i) => ({ c: c2, l: i ? codes[i - 1] : -1, r: i < L2 - 1 ? codes[i] : -1 }));
-      if (lv === 3 && L2 < 6) {
-        const no = [0, 1, 2, 3, 4, 5].filter((x) => !codes.includes(x));
-        if (no.length) ps.push({ c: fill4(R, K2, a, 1)[0], l: no[0], r: no[no.length - 1] });
+    gen(ans, R, ctx, lv) {
+      const K2 = ctx.K, a = [...ans], L2 = a.length, codes = R.shuffle([...Array(ED.length * 2).keys()]), cut2 = codes.slice(0, L2 - 1), ps = a.map((c2, i) => ({ c: c2, l: i ? cut2[i - 1] : -1, r: i < L2 - 1 ? cut2[i] : -1 }));
+      if (lv > 1) {
+        const rest = codes.slice(L2 - 1), key2 = ans + "|" + (ctx.words ? ctx.words.size : 0);
+        if (!altMemo.has(key2)) altMemo.set(key2, alts(ctx, a));
+        const al = altMemo.get(key2), no = al.length ? R.pick(al).slice() : [];
+        if (no.length < 2) no.push(...fill4(R, K2, a.concat(no), 2 - no.length));
+        ps.push({ c: no[0], l: -1, r: rest[0] }, { c: no[1], l: rest[1], r: -1 });
       }
-      for (let t = 0; t < 40; t++) {
-        const o = R.shuffle(ps), s = o.map((p2) => p2.c).join("");
-        if (!s.includes(ans) && o.filter((p2, i) => i && o[i - 1].r === p2.l && p2.l >= 0).length === 0) return { lv, ps: o, ex: ps.length > L2 };
+      const fake = ps.slice(L2).map((p2) => p2.c);
+      for (let t = 0; t < 60; t++) {
+        const o = R.shuffle(ps), s = o.map((p2) => p2.c).join(""), t2 = o.filter((p2) => !fake.includes(p2.c)).map((p2) => p2.c).join("");
+        if (t2 !== ans && !s.includes(ans) && o.filter((p2, i) => i && o[i - 1].r === p2.l && p2.l >= 0).length === 0) return { lv, ps: o, ex: ps.length - L2 };
       }
       return null;
     },
     solve: (d) => {
       const out = [], go = (p2, s) => {
         if (p2.r < 0) {
-          out.push(s);
+          if ([...s].length > 1) out.push(s);
           return;
         }
         d.ps.filter((q) => q.l === p2.r && !s.includes(q.c)).forEach((q) => go(q, s + q.c));
@@ -62454,12 +62527,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       d.ps.filter((p2) => p2.l < 0).forEach((p2) => go(p2, p2.c));
       return out;
     },
-    hints: (d, ans) => ["紙の左右のふちは、まっすぐな所と、破れた所がある。まっすぐなふちは、もとの紙の端だったのだろう。", `左がまっすぐな切れはしから始めて、でっぱりとへこみが同じ高さで合うものを、右へつないでいく。${d.ex ? "1枚だけ、べつの紙の切れはしがまざっている。" : ""}`, head(ans)],
-    view: (d, h, th) => say3(d, th, "破れた紙の切れはし。") + `<div class="cs-torn">${d.ps.map((p2) => {
+    hints: (d, ans) => [`紙の左右のふちは、まっすぐな所と、破れた所がある。まっすぐなふちは、もとの紙の端だったのだろう。${d.ex ? "切れはしは、1枚の紙のものだけとはかぎらない。" : ""}`, `左がまっすぐな切れはしから始めて、でっぱりとへこみが、高さも形も（丸いか、とがっているか）合うものを、右へつないでいく。${d.ex ? "べつの紙の切れはしが2枚まざっていて、それは、どれともつながらない。" : ""}`, head(ans)],
+    view: (d, h, th) => say3(d, th, "破れた紙の切れはし。") + `<div class="cs-torn" style="width:${(d.ps.length > 6 ? 4 : d.ps.length) * 50 + 6}px">${d.ps.map((p2) => {
       const e2 = (code2, x, dir) => {
         if (code2 < 0) return "";
-        const y = ED[code2 >> 1], o = (code2 & 1 ? 1 : -1) * 7;
-        return dir > 0 ? `L${x} ${y - 7}Q${x + o * 1.9} ${y} ${x} ${y + 7}` : `L${x} ${y + 7}Q${x + o * 1.9} ${y} ${x} ${y - 7}`;
+        const y = ED[code2 >> 1], o = x + (code2 & 1 ? 1 : -1) * 8.5, q = 8.5 * dir;
+        return code2 >> 2 ? `L${x} ${y - q}L${o} ${y}L${x} ${y + q}` : `L${x} ${y - q}C${x + (o - x) * 1.33} ${y - q} ${x + (o - x) * 1.33} ${y + q} ${x} ${y + q}`;
       };
       return `<button type="button" data-toy="cs_torn" aria-label="${p2.c}の切れはし"><svg viewBox="0 0 52 60" width="52" height="60" aria-hidden="true"><path d="M6 2H46${e2(p2.r, 46, 1)}L46 58H6${e2(p2.l, 6, -1)}Z" fill="#f8efd9" stroke="#8a6d43" stroke-width="1.8"/><text x="26" y="38" font-size="21" font-weight="700" fill="#22262e" text-anchor="middle">${h.esc(p2.c)}</text></svg></button>`;
     }).join("")}</div><p class="cs-lab">2枚を順に押すと、場所が入れかわる。</p>`
@@ -62509,7 +62582,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         x += r2 * 2 + gap;
         return `<path d="M${cx.toFixed(1)} 0V${(cy - r2).toFixed(1)}" stroke="#7d6a4a" stroke-width="${(r2 / 14).toFixed(1)}"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r2.toFixed(1)}" fill="${p2.off ? "#5b6072" : "#ffdf8a"}" stroke="${p2.off ? "#8d93a5" : "#b5782a"}" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy + Math.max(14, r2 * 0.85) * 0.36).toFixed(1)}" font-size="${Math.max(14, r2 * 0.95).toFixed(1)}" font-weight="700" fill="${p2.off ? "#fff" : "#22262e"}" text-anchor="middle">${h.esc(p2.c)}</text>`;
       }).join("");
-      return say3(d, th, "奥へ続く、丸い灯り。") + `<svg class="cs-svg cs-depth" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="大きさのちがって見える灯り。${d.it.map((p2) => `${p2.c}（${p2.off ? "消えている" : ["いちばん大きい", "2番目に大きい", "3番目に大きい", "4番目に大きい", "5番目に大きい", "6番目に大きい"][p2.k]}）`).join("、")}"><rect width="320" height="200" rx="10" fill="#26304a"/><path d="M0 200L130 86H190L320 200z" fill="#3b4663"/><path d="M130 86H190V60H130z" fill="#1b2338"/>${body}</svg>`;
+      return say3(d, th, "奥へ続く、丸い灯り。") + `<svg class="cs-svg cs-depth" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="奥へ続く灯りが${d.it.length}つ"><rect width="320" height="200" rx="10" fill="#26304a"/><path d="M0 200L130 86H190L320 200z" fill="#3b4663"/><path d="M130 86H190V60H130z" fill="#1b2338"/>${body}</svg>`;
     }
   };
   var HEADS = {};
@@ -62533,7 +62606,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return [d.bf.filter((x) => !r2.includes(x[0])).map((x) => [...x[0]][0]).join("")];
     },
     hints: (d, ans) => [`上の絵にあって、下の絵に無い物がある。${d.lv === 1 ? "" : "残った物は、置き場所も変わっている。"}`, "無くなった物の名前の、いちばん初めの字を、上の絵の並びの順（上の段の左から）に読む。丸の数が、名前の字数。", head(ans)],
-    view: (d, h, th) => say3(d, th, "同じ棚の、前とあと。") + ["前", "あと"].map((t, q) => `<div class="cs-gone"><small>${t}</small><div>${(q ? d.af : d.bf).map((x) => x ? `<span><i role="img" aria-label="${x[0]}">${x[1]}</i>${picLen(x[0])}</span>` : "<span></span>").join("")}</div></div>`).join("")
+    view: (d, h, th) => say3(d, th, "同じ棚の、前とあと。") + ["前", "あと"].map((t, q) => `<div class="cs-gone"><small>${t}</small><div>${(q ? d.af : d.bf).map((x) => x ? `<span><i role="img" aria-label="棚の物">${x[1]}</i>${picLen(x[0])}</span>` : "<span></span>").join("")}</div></div>`).join("")
   };
   Object.assign(MECH, { overlay, bulbs, scale: scale2, note: note5, winds, gojuon, torn, depth, gone });
 
@@ -62549,7 +62622,6 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const a = (deg - 90) * Math.PI / 180;
     return [+(cx + Math.cos(a) * r2).toFixed(1), +(cy + Math.sin(a) * r2).toFixed(1)];
   };
-  var D8 = ["上", "右上", "右", "右下", "下", "左下", "左", "左上"];
   var put = (R, n, set, ex, slots) => {
     const f = Array(n).fill(null), at3 = R.shuffle(slots || [...Array(n).keys()]);
     set.forEach((c2, k2) => {
@@ -62584,11 +62656,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           let o = "";
           for (let i = 0; i < 4; i++) {
             const up = i < n;
-            o += `<rect x="${X(f ? 7.4 + i * 5 : 3 + i * 5) - 0}" y="${up ? 12 : 29}" width="4.4" height="${up ? 24 : 8}" rx="2.2"/>`;
+            o += `<rect x="${X(f ? 7.4 + i * 5 : 3 + i * 5) - 0}" y="${up ? 12 : 29}" width="4.4" height="${up ? 24 : 8}" rx="2.2"${up ? "" : ' fill="#dda593"'}/>`;
           }
           return `<g fill="#b5523b">${o}<rect x="${x + 3}" y="33" width="20" height="19" rx="6"/><rect x="${f ? x - 2 : x + 20}" y="36" width="8" height="5" rx="2.5" transform="rotate(${f ? 35 : -35} ${f ? x + 2 : x + 24} 38)"/></g>`;
         };
-        return S18("0 6 62 50", z, `手のあと。左の手は指${m.l}本、右の手は指${m.r}本`, hd(2, m.l, 0) + hd(35, m.r, 1));
+        return S18("0 6 62 50", z, "手のあとの絵", hd(2, m.l, 0) + hd(35, m.r, 1));
       },
       board: (st, h, box) => cells2(st, h, box ? "k43 shelf" : "k43 draw"),
       hints: ["見本の手のあとと、見本の字がある場所を見くらべる。左の手と右の手で、立てた指の数がちがう。", "左の手の指は、上から何段目か。右の手の指は、左から何番目か。手のあとの順に、その場所の字を読む。"]
@@ -62602,7 +62674,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       draw: (m, z) => {
         let o = "";
         for (let k = 0; k < 12; k++) o += `<rect x="${10 + k % 4 * 10.5}" y="${17 + Math.floor(k / 4) * 10.5}" width="8.5" height="8.5" rx="1.5" fill="${k === m.i ? "#c4513a" : "#fffdf6"}" stroke="#55606e" stroke-width="1.2"/>`;
-        return S18("0 0 60 60", z, `席の図。太い線を上にすると、上から${Math.floor(m.i / 4) + 1}列目、左から${m.i % 4 + 1}番目に印`, `<g transform="rotate(${m.q * 90} 30 30)"><rect x="8" y="8" width="44" height="6" rx="2" fill="#2f5d4a"/>${o}</g>`);
+        return S18("0 0 60 60", z, "小さな席の図", `<g transform="rotate(${m.q * 90} 30 30)"><rect x="8" y="8" width="44" height="6" rx="2" fill="#2f5d4a"/>${o}</g>`);
       },
       board: (st, h, box) => {
         const bar = `<p class="cs-bar${box ? " wood" : ""}">${box ? "すのこ" : "黒板"}</p>`, ord = [...Array(12).keys()];
@@ -62620,7 +62692,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       },
       dec: (st, m) => m.b.reduce((a, x) => a * 2 + (st.dn ? 1 - x : x), 0),
       okEx: (m) => m.b[0] !== m.b[2],
-      draw: (m, z) => S18("0 0 60 54", z, `信号が3本。腕は順に${m.b.map((x) => x ? "右" : "左").join("、")}`, m.b.map((x, k) => {
+      draw: (m, z) => S18("0 0 60 54", z, "3本の信号の絵", m.b.map((x, k) => {
         const c2 = 11 + k * 19;
         return `<path d="M${c2} 50V9" stroke="#55606e" stroke-width="3"/><path d="M${c2} 10h${x ? 7 : -7}l${x ? 3 : -3} 5l${x ? -3 : 3} 5h${x ? -7 : 7}z" fill="#c4513a"/><circle cx="${c2}" cy="7" r="3.4" fill="#55606e"/>`;
       }).join("")),
@@ -62644,11 +62716,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       okEx: (m) => m.a % 4 !== 0,
       draw: (m, z) => {
         const [x, y] = pol2(30, 33, 13, m.a * 45), [u2, v] = pol2(30, 33, 13, m.a * 45 + 180), [p2, q] = pol2(30, 33, 4, m.a * 45 + 90), [r2, s] = pol2(30, 33, 4, m.a * 45 - 90);
-        return S18("6 0 48 60", z, `船の羅針盤。船首が上。赤い針は${D8[m.a]}をさしている`, `<path d="M30 1Q50 18 48 56H12Q10 18 30 1z" fill="#d9b98a" stroke="#6b4a2c" stroke-width="2"/><circle cx="30" cy="33" r="15.5" fill="#fffdf6" stroke="#6b4a2c" stroke-width="1.6"/><path d="M${u2} ${v}L${p2} ${q}L${r2} ${s}z" fill="#aab3bd"/><path d="M${x} ${y}L${p2} ${q}L${r2} ${s}z" fill="#c4312a"/>`);
+        return S18("6 0 48 60", z, "船の羅針盤の絵", `<path d="M30 1Q50 18 48 56H12Q10 18 30 1z" fill="#d9b98a" stroke="#6b4a2c" stroke-width="2"/><circle cx="30" cy="33" r="15.5" fill="#fffdf6" stroke="#6b4a2c" stroke-width="1.6"/><path d="M${u2} ${v}L${p2} ${q}L${r2} ${s}z" fill="#aab3bd"/><path d="M${x} ${y}L${p2} ${q}L${r2} ${s}z" fill="#c4312a"/>`);
       },
       board: (st, h, box) => {
-        const [nx, ny] = pol2(110, 110, 103, st.n0 * 45);
-        return B(220, 220, `船を囲む8つの字。北は${D8[st.n0]}`, (box ? `<path d="${gearPath(110, 110, 84, 16, 9)}" fill="#c9a24e" stroke="#7a5a1a" stroke-width="2"/><circle cx="110" cy="110" r="36" fill="#f3e3bb" stroke="#7a5a1a" stroke-width="2"/>` : `<circle cx="110" cy="110" r="88" fill="#cfe3ee" stroke="#5d86a5" stroke-width="2"/><path d="M110 84Q124 98 122 134H98Q96 98 110 84z" fill="#d9b98a" stroke="#6b4a2c" stroke-width="2"/>`) + `<circle cx="${nx}" cy="${ny}" r="13" fill="#c4312a"/>${T2(nx, ny + 5.5, "北", 15, "#fff")}` + st.face.map((c2, i) => {
+        const [nx, ny] = pol2(110, 110, 96, st.n0 * 45);
+        return B(220, 220, "8つの字と、「北」の印", (box ? `<path d="${gearPath(110, 110, 84, 16, 9)}" fill="#c9a24e" stroke="#7a5a1a" stroke-width="2"/><circle cx="110" cy="110" r="36" fill="#f3e3bb" stroke="#7a5a1a" stroke-width="2"/>` : `<circle cx="110" cy="110" r="88" fill="#cfe3ee" stroke="#5d86a5" stroke-width="2"/><path d="M110 84Q124 98 122 134H98Q96 98 110 84z" fill="#d9b98a" stroke="#6b4a2c" stroke-width="2"/>`) + `<circle cx="${nx}" cy="${ny}" r="13" fill="#c4312a"/>${T2(nx, ny + 5.5, "北", 15, "#fff")}` + st.face.map((c2, i) => {
           const [x, y] = pol2(110, 110, 64, (i + st.n0) * 45);
           return `<circle cx="${x}" cy="${y}" r="17" fill="#fffdf6" stroke="#5d86a5" stroke-width="2"/>${T2(x, y + 7, h.esc(c2))}`;
         }).join(""));
@@ -62698,7 +62770,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       },
       draw(m, z) {
         const [H6, o] = this.book(m.b, m.L, 0, null, m.k);
-        return S18(`0 0 60 ${H6}`, z, `${["赤い", "青い", "緑の", "紫の", "黄土色の"][m.b]}本。上から${m.k + 1}文字目の高さに、しおり`, o);
+        return S18(`0 0 60 ${H6}`, z, "しおりをはさんだ本の絵", o);
       },
       board(st, h) {
         return `<div class="cs-books">${st.books.map((w, b) => {
@@ -62706,7 +62778,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           return `<svg viewBox="0 0 40 ${H6}" width="40" height="${H6}" role="img" aria-label="背表紙「${w.join("")}」">${o}</svg>`;
         }).join("")}</div>`;
       },
-      hints: ["題名の消えた本は、棚にある本と同じ柄。しおりのはさまっている高さが、1冊ずつちがう。", "同じ柄の本の題名で、しおりと同じ高さにある字を、左の本から順に読む。"]
+      hints: ["題名の消えた本は、棚にある本と同じ柄。しおりのはさまっている高さが、1冊ずつちがう。", "同じ柄の本の題名で、しおりと同じ高さにある字を、1冊から1字ずつ、左の本から順に読む。"]
     },
     // 洋館：歯車（かみ合うと、となりは逆に回る）
     gear: {
@@ -62723,7 +62795,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       okEx: (m) => m.n > 1,
       draw: (m, z) => {
         const g = (x2, y2, r2, k) => `<path d="${gearPath(x2, y2, r2, 9, 3.4)}" fill="${k ? "#e3b23c" : "#b9c0c8"}" stroke="#4a3a1a" stroke-width="1.4"/><circle cx="${x2}" cy="${y2}" r="2.6" fill="#4a3a1a"/>`, x = m.c === 1 ? 37 : 29, y = m.c === 1 ? 31 : 25, a = m.s, A3 = pol2(x, y, 17.5, -62 * a), Z = pol2(x, y, 17.5, 62 * a), t = 62 * a * Math.PI / 180, h = (q) => [Z[0] - Math.cos(t + q) * 9 * a, Z[1] - Math.sin(t + q) * 9 * a].map((v) => v.toFixed(1)).join(" ");
-        return S18("0 0 60 60", z, `小さい歯車${m.c}個。${m.c === 2 ? "いちばん上の" : ""}歯車を、${a > 0 ? "右" : "左"}まわりに歯${m.n}つ分`, `<path d="${gearPath(37, 82, 34, 22, 4)}" fill="#e6d3a0" stroke="#4a3a1a" stroke-width="1.4"/>${m.c === 2 ? g(48, 36.5, 8.6, 0) : ""}${g(x, y, 10, 1)}<path d="M${A3.join(" ")}A17.5 17.5 0 0 ${a > 0 ? 1 : 0} ${Z.join(" ")}M${h(0.6)}L${Z.join(" ")}L${h(-0.6)}" fill="none" stroke="#c4312a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${[...Array(m.n).keys()].map((i) => `<circle cx="6" cy="${8 + i * 10}" r="3.6" fill="#c4312a"/>`).join("")}`);
+        return S18("0 0 60 60", z, "小さい歯車と矢印の絵", `<path d="${gearPath(37, 82, 34, 22, 4)}" fill="#e6d3a0" stroke="#4a3a1a" stroke-width="1.4"/>${m.c === 2 ? g(48, 36.5, 8.6, 0) : ""}${g(x, y, 10, 1)}<path d="M${A3.join(" ")}A17.5 17.5 0 0 ${a > 0 ? 1 : 0} ${Z.join(" ")}M${h(0.6)}L${Z.join(" ")}L${h(-0.6)}" fill="none" stroke="#c4312a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${[...Array(m.n).keys()].map((i) => `<circle cx="6" cy="${8 + i * 10}" r="3.6" fill="#c4312a"/>`).join("")}`);
       },
       board: (st, h) => `<div class="cs-gear" data-r="0"><i class="pt" aria-hidden="true">▼</i><svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><path d="${gearPath(100, 100, 88, 24, 8)}" fill="#e6d3a0" stroke="#4a3a1a" stroke-width="2"/><circle cx="100" cy="100" r="42" fill="#f6ecd0" stroke="#4a3a1a" stroke-width="2"/></svg>${st.face.map((c2, i) => `<b style="transform:rotate(${i * 30}deg) translateY(-66px) rotate(${-i * 30}deg)">${h.esc(c2)}</b>`).join("")}<span><button type="button" class="cs-btn" data-toy="cs_gear" data-s="-1" aria-label="大きい歯車を左へ歯1つ回す">↺</button><button type="button" class="cs-btn" data-toy="cs_gear" data-s="1" aria-label="大きい歯車を右へ歯1つ回す">↻</button></span></div>`,
       hints: ["赤い点は、動かす歯の数。かみ合った歯車は、となりどうし、逆に回る。見本のとおりに、大きい歯車を回してみる。", "小さい歯車が1つなら、大きい歯車は矢印と逆へ。2つなら、矢印と同じほうへ回る。点の数だけ回して、▼の下に来た字を読む。1枚ごとに、はじめの位置へ戻す。"]
@@ -62735,15 +62807,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       enc: (R, st, i) => ({ r: Math.floor(i / 3), d: i % 3 + 1 }),
       dec: (st, m) => m.r * 3 + m.d - 1,
       okEx: (m) => m.d === 2,
-      draw: (m, z) => S18("0 0 60 56", z, `横から見たたんす。上から${m.r + 1}段目が、${m.d}目もり引いてある`, `<rect x="2" y="3" width="24" height="50" rx="2" fill="#a5764a" stroke="#4a2f1a" stroke-width="2"/>${[0, 1, 2, 3].map((r2) => {
+      draw: (m, z) => S18("0 0 60 56", z, "引き出しを引いたたんすの絵", `<rect x="2" y="3" width="24" height="50" rx="2" fill="#a5764a" stroke="#4a2f1a" stroke-width="2"/>${[0, 1, 2, 3].map((r2) => {
         const y = 6 + r2 * 11.5, w = r2 === m.r ? m.d * 9 : 0;
-        return `<rect x="5" y="${y}" width="${20 + w}" height="9" rx="1.5" fill="${w ? "#f0d9ae" : "#c99a66"}" stroke="#4a2f1a" stroke-width="1.3"/>${[...Array(w ? m.d : 0).keys()].map((q) => `<path d="M${25 + q * 9} ${y}v9" stroke="#4a2f1a" stroke-width="1.3"/>`).join("")}<circle cx="${27.5 + w}" cy="${y + 4.5}" r="2.3" fill="#4a2f1a"/>`;
+        return `<rect x="5" y="${y}" width="20" height="9" rx="1.5" fill="#c99a66" stroke="#4a2f1a" stroke-width="1.3"/>${w ? `<rect x="25" y="${y}" width="${w}" height="9" fill="#fff3d2" stroke="#4a2f1a" stroke-width="1.3"/>` : ""}${[...Array(w ? m.d : 0).keys()].map((q) => `<path d="M${25 + q * 9} ${y}v9" stroke="#4a2f1a" stroke-width="1.3"/>`).join("")}<circle cx="${27.5 + w}" cy="${y + 4.5}" r="2.3" fill="#4a2f1a"/>`;
       }).join("")}`),
       board: (st, h) => `<div class="cs-trays">${[0, 1, 2, 3].map((r2) => {
         const o = [0, 1, 2].map((d) => `<b>${h.esc(st.face[r2 * 3 + d])}</b>`), k = '<i class="kn" role="img" aria-label="取っ手（手前）"></i>';
         return `<p><small>${r2 + 1}段目</small><span>${st.rv[r2] ? o.reverse().join("") + k : k + o.join("")}</span></p>`;
       }).join("")}</div>`,
-      hints: ["引き出しは、引いたぶんだけ中が見える。少し引けば手前だけ、大きく引けば奥のほうまで。", "引いた目もりの数が、取っ手のある手前から数えて何番目の字か。左の絵から順に、その段の字を読む。取っ手の側に気をつける。"]
+      hints: ["引き出しは、引いたぶんだけ中が見える。少し引けば手前だけ、大きく引けば奥のほうまで。", "たんすから出ている明るいマスの数が、取っ手から数えて何番目の字か。左の絵から順に、その段の字を読む。取っ手は、右にある段と、左にある段がある。かならず取っ手のほうから数える。"]
     },
     // アトリエ：絵の具（2つを混ぜた色のところの字）
     mix: {
@@ -62761,7 +62833,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       okEx: () => true,
       draw(m, z) {
         const d = (x, k, r2) => `<path d="M${x} 10q15-6 17 10q8 14-6 22q-16 8-20-8q-8-16 9-24z" transform="rotate(${r2} ${x + 6} 27)" fill="${this.C[k][1]}" stroke="#4a3a2a" stroke-width="1.5"/>${T2(x + 4, 32, this.C[k][0], 15, "bkr".includes(k) ? "#fff" : "#22262e")}`;
-        return S18("0 0 60 52", z, `絵の具が2つ。${m.p.map((k) => this.C[k][0]).join("と")}`, d(12, m.p[0], 0) + d(40, m.p[1], 8));
+        return S18("0 0 60 52", z, "2つの絵の具のしみ", d(12, m.p[0], 0) + d(40, m.p[1], 8));
       },
       board(st, h) {
         return `<div class="cs-pal">${st.ord.map((i) => `<span><b style="background:${this.O[i][1]};color:${[0, 2, 5, 6, 7].includes(i) ? "#fff" : "#22262e"}">${h.esc(st.face[i])}</b><small>${this.O[i][0]}</small></span>`).join("")}</div>`;
@@ -62782,7 +62854,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           o += `<path d="M${x} 38q${w / 2} ${t * 1.6} ${w} 0" fill="none" stroke="${q === "u" ? "#2f62b5" : "#c4513a"}" stroke-width="3.4" stroke-linecap="round"/>`;
           x += w;
         });
-        return S18("0 0 66 54", z, m.j.map((q) => ({ B: "大きいジャンプ", s: "小さいジャンプ", u: "小さくもぐる" })[q]).join("、"), `<path d="M0 38h66" stroke="#7fb4d6" stroke-width="2" stroke-dasharray="4 3"/>${o}`);
+        return S18("-2 0 72 54", z, "ジャンプの線の絵", `<path d="M0 38h66" stroke="#7fb4d6" stroke-width="2" stroke-dasharray="4 3"/>${o}`);
       },
       board: (st, h) => {
         const c2 = st.face.map((x) => `<b>${h.esc(x)}</b>`), f = '<i role="img" aria-label="スタート台">🐬</i>';
@@ -62798,12 +62870,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       okEx: (m) => m.a % 4 !== 0,
       draw: (m, z) => {
         const l = m.f ? 25 : 12, [x, y] = pol2(30, 30, l, m.a * 45);
-        return S18("0 0 60 60", z, `杭の影。${D8[m.a]}へ、${m.f ? "長く" : "短く"}伸びている`, `<rect x="1" y="1" width="58" height="58" rx="8" fill="#efe2c2"/><path d="M30 30L${x} ${y}" stroke="#5b5346" stroke-width="9" stroke-linecap="round" opacity=".75"/><circle cx="30" cy="30" r="7.5" fill="#c4513a" stroke="#4a2018" stroke-width="2"/>`);
+        return S18("0 0 60 60", z, "杭と影の絵", `<circle cx="30" cy="30" r="29" fill="#efe2c2"/><path d="M30 30L${x} ${y}" stroke="#5b5346" stroke-width="9" stroke-linecap="round" opacity=".75"/><circle cx="30" cy="30" r="7.5" fill="#c4513a" stroke="#4a2018" stroke-width="2"/>`);
       },
       board: (st, h, box) => B(236, 236, "灯台を囲む、内と外の2重の字", `<circle cx="118" cy="118" r="117" fill="${box ? "#dfe9ee" : "#e8d9b4"}"/><circle cx="118" cy="118" r="76" fill="${box ? "#c5d8e2" : "#dcc894"}"/>${[...Array(8).keys()].map((i) => {
         const [x, y] = pol2(118, 118, 116, i * 45 + 22.5);
         return `<path d="M118 118L${x} ${y}" stroke="#fff" stroke-width="1.5" opacity=".7"/>`;
-      }).join("")}<circle cx="118" cy="118" r="20" fill="#ffcf4a" stroke="#7a5a1a" stroke-width="2"/><text x="118" y="125" font-size="19" text-anchor="middle">${box ? "💡" : "🗼"}</text>${st.face.map((c2, i) => {
+      }).join("")}<circle cx="118" cy="118" r="20" fill="#ffcf4a" stroke="#7a5a1a" stroke-width="2"/>${box ? '<text x="118" y="125" font-size="19" text-anchor="middle">💡</text>' : '<path d="M112 131L114 110H122L124 131z" fill="#fff" stroke="#4a2018" stroke-width="1.5"/><path d="M113.2 118H122.8L123.4 124H112.6z" fill="#c4312a"/><rect x="113" y="104" width="10" height="6" fill="#ffef9a" stroke="#4a2018" stroke-width="1.5"/><path d="M111.500 104L118 98.500L124.500 104z" fill="#c4312a" stroke="#4a2018" stroke-width="1.2"/>'}${st.face.map((c2, i) => {
         const [x, y] = pol2(118, 118, i < 8 ? 52 : 97, i % 8 * 45);
         return `<circle cx="${x}" cy="${y}" r="15.5" fill="#fffdf6" stroke="#8a6a3a" stroke-width="1.6"/>${T2(x, y + 7, h.esc(c2), 20)}`;
       }).join("")}`).replace('width="236" height="236"', box ? 'width="204" height="204"' : 'width="216" height="216"'),
@@ -62830,7 +62902,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       okEx: (m) => m.s.length === 2 && m.s[0] % 2 !== m.s[1] % 2,
       draw: (m, z) => {
         const n = m.s.length, w = Math.max(40, n * 24 + 4);
-        return S18(`0 0 ${w} 40`, z * 0.8, `下駄が${n}足。つま先は順に${m.s.map((q) => ["上", "右", "下", "左"][q]).join("、")}`, m.s.map((q, k) => `<g transform="translate(${(w - n * 24) / 2 + 12 + k * 24} 20) rotate(${q * 90})">${[-5.4, 5.4].map((x) => `<rect x="${x - 4.4}" y="-11" width="8.8" height="22" rx="3.4" fill="#c89a5e" stroke="#5a3a1c" stroke-width="1.3"/><path d="M${x} -7.5L${x - 3} 1M${x} -7.5L${x + 3} 1" stroke="#b5232f" stroke-width="2" stroke-linecap="round"/>`).join("")}</g>`).join(""));
+        return S18(`0 0 ${w} 40`, z * 0.8, "下駄の跡の絵", m.s.map((q, k) => `<g transform="translate(${(w - n * 24) / 2 + 12 + k * 24} 20) rotate(${q * 90})">${[-5.4, 5.4].map((x) => `<rect x="${x - 4.4}" y="-11" width="8.8" height="22" rx="3.4" fill="#c89a5e" stroke="#5a3a1c" stroke-width="1.3"/><path d="M${x} -7.5L${x - 3} 1M${x} -7.5L${x + 3} 1" stroke="#b5232f" stroke-width="2" stroke-linecap="round"/>`).join("")}</g>`).join(""));
       },
       board: (st, h) => {
         const c2 = st.face.map((x) => `<b>${h.esc(x)}</b>`);
@@ -62868,13 +62940,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       },
       okEx: () => true,
       draw(m, z) {
-        return `<em class="cs-mk cs-em" style="font-size:${Math.round(z * 0.62)}px" role="img" aria-label="${["魚屋", "八百屋", "本屋", "喫茶店", "自転車屋", "時計屋", "提灯屋", "銭湯"][m.t]}の印">${this.IC[m.t]}</em>`;
+        return `<em class="cs-mk cs-em" style="font-size:${Math.round(z * 0.62)}px" role="img" aria-label="お店の絵">${this.IC[m.t]}</em>`;
       },
       board(st, h) {
         const X = (x) => 24 + x * 40, Y = (y) => 48 + y * 17;
         return B(328, 212, "8本のあみだくじ", st.top.map((t, x) => `<path d="M${X(x)} 32V176" stroke="#5a4632" stroke-width="3"/><text x="${X(x)}" y="25" font-size="22" text-anchor="middle">${this.IC[t]}</text>`).join("") + st.g.map((r2, y) => r2.map((x) => `<path d="M${X(x)} ${Y(y)}H${X(x + 1)}" stroke="#5a4632" stroke-width="3"/>`).join("")).join("") + st.face.map((c2, x) => `<rect x="${X(x) - 17}" y="176" width="34" height="32" rx="6" fill="#fffdf6" stroke="#b5523b" stroke-width="2"/>${T2(X(x), 199, h.esc(c2))}`).join("") + (st.tape ? `<g><rect x="${X(st.tape[0]) - 9}" y="${Y(st.tape[1]) - 9}" width="58" height="18" rx="2" fill="#e7c9a0" stroke="#a8814e" stroke-width="1.4" stroke-dasharray="4 2"/>${T2(X(st.tape[0]) + 20, Y(st.tape[1]) + 5, "？", 15)}</g>` : ""));
       },
-      hints: ["店の印から下へたどり、横棒があれば、となりの線へ移る。くじの一部は、紙が貼られて見えない。", "見本の印を、紙の下に横棒があるとき・ないときの両方でたどる。見本の字に着くほうが、正しい。"]
+      hints: ["店の印から下へたどり、横棒があれば、となりの線へ移る。くじの一部は、紙が貼られて見えない。", "紙の下に横棒があるかどうかは、見本の店をたどれば分かる。横棒が無いものとして下りて、見本の字に着けば、無い。着かなければ、紙の下に横棒がある。分かったら、下の店を左から順にたどる。"]
     },
     // 宇宙：つなぎ目（でっぱりとへこみが、ぴったり合う。逆さに置かれた部品は、回してから合わせる）
     plug: {
@@ -62899,10 +62971,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         [8, 4, 2, 1].forEach((b, k) => {
           o += `<rect x="${6 + k * 11.6}" y="22" width="9" height="${m.p & b ? 24 : 11}" rx="1.5"/>`;
         });
-        return S18("0 0 56 50", z * 0.92, `部品の足。左から${[8, 4, 2, 1].map((b) => m.p & b ? "長い" : "短い").join("、")}。足は${m.up ? "上" : "下"}向き`, `<g fill="#8f9bb0" stroke="#2f3a4c" stroke-width="1.5"${m.up ? ' transform="matrix(1 0 0 -1 0 50)"' : ""}>${o}</g>`);
+        return S18("0 0 56 50", z * 0.92, "部品の絵", `<g fill="#8f9bb0" stroke="#2f3a4c" stroke-width="1.5"${m.up ? ' transform="matrix(1 0 0 -1 0 50)"' : ""}>${o}</g>`);
       },
-      board: (st, h) => `<div class="cs-ports">${st.face.map((c2, i) => `<span><svg viewBox="0 0 56 44" width="62" height="49" role="img" aria-label="差しこみ口。穴は左から${[8, 4, 2, 1].map((b) => st.P[i] & b ? "深い" : "浅い").join("、")}"><rect x="1" y="1" width="54" height="42" rx="4" fill="#5f6b80"/>${[8, 4, 2, 1].map((b, k) => `<rect x="${5.6 + k * 11.6}" y="0" width="10" height="${st.P[i] & b ? 30 : 14}" fill="#f4f7fb"/>`).join("")}</svg><b>${h.esc(c2)}</b></span>`).join("")}</div>`,
-      hints: ["部品には長い足と短い足、差しこみ口には深い穴と浅い穴。見本の部品は、見本の字の口に、どう差しこむのだろう。", null]
+      board: (st, h) => `<div class="cs-ports">${st.face.map((c2, i) => `<span><svg viewBox="0 0 56 44" width="62" height="49" role="img" aria-label="差しこみ口の絵"><rect x="1" y="1" width="54" height="42" rx="4" fill="#5f6b80"/>${[8, 4, 2, 1].map((b, k) => `<rect x="${5.6 + k * 11.6}" y="0" width="10" height="${st.P[i] & b ? 30 : 14}" fill="#f4f7fb"/>`).join("")}</svg><b>${h.esc(c2)}</b></span>`).join("")}</div>`,
+      hints: ["部品には長い足と短い足、差しこみ口には深い穴と浅い穴。部品は、足を上にして置いてある。差しこむには、ひっくり返さないといけない。", null]
     },
     // 喫茶店：入れかわったつぼ（ラベルと中身がちがう組がある。箱でも同じつぼを使う）
     swap: {
@@ -62924,7 +62996,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       noEx: true,
       okWord: (st, ms) => ms.some((m) => st.pr.some((p2) => p2[1] === m.t)) && ms.some((m) => st.pr.some((p2) => p2.includes(m.t))),
       draw(m, z) {
-        return `<em class="cs-mk cs-em" style="font-size:${Math.round(z * 0.62)}px" role="img" aria-label="${["砂糖", "塩", "レモン", "とうがらし", "チョコレート", "ミルク", "いちご", "コーヒー"][m.t]}">${this.IC[m.t]}</em>`;
+        return `<em class="cs-mk cs-em" style="font-size:${Math.round(z * 0.62)}px" role="img" aria-label="味の絵">${this.IC[m.t]}</em>`;
       },
       board(st, h) {
         return (st.box ? "" : `<ul class="cs-memo">${st.pr.map(([a, b]) => `<li>${this.IC[a]}のつぼから入れたら、${this.IC[b]}の味がした。</li>`).join("")}</ul>`) + `<div class="cs-pots">${st.face.map((c2, i) => `<span><i>${this.IC[i]}</i><b>${h.esc(c2)}</b></span>`).join("")}</div>`;
@@ -62932,8 +63004,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       hints: ["お客さんのメモによると、ラベルと中身がちがうつぼがある。入れかわったということは、もう片方のつぼの中身は何だろう。", "レシピの絵は、ほしい味。その味が、ほんとうに入っているつぼの字を、左から順に読む。メモに出てこないつぼは、ラベルのとおり。"]
     }
   };
-  KEY3.geta.hint2 = (st) => st.rv ? "この宿では、脱いだ下駄を、帰る向きにそろえなおす。だから、歩いてきた向きは、つま先と逆。宿から逆向きに、下駄の数だけ飛び石を進んだ所の字を読む。" : "宿から、つま先の向きへ、下駄の数だけ飛び石を進む。着いた所の字を、左から順に読む。";
-  KEY3.plug.hint2 = (st) => st.up ? "部品は、足を上にして置いてある。くるりと下向きに回すと、左右の並びも逆になる。長い足が深い穴に合う口の字を、左から順に読む。" : "長い足は深い穴に、短い足は浅い穴に合う。ぴったり合う口の字を、左から順に読む。";
+  KEY3.geta.hint2 = (st) => st.rv ? "この宿では、脱いだ下駄を、帰る向きにそろえなおす。だから、歩いてきた向きは、つま先と逆（つま先が左なら、右へ歩いた印）。宿から逆向きに、下駄の数だけ飛び石を進んだ所の字を読む。" : "宿から、つま先の向きへ、下駄の数だけ飛び石を進む。着いた所の字を、左から順に読む。";
+  KEY3.plug.hint2 = (st) => st.up ? "部品をくるりと下向きに回すと、足の左右の並びも逆になる。長い足が深い穴に合う口の字を、左から順に読む。" : "長い足は深い穴に、短い足は浅い穴に合う。ぴったり合う口の字を、左から順に読む。";
   TOYS.cs_gear = (el) => {
     const g = el.closest(".cs-gear"), r2 = +g.dataset.r + +el.dataset.s;
     g.dataset.r = r2;
@@ -63002,7 +63074,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var lv5 = (k, n) => (n - k) / (n - 1);
   var TRACE = {
     oil: (k, n) => {
-      const h = 4 + lv5(k, n) * 18;
+      const h = 4 + (1 - lv5(k, n)) * 18;
       return sv("カンテラ。油の残りが見える", `<path d="M16 12q8-12 16 0" fill="none" stroke="#4a3a2a" stroke-width="2.4"/><rect x="13" y="12" width="22" height="5" rx="2" fill="#6b5a44"/><rect x="14" y="17" width="20" height="25" rx="3" fill="#f4f7f2" stroke="#4a3a2a" stroke-width="2"/><rect x="15.5" y="${41 - h}" width="17" height="${h}" fill="#d99a2b"/><rect x="11" y="42" width="26" height="4" rx="2" fill="#6b5a44"/>`);
     },
     plant: (k, n) => {
@@ -63031,9 +63103,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const h = 6 + (1 - lv5(k, n)) * 26;
       return sv("ろうそく", `<rect x="17" y="${42 - h}" width="14" height="${h}" rx="2" fill="#fbf3dc" stroke="#9a8454" stroke-width="1.6"/><path d="M24 ${41 - h}v-3" stroke="#4a3a2a" stroke-width="1.6"/><path d="M24 ${39 - h}q-5-4 0-9q5 5 0 9z" fill="#f08a2a"/><path d="M10 42h28l-4 5H14z" fill="#8f7440"/>`);
     },
-    moon: (k, n) => {
-      const t = k / n, r2 = 18, x = r2 * (1 - 2 * t);
-      return sv("月", `<rect width="48" height="48" rx="8" fill="#22304f"/><circle cx="24" cy="24" r="${r2}" fill="#3a4a70"/><path d="M24 6A18 18 0 0 1 24 42A${Math.abs(x).toFixed(1)} 18 0 0 ${x > 0 ? 0 : 1} 24 6z" fill="#ffe9a6"/>`);
+    petal: (k, n) => {
+      const m = Math.min(5, n - k), pt = (x, y, r2) => `<ellipse cx="${x}" cy="${y}" rx="6.2" ry="4" transform="rotate(${r2} ${x} ${y})" fill="#e58aa6" stroke="#9c3f60" stroke-width="1.1"/>`;
+      return sv("一輪ざしの花", `<path d="M24 14V32" stroke="#4f8a3a" stroke-width="2.6"/><path d="M19 27h10l-2 5q5 4 3 12H18q-2-8 3-12z" fill="#7fa3c4" stroke="#33506b" stroke-width="1.6"/>${[...Array(5 - m).keys()].map((i) => {
+        const a = (i * 72 - 90) * Math.PI / 180;
+        return pt(+(24 + Math.cos(a) * 6.4).toFixed(1), +(13.6 + Math.sin(a) * 6.4).toFixed(1), i * 72 - 90);
+      }).join("")}<circle cx="24" cy="13.6" r="3.6" fill="#f2c52e" stroke="#8a6414" stroke-width="1.1"/>${[[9, 44], [39, 44], [5, 37], [43, 37]].slice(0, m).map(([x, y], i) => pt(x, y, i % 2 ? 18 : -14)).join("")}`);
     },
     drip: (k, n) => {
       const h = 3 + lv5(k, n) * 27;
@@ -63052,9 +63127,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const v = 1 - lv5(k, n), h = 4 + v * 22, w = 16 + (1 - v) * 4;
       return sv("かき氷", `<path d="M24 ${28 - h}Q${24 + w} ${28 - h * 0.2} ${24 + w - 2} 28H${26 - w}Q${24 - w} ${28 - h * 0.2} 24 ${28 - h}z" fill="${v > 0.2 ? "#f6b7c4" : "#e98aa0"}" stroke="#a84a62" stroke-width="1.4"/><path d="M6 28h36q-2 11-13 13v3h6v3H13v-3h6v-3Q8 39 6 28z" fill="#dfeef5" stroke="#5d86a5" stroke-width="1.7"/>${v < 0.8 ? `<path d="M10 30h28q-2 ${((1 - v) * 9).toFixed(1)}-14 ${((1 - v) * 9).toFixed(1)}t-14-${((1 - v) * 9).toFixed(1)}z" fill="#e98aa0"/>` : ""}`);
     },
-    sprout: (k, n) => TRACE.plant(n + 1 - k, n).replace("朝顔の鉢", "同じ苗の写真").replace("<path", '<rect x="1" y="1" width="46" height="46" rx="3" fill="#e6edf6" stroke="#8f9bb0" stroke-width="1.4"/><path'),
+    sprout: (k, n) => TRACE.plant(k, n).replace("朝顔の鉢", "苗のポット").replace("#c4713a", "#8f9bb0").replace("#6b3a1c", "#2f3a4c"),
     coffee: (k, n) => {
-      const h = lv5(k, n) * 24;
+      const h = 3 + (1 - lv5(k, n)) * 21;
       return sv("コーヒーのグラス", `<path d="M12 8h24l-3 36H15z" fill="#f7fafb" stroke="#59626b" stroke-width="2"/><path d="M${13.4 + (24 - h) * 0.07} ${42 - h - 2}h${21.2 - (24 - h) * 0.14}L32 42.6H16z" fill="#6b3f22"/>`);
     }
   };
@@ -63116,6 +63191,25 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     });
   }
 
+  // src/cases/places.js
+  var PLACE = {
+    park: { carousel: "止まった木馬が、同じ方を向いて並んでいる。", coaster: "星くずコースターのレールが、夜空へ高くのびている。", wheel: "色とりどりのゴンドラを下げた、大きな観覧車。", mirror: "鏡の壁が、迷路のように入り組んでいる。", boat: "水路を、水しぶきボートが下ってくる。いまは、だれも乗っていない。", ghosthouse: "暗い廊下に、額縁がずらりと並ぶ。", tent: "赤い幕の下りた舞台。客席は、からっぽだ。", stall: "ポップコーンの甘いにおいが残っている。", train: "森のそばの、小さな駅。", clocktower: "石造りの時計塔。足もとの扉は閉まっている。" },
+    ship: { lifebuoy: "手すりに、縞もようの救命浮き輪が掛けてある。", gears: "大きな歯車が、途中で止まっている。", dining: "長いテーブルに、皿が並べかけのまま。", bookshelf: "本棚に、色とりどりの本が並んでいる。", chandelier: "ろうそくのシャンデリアが、床を明るく照らしている。", medkit: "薬棚に、色の違うびんと救急箱がある。", crates: "木箱が、人の背より高く積み上がっている。", telescope: "大きな望遠鏡が、夜の海のほうを向いている。", doors: "客室の扉が、いくつも並んでいる。", helm: "大きな舵輪のわきの机に、海図が広げてある。" },
+    mansion: { desk: "机の上に、書きかけの設計図。", plant: "ガラス張りの温室に、鉢植えが並んでいる。", clock: "背の高いからくり時計。横に、ねじを巻く取っ手がついている。", candle: "古いトランクが積まれ、上でろうそくが燃えている。", tools: "作業台に、歯車と道具が散らばる。", stove: "石のかまどに、大きななべが掛かっている。", piano: "古いピアノに、楽譜が開いてある。", portrait: "廊下を描いた絵が、額に入って掛かっている。", telescope: "丸い天窓の下に、金色の望遠鏡がある。", doll: "からくり人形たちが、そろって腕を上げている。" },
+    study: { bookshelf: "天井まで届く本棚に、本がぎっしり詰まっている。", desk: "インクのしみがついた、古い机。", globe: "大きな地球儀。回すと、きしんだ音がする。", fireplace: "火は消えているが、まだ少しあたたかい。", sofa: "長いすに、クッションが三つ並んでいる。", vanity: "続きの小部屋。古い鏡台がある。", wardrobe: "緑の衣装だんす。樟脳のにおいがする。", clock: "振り子が、ゆっくりと揺れている。足もとで、猫が丸くなっている。", window: "星が一つ、四角く切り取られて見える。", rug: "花もようの敷物が、床に広げてある。" },
+    atelier: { easel: "描きかけの絵。空だけが塗られている。", paints: "使いかけの絵の具が、棚に並んでいる。", window: "天窓の光が、まっすぐ床に落ちている。", trunk: "旅のステッカーがたくさん貼ってある。", workbench: "彫刻刀と、木くず。", barrel: "となりの物置。たるが三つ並んでいる。", hatstand: "帽子が一つだけかかっている。", bust: "目を閉じた、白い石こうの像。", weathervane: "小窓から、屋根の上の風見鶏が見える。", cobweb: "すみの暗がりに、くもの巣が張っている。" },
+    aquarium: { bigtank: "青い光の大きな水槽を、魚の群れがゆっくり回っている。", jellyfish: "丸い水槽の中で、クラゲがふわふわと浮かんでいる。", penguin: "岩の上に、ペンギンたちが並んでいる。", dolphin: "丸いプールから、イルカが顔を出している。", touchpool: "石で囲んだ浅い池に、ヒトデがいる。", deepsea: "暗い水槽の奥で、魚がぼんやり光っている。", shop: "ぬいぐるみやお菓子が、棚に並んでいる。", tunnel: "頭の上を、大きな魚の影がゆっくり通りすぎる。", feedroom: "棚に、バケツと長靴が並んでいる。", sealshow: "丸いプールに、ボールと輪が浮かんでいる。" },
+    cafe: { counterseat: "木のカウンターに、カップがひとつ伏せてある。", windowseat: "窓ガラスを、雨つぶが伝っている。", recordplayer: "レコードが、ゆっくりまわっている。", menuboard: "立て看板の黒板。飾りの線だけが引いてあり、今日の品はまだ書かれていない。", kitchen: "なべとやかんから、湯気が上がっている。", showcase: "ガラスの中に、ケーキが三つ並んでいる。となりの棚には、砂糖細工が飾ってあったらしい。", umbrellastand: "赤い傘が、一本だけ立ててある。", bigplant: "大きな葉の植木。鉢の下に、すきまがある。", wallclock: "小さな絵のとなりで、時計が静かに時を刻む。", magazines: "本や雑誌が、ゆるく立てかけてある。" },
+    library: { shelves: "背の高い書架に、本がぎっしり並んでいる。", counter: "小さな引き出しのたくさんついた、貸出カウンター。", readdesk: "緑のランプが、ひとつだけついている。", storycorner: "丸い敷物の上に、絵本と、くまのぬいぐるみ。", bookdrop: "赤いポストの口から、本がはみ出している。", dictstand: "大きな辞書が、ひらいたまま置いてある。", ladder: "高い棚に、はしごが立てかけてある。", mapshelf: "地球儀の横に、古い地図が丸めてある。", wallclock: "壁の大きな時計。針の音だけが聞こえる。", newsrack: "古い新聞が、台の上に開いてある。" },
+    lighthouse: { lighthouse: "白い灯台のてっぺんが、霧の中でぼんやり光っている。", fishport: "岸に、木箱と網が積んである。", bakery: "焼きたてのパンの香りが、霧の中まで流れてくる。", postoffice: "赤いポストのある、小さな郵便局。", pier: "小さな船が、ロープで杭につながれている。", belltower: "石の鐘楼に、古い鐘が一つ下がっている。", market: "縞の屋根の屋台に、野菜と果物が山になっている。", diner: "入口に、のれんと小さな看板が出ている。", beach: "波打ちぎわに、貝がらとヒトデ。少し離れた砂の上に、杭が立っている。", lookout: "柵で囲まれた見晴らし台。望遠鏡が、沖を向いている。" },
+    museum: { dinosaur: "大きな骨格標本が、天井まで届いている。", oldclock: "壁いっぱいに、古い時計が掛かっている。", instrument: "ガラスの棚に、世界の楽器が並んでいる。", specimen: "木の箱に、蝶の標本が並んでいる。", shop: "売店の台に、お土産が少しだけ残っている。", storage: "棚に、木箱がいくつも積まれている。", mineral: "台の上で、水晶がほんのり光っている。", gallery: "金の額縁の、大きな風景画が掛かっている。", planet: "丸い天井から、星と惑星が下がっている。", office: "机の上に、鍵束と日誌が置いてある。" },
+    onsen: { annex: "庭の奥にある、静かな離れ。縁側に座ぶとんが置いてある。", corridor: "ずっと先まで続く、木の廊下。", bath: "湯気のたつ、ひのきの湯ぶね。縁に、手ぬぐいがのっている。", garden: "石灯籠と池のある庭。あちこちに、飛び石が置いてある。", shop: "おみやげの箱が、棚にぎっしり並んでいる。", pingpong: "古い卓球台がひとつ。奥に、景品の棚がある。", desk: "宿の帳場。大きな帳面が開いてある。", tatami: "畳の上のちゃぶ台に、急須と湯のみ。", footbath: "宿の前の足湯。まわりを、丸い石で囲んである。", kitchen: "かまどから湯気が立つ、宿の台所。" },
+    school: { classroom: "大きな黒板の前に、机が並んでいる。", sciencelab: "机の上に、色水の入ったガラス器具が並んでいる。", musicroom: "黒いピアノに、楽譜が開いたままになっている。", library: "本棚の前に、貸出の机がある。", gym: "ゴールの下に、ボールがひとつ転がっている。", schoolyard: "白線の引かれた校庭。朝礼台と鉄棒がある。", rooftop: "フェンスの前に、望遠鏡が置いてある。", staffroom: "掲示板に、お知らせが何枚も貼られている。", nurse: "白いカーテンのかげに、ベッドがひとつ。", shoebox: "下駄箱に、靴が入っている。手前は、すのこ。" },
+    shotengai: { yaoya: "緑の屋根の店先に、かごと木箱が並んでいる。", honya: "本棚に、古本がゆるく並んでいる。", tofu: "店先に、大きな水槽と青いのれん。", tokeiya: "ショーウィンドウに、時計がずらりと掛かっている。", sento: "高い煙突の銭湯。白い煙が、まだ細くのぼっている。", chochin: "赤い提灯が、つながって下がっている。", jitensha: "自転車が、一列に並んでいる。", sakanaya: "氷の上に、魚の名札が立ててある。", kissaten: "窓ぎわの席に、飲みかけのカップが一つ残っている。", hiroba: "止まった噴水の前に、古い掲示板が立つ。" },
+    space: { cockpit: "たくさんのボタンに囲まれた、操縦席。", greenhouse: "丸いガラスの中に、小さな苗が並んでいる。", lab: "机の上に、試験管が並んでいる。", airlock: "分厚いハッチの横に、宇宙服が掛かっている。", mess: "長いテーブルに、人数分の食事が並んでいる。", dome: "大きな丸い窓の向こうに、青い地球が見える。", comms: "アンテナのついた通信機から、小さな音が聞こえる。", storage: "棚に、いろいろな色の箱がしまってある。", power: "大きな装置が、低い音をたてている。", deck: "手すりのある広い場所に、望遠鏡が立っている。" },
+    station: { platform: "線路のわきに、ベンチがひとつ。落ち葉が積もっている。", path: "森の小道に、木の杭とロープが続いている。", wagon: "草に埋もれた、古い貨車。", crossing: "小さな踏切。遮断機は、上がったままだ。", shop: "古い木の商店。店先に、駄菓子が並んでいる。", timetable: "大きな時刻表の看板。字は、すっかり消えている。", watertower: "背の高い給水塔。はしごが掛かっている。", bridge: "谷にかかる、古い鉄橋。", stumps: "木を切った広場。切り株が、寄りそうように並んでいる。", signalhut: "線路わきの小さな信号小屋。となりに、腕木の信号が立っている。" }
+  };
+
   // src/cases/museum.js
   var museum_default = {
     id: "museum",
@@ -63173,11 +63267,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         art: "specimen",
         short: "蝶",
         mech: "gone",
-        name: "標本の棚",
-        thing: "標本の棚の写真",
-        th: { ask: "標本の棚を写した写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
+        name: "絵の標本の棚",
+        thing: "絵の標本の棚",
+        th: { ask: "子ども向けの、絵の標本を並べた棚。写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
         who: "標本づくりの人",
-        talk: "貸し出した標本があってね。何が無いのか、写真でしか分からないんだ。",
+        talk: "貸し出した絵の標本があってね。何が無いのか、写真でしか分からないんだ。",
         after: "札の字、みんな手書きだろう？ 書いた人の名前は、どこにも残っていないけどね。",
         words: "ひまわり むしとりあみ くさのみ つくし まるいはね もりのはな つちのなか ひかるはね はなのみつ あおいはね しろいはね きいろいはね なつのもり はるのその くさのうえ むしとり むしあみ ちいさなむし うすいはね はねのいろ あおむし まゆのなか はるのにわ とまるむし なつやすみ はなのうえ くさむら はねのこな"
       },
@@ -63238,11 +63332,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       "箱には、館を建てた人の手紙が添えられていた。「この館の本当の宝は、番号のとおりに探せば見つかる」。",
       "展示にはどれも、手書きの札が付いている。謎の解けた札は、手帳にはさんでいこう。"
     ],
-    midIntro: "見回りに使ったカンテラの写真が、展示ごとに1枚ずつ残っている。見回りは、一晩に1回。油は、途中でつぎ足さない。",
+    midIntro: "展示ごとに、カンテラがひとつずつ置いてある。見回りの人は、展示を1つ回るたびに、新しいカンテラに灯をともして、その場に残していったらしい。油は、つぎ足していない。",
     bigIntro: "棚の奥で、番号のない箱が待っている。",
-    midAsk: "札の番号は、どれもかすれて読めない。写真のカンテラは、展示ごとに少しずつちがう。",
-    midEasy: "見回りが進むほど、カンテラの油は減っていく。油の多い順に、1、2、3……と番号をつける。",
-    midHints: ["どの写真に写っているのも、同じカンテラ。ちがうのは、どこだろう。", "油は、使うほど減る。油がいちばん多い写真が、見回りの1番目。"],
+    midAsk: "札の番号は、どれもかすれて読めない。カンテラは、どれも油を満たしてから灯したという。",
+    midEasy: "先に灯したカンテラほど、油がたくさん減っている。油の少ない順に、1、2、3……と番号をつける。",
+    midHints: ["どのカンテラも、はじめは油が満ちていた。いまは、残りがちがう。", "油は、灯っているあいだ減っていく。残りがいちばん少ないカンテラが、見回りの1番目。"],
     bigAsk: "「この館の本当の宝は、番号のとおりに探せば見つかる」　箱の横に、扉のならんだ棚がある。",
     bigEasy: "「番号のとおりに探しなさい」　左の手の指は上から何段目、右の手の指は左から何番目。番号の順に、棚の扉の字を読む。",
     bigHints: ["札のすみの手のあとには、見おぼえがある。回廊の絵のところでも、同じものを見た。", "左の手の指が上から何段目、右の手の指が左から何番目。札の番号の順に、棚の扉の字を読む。"],
@@ -63266,9 +63360,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     how: { front: "展示札の番号は、並べる順番だけでなく、言葉の「何文字目か」も表していた。番号の順に、その字を読むと本当の宝になる。", back: "展示札の番号は、言葉のうしろから数えて「何文字目か」も表していた。番号の順に、その字を読むと本当の宝になる。" },
     good: [
       "正面扉のロックに「{T}」と入れた。窓がひとつずつ灯り、扉が開いた。同時に、番号のない箱の底板が、ことりと外れた。",
-      "出てきたのは、古い帳面。骨を組んだ人、ねじを巻いた人、札を書いた人。この館で働いたすべての人の名前が、びっしり並んでいる。",
+      "出てきたのは、古い帳面。骨を組んだ人、鍵盤を直した人、札を書いた人。この館で働いたすべての人の名前が、びっしり並んでいる。",
       "{people}の名前も、いちばん新しいページにあった。",
-      "「番号を付けられるのは、物だけですからね」館長は帳面を閉じた。「『{B}』を探して帰ってしまう人が、ほとんどなんですよ」"
+      "「番号を付けられるのは、物だけですからね」見回りに来た館長が、帳面を閉じた。「『{B}』を探して帰ってしまう人が、ほとんどなんですよ」"
     ]
   };
 
@@ -63344,11 +63438,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         art: "gym",
         short: "体育館",
         mech: "gone",
-        name: "用具棚の写真",
-        thing: "用具棚の写真",
-        th: { ask: "用具棚を写した写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
+        name: "絵札の棚",
+        thing: "絵札の棚",
+        th: { ask: "借り物競走の絵札を並べた棚。写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
         who: "バスケ部の子",
-        talk: "片づけたら、物が足りないんだ。どれが無くなったのか、だれも覚えてなくてさ。",
+        talk: "片づけたら、借り物競走の絵札が足りないんだ。どれが無くなったのか、だれも覚えてなくてさ。",
         after: "転校生、すっごく足が速いんだぜ。明日、試合にさそってみようかな。",
         words: "まえまわり うしろまわり たいそう しあい かけあし ふえ とくてん はちまき たすき しろいせん ころころ あせ つなひき たまいれ まるいせん まとあて たいいくかん おうえん はやあし あつまり きあい いちにのさん まけるな たすけあい あついかお まけないよ いくよ つめたいあせ のりもの いきおい"
       },
@@ -63392,10 +63486,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     prologue: ["下駄箱に、ひとつだけ名札のない靴箱がある。扉には、「{len}文字の落とし物、あずかっています」という貼り紙。", "校内には、番号のかすれた手書きの名札が、いくつも置き忘れられていた。", "名札には、言葉がひとつと、小さな席の図がひとつ。集めて、手帳にはさんでいこう。"],
     midIntro: "窓ぎわに、朝顔の鉢が並んでいる。名札のあった場所で、ひとつずつ育てていたものらしい。種は、名札の番号の順に、1日にひとつずつまいた。",
     bigIntro: "名札のない靴箱が、ひとつだけ残っている。",
-    midAsk: "名札の番号は、どれもかすれて読めない。朝顔は、鉢ごとに育ち方がちがう。",
+    midAsk: "名札の番号は、どれもかすれて読めない。朝顔は、どれも同じ袋の種から育てたものだ。",
     midEasy: "早くまいた種ほど、大きく育つ。大きく育った順に、1、2、3……と番号をつける。",
     midHints: ["同じ朝顔なのに、大きさがちがう。まいた日がちがうからだ。", "いちばん先にまいた種が、いちばん大きく育つ。大きい順に、1番から。"],
-    bigAsk: "「落とし物、あずかっています。番号のとおりに呼んでください」　そばに、靴箱が並んでいる。",
+    bigAsk: "「落とし物、あずかっています。番号のとおりに呼んでください」　そばに、靴箱が並んでいる。すのこのある側が、前だ。",
     bigEasy: "「番号のとおりに呼んでください」　図の太い線は、すのこのある側。番号の順に、印のついた靴箱の字を読む。",
     bigHints: ["名札のすみの小さな図には、見おぼえがある。教室で見た図と、同じ形をしている。", "図の太い線は、靴箱では、すのこのある側。太い線とすのこが同じ側に来るように図を回し、名札の番号の順に、印の所の字を読む。"],
     open: { guide: ["かちゃり。「{B}」で靴箱の扉が開いた。", "落とし物の下に、小さな紙が入っている。「ひろってくれて、ありがとう。でも、わたしの名札だけ、まだありません」", "「学校では、番号ではなく名簿の順で呼ばれます。名札は名前の順に並べて、最後の字まで、ちゃんと呼んでね」"], hard: ["かちゃり。「{B}」で靴箱の扉が開いた。", "落とし物の下に、小さな紙が入っている。「わたしの名札だけ、まだありません」", "「{rule}」"] },
@@ -63590,11 +63684,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         art: "dining",
         short: "食堂",
         mech: "gone",
-        name: "食堂の棚",
-        thing: "食堂の棚の写真",
-        th: { ask: "食堂の棚を写した写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
+        name: "絵皿の棚",
+        thing: "絵皿の棚",
+        th: { ask: "絵皿を飾った棚を写した写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
         who: "料理長",
-        talk: "大波のあとは、いつも何かが足りなくなる。何が無いか、写真で見てくれよ。",
+        talk: "大波のあとは、いつも絵皿が何枚か割れちまう。どれが無いか、写真で見てくれよ。",
         after: "石炭をくべる連中には、いつも一番に温かいスープを届けるのさ。表の席には出ないからね。",
         words: "おさら すいか とうふ くりのみ たいやき さとう こなゆき あつい はちみつ すいとう あたたかい ひなまつり ふたつ かたいにく いなり きのこ みかん やさい もなか おかわり あまいもも くろいまめ あかいまめ ふたのうら ゆのなか いものこ おかし おなか えのき さかな いわし おひる うまい あまみ おこめ くりのき おさけ きのみ"
       },
@@ -63644,6 +63738,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "荷物係",
         talk: "荷札はな、2枚で1組なんだ。角をそろえて持つのが、おれたちの決まりさ。",
         after: "荷を積むときはな、重い物を真ん中に置く。端に寄せると、船は傾いちまう。",
+        other: "荷を積むときはな、声をかけあうのさ。ひとりで持てる箱なんて、ここにはないからな。",
         words: "にもつ くさり ふたつ はこのなか おもいいし ふくろ いなほ ひなた つなひき おたから たわら かなあみ きなこ さとう くるみ こうのもの ひものはこ たるのなか ふなに あみのめ ちからもち いとまき たなのうえ すなのはこ はこのふた あついぬの あさのぬの かいのから おふね みこし かわら くりいろ きねん"
       },
       {
@@ -63669,10 +63764,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "掃除係",
         talk: "この絵の船、左のほうの窓が抜けてるでしょう。描き忘れじゃないと思うのよ。",
         after: "廊下の奥に、小さな階段があるでしょう。船の真ん中へ下りる、近道なの。",
+        other: "廊下の奥に、小さな階段があるでしょう。機関室の人たちは、そこを通って働きに行くの。",
         words: "ふかいうみ うみのそこ すなのうえ しろいすな くらいそこ さめのは いわのうえ さかなのほね かいのから ひかり こうら あなのなか はなのかい まるいかい ふるいかい あついすな ひらめ かいのうた かなた おおきいさめ いそのかい なみのあと ぬまのみち みなそこ かたいいわ かたいから わかめ いわな いりえ おくのいわ いわのなか"
       }
     ],
-    prologue: ["夜の海のまん中で、しろがね丸の大きな歯車が、ぴたりと止まってしまった。", "歯車の箱には、「{len}文字の、船の宝の名を告げよ」という札。鍵がかかっている。", "船のあちこちに、番号のかすれた真鍮の札が下がっている。集めて、手帳にはさんでいこう。"],
+    prologue: ["夜の海の真ん中で、しろがね丸の大きな歯車が、ぴたりと止まってしまった。", "歯車の箱には、「{len}文字の、船の宝の名を告げよ」という札。鍵がかかっている。", "船のあちこちに、番号のかすれた真鍮の札が下がっている。集めて、手帳にはさんでいこう。"],
     midIntro: "船長の撮った、船べりの札の写真がある。札は、番号の順に、1年に1枚ずつ船べりへ打ちつけたらしい。はがしたのは、写真を撮ったあとだ。",
     bigIntro: "大きな歯車が、途中で止まっている。",
     midAsk: "真鍮の札の番号は、どれもかすれて読めない。写真の札には、貝がついている。",
@@ -63762,6 +63858,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "辞書のおじいさん",
         talk: "辞書というものは、みな同じ順に並んでおるのじゃ。扉の絵まで、そうらしいぞ。",
         after: "「隣」という字を引いてごらん。いちばん近くにいる者、と書いてあるよ。",
+        other: "言葉に迷ったら、いつでも引きにおいで。わしは、どこへも行かんからのう。",
         words: "いみ おんよみ くんよみ よみかた たとえ りかい てほん きもち せつめい いいかえ あいうえお しるし ほしのなまえ みなみのほし たいよう あかいほし おりひめ ほうき よるのそら めいし となり くりかえし なまえ りかのほん のみかた"
       },
       {
@@ -63786,6 +63883,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "地球儀",
         talk: "行き先が分かっているなら、そこから考えるのも、旅のやり方さ。",
         after: "海と野原は、地図では隣どうし。だから、まちがえて行っても、帰ってこられるさ。",
+        other: "海も野原も、地図の上ではひと目で見える。だから、まちがえて行っても、帰ってこられるさ。",
         words: "おおきなしま しまのうえ まるいしま いわのしま よこのしま とおいしま かわのなか たいりく りくのはし てんのはし みなみのうみ きたのしま せまいうみ るり のはらのおか ほそいかわ しろいしま あついくに すなのしま なみのおと さむいくに はまのすな あさいうみ みさき やまのみち せかい よるのうみ ほしのしま もりのなか となりのまち ななつのうみ りくのみち くもとうみ のやま"
       },
       {
@@ -63929,7 +64027,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         thing: "2枚の記念写真",
         th: { ask: "コースターの記念写真。出発のときと、到着のとき。", easy: "出発と到着の写真を見くらべて、帽子が無くなった人をさがす。その人の席の字を、上の段の左から読む。" },
         who: "整備士",
-        talk: "空の上は風が強くてね。落とし物が、今日も3つや4つじゃきかないんだ。",
+        talk: "空の上は風が強くてね。落とし物が、今日もずいぶん出てね。",
         after: "片道の切符は、行き先の欄が空いたままなんだ。書き忘れじゃないと思うよ。",
         words: "あしおと あさひ あたまのうえ いすのした いきおい にもつ にかい にしのそら にんき きいろいせん きしみ きらきら きんいろ たかいそら たかさ たのしい たにのそこ まわりみち まえのせき まんてん しせん しろいくも つめたいて つきよ かいてん かけら かみのけ えきいん えきのまえ とおいまち とまれ とりのす すきま すいせい"
       },
@@ -64027,6 +64125,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "時計のハト",
         talk: "ぼく、時刻は分かるけど、字の並べ方はよく分からないの。ばらばらに貼っちゃった。",
         after: "ねじは、右、左、右、左って、かわりばんこに巻くんだよ。まちがえると、ぼくは鳴けないの。",
+        other: "ねじを巻く時間は、毎日おんなじ。主が来るのは、足音で分かるんだよ。",
         words: "おそいあさ おおみそか のこりのとき えいえん そらのいろ いちにち いつか かねのね かちかち かえるとき たかいかね あさのかね あすのあさ あきのよる にちよう にしのそら くれのかね やすむひ きのう いくつ まなつ ひるま はやい はやく よるおそく ひとまわり よあけまえ ひるまえ"
       },
       {
@@ -64124,7 +64223,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     stampName: "引き出しの絵",
     noName: "{n}枚目",
     key: "drawer",
-    trace: "moon",
+    trace: "petal",
     quiet: true,
     hintLine: "かたり、と引き出しが鳴った。奥に、まだ何か入っているらしい。",
     mid: { art: "desk", name: "祖父の日記", thing: "書きかけの日記" },
@@ -64145,6 +64244,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "本の虫",
         talk: "その2枚、おなじ本にはさまっていたの。角のところが、そっくりでしょう。",
         after: "あの人、いちばん読んでほしい本ほど、奥のほうへしまうのよ。困ったくせよね。",
+        other: "あの人、あなたに読ませたい本を、いつも一冊だけ机に出していたのよ。気がつかなかった？",
         words: "もよう ふくろ つくえ つきよ ふたり かたち こみち さしえ あした ひらく からす はいく おくのへや むかしのひ いのち あつめる みつめる こちら かさねる くろねこ しまう なまえ つよい かくす たいこ すみれ"
       },
       {
@@ -64234,14 +64334,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       }
     ],
     prologue: ["祖父の書斎に、鍵のかかった箱が残されている。", "箱のふたには、祖父の字で「わたしの宝は何か。{len}文字で答えよ」と書いてある。", "書斎のあちこちに、番号のかすれた付箋が貼ってある。集めて、手帳にはさんでいこう。"],
-    midIntro: "日記の余白に、小さな月の絵がある。付箋を1枚貼った夜に、ひとつずつ描いたらしい。新月のすぐあとから、満月の夜まで。",
+    midIntro: "日記のわきに、一輪ざしが並んでいる。付箋を1枚貼るたびに、庭の花を1輪ずつ生けたらしい。",
     bigIntro: "衣装だんすの奥に、古い箱が一つ残っている。",
-    midAsk: "付箋の番号は、どれもかすれて読めない。日記の月は、夜ごとに形がちがう。",
-    midEasy: "新月のあと、月は夜ごとに太っていく。細い月から順に、1、2、3……と番号をつける。",
-    midHints: ["はじめの絵は、新月のすぐあと。おわりの絵は、満月の夜。", "月は、細い形から少しずつ太っていく。いちばん細い月が、1枚目。"],
+    midAsk: "付箋の番号は、どれもかすれて読めない。花は、どれも庭に咲いた、同じ種類の花だ。",
+    midEasy: "先に生けた花ほど、花びらがたくさん散っている。散った花びらの多い順に、1、2、3……と番号をつける。",
+    midHints: ["花は、生けた日から、少しずつ散っていく。花びらの数を、くらべてみる。", "花びらがいちばん多く散った花が、いちばん先に生けた1枚目。"],
     bigAsk: "「わたしの宝は何か」　箱のそばに、小さなたんすの絵が置いてある。",
     bigEasy: "「わたしの宝は何か」　引き出しを引いた長さが、取っ手（手前）から何番目か。番号の順に、その段の字を読む。",
-    bigHints: ["付箋のすみの引き出しの絵には、見おぼえがある。鏡台でも、同じものを見た。", "引いた目もりの数が、取っ手のある手前から何番目の字か。付箋の番号の順に、その段の字を読む。"],
+    bigHints: ["付箋のすみの引き出しの絵には、見おぼえがある。鏡台でも、同じものを見た。", "たんすから出ている明るいマスの数が、取っ手から数えて何番目の字か。取っ手は、右にある段と、左にある段がある。付箋の番号の順に、その段の字を読む。"],
     open: { guide: ["「{B}」。かちりと音がして、箱のふたが開いた。", "「{B}」の下から、祖父の書きつけが出てきた。「これは、ただの古い品だ。ほんとうに大事な物は、いちばん奥の、ひとつ手前にしまう」", "「付箋の言葉も同じこと。番号の順に、うしろから2番目の字を読みなさい」"], hard: ["「{B}」。かちりと音がして、箱のふたが開いた。", "「{B}」の下から、祖父の書きつけが出てきた。", "「{rule}」"] },
     rule: { oku: "ほんとうに大事な物は、いちばん奥の、ひとつ手前にしまう" },
     // 読み方の追加（部品は read.js。say は箱の中の一言、hint はヒント1）
@@ -64287,6 +64387,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "描きかけの人物画",
         talk: "描いているあいだに、だれかが物を持っていったの。絵には、ちゃんと残っているわ。",
         after: "あの人はね、いつも真ん中から描きはじめるの。外側は、あとからついてくるんですって。",
+        other: "あの人はね、描いているあいだ、ひとことも口をきかないの。終わると、急によくしゃべるのよ。",
         words: "ゆうやけ よあけ あかいはな そらのなか しろいいし よるのほし つきのわ ほそいかわ えのした くものした とおく さんかく えかき あおいつき まなつ からす そらのいろ しろいくも きもの すみれ ひかる あおいうみ とおいしま たかい いくつ いつも まんなか"
       },
       {
@@ -64450,11 +64551,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         art: "penguin",
         short: "ペンギン",
         mech: "gone",
-        name: "道具棚の写真",
-        thing: "道具棚の写真",
-        th: { ask: "道具棚を写した写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
+        name: "小道具の棚",
+        thing: "小道具の棚",
+        th: { ask: "ショーの小道具を並べた棚。写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
         who: "ペンギン係",
-        talk: "ペンギンが、何か持っていったみたいなんだ。前の写真とくらべれば、分かるかな。",
+        talk: "ペンギンが、ショーの小道具を持っていったみたいなんだ。前の写真とくらべれば、分かるかな。",
         after: "ペンギンたちがね、夜中に銀色のものをくわえた影を見たらしいんだ。ひれがあったって。",
         words: "みなみ みちくさ みとれる にんき にあう きもち きまり てくてく てとあし ねいき ねたふり いきおい いちれつ あしあと あるく たいくつ たかい しろくろ しらないかお しあい"
       },
@@ -64481,6 +64582,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "体験コーナーの係",
         talk: "大きな貝がらでも、中がからっぽなら軽いんだよ。持ってみないと、分からないね。",
         after: "順番を守れば、みんな触れるよ。潮だって、満ちたら、つぎは引く番だろう。",
+        other: "順番を守れば、みんな触れるよ。ヒトデだって、やさしくすれば怒らないからね。",
         words: "みつけた みちしお みなとのかい にしのうみ にもつ きしのいわ きれいなかい てのうえ てのなか ねむるかに ねもと いそのかに いわのした あさせ あさいうみ たからもの たにし たこあし のろのろ のこるしお しろいすな しろいかい"
       },
       {
@@ -64524,14 +64626,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     prologue: ["夜の水族館で、アシカショーのホイッスルが消えた。ホイッスルがないと、あしたのショーが始められない。", "ステージに、道具箱がひとつ。ふたには「あしたの演目は、{len}文字」と書いてある。", "館内のあちこちに、番号のかすれたうろこの札が落ちている。集めて、手帳にはさんでいこう。"],
     midIntro: "水面を写した写真が、並べてある。札が1枚落ちるたびに、水面に輪がひろがった。撮ったのは、最後の1枚が落ちたすぐあと。",
     bigIntro: "ショーの道具箱が、輪のそばに置いてある。",
-    midAsk: "うろこの札の番号は、どれもかすれて読めない。写真の水面には、輪がひとつずつ。",
+    midAsk: "うろこの札の番号は、どれもかすれて読めない。どの写真も、撮ったのは同じとき。",
     midEasy: "先に落ちた札の輪ほど、大きくひろがっている。輪の大きい順に、1、2、3……と番号をつける。",
-    midHints: ["水面の輪は、時間がたつほど外へひろがっていく。", "いちばん大きくひろがった輪が、いちばん先に落ちた1番。"],
-    bigAsk: "「あしたの演目は」　箱のふたに、輪の絵と字が並んでいる。",
+    midHints: ["水面の輪は、時間がたつほど外へひろがっていく。いちばん大きな輪は、いつ落ちた札のものだろう。", "いちばん大きくひろがった輪が、いちばん先に落ちた1番。"],
+    bigAsk: "「あしたの演目は」　箱のふたに、プールの絵と字が並んでいる。",
     bigEasy: "「あしたの演目は」　大きいジャンプは3つ、小さいジャンプは1つ進む。もぐると1つ戻る。番号の順に、着いた所の字を読む。",
-    bigHints: ["うろこのすみの線には、見おぼえがある。イルカのプールでも、同じ線を見た。", "大きい山は3つ、小さい山は1つ進み、もぐると1つ戻る。イルカのいるスタート台から数えて、着いた所の字を、番号の順に読む。"],
+    bigHints: ["うろこのすみの線には、見おぼえがある。イルカのプールでも、同じ線を見た。", "大きい山は3つ、小さい山は1つ進み、もぐると1つ戻る。イルカのいる側の端がスタート台（右にいるなら、右から数える）。着いた所の字を、番号の順に読む。"],
     open: { guide: ["「{B}」。かちりと音がして、道具箱が開いた。", "中に、ホイッスルはない。かわりに、ぬれた紙が一枚。「潮は、満ちて引く。まず奇数の番号を小さい順に、つぎに偶数の番号を小さい順に」", "「言葉は、いちばん前の字を読んで」。紙のすみに、ひげのあとがついている。"], hard: ["「{B}」。かちりと音がして、道具箱が開いた。", "中に、ホイッスルはない。かわりに、ひげのあとのついた紙が一枚。", "「{rule}」"] },
-    rule: { tide: "潮は、満ちて引く。ひとつとばしに進んで、とばした分は帰りに拾う。見るのは、鼻先の字" },
+    rule: { tide: "潮は、満ちて、引いて、また満ちる。ひとつとばしに進んで、終わりまで来たら、また始めから、とばした分を拾う。見るのは、鼻先の字" },
     // 読み方の追加（部品は read.js。say は箱の中の一言、hint はヒント1）
     more: {
       deep: { ord: "down", ch: "last", say: "深い番号から、ゆっくり浮かび上がる。見るのは、しっぽの字", hint: "番号が大きいほど、深い所にいる。" },
@@ -64540,7 +64642,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
     near: "パネルの窓が一瞬だけ灯り、すぐに消えた。水の向こうで、だれかがこちらを見て、そっともぐった。",
     finalScene: "正面ゲートのパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「演目の名では、開きません」と書いてある。",
-    finalHints: { tide: ["潮は、満ちてから引く。1番、3番……とひとつとばしに進み、とばした番号は、あとから拾う。", "札を、奇数の番号（1、3、5）を先に、偶数の番号（2、4）をあとに並べる。それぞれの言葉の、いちばん前の字を読む。"] },
+    finalHints: { tide: ["潮は、満ちてから引く。1番、3番……とひとつとばしに進み、とばした番号は、もう一度はじめのほうから順に拾う。", "札を、奇数の番号（1、3、5）を先に、偶数の番号（2、4）をあとに並べる。それぞれの言葉の、いちばん前の字を読む。"] },
     how: { tide: "潮は、満ちて引く。奇数の番号の札を先に、偶数の番号の札をあとに並べ、言葉のいちばん前の字を読むと、ホイッスルを隠した子の気持ちになる。" },
     good: ["正面ゲートのパネルに「{T}」と入れた。窓がひとつずつ灯り、ゲートが開いた。", "そのとき、アシカが鼻先に銀のホイッスルをのせて出てきた。隠していたのは、この子だったのだ。", "「みんな、すぐ帰っちゃうから？」と、お姉さんが聞いた。アシカは、大きくうなずいた。{people}が、客席に並ぶ。", "館長が笑った。「演目は『{B}』。でも、あの子が言いたかったのは、『{T}』だったんですね」"]
   };
@@ -64640,11 +64742,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         art: "diner",
         short: "食堂",
         mech: "gone",
-        name: "食堂の棚",
-        thing: "食堂の棚の写真",
-        th: { ask: "食堂の棚を写した写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
+        name: "マッチ箱の棚",
+        thing: "マッチ箱の棚",
+        th: { ask: "絵のついたマッチ箱を並べた棚。写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
         who: "食堂のコック",
-        talk: "棚のものを、だれかが持っていったようでね。お代は、ちゃんと置いてあったんだが。",
+        talk: "集めたマッチ箱を、だれかが持っていったようでね。お代は、ちゃんと置いてあったんだが。",
         after: "沖から戻った人には、まずスープを出すんだ。話を聞くのは、そのあとさ。",
         words: "こおり おかわり おさら まるいさら あさのかお みそしる ひかる しるのみ ゆのみ ひとやすみ やまいも いつも あつあつ いくつ まちのあかり みせのなか すいか なまえ みせのまえ みなとのひと となりのひと あかいひ かまのひ しるこ きのこ おちついて つくりたて さくらもち あかいかに しらす ひるま あつい おいしい"
       },
@@ -64659,6 +64761,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "貝ひろいの子",
         talk: "夜の砂浜はね、灯台の灯りしかないの。だから影は、みんな同じことを言ってるんだよ。",
         after: "灯りって、ぐるっと回ってまた戻ってくるでしょ。だから、暗くてもこわくないの。",
+        other: "灯りって、霧の日でもちゃんと見えるでしょ。だから、暗くてもこわくないの。",
         words: "あしあと なみのあと すなやま とおいしま まるいかに ちいさなかに すなのうえ なみのうえ とおまわり かえりみち すなのみち うみのなか かいのなか あさひ ゆうひ しろいくも たから あおいそら からす ひかる のこる いくつ ふたつ みちしお あさのしお ちいさなて はまのこ うみのこ なつやすみ たのしみ まるいかい あかい"
       }
     ],
@@ -64675,7 +64778,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     rule: { beam: "灯台もと暗し。1番の札は、ひと回りした最後に照らされる。言葉も、最後の字だけが光る" },
     // 読み方の追加（部品は read.js。say は箱の中の一言、hint はヒント1）
     more: {
-      ships: { ord: "down", ch: "first", say: "船は、いちばん遠い番号から帰ってくる。灯りに最初に照らされるのは、船の先", hint: "番号が大きいほど、遠い沖にいる。" },
+      ships: { ord: "down", ch: "first", say: "船は、最後に出た船から帰ってくる。灯りに最初に照らされるのは、船の先", hint: "番号が大きいほど、あとから沖へ出た船。" },
       sweep: { ord: "up", ch: "alt", say: "灯りは、言葉の端から端へ振れる。奇数の札は頭を、偶数の札は尾を照らす", hint: "読む順番は、番号のまま。照らされる場所だけが、札ごとに変わる。" }
     },
     tagWord: "絵札",
@@ -64728,6 +64831,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "廊下の掃除係",
         talk: "ちょうちんは、どれも同じ大きさなんですよ。長い廊下でしょう。",
         after: "お見送りの朝は、このちょうちんを奥から順に消していきます。最後に着いた方が、いちばん奥のお部屋なので。",
+        other: "お見送りの朝は、このちょうちんを、ひとつずつ磨いておくんです。明るいお顔で、帰っていただけるように。",
         words: "まるいあかり まよなか まえのひと たかいはしら たてもの きのゆか きいろいひ てすり てまねき ねこのあし ねむいよる いたのおと つきあたり つめたいゆか つきのひかり かけあし あかいひ あかり あしおと あおいひかり しろいひかり にかい にしのま うしろ うすあかり ひかり ひのいろ えまき おくのま やみのなか すきま みまわり"
       },
       {
@@ -64783,11 +64887,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         art: "pingpong",
         short: "卓球場",
         mech: "gone",
-        name: "遊び道具の棚",
-        thing: "遊び道具の棚の写真",
-        th: { ask: "遊び道具の棚を写した写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
+        name: "景品の棚",
+        thing: "景品の棚",
+        th: { ask: "卓球大会の景品を並べた棚。写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
         who: "浴衣のお客さん",
-        talk: "棚のものを、子どもたちが持っていったままらしくてねえ。どれだったかなあ。",
+        talk: "勝った子から、景品の置き物を持っていったんだけどねえ。どれが無くなったんだったかなあ。",
         after: "番頭さんは、わざと負けてくれるんだ。それで「もう一回」って、つい言っちゃうんだよ。",
         words: "まるいたま まちのひと たまのおと たいこ きいろいたま きあい きのいた てのうら ねらい いきおい いちてん いたのま つくえ つよいひと つかれ かちまけ かるいたま かえすたま あせかき あいて あとひとつ しあい しろいたま しんけん にてん うまいひと うしろ うらおもて ひきわけ ひとり えのき おうえん おかえし やくそく みんな"
       },
@@ -64813,7 +64917,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     bigAsk: "「品物を当ててください」　包み紙に、宿と飛び石の絵が描いてある。",
     bigEasy: "「品物を当ててください」　宿から、下駄の跡のとおりに進む。番号の順に、着いた飛び石の字を読む。",
     bigHints1: ["札のすみの下駄の跡には、見おぼえがある。庭の飛び石でも、同じものを見た。", "宿から、つま先の向きへ、下駄の数だけ飛び石を進む。札の番号の順に、着いた飛び石の字を読む。"],
-    bigHints: ["札のすみの下駄の跡には、見おぼえがある。庭の飛び石でも、同じものを見た。", "下駄は、帰る向きにそろえてある。歩いてきた向きは、つま先と逆。宿から逆向きに進み、札の番号の順に、着いた飛び石の字を読む。"],
+    bigHints: ["札のすみの下駄の跡には、見おぼえがある。庭の飛び石でも、同じものを見た。", "下駄は、帰る向きにそろえてある。歩いてきた向きは、つま先と逆（つま先が左なら、右へ歩いた印）。下駄1足で、飛び石1つ分。どの札も宿から数えなおし、番号の順に、着いた飛び石の字を読む。"],
     open: { guide: ["「{B}」。かちりと音がして、おみやげの箱が開いた。", "品物の下に、番頭さんの字で書いた紙がある。「おみやげは、着いた順にお渡しします。けれど、お見送りは逆です」", "「最後に着いたお客さまから順に、言葉の頭の字を読んでください。それが、わたしの言いたかったことです」"], hard: ["「{B}」。かちりと音がして、おみやげの箱が開いた。", "品物の下に、番頭さんの字で書いた紙がある。", "「{rule}」"] },
     rule: { bow: "お見送りは、最後に着いたお客さまから。おひとりずつに、頭を下げて" },
     // 読み方の追加（部品は read.js。say は箱の中の一言、hint はヒント1）
@@ -64894,6 +64998,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "豆腐屋の親方",
         talk: "豆は、袋の大きさじゃ分からねえ。水を吸うと、ずしっと重くなるんだ。",
         after: "ちょうちんは、通りの両端から順にともすんだ。真ん中の広場で、灯りが出会うようにね。",
+        other: "ちょうちんに灯りが入るとな、いつもの通りが、まるで知らない町みたいに見えるんだ。",
         words: "ひくいね たかいね ふえのね おけのふた あさのうた しろみ しるのみ えんとつ いくつ てまひま すきま あさはやく とおく やわらかく ならす いしうす みせのまえ となりのいえ つめたい やわらかい くるまのわ まめのかわ うれる まわる あらいもの こしぬの のみもの ゆうはん おおきなかま いつも おとな すまし さとう みせのなか ひのくれ"
       },
       {
@@ -64911,7 +65016,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       },
       {
         art: "jitensha",
-        short: "駐輪場",
+        short: "自転車",
         mech: "winds",
         name: "自転車の道順",
         thing: "自転車の道順",
@@ -64947,7 +65052,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       }
     ],
     prologue: ["祭りの夜なのに、商店街のちょうちんが一つも灯らない。", "広場の掲示板に、三十年前に引っ越した提灯屋の先代から、封筒が届いていた。封には「{len}文字の絵柄を当ててごらん」と書いてある。", "店ごとに、番号のかすれた店の札が残っている。集めて、手帳にはさんでいこう。"],
-    midIntro: "祭りのかき氷が、机に並んでいる。札を1枚見つけるたびに、ごほうびに1杯ずつ作ったらしい。暑いので、すぐにとけてしまう。",
+    midIntro: "祭りのかき氷が、机に並んでいる。だれかが、店の札を1枚ずつ配って回り、配るたびに1杯作ったらしい。暑いので、すぐにとけてしまう。",
     bigIntro: "広場の掲示板の前に、先代の封筒がはさまっている。封は、固く閉じたままだ。",
     midAsk: "店の札の番号は、どれもかすれて読めない。かき氷は、どれも同じ大盛りだった。",
     midEasy: "先に作ったかき氷ほど、とけて小さくなっている。小さい順に、1、2、3……と番号をつける。",
@@ -64999,6 +65104,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "副操縦士のロボ",
         talk: "全部のボタンが必要とは、かぎりません。反応を、よく観察してください。",
         after: "このステーションは、一日に地球を十六周します。帰り道は、いつも来た道の逆回りです。",
+        other: "このステーションは、一日に地球を十六周します。朝のあいさつも、十六回です。",
         words: "まんなか おとな まよなか すきま あかいふた いのち いちにち おおきなおと ねむいかお とおい いすのうえ いつも とおいくに ひかる まわる つまみ うんてん のりもの ひかりのわ ほしのよ ひこう しるし あかいひ"
       },
       {
@@ -65017,11 +65123,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         art: "mess",
         short: "食堂",
         mech: "gone",
-        name: "食料棚の写真",
-        thing: "食料棚の写真",
-        th: { ask: "食料棚を写した写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
+        name: "缶づめの棚",
+        thing: "缶づめの棚",
+        th: { ask: "絵のラベルの缶づめを並べた棚。写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
         who: "料理長のコック",
-        talk: "だれか、つまみ食いしたな。写真をくらべれば、何が無いか分かるはずだ。",
+        talk: "だれか、缶づめをつまみ食いしたな。写真をくらべれば、どのラベルが無いか分かるはずだ。",
         after: "朝ごはんは、だれかひとりが寝ぼうしても、全員そろうまで始めないんだ。",
         words: "さかな すいか はこのふた おもち みんなと やきしお おいしい つくえ やきいも あかいかに わける のみもの うまみ ゆうはん れいとう さとう みかんのかわ くさのは ふゆのよ きれはし ひとやま おとな うりきれ"
       },
@@ -65088,11 +65194,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       }
     ],
     prologue: ["宇宙ステーションには、一日に十六回も朝が来る。今日は、十六回目の朝をみんなで祝う日だ。", "ところが、船長がお祝いの箱を開けられない。ふたには「窓から見えるものを、{len}文字で」と書いてある。", "あちこちの部屋に、番号のかすれた朝の札が残っている。集めて、手帳にはさんでいこう。"],
-    midIntro: "温室の苗を写した写真が、並べてある。同じ苗を、朝が来るたびに1枚ずつ撮ったらしい。",
+    midIntro: "温室から運んだ苗のポットが、並べてある。朝が来るたびに、新しいポットに種を1つぶずつまいたらしい。",
     bigIntro: "お祝いの箱が、ハッチの横にそっと置いてある。",
-    midAsk: "朝の札の番号は、どれもかすれて読めない。写真に写っているのは、どれも同じひとつの苗だ。",
-    midEasy: "苗は、朝が来るたびに育つ。小さい順に、1、2、3……と番号をつける。",
-    midHints: ["写っているのは、同じ苗。大きさがちがうのは、撮った朝がちがうから。", "苗がいちばん小さい写真が、1回目の朝。"],
+    midAsk: "朝の札の番号は、どれもかすれて読めない。苗は、どれも同じ種から育てたものだ。",
+    midEasy: "先にまいた種ほど、大きく育っている。大きい順に、1、2、3……と番号をつける。",
+    midHints: ["どれも同じ種なのに、大きさがちがう。まいた朝がちがうからだ。", "いちばん大きく育った苗が、いちばん先にまいた1回目の朝のもの。"],
     bigAsk: "「窓から見えるものを」　箱に、形のちがう差しこみ口が8つある。",
     bigEasy: "「窓から見えるものを」　部品の長い足が、深い穴に合う口をさがす。番号の順に、その字を読む。",
     bigHints1: ["札のすみの部品の絵には、見おぼえがある。倉庫でも、同じものを見た。", "長い足が深い穴に、短い足が浅い穴に合う口をさがす。札の番号の順に、その口の字を読む。"],
@@ -65153,6 +65259,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "レコード盤",
         talk: "途中で止まっちゃっても、つづきは分かるでしょう？ 曲と同じよ。",
         after: "いい曲はね、出だしだけで決めちゃだめ。その次の音から、じわっと来るのよ。",
+        other: "いい曲はね、雨の音ともけんかしないの。ほら、よく合うでしょう。",
         words: "しあわせ とおいうた たいこ うしろ あまいこえ つくえ まちのうた なかま まわる よわいおと おりかえし おもいはり ゆうやけ おひさま ひとり ことり みつめる いつものうた おふくろ したく ゆめのうた はやいうた やすみ うすいおと なみのおと ふゆのうた おちつく"
       },
       {
@@ -65178,17 +65285,18 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "なべの湯気",
         talk: "棚の中身が、いつのまにか入れかわってるんだ。マスターは、ラベルなんか見ないけどね。",
         after: "マスターの味見は、かならず二回。はじめのひと口じゃ、舌がびっくりするだけなんだって。",
+        other: "マスターのプリンはね、火を止めてからが長いんだ。じっくり待つのが、こつなんだって。",
         words: "てあらい かおり まいあさ おしるこ あまいかおり つくりたて くちなおし いちまい あかいひ ふわふわ くりのみ いりまめ おもち とうふ まひる さとう ひとつまみ あつあつ くつくつ くふう したく あめいろ つやつや うすくち のみもの おゆのなか"
       },
       {
         art: "showcase",
         short: "ケーキの棚",
         mech: "gone",
-        name: "ショーケースの写真",
-        thing: "ショーケースの写真",
-        th: { ask: "ショーケースを写した写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
+        name: "砂糖細工の写真",
+        thing: "砂糖細工の写真",
+        th: { ask: "ショーケースの砂糖細工を写した写真が、前とあとの2枚。", easy: "「前」にあって「あと」に無い物をさがす。その名前の初めの字を、並びの順に読む。" },
         who: "いちごのケーキ",
-        talk: "売り切れたものは、もう見えないでしょう？ 写真でなら、会えるわ。",
+        talk: "わたしのとなりには、砂糖細工が並んでいたの。売れた子には、もう写真でしか会えないわ。",
         after: "あわてて食べると、いちばんおいしいところを通りすぎちゃうわよ。",
         words: "しあわせ おおきい まいにち おしまい あまい さくら ふくろ いちまい はちみつ みかん やわらかい くりのみ きりわけ れもん こうはく おひめさま ひとくち みつつ おふたり くふう ふたつめ うめのみ つめたい おやつ うすやき すみれ ふゆのはな"
       },
@@ -65226,18 +65334,19 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         who: "雑誌の山",
         talk: "付録はね、2枚を重ねて遊ぶんだって。向きの決まりが、ちゃんとあるらしいよ。",
         after: "読みかけの本は、ふた晩目からがおもしろい。マスターの口ぐせさ。",
+        other: "常連さんが、読みかけの本を置いていくんだ。また来るよ、っていう約束みたいなものさ。",
         words: "しあい にあう とおい しおり さいふ あした なまえ つくえ うちあけ いちまい なかま きりぬき きもち ゆうひ もうふ おひめさま ひとり いつも おふたり ふたり ためいき あやとり やすみ すみれ よみかた ふゆやすみ くちなし"
       }
     ],
     prologue: ["雨の日の喫茶店で、砂糖のつぼと塩のつぼが入れかわった。名物のプリンを食べた常連さんが、目を白黒させている。", "植木鉢の下に、マスターの木箱がある。ふたには「プリンの正体を、{len}文字で答えよ」と書いてある。", "店のあちこちに、番号のかすれたレシピの札が残っている。集めて、手帳にはさんでいこう。"],
-    midIntro: "マスターの飲みかけのコーヒーを写した写真が、並べてある。レシピを1枚書くたびに、ひと口飲んで、写真を撮ったらしい。",
+    midIntro: "カウンターに、コーヒーのグラスが並んでいる。マスターは、レシピを1枚書き上げるたびに、お客さんに1杯ずつ出したらしい。みんな、同じ速さで、ちびちび飲んでいる。",
     bigIntro: "植木鉢の下に、木箱がひとつ隠してある。",
-    midAsk: "レシピの札の番号は、どれもかすれて読めない。写真に写っているのは、どれも同じ1杯のコーヒーだ。",
-    midEasy: "書き進むほど、コーヒーは減っていく。コーヒーの多い順に、1、2、3……と番号をつける。",
-    midHints: ["写っているのは、同じ1杯。おかわりは、していない。", "コーヒーがいちばん多い写真が、いちばん先に書いた1枚目。"],
+    midAsk: "レシピの札の番号は、どれもかすれて読めない。コーヒーは、どれも同じ量をついだはずなのに。",
+    midEasy: "先に出したコーヒーほど、たくさん飲まれて減っている。コーヒーの少ない順に、1、2、3……と番号をつける。",
+    midHints: ["どのグラスも、はじめは同じ量だった。飲む速さも、みんな同じ。ちがうのは、出てきた時刻だけ。", "残りがいちばん少ないグラスが、いちばん先に出した1枚目。"],
     bigAsk: "「プリンの正体は」　木箱に、キッチンと同じつぼの絵が描いてある。",
     bigEasy: "「プリンの正体は」　ほしい味が、ほんとうに入っているつぼの字を、番号の順に読む。",
-    bigHints: ["札のすみの味の絵には、見おぼえがある。キッチンのつぼは、ラベルのとおりではなかった。", "キッチンで分かった、入れかわったつぼの組を思い出す。その味がほんとうに入っているつぼの字を、札の番号の順に読む。"],
+    bigHints: ["札のすみの味の絵には、見おぼえがある。キッチンのつぼは、ラベルのとおりではなかった。", "キッチンで分かった、入れかわったつぼの組を、残らず思い出す（1組だけではない）。その味がほんとうに入っているつぼの字を、札の番号の順に読む。"],
     open: { guide: ["「{B}」。かたん、と音がして、木箱のふたが開いた。", "中には、正しいラベルと、マスターの書きつけ。「ひと口目で決めつけてはいけない。ほんとうの味は、ふた口目に分かる」", "「札の言葉も、番号の順のまま、2文字目を読んでごらん」"], hard: ["「{B}」。かたん、と音がして、木箱のふたが開いた。", "中には、正しいラベルと、マスターの書きつけが入っていた。", "「{rule}」"] },
     rule: { second: "ひと口目で決めつけてはいけない。ほんとうの味は、ふた口目に分かる" },
     // 読み方の追加（部品は read.js。say は箱の中の一言、hint はヒント1）
@@ -65450,8 +65559,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var openLines = (g) => C22(g).map((t) => four(sub(t, g), g.n));
   var C22 = (g) => g.lv === 3 || g.C.quiet && g.lv === 2 ? g.C.open.hard : g.C.openBy[g.rule] || g.C.open.guide;
   var nearLine = (g) => g.C.near;
+  var afterOf = (g, r2) => r2.other && g.rule !== g.C.easyRule ? r2.other : r2.after;
+  var placeOf = (g, a) => {
+    const r2 = g.C.rooms.find((x) => x.art === a.art), d = PLACE[g.C.id] && PLACE[g.C.id][a.art];
+    return { ...a, desc: d || a.desc, npc: r2 && a.npc ? { ...a.npc, name: r2.who, lines: [afterOf(g, r2)] } : a.npc };
+  };
   var roomLines = (p2) => p2.room && p2.room.seen ? [{ t: `${p2.room.seen}そばで、${p2.room.who}が様子を見ている。` }] : p2.room && p2.room.talk ? [{ who: p2.room.who, t: p2.room.talk }] : [];
-  var afterLines = (g, p2) => p2.tier === "small" ? [...g.C.lights ? [{ t: `${p2.room.short}に、灯りが戻った。` }] : [], { t: g.C.wheel ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」と書いてあり、すみに2本の矢印が描いてある。` : g.C.key ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」と書いてあり、すみに${g.C.stampName}が描いてある。` : `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」と書いてあり、${g.C.stampName}は「${p2.tag.stamp}」。` }, { who: p2.room.who, t: p2.room.after }] : p2.tier === "mid" ? [{ t: `${g.C.tagName}の番号が、すべて分かった。` }] : openLines(g).map((t) => ({ t }));
+  var afterLines = (g, p2) => p2.tier === "small" ? [...g.C.lights ? [{ t: `${p2.room.short}に、灯りが戻った。` }] : [], { t: g.C.wheel ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」と書いてあり、すみに2本の矢印が描いてある。` : g.C.key ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」と書いてあり、すみに${g.C.stampName}が描いてある。` : `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」と書いてあり、${g.C.stampName}は「${p2.tag.stamp}」。` }, { who: p2.room.who, t: afterOf(g, p2.room) }] : p2.tier === "mid" ? [{ t: `${g.C.tagName}の番号が、すべて分かった。` }] : openLines(g).map((t) => ({ t }));
   function tagsHtml(A3, big2) {
     const { G: G2, S: S19, esc: esc10 } = A3, knowNo = !!S19.solved.m1, sm = G2.puzzles.filter((p2) => p2.tier === "small");
     const list = knowNo && G2.lv === 1 ? sm.slice().sort((a, b) => a.tag.no - b.tag.no) : sm;
@@ -65463,11 +65577,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   function caseBody(A3, p2) {
     const { G: G2, esc: esc10 } = A3, C7 = G2.C, h = { esc: esc10 };
     if (p2.tier === "small") return `<div class="cs">${mechOf(p2).view(p2.data, h, p2.room.th || {})}</div>`;
-    if (p2.tier === "mid" && p2.data.seq) return `<div class="cs"><p class="cs-say">${esc10(G2.lv === 1 && C7.midEasy || C7.midAsk)}</p>
+    if (p2.tier === "mid" && p2.data.seq) return `<div class="cs"><p class="cs-say">${esc10(G2.lv === 1 && C7.midEasy || C7.midAsk)}</p>${G2.lv > 1 && C7.midIntro ? `<p class="cs-pre">${esc10(C7.midIntro)}</p>` : ""}
       <div class="cs-nos cs-night${C7.trace ? " day" : ""}" data-n="${p2.digits}">${p2.data.ids.map((id2) => {
       const q = G2.puzzles.find((x) => x.id === id2);
-      return `<button type="button" class="cs-no" data-toy="cs_no" data-v="0">${C7.trace ? TRACE[C7.trace](q.tag.no, p2.digits) : blink(q.tag.no)}<span>${esc10(q.room.short)}</span><b>？</b></button>`;
-    }).join("")}</div><p class="cs-lab">${C7.trace ? "絵" : "乗り物"}を押すたびに番号が変わる。全部決めたら「答える」。</p></div>`;
+      return `<button type="button" class="cs-no" data-toy="cs_no" data-v="0">${C7.trace ? TRACE[C7.trace](q.tag.no, p2.digits) : blink(q.tag.no)}<span>${esc10(q.room.short).replace(/(の|観測|職員室)(?=.)/, "$1<wbr>")}</span><b>？</b></button>`;
+    }).join("")}</div><p class="cs-lab">${C7.trace ? "札" : "乗り物"}を押すたびに、その番号が変わる。全部決めたら「答える」。</p></div>`;
     if (p2.tier === "mid") {
       const nm = (id2) => G2.puzzles.find((q) => q.id === id2).room.short;
       return `<div class="cs"><p class="cs-say">${esc10(C7.midAsk)}</p><ul class="cs-log">${p2.data.clues.map((c2) => `<li>${esc10(clueText(c2, nm))}</li>`).join("")}</ul>
@@ -65509,7 +65623,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
   var SAFE = { k: "safe", name: "鍵つきの小箱", ic: "🔐", art: "safe", floor: true };
   var bgOf = (ST, ar) => ar && ar.bg || ST.art && ST.art.bg || "";
-  var markOf = (S19, p2, known) => !p2 ? "" : S19.solved[p2.id] ? '<i class="mk ok" aria-hidden="true">✓</i>' : known && !isOpen(S19, p2) ? '<i class="mk lk" aria-hidden="true">🔒</i>' : '<i class="mk q" aria-hidden="true">!</i>';
+  var ready = (S19, p2) => isOpen(S19, p2) || p2.lock.every((id2) => haveItem(S19, id2));
+  var markOf = (S19, p2) => !p2 ? "" : S19.solved[p2.id] ? '<i class="mk ok" aria-hidden="true">✓</i>' : !ready(S19, p2) ? '<i class="mk lk" aria-hidden="true">🔒</i>' : '<i class="mk q" aria-hidden="true">!</i>';
   var stepsOf = (ST) => {
     const sh2 = ST && ST.shift;
     return !sh2 ? [] : Array.isArray(sh2) ? sh2 : [sh2];
@@ -65559,10 +65674,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       if (!G2.case) return areas[(i - 1) % areas.length];
       const p2 = c2.pid && G2.puzzles.find((q) => q.id === c2.pid);
       if (p2) {
-        const a = ST.areas.find((x) => x.art === p2.room.art);
+        const a = placeOf(G2, ST.areas.find((x) => x.art === p2.room.art));
         return p2.room.desc ? { ...a, desc: p2.room.desc } : a;
       }
-      return rest[ri++ % rest.length];
+      return placeOf(G2, rest[ri++ % rest.length]);
     });
     const roomOf = (pid) => {
       const c2 = G2.map.cells.find((x) => x.pid === pid);
@@ -65635,10 +65750,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     <button class="cmd" id="bBook">手帳<small>${solvedN}</small></button>
     <button class="cmd" data-pane="final">こたえ</button></div>`;
   }
-  function route2(W10, from, to) {
+  var shut = (G2, S19, W10, i) => !!G2.case && !!W10.at[i] && !isOpen(S19, W10.at[i]);
+  function route2(W10, from, to, stop = () => false) {
     const prev = { [from]: -1 }, q = [from];
     while (q.length) {
       const x = q.shift();
+      if (x !== from && stop(x)) continue;
       for (const y of W10.adj[x]) if (prev[y] === void 0) {
         prev[y] = x;
         q.push(y);
@@ -65654,7 +65771,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const cells3 = G2.map.cells;
     const solvedN = G2.puzzles.filter((p3) => S19.solved[p3.id]).length;
     const seen = new Set(S19.seen || [0]);
-    const near = new Set([...seen].flatMap((i) => W10.adj[i]));
+    const near = new Set([...seen].filter((i) => !shut(G2, S19, W10, i)).flatMap((i) => W10.adj[i]));
     const coop = A3.P.mode === "coop", np = coop ? A3.P.n : 1, me = (A3.P.p || 1) - 1;
     const ann = ST.announceLines[solvedN % ST.announceLines.length];
     const nt = S19.night && G2.H === "HD" && G2.map.night || {};
@@ -65665,6 +65782,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       cellAt[c2.r + "," + c2.c] = c2;
     });
     const vis2 = (i) => seen.has(i) || near.has(i);
+    const noQ = !!G2.case && !cells3.some((c2) => vis2(c2.i) && W10.at[c2.i] && !S19.solved[W10.at[c2.i].id] && ready(S19, W10.at[c2.i]));
     const edge = (a, b) => a && b && W10.adj[a.i].includes(b.i) && vis2(a.i) && vis2(b.i);
     for (let R2 = 0; R2 < G2.map.H * 2 - 1; R2++) for (let C23 = 0; C23 < G2.map.W * 2 - 1; C23++) {
       const r2 = R2 >> 1, c2 = C23 >> 1;
@@ -65686,33 +65804,33 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         continue;
       }
       const p3 = W10.at[x.i], ar2 = W10.area[x.i], known = seen.has(x.i);
-      const state = (x.i === S19.pos ? " here" : "") + (p3 && S19.solved[p3.id] ? " done" : p3 && !isOpen(S19, p3) && known ? " lock" : p3 ? " quest" : "") + (A3.arrive && A3.arrive.i === x.i ? " dest" : "");
+      const state = (x.i === S19.pos ? " here" : "") + (p3 && S19.solved[p3.id] ? " done" : p3 && !ready(S19, p3) ? " lock" : p3 ? " quest" : "") + (A3.arrive && A3.arrive.i === x.i ? " dest" : "");
       const kind = x.kind === "npc" ? " npcM" : x.kind === "start" ? " startM" : "";
       const glyph = nt[x.i] ? `<span class="nightch" aria-hidden="false">${esc10(nt[x.i])}</span>` : "";
-      const st = p3 ? S19.solved[p3.id] ? "・解いた" : known && !isOpen(S19, p3) ? "・鍵がかかっている" : "・謎がある" : "";
-      map += `<button class="tileM${G2.case && G2.C.lights && p3 && S19.solved[p3.id] ? " lit" : ""}${state}${kind}${known ? "" : " fog"}" data-go="${x.i}" aria-label="${esc10(ar2.name)}${known ? "" : "（まだ行っていない）"}${st}${x.i === S19.pos ? "（いまここ）" : ""}"${x.i === S19.pos ? ' aria-current="location"' : ""}><span class="ic">${artHtml(ST, ar2.art, ar2.icon)}</span><span class="nm">${esc10(ar2.name)}</span>${markOf(S19, p3, known)}${x.i === S19.pos ? '<span class="me" aria-hidden="true">いまここ</span>' : ""}${glyph}</button>`;
+      const st = p3 ? S19.solved[p3.id] ? "・解いた" : !ready(S19, p3) ? "・鍵がかかっている" : isOpen(S19, p3) ? "・謎がある" : "・鍵を開けられる" : "";
+      map += `<button class="tileM${G2.case && G2.C.lights && p3 && S19.solved[p3.id] ? " lit" : ""}${state}${kind}${known ? "" : " fog"}" data-go="${x.i}" aria-label="${esc10(ar2.name)}${known ? "" : "（まだ行っていない）"}${st}${x.i === S19.pos ? "（いまここ）" : ""}"${x.i === S19.pos ? ' aria-current="location"' : ""}><span class="ic">${artHtml(ST, ar2.art, ar2.icon)}</span><span class="nm">${esc10(ar2.name).replace(/(?<=レコード)プレーヤー/, "<wbr>プレーヤー")}</span>${noQ && !known && !p3 ? '<i class="mk go" aria-hidden="true">？</i>' : markOf(S19, p3)}${x.i === S19.pos ? '<span class="me" aria-hidden="true">いまここ</span>' : ""}${glyph}</button>`;
     }
     map += "</div></div></div></div>";
     const here = cells3[S19.pos], ar = W10.area[S19.pos], p2 = W10.at[S19.pos];
-    let hereH = `<div class="place"><span class="ic">${artHtml(ST, ar.art, ar.icon)}</span><h3>${esc10(ar.name)}</h3>${markOf(S19, p2, true)}</div>`;
+    let hereH = `<div class="place"><span class="ic">${artHtml(ST, ar.art, ar.icon)}</span><h3>${esc10(ar.name)}</h3>${markOf(S19, p2)}</div>`;
     let canTalk = false;
     if (here.kind !== "puzzle") {
       canTalk = true;
       const npc = ar.npc || {};
-      hereH += `<div class="scenebox fit"><div class="fitin"><div class="sprite" data-around="1">${backHtml(ST, bgOf(ST, ar), S19.night)}${ar.bg && !hasBackdrop(ar.bg) ? "" : `<span class="bgart">${artHtml(ST, ar.art, ar.icon)}</span>`}<button type="button" class="who" data-cmd="talk" aria-label="${esc10(npc.name || "人")}に話しかける">${npcHtml(ST, npc)}</button></div><p class="desc">${esc10(ar.desc)}</p><p class="small">調べられる物はない。${esc10(npc.name)}の絵を押すと話しかける。</p></div></div>`;
+      hereH += `<div class="scenebox fit"><div class="fitin"><div class="sprite" data-around="1">${backHtml(ST, bgOf(ST, ar), S19.night)}${ar.bg && !hasBackdrop(ar.bg) ? "" : `<span class="bgart">${artHtml(ST, ar.art, ar.icon)}</span>`}<button type="button" class="who" data-cmd="talk" aria-label="${esc10(npc.name || "人")}に話しかける">${npcHtml(ST, npc)}</button></div>${G2.case && ar.bg && !hasBackdrop(ar.bg) ? `<span class="placeart">${artHtml(ST, ar.art, ar.icon)}</span>` : ""}<p class="desc">${esc10(ar.desc)}</p><p class="small">調べられる物はない。${esc10(npc.name)}の絵を押すと話しかける。</p></div></div>`;
       if (here.kind === "start") hereH += `<div class="row"><button type="button" class="wide" data-pane="final">${esc10(ST.finalTitle)}を見る</button></div>`;
       if (A3.canAsk && ar.npc) hereH += `<div class="row askrow"><button type="button" data-ask="${S19.pos}">💬 ${esc10(ar.npc.name)}と話しこむ</button></div>`;
     } else if (!isOpen(S19, p2)) {
       const used = S19.used[p2.id] || [];
       const sel = S19.sel && haveItem(S19, S19.sel) ? W10.items[S19.sel] : null;
-      hereH += `<section class="card door" id="door"><header><h3>鍵のかかった扉</h3></header><div class="fit"><div class="fitin">
-      <div class="doorart" aria-hidden="true">${artHtml(ST, "lockdoor", "🚪", "furniture")}</div>
+      hereH += `<section class="card door" id="door"><header><h3>${G2.case ? "鍵のかかった場所" : "鍵のかかった扉"}</h3></header><div class="fit"><div class="fitin">
+      <div class="doorart" aria-hidden="true">${G2.case ? `${artHtml(ST, ar.art, ar.icon)}<b class="inbox">🔒</b>` : artHtml(ST, "lockdoor", "🚪", "furniture")}</div>
       <div class="keys">${p2.lock.map((id2) => {
         const it = W10.items[id2];
         return `<span class="key${used.includes(id2) ? " in" : ""}">${used.includes(id2) ? esc10(it.mark) : `<i class="ghost">${esc10(it.mark)}</i>`}<small>${esc10(it.name)}</small></span>`;
       }).join("")}</div>
       <p class="small center">鍵穴が${p2.lock.length}つある。${used.length ? `${used.length}つ埋まった。` : ""}${G2.puzzles.some((q) => W10.items[q.id] && haveItem(S19, q.id)) ? "" : "合う道具は、謎を解いた部屋の小箱に入っている。"}</p></div></div>
-      <div class="row door-act"><button class="pri" data-use="${p2.id}"${sel ? "" : " disabled"}>${sel ? `${esc10(sel.mark)} ${esc10(sel.name)}を使う` : "持ち物を選んで使う"}</button>${used.length ? `<button data-pull="${p2.id}">差した道具を抜く</button>` : ""}<button data-cmd="items">どうぐを選ぶ</button>${p2.lock.some((id2) => haveItem(S19, id2) && !used.includes(id2)) ? `<button data-useall="${p2.id}">合う鍵をまとめて差す</button>` : ""}</div>${(S19.stuck || 0) >= 3 ? `<div class="row"><button class="wide" data-force="${p2.id}">どうしても開かない（扉を開ける）</button></div>` : ""}<p class="fb" id="fb-door"></p></section>`;
+      ${G2.case ? `<div class="row door-act">${p2.lock.every((id2) => used.includes(id2) || haveItem(S19, id2)) ? `<button class="pri" data-useall="${p2.id}">鍵を差して開ける</button>` : '<button data-cmd="items">どうぐを見る</button>'}</div>` : `<div class="row door-act"><button class="pri" data-use="${p2.id}"${sel ? "" : " disabled"}>${sel ? `${esc10(sel.mark)} ${esc10(sel.name)}を使う` : "持ち物を選んで使う"}</button>${used.length ? `<button data-pull="${p2.id}">差した道具を抜く</button>` : ""}<button data-cmd="items">どうぐを選ぶ</button>${p2.lock.some((id2) => haveItem(S19, id2) && !used.includes(id2)) ? `<button data-useall="${p2.id}">合う鍵をまとめて差す</button>` : ""}</div>`}${(S19.stuck || 0) >= 3 ? `<div class="row"><button class="wide" data-force="${p2.id}">どうしても開かない（扉を開ける）</button></div>` : ""}<p class="fb" id="fb-door"></p></section>`;
     } else {
       const rm = W10.room[S19.pos], pf = rm.furn.find((f2) => f2.role === "puzzle");
       let look = S19.look[S19.pos];
@@ -65743,8 +65861,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const invH = `<section class="inv"><header><h3>どうぐ</h3></header>${inv.length ? `<div class="items">${inv.map((q) => {
       const it = W10.items[q.id];
       const spent = Object.values(S19.used || {}).some((u2) => u2.includes(q.id));
-      return `<button class="item${S19.sel === q.id ? " on" : ""}${spent ? " spent" : ""}" data-sel="${q.id}" aria-pressed="${S19.sel === q.id}"><span class="mk">${esc10(it.mark)}</span>${esc10(it.name)}${spent ? `<small>${heldBy(A3.G, S19, q.id) ? "（扉に差したまま）" : "（扉を開けて、手元に戻った）"}</small>` : ""}${spent && A3.G.H === "HQ" && q.engr ? `<small class="engr">裏に、小さく「${esc10(q.engr)}」と彫ってある。</small>` : ""}</button>`;
-    }).join("")}</div><p class="small soft">鍵の名前は、最初に開けられる部屋の名前。選んでから、その扉の前で「使う」。大きな扉は、鍵をいくつもそろえて差す。扉を開けた鍵は手元に戻る。</p>` : '<p class="small soft">まだ何も持っていない。謎を解くと、小箱から道具が手に入る。</p>'}</section>`;
+      return `<button class="item${S19.sel === q.id ? " on" : ""}${spent ? " spent" : ""}" data-sel="${q.id}" aria-pressed="${S19.sel === q.id}"><span class="mk">${esc10(it.mark)}</span><span>${esc10(it.name)}${spent ? `<small>${heldBy(A3.G, S19, q.id) ? "差したまま" : "使用ずみ"}</small>` : ""}</span>${spent && A3.G.H === "HQ" && q.engr ? `<small class="engr">裏に、小さく「${esc10(q.engr)}」と彫ってある。</small>` : ""}</button>`;
+    }).join("")}</div><p class="small soft">${G2.case ? "鍵の名前は、開けられる場所の名前。その場所へ行くと使える。鍵穴がいくつもある場所は、合鍵を全部そろえて差す。" : "鍵の名前は、最初に開けられる部屋の名前。選んでから、その扉の前で「使う」。大きな扉は、鍵をいくつもそろえて差す。扉を開けた鍵は手元に戻る。"}</p>` : '<p class="small soft">まだ何も持っていない。謎を解くと、小箱から道具が手に入る。</p>'}</section>`;
     const html = `<section class="pane" data-pane="map">${map}</section><section class="pane" data-pane="here">${hereH}</section><section class="pane" data-pane="items">${invH}</section><section class="pane" data-pane="final">${finalHtml(A3)}</section>`;
     return { html, cmds: cmdHtml(A3, canTalk, inv.length, solvedN, ST.mapCmd), msg: exploreMsg(A3, W10, solvedN), panes: ["map", "here", "items", "final"], labels: { map: ST.mapName || "地図", here: ar.name, items: "どうぐ", final: ST.finalTitle }, def: "map", wide: ["map", "final"], place: ar.name, inv: inv.length };
   }
@@ -65754,10 +65872,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       let L3 = ar.npc.lines.slice();
       const firstNpc = G2.map.cells.find((c2) => c2.kind === "npc");
       if (firstNpc && here.i === firstNpc.i && G2.hidden && G2.H === "HD") L3 = L3.concat([NUDGE.HD]);
-      return { key: "talk" + ev.n, lines: L3.map((t) => ({ who: ar.npc.name, t })) };
+      return { key: "talk" + ev.n, lines: L3.flatMap((t) => lines2(t, ar.npc.name)) };
     }
     if (ev.k === "look" && ev.t) return { key: "look" + ev.n, lines: lines2(ev.t) };
-    if (ev.k === "take" && ev.t) return { key: "take" + ev.n, lines: [{ t: ev.t }].concat(ev.rest || []) };
+    if (ev.k === "take" && ev.t) return { key: "take" + ev.n, lines: lines2(ev.t).concat(ev.rest || []) };
     if (ev.k === "use" && ev.t) return { key: "use" + ev.n, lines: lines2(ev.t) };
     if (ev.k === "solve" && S19.lastSolved && S19.justGot) {
       const p2 = G2.puzzles.find((q) => q.id === S19.lastSolved);
@@ -65771,7 +65889,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       if (G2.case) return { key: "solve" + ev.n, lines: afterLines(G2, p2).flatMap((l) => lines2(l.t, l.who)).concat(W10.items[p2.id] ? [{ t: "この部屋の小箱から、かちりと音がした。" }] : []) };
       return { key: "solve" + ev.n, lines: [{ who: "手帳", t: `「${titleOf(A3.G, p2)}」を解いた。答えは手帳に残してある。` }].concat(W10.items[p2.id] ? [{ t: "この部屋の小箱から、かちりと音がした。" }] : []).concat(shL).concat(lines2(ST.announceLines[solvedN % ST.announceLines.length], ST.announce)) };
     }
-    if (!solvedN && S19.pos === 0 && (S19.seen || []).length <= 1) return { key: "pro", lines: (A3.introNow ? [] : openingLines(A3)).concat([{ t: ST.moveHint || "地図のマスを押すと、そこまで歩く。" }]) };
+    if (!solvedN && S19.pos === 0 && (S19.seen || []).length <= 1) return { key: "pro", lines: (A3.introNow ? [] : openingLines(A3).flatMap((l) => lines2(l.t, l.who))).concat([{ t: ST.moveHint || "地図のマスを押すと、そこまで歩く。" }]) };
     const L2 = lines2(ar.desc, ar.name);
     if (here.kind !== "puzzle") L2.push({ t: `${ar.npc.name}がいる。絵を押すと話しかける。` });
     else if (G2.case && W10.at[S19.pos] && !S19.solved[W10.at[S19.pos].id] && isOpen(S19, W10.at[S19.pos])) {
@@ -65779,7 +65897,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       L2.push(...x ? lines2(x) : roomLines(q).flatMap((l) => lines2(l.t, l.who)));
     } else {
       const p2 = W10.at[S19.pos];
-      if (p2 && !S19.solved[p2.id]) L2.push({ t: isOpen(S19, p2) ? "ここに謎がある。解くと、この部屋の小箱が開く。" : "扉に鍵がかかっている。「どうぐ」から合う道具を選んで使う。" });
+      if (p2 && !S19.solved[p2.id]) L2.push({ t: isOpen(S19, p2) ? "ここに謎がある。解くと、この部屋の小箱が開く。" : G2.case ? "鍵がかかっている。" + (ready(S19, p2) ? "持っている鍵で開けられる。" : "合う鍵は、ほかの部屋の小箱にある。") : "扉に鍵がかかっている。「どうぐ」から合う道具を選んで使う。" });
     }
     return { key: "here" + S19.pos, lines: L2 };
   }
@@ -65789,8 +65907,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const i = +v;
       if (!(i in W10.adj) || i === S19.pos) return "";
       const seen = new Set(S19.seen);
-      if (!seen.has(i) && !W10.adj[S19.pos].includes(i) && ![...seen].some((s) => W10.adj[s].includes(i))) return "";
-      const path = route2(W10, S19.pos, i);
+      if (!seen.has(i) && ![...seen].some((s) => !shut(G2, S19, W10, s) && W10.adj[s].includes(i))) return "";
+      const path = route2(W10, S19.pos, i, (x) => shut(G2, S19, W10, x));
       if (!path) return "";
       path.forEach((x) => {
         if (!S19.seen.includes(x)) S19.seen.push(x);
@@ -66028,11 +66146,22 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     <p class="fb" id="fb-final"></p>
   </section>`;
   }
-  function lines2(t, who) {
+  var cut = (s, max) => {
+    const c2 = [...s];
+    if (c2.length <= max) return [s];
+    const at3 = c2.map((x, i) => i + 1).filter((i) => /[、」　]/.test(c2[i - 1]) && !/[、。」！？]/.test(c2[i] || "。") && !(c2[i - 1] === "」" && /[ぁ-ん]/.test(c2[i])) && i >= 6 && c2.length - i >= 6).sort((a, b) => Math.abs(a - c2.length / 2) - Math.abs(b - c2.length / 2))[0];
+    return at3 ? [...cut(c2.slice(0, at3).join("").trim(), max), ...cut(c2.slice(at3).join("").trim(), max)] : [s];
+  };
+  function lines2(t, who, max = 32) {
     const out = [];
-    String(t || "").split(/(?<=[。！？])/).map((s) => s.trim()).filter(Boolean).forEach((s) => {
+    String(t || "").split(/(?<=[。！？])(?![」』])/).reduce((o, x) => {
+      const l = o[o.length - 1] || "";
+      if ((l.match(/[「『]/g) || []).length > (l.match(/[」』]/g) || []).length) o[o.length - 1] = l + x;
+      else o.push(x);
+      return o;
+    }, []).map((s) => s.trim()).filter(Boolean).flatMap((s) => cut(s, max)).forEach((s) => {
       const last = out[out.length - 1];
-      if (last && [...last.t].length + [...s].length <= 34) last.t += s;
+      if (last && /[。！？]$/.test(last.t) && [...last.t].length + [...s].length <= Math.min(max, 34) - 2) last.t += s;
       else out.push({ who, t: s });
     });
     return out;
@@ -66040,11 +66169,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   function openingLines(A3) {
     const { ST, S: S19, esc: esc10 } = A3, L2 = [];
     if (A3.badge) L2.push({ who: "案内", t: A3.badge });
-    if (A3.memoOpen && A3.memoOpen()) L2.push(...lines2(A3.memoOpen()));
+    if (A3.memoOpen && A3.memoOpen()) L2.push(...lines2(A3.memoOpen(), void 0, 99));
     if (ST.sub) L2.push({ t: ST.sub });
     if (S19.ai) S19.ai.intro.forEach((t) => L2.push({ who: "今回の出来事", t }));
-    ST.prologue.forEach((t) => L2.push(...lines2(t)));
-    if (S19.extra) L2.push(...lines2(S19.extra));
+    ST.prologue.forEach((t) => L2.push(...lines2(t, void 0, 99)));
+    if (S19.extra) L2.push(...lines2(S19.extra, void 0, 99));
     void esc10;
     return L2;
   }
@@ -66053,7 +66182,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const { G: G2, S: S19, ST, esc: esc10 } = A3, order2 = ORDER2(G2), vis2 = visible(G2, S19);
     const solvedN = order2.filter((p2) => S19.solved[p2.id]).length;
     let msg;
-    if (!solvedN) msg = { key: "pro", lines: openingLines(A3).concat(lines2(G2.flow === "open" ? ST.openIntro : ST.smallIntro)) };
+    if (!solvedN) msg = { key: "pro", lines: openingLines(A3).flatMap((l) => lines2(l.t, l.who)).concat(lines2(G2.flow === "open" ? ST.openIntro : ST.smallIntro)) };
     else {
       const last = G2.puzzles.find((p2) => p2.id === S19.lastSolved) || order2.filter((p2) => S19.solved[p2.id]).pop();
       const L2 = [{ who: "手帳", t: `「${titleOf(G2, last)}」を解いた。答えは手帳に残してある。` }];
@@ -66147,7 +66276,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       p2.textContent = L2[i].who && L2[i].who !== "手帳" ? L2[i].who + "「" + L2[i].t + "」" : L2[i].t;
       box.appendChild(p2);
       (typeof requestAnimationFrame === "function" ? requestAnimationFrame : setTimeout)(() => p2.classList.add("on"));
-      box.scrollTop = box.scrollHeight;
+      while (box.children.length > 1 && box.scrollHeight > box.clientHeight + 8) box.firstChild.remove();
       const t = wait(L2[i].t);
       i++;
       timer = setTimeout(next, i >= L2.length ? 600 : t);
@@ -66163,16 +66292,16 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
 
   // src/ui/ai.js
   var sample = null;
-  var ready = null;
+  var ready2 = null;
   var aiOn = () => !!sample;
   function initAI(onReady) {
-    if (ready) return ready;
-    ready = typeof window !== "undefined" && window.claude && window.claude.use ? Promise.resolve(window.claude.use("sample")).then((s) => {
+    if (ready2) return ready2;
+    ready2 = typeof window !== "undefined" && window.claude && window.claude.use ? Promise.resolve(window.claude.use("sample")).then((s) => {
       sample = s || null;
       if (sample && onReady) onReady();
       return sample;
     }).catch(() => null) : Promise.resolve(null);
-    return ready;
+    return ready2;
   }
   var drop = (e2) => {
     if (e2 && e2.code === "not_granted") sample = null;
@@ -66461,7 +66590,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
           <li>「ちず」で地図を出し、マスを押すとそこまで歩く。</li>
           <li>部屋では家具を押して調べる。開いた小箱の道具は「拾う」で持てる。</li>
           <li>人のいる場所では、人の絵を押すと話しかけられる。</li>
-          <li>鍵のかかった扉は、「どうぐ」で道具を選んで「使う」で開く。</li></ul>
+          <li>鍵のかかった場所は、合う鍵を持って行くと開けられる。</li></ul>
         <h4>種・対戦・協力</h4><ul>
           <li>種は謎の番号。同じ種なら、同じ謎になる。</li>
           <li>対戦：全員が同じ種を入れ、遊び方を「早解き対戦」にして始める。時間を比べる。</li>
@@ -66765,6 +66894,8 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       if (lk) lk.setAttribute("aria-pressed", String(show2.includes("here")));
       const it = root2.querySelector('.cmds [data-cmd="items"]');
       if (it) it.setAttribute("aria-pressed", String(show2.includes("items")));
+      const gd = root2.querySelector(".say.guide");
+      if (gd && A3.G) gd.textContent = guideText();
       const pl = root2.querySelector(".pager .pl");
       if (pl) {
         const cards = pagerList(), cur = cards.includes(A3.pane) ? A3.pane : show2.find((x) => cards.includes(x)) || cards[0];
@@ -66845,7 +66976,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         if (A3.msg.i >= m.lines.length) A3.msg.i = Math.max(0, m.lines.length - 1);
       }
     }
-    const guideText = () => !A3.G ? "" : A3.S && A3.S.view === "book" ? "「もどる」で謎の画面へ。" : A3.G.flow === "explore" ? "「!」の印がある場所に謎がある。地図のマスや家具を押して進む。" : "◀ ▶ で謎を選び、答えを入れる。";
+    const guideText = () => !A3.G ? "" : A3.S && A3.S.view === "book" ? "「もどる」で謎の画面へ。" : A3.G.flow === "explore" ? A3.pane === "final" ? "集めた札を見て、最後の答えを考える。" : A3.pane === "items" ? "持っている道具の一覧。" : A3.pane === "here" ? "気になる所を押して調べる。ほかの場所へは、地図から進む。" : "「!」の場所に謎がある。無いときは、「？」の場所へ行ってみる。" : "◀ ▶ で謎を選び、答えを入れる。";
     function msgHtml() {
       const m = A3.msg || { lines: [], i: 0, closed: true };
       if (m.closed) return `<div class="msgwin win closed" id="msgwin" aria-live="off"><p class="say guide">${esc9(guideText())}</p></div>`;
@@ -67036,6 +67167,8 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       });
       const openGuide = (id2) => {
         A3.glow = id2 === "final" ? A3.G.hiddenRelated : A3.G.puzzles.find((p2) => p2.id === id2).related || [];
+        const kq = id2 === "b1" && A3.G.case && A3.G.C.key && A3.G.puzzles.find((p2) => p2.typeId === "case_" + A3.G.C.key);
+        if (kq) A3.glow = [kq.id];
         S19.view = "book";
         save();
         render();
@@ -67122,7 +67255,12 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         const it = worldOf(A3.G, A3.ST).items[b.dataset.take];
         SND.play("item");
         const m = A3.msg, rest = m && !m.closed && /^solve/.test(m.key) ? m.lines.slice(m.i + 1).filter((l) => !/小箱から、かちりと/.test(l.t)) : [];
-        ev("take", { t: `${it.mark} ${it.name}を手に入れた。`, rest });
+        const W10 = worldOf(A3.G, A3.ST), S0 = A3.S, seen = new Set(S0.seen || [0]), to = A3.G.case && A3.G.map.cells.find((c2) => {
+          const q = A3.G.puzzles.find((p2) => p2.id === c2.pid);
+          return q && q.lock && q.lock.includes(b.dataset.take);
+        });
+        const hid = to && !seen.has(to.i) && ![...seen].some((i) => W10.adj[i].includes(to.i));
+        ev("take", { t: `${it.mark} ${it.name}を手に入れた。${hid ? "その場所は、まだ地図に出ていない。" : ""}`, rest });
         save();
         render();
       });
@@ -67147,7 +67285,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       root2.querySelectorAll("[data-force]").forEach((b) => b.onclick = () => {
         if (!exploreAct(A3, "force", b.dataset.force)) return;
         SND.play("door");
-        ev("use", { t: "扉が開いた。" });
+        ev("use", { t: A3.G.case ? "鍵が開いた。" : "扉が開いた。" });
         save();
         render();
       });
@@ -67177,7 +67315,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         let t = "かちり。持っている鍵が、鍵穴に収まった。";
         if (r2 === "open") {
           const p2 = A3.G.puzzles.find((q) => q.id === b.dataset.useall);
-          t = "扉が開いた。" + (p2.tier === "mid" ? A3.ST.midIntro : p2.tier === "big" ? A3.ST.bigIntro : "");
+          t = (A3.G.case ? "鍵が開いた。" : "扉が開いた。") + (p2.tier === "mid" ? A3.ST.midIntro : p2.tier === "big" ? A3.ST.bigIntro : "");
         }
         ev("use", { t });
         save();
@@ -67196,7 +67334,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         let t = USE_MSG[r2];
         if (r2 === "open") {
           const p2 = A3.G.puzzles.find((q) => q.id === b.dataset.use);
-          t = "扉が開いた。" + (p2.tier === "mid" ? A3.ST.midIntro : p2.tier === "big" ? A3.ST.bigIntro : "");
+          t = (A3.G.case ? "鍵が開いた。" : "扉が開いた。") + (p2.tier === "mid" ? A3.ST.midIntro : p2.tier === "big" ? A3.ST.bigIntro : "");
         }
         ev("use", { t });
         save();
@@ -67268,6 +67406,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
     async function answer(id2) {
       const S19 = A3.S, inp = $("in-" + id2), fbx = $("fb-" + id2), v = normalize(inp.value);
       if (!v) {
+        fbx.textContent = "";
         inp.focus();
         return;
       }
@@ -67300,6 +67439,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       fbx.className = "fb";
       fbx.textContent = "ちがうようだ。";
       shake(inp);
+      again(inp);
       SND.play("ng");
       if (S19.tries[id2] >= 2 && AI.on()) {
         fbx.textContent = "ちがうようだ。（AIに聞いている…）";
@@ -67324,6 +67464,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         save();
         fbx.textContent = "不正解。";
         shake(inp);
+        again(inp);
         SND.play("ng");
         say4(lines2(A3.G.case && nearLine(A3.G) || `${A3.ST.finalTitle}は、一瞬だけ動きかけて、また止まった。`));
         return;
@@ -67352,6 +67493,14 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       save();
       ending();
     }
+    function missOf(S19) {
+      return (S19.wrong || 0) + Object.values(S19.tries || {}).reduce((a, x) => a + x, 0);
+    }
+    function again(el) {
+      const f = () => el.select && el.select();
+      if (document.activeElement === el) f();
+      else el.addEventListener("click", f, { once: true });
+    }
     function shake(el) {
       el.classList.remove("shake");
       void el.offsetWidth;
@@ -67359,7 +67508,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
     }
     function record(cleared) {
       const h = store.get(KEY_HIST, []), d = /* @__PURE__ */ new Date(), S19 = A3.S;
-      h.push({ date: `${d.getMonth() + 1}/${d.getDate()}`, title: A3.ST.title, cleared, ms: (S19.end || Date.now()) - S19.start, hints: hintTotal(), fails: S19.fails + (S19.wrong || 0), seed: S19.seed, mode: S19.mode });
+      h.push({ date: `${d.getMonth() + 1}/${d.getDate()}`, title: A3.ST.title, cleared, ms: (S19.end || Date.now()) - S19.start, hints: hintTotal(), fails: missOf(S19), seed: S19.seed, mode: S19.mode });
       store.set(KEY_HIST, h.slice(-30));
     }
     const HOW = {
@@ -67387,7 +67536,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       const url = !S19.memoT && location.origin && location.origin !== "null" ? location.origin + location.pathname + buildQuery({ seed: S19.seed, mode: "race", n: Math.max(2, S19.n), d: S19.d, k: S19.k, f: S19.f, st: S19.st || (stages.some((s) => s.id === S19.storyId) ? S19.storyId : ""), env: S19.env }) : "";
       const en = S19.env && (S19.env.device || S19.env.earphone) ? `（環境：${ENV_NAME(S19.env)}）` : "";
       return `くりかえしの謎解き帖「${A3.ST.title}」
-${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTotal()}${S19.d === "hard" ? `　不正解 ${S19.fails + (S19.wrong || 0)}回` : ""}
+${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTotal()}${S19.d === "hard" ? `　不正解 ${missOf(S19)}回` : ""}
 同じ謎で勝負：種「${S19.seed}」（${DIFF_NAME[S19.d] || "ふつう"}）${S19.k ? "（知識あり）" : ""}${S19.f ? "（構成：" + FLOW_NAME[S19.f] + "）" : ""}${en}${S19.memoT ? "\n（特別な設定の回なので、同じ種でも別の謎になる）" : ""}${url ? "\n" + url : ""}`;
     }
     function ending() {
@@ -67402,7 +67551,7 @@ ${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTot
     <h2>${good ? "真の結末" : "偽りの結末"}</h2><p class="tag">${good ? "クリア" : "失敗"}</p>
     <div class="story">${(good ? ST.good.filter((t) => G2.hidden || !t.includes("{{false}}")) : ST.bad).map((t) => `<p>${esc9(fill(t, G2, S19.submitted))}</p>`).join("")}${good && S19.ai && S19.ai.outro ? S19.ai.outro.map((t) => `<p>${esc9(t)}</p>`).join("") : ""}${good && memoLine(memo()) ? `<p>${esc9(memoLine(memo()))}</p>` : ""}</div>
     ${good && S19.metaGot ? `<p class="small">文字をひとつ手に入れた：「${esc9(S19.metaGot)}」。集めた文字は表紙で見られる。</p>` : ""}
-    ${good ? `<div class="stats"><div><small>時間</small><b>${fmt(ms)}</b></div><div><small>ヒント</small><b>${hintTotal()}回</b></div>${G2.hidden ? `<div><small>不正解</small><b>${S19.fails + (S19.wrong || 0)}回</b></div>` : ""}<div><small>種</small><b>${esc9(S19.seed)}</b></div></div>
+    ${good ? `<div class="stats"><div><small>時間</small><b>${fmt(ms)}</b></div><div><small>ヒント</small><b>${hintTotal()}回</b></div>${G2.hidden ? `<div><small>不正解</small><b>${missOf(S19)}回</b></div>` : ""}<div><small>種</small><b>${esc9(S19.seed)}</b></div></div>
     ${G2.hidden ? `<p class="small">隠されていたしかけ：${esc9(G2.how || HOW[G2.H === "HE" ? G2.heDir === "desc" ? "HEd" : "HEa" : G2.H])}</p>` : ""}` : '<p class="small">ここまでに解いた謎はそのまま残っている。見落としを探して、もう一度挑める（回数は記録に残る）。</p>'}
     <div class="sharecard"><button id="bCopy">共有の文をコピー</button><span class="small" id="copyMsg"></span><details class="tblmore"><summary>文を見る</summary><pre id="shareTxt">${esc9(txt3)}</pre></details></div>
     </div></div></div></section></main>
