@@ -1229,6 +1229,8 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .scenebox .sprite .who{animation:none}.scenebox .sprite .who>.art{transform-origin:50% 100%;animation:breathe 2.8s ease-in-out infinite}
 .mk.tk.rev{transform:translateX(-64%) scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.scenebox .sprite .who>.art{animation:none}}
+/* 描き込みの背景：シートの1こまを、枠いっぱいに広げて真ん中を見せる（1%大きくして、となりのこまが端に出ないようにする） */
+.back.scn{container-type:size;overflow:hidden}.back.scn>.fr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(max(100cqw,166.67cqh) * 1.01);aspect-ratio:5/3;overflow:hidden;display:block}.back.scn .bgs{position:absolute;left:0;width:100%;max-width:none;display:block}
 </style>
 </head>
 <body>
@@ -47537,7 +47539,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   var AUX = /^(る|ろ|ん|と(い|く|け)|い(る|た|て|な|ま|く|っ|け|ら|れ)|く(る|れ)|き(た|て|ま)|こ(な|よ|い)|し(ま|ち)|み(る|た|て|ま|よ|な|せ)|お(く|い|き|こ)|あ(る|っ|り|げ)|ほし|もら|くださ|ちょうだい|や(る|っ|り)|の|な(い|ら|か))/;
   var PART = /(は|が|を|に|へ|と|で|も|の|や|て|から|まで|より|だけ|ほど|など|しか|ば|ながら|たり|ても|でも|には|では|とは|なら|けど|ので|のに|って|という)$/;
   var STEM = /[\u3400-\u9fff][りきみちしびぎじえけげせめれべねぎび]$|[思言追使買笑匂会合向払拾迷違失願争洗歌吸縫食問商狂習添揃漂住扱誘]い$/;
-  var WHOLE = /すのこ|くまのこ|きのこ|たけのこ|しろがね丸|なでおろ|もど[っるりす]|あずか|とおり|とおく|もりの|やまの|のぞ[いくきみむ]|はず[れすしむ]|かわるがわる|ひと巻き|取っ手|まわり道|くりかえ|がら[なずん]|ほど[いくけか]|水やり|でし[ょた]|はが[しすれ]|ふた口|かみ合|ことり|ひと[口言息切]|ばらばら|まるごと/g;
+  var WHOLE = /海辺の町|すのこ|くまのこ|きのこ|たけのこ|しろがね丸|なでおろ|もど[っるりす]|あずか|とおり|とおく|もりの|やまの|のぞ[いくきみむ]|はず[れすしむ]|かわるがわる|ひと巻き|取っ手|まわり道|くりかえ|がら[なずん]|ほど[いくけか]|水やり|でし[ょた]|はが[しすれ]|ふた口|かみ合|ことり|ひと[口言息切]|ばらばら|まるごと/g;
   var KEEP = /^(少し|もし|しかし|ただし|前|後ろ|昔|今|次|夢|花|鳥)$/;
   var cache = /* @__PURE__ */ new Map();
   function breaks(t) {
@@ -61808,6 +61810,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     atelier: "cobweb easel paints window trunk workbench barrel hatstand bust weathervane"
   };
   var SETS2 = Object.fromEntries(Object.entries(SC).map(([k, v]) => [k, new Set(v.split(" "))]));
+  var SHEET = {};
+  var _a;
+  for (const [k, v] of Object.entries(SC)) for (const x of v.split(" ")) {
+    const [n, w] = x.split("@"), g = SHEET[_a = k + (w ? "@" + w : "")] || (SHEET[_a] = []);
+    g.push(n);
+  }
   var NATIVE = { aquarium: "night", library: "evening", museum: "night", onsen: "night", park: "night", shotengai: "night", space: "night", study: "night", school: "evening" };
   function timeOf(ST, night) {
     const [t, season] = String((night ? "night" : ST && ST.when) || "").split("."), nat = NATIVE[ST && ST.art && (ST.art.share || ST.id)] || "day";
@@ -61817,9 +61825,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const id2 = ST && ST.art && (ST.art.share || ST.id), s = id2 && ar && SETS2[id2];
     if (!s || ST.art.images === false) return null;
     const w = timeOf(ST, night), v = [w.season && w.t + "-" + w.season, w.season, w.t, w.t === "morning" && "day"].filter(Boolean).find((x) => s.has(ar.art + "@" + x));
-    return v || s.has(ar.art) ? { src: `assets/art/${id2}/sc_${ar.art}${v ? "-" + v : ""}.webp`, tint: v ? "" : w.tint } : null;
+    if (!v && !s.has(ar.art)) return null;
+    const g = SHEET[id2 + (v ? "@" + v : "")];
+    return { src: `assets/art/${id2}/bgs${v ? "-" + v : ""}.webp`, k: g.indexOf(ar.art), n: g.length, tint: v ? "" : w.tint };
   }
-  var sceneHtml = (sc) => `<span class="back scn hasimg${sc.tint ? " t-" + sc.tint : ""}"><img class="bgimg" src="${sc.src}" data-k="${sc.src}" data-ext="" alt="" decoding="sync"></span>`;
+  var sceneHtml = (sc) => `<span class="back scn hasimg${sc.tint ? " t-" + sc.tint : ""}"><span class="fr"><img class="bgs" style="height:${sc.n * 100}%;top:${-sc.k * 100}%" src="${sc.src}" data-k="${sc.src}" data-ext="" alt="" decoding="sync"></span></span>`;
   var tinted = (ST, night, html2) => {
     const t = night ? "" : timeOf(ST).tint;
     return t ? String(html2).replace('class="back', `class="back t-${t}`) : html2;
