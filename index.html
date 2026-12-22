@@ -63191,6 +63191,82 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     });
   }
 
+  // src/cases/hard.js
+  var HARD = {
+    cafe: {
+      second: "ひと口目は、だれでもほめる。わたしが聞きたいのは、その次のひと口の感想だ",
+      back: "わたしは、できあがった皿から手順をさかのぼる。鍋に最初に落としたものを思い出せば、味は決まる",
+      after: "ほんとうの味は、カップが空になるころに分かる。書き上げた順に、どれも飲みほしてごらん"
+    },
+    space: {
+      home: "出発した朝だけは、動かない。そこからは、来たときと逆に回って帰る。どの朝も、暮れぎわの顔で見送ってくれる",
+      window: "朝は、右の窓と左の窓に、かわるがわる来る。わたしは右の窓の朝をみな見送ってから、左の窓へ移る。見えるのは、いつも夜明けの一瞬だけ",
+      orbit: "三周した朝は、三つ目の景色を覚えている。ほかの朝も、そうだ"
+    },
+    museum: {
+      back: "裏口から入った見回りは、札の数だけ足を進めて、立ち止まる。宝は、そこにある",
+      walls: "札は、廊下をはさんで、かわるがわる掛けてある。見回りは、片側を奥まで見てから、もう片側を見る。手のあとは、どの札も、入ってすぐの所に"
+    },
+    school: {
+      roster: "番号で呼ばれるのは、テストの日だけ。ふだんは、名簿で呼ばれるの。ちゃんと呼び終わるまで、返事はしません",
+      back: "きょうは、いちばん大きな札の子から呼ばれる日。先生がひと声出したら、もう手をあげていいよ",
+      line: "ひとりおきに、二つの列へ分かれるの。先頭の子の列がみんな教室に入ってから、もうひとつの列。どの子も、かかとが見えなくなるまで見送ってね"
+    },
+    station: {
+      step: "三本目の杭へは、三歩。森の道だけの話ではない",
+      rail: "線路は、こちらと向こうから、かわるがわる敷いていった。出会ったのは、ちょうど真ん中。どのレールも、運びこむときに先頭だった端だけが光っている"
+    },
+    ship: {
+      heart: "船を動かす宝は、船首にも船尾にもない。どちらからも、いちばん遠い所で鳴っている",
+      anchor: "あとから下ろした錨ほど、先に巻き上げる。水面を割って、最初に見えた所を読め",
+      wave: "ひとつ波が来るたびに、船は首をもたげ、次の波で尾をもたげる。最初の波は、首のほうだった"
+    },
+    library: {
+      swap: "わたしたちだけじゃないの。となりの子たちも、二冊ずつ、席をまちがえて座ってる。直してから、本をひらいて、まっさきに目に入るところを読んで",
+      rev: "おしまいのページから読む子がいたの。その子は、本棚からも、おしまいの巻から借りていったのよ",
+      page: "表紙だけ見て、分かった気になる人が多いの。一枚めくってごらん。お話は、そこから始まるのよ"
+    },
+    park: {
+      blink: "あの灯りがまたたいた数は、乗る順のほかに、もうひとつ大事なことを数えていました。切符の言葉にも、灯りを当ててみてください",
+      wheel: "まっさきに乗った人は、空にいちばん長くいました。ほかの人が順に降りて、その人が降りて、おしまい。わたしは、みんなの背中を見送りました"
+    },
+    mansion: {
+      winding: "ねじは、右、左、右、左。言葉も、ひと巻きごとに、つまむ端を変えなさい。はじめにつまむのは、読みはじめる側だ",
+      undo: "ほどくときは、巻いたのと逆の順にたどる。どの言葉も、読み終わる端に指をかければ、するりとほどける",
+      gear: "歯車は、二組ある。ひとつおきに選んだ組が先に回り、残りの組があとを追う。かみ合うのは、いつも突き出た先だけだ"
+    },
+    study: {
+      oku: "どろぼうは、まず手前を探し、つぎにいちばん奥を探す。だから、わしは、奥からひとつ手を引いた所にしまう",
+      drawer: "一つ目の宝は、いちばん奥。二つ目は、その手前。しまうたびに、わしの手は浅くなる",
+      diary: "日記は、ゆうべの分から読み返すものだ。本音は、ペンを下ろした瞬間に出る"
+    },
+    atelier: {
+      sky: "空は、真ん中から広がっていく。左へひと筆、右へひと筆、だんだん外へ。大事なのは、筆を離した所だ",
+      brush: "一筆目は、下描きだ。あとで消してしまうから、探しても見つからない",
+      wall: "壁のこちらの端、向こうの端、と掛けていけば、最後の一枚は真ん中に来る。釘を打つのは、いつも絵のいちばん上だ"
+    },
+    aquarium: {
+      tide: "一度目の潮は、ひとつおきに浜をぬらす。二度目の潮が、残りをぬらす。ぼくがさわれるのは、いつも鼻の先だけ",
+      deep: "あとから潜った子ほど、先に浮かんでくるよ。さいごに水から出てくるのは、どの子もしっぽ。そこを見てね",
+      ring: "一番目の輪は一回、二番目の輪は二回くぐって着く。言葉の輪も、おなじ"
+    },
+    lighthouse: {
+      beam: "灯台もと暗し。灯りは、いちばん近い札を飛ばして回りはじめ、ひと回りして、やっと足もとに気づく。光が通りすぎたあと、言葉の端だけが、きらりと残る",
+      ships: "いちばん遅く出た船が、いちばん早く帰る。灯りが最初にとらえるのは、船のへさきだ",
+      sweep: "灯りは、行って、戻る。行きは言葉の始まる岸を、戻りは言葉の終わる岸を照らす。札が替わるたびに、向きも替わる"
+    },
+    onsen: {
+      bow: "お見送りは、着いたばかりのお客さまから。わたくしが下げるところを、よくご覧ください",
+      geta: "下駄は、こちらの端、あちらの端と、内へ向かってそろえます。真ん中が、いちばんおしまい。そろえるのは、履いたときにうしろになる側でございます",
+      bath: "一番風呂は、熱すぎます。お急ぎでなければ、どなたにも、その次を"
+    },
+    shotengai: {
+      zig: "ちょうちんは、通りのこちらの口、あちらの口と、かわるがわる灯していく。真ん中が灯れば、おしまい。店の名は、言い終わるところで灯りがともる",
+      next: "隣どうしで、店を取りかえた年があった。一軒目は二軒目と。その先も、二軒ずつ。看板は、書き出しだけが残っていた",
+      close: "ここでは、あとから開けた店ほど、先に閉める。シャッターが下りきるまぎわに、名前のしっぽだけがのぞく"
+    }
+  };
+
   // src/cases/places.js
   var PLACE = {
     park: { carousel: "止まった木馬が、同じ方を向いて並んでいる。", coaster: "星くずコースターのレールが、夜空へ高くのびている。", wheel: "色とりどりのゴンドラを下げた、大きな観覧車。", mirror: "鏡の壁が、迷路のように入り組んでいる。", boat: "水路を、水しぶきボートが下ってくる。いまは、だれも乗っていない。", ghosthouse: "暗い廊下に、額縁がずらりと並ぶ。", tent: "赤い幕の下りた舞台。客席は、からっぽだ。", stall: "ポップコーンの甘いにおいが残っている。", train: "森のそばの、小さな駅。", clocktower: "石造りの時計塔。足もとの扉は閉まっている。" },
@@ -65363,6 +65439,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   };
 
   // src/cases/index.js
+  var ruleText = (g) => g.lv === 3 && (HARD[g.case] || {})[g.rule] || g.C.rule[g.rule];
   var CASES = Object.fromEntries(Object.entries({ museum: museum_default, school: school_default, station: station_default, ship: ship_default, library: library_default, park: park_default, mansion: mansion_default, study: study_default, atelier: atelier_default, aquarium: aquarium_default, lighthouse: lighthouse_default, onsen: onsen_default, shotengai: shotengai_default, space: space_default, cafe: cafe_default }).filter(([, c2]) => c2).map(([k, c2]) => [k, withReads(c2)]));
   var caseOf = (stageId, o = {}) => o.mode === "coop" || o.plan || o.memoT ? null : CASES[String(stageId)] || null;
   var mechOf = (p2) => MECH[p2.typeId.replace(/^case_/, "")];
@@ -65515,7 +65592,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       });
       const map = makeMap(P6, puzzles, null), usedArt = new Set(puzzles.map((p2) => p2.room.art));
       const g = { case: C7.id, C: C7, rule: rule2, seed, d: D3, lv, hidden: true, n, m: 1, H: "CASE", T: T3, B: B2, mids: [code2], smalls: sm.map((p2) => p2.answer), puzzles, flow: "explore", map, usedArt, k: !!ctx.k, coopRule: [], hiddenHints: [], hiddenRelated: ids };
-      g.how = four(C7.how[rule2], n);
+      g.how = four(C7.how[rule2].replace(C7.rule[rule2], () => ruleText(g)), n);
       g.finalHints = lv === 3 ? [] : C7.finalHints[rule2].map((t2) => four(t2, n)).concat([`${head(T3)}`]);
       if (verifyCase(g, cx).length) continue;
       return g;
@@ -65551,7 +65628,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     });
     return err;
   }
-  var sub = (t, g) => t.replace(/\{B\}/g, g.B).replace(/\{T\}/g, g.T).replace(/\{len\}/g, String([...g.B].length)).replace(/\{rule\}/g, g.C.rule[g.rule]).replace(/\{people\}/g, g.puzzles.filter((p2) => p2.tier === "small").map((p2) => p2.room.who).join("、"));
+  var sub = (t, g) => t.replace(/\{B\}/g, g.B).replace(/\{T\}/g, g.T).replace(/\{len\}/g, String([...g.B].length)).replace(/\{rule\}/g, ruleText(g)).replace(/\{people\}/g, g.puzzles.filter((p2) => p2.tier === "small").map((p2) => p2.room.who).join("、"));
   function caseStory(ST, g) {
     const C7 = g.C;
     return { ...ST, sub: C7.title, prologue: ST.prologue.slice(0, 1).concat(C7.prologue).map((t) => sub(t, g)), good: C7.good.map((t) => sub(t, g)), midIntro: C7.midIntro, bigIntro: C7.bigIntro, finalScene: C7.finalScene, foreshadow: null, ...C7.announce ? { announceLines: C7.announce } : C7.hintLine ? { announceLines: (ST.announceLines || []).slice(0, 3).concat([C7.hintLine]) } : {} };
