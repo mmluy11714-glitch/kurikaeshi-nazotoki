@@ -1197,12 +1197,12 @@ button:active:not(:disabled),summary:active{scale:.96;filter:brightness(.88)}
 .doorrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;justify-content:center;max-width:470px;margin:0 auto}.doorrow .cs-tl{margin:0}
 .carve{border-radius:12px;background:#cdbf9f;box-shadow:inset 0 0 0 2px #8a7657}.carve svg{display:block;width:132px;height:auto}
 @media (min-width:900px){.carve svg{width:170px}}
-button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:inherit;min-height:0}.carve small{display:block;padding:0 0 4px;font-size:11px;line-height:1.2;text-align:center}.doorrow.big{grid-template-columns:1fr;justify-items:center}.doorrow.big .carve{order:-1}.doorrow.big .cs-tl{width:100%;max-width:320px}.doorrow.big .carve svg{width:min(72vw,250px)}
-@media (max-height:480px) and (orientation:landscape){.final .seedline{display:none}.doorrow.big .carve svg{width:210px}}
+button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:inherit;min-height:0}.carve small{display:block;padding:0 0 4px;font-size:11px;line-height:1.2;text-align:center}.doorrow.big{grid-template-columns:1fr;justify-items:center}.doorrow.big .carve{order:-1}.doorrow.big .cs-tl{width:100%;max-width:320px}.doorrow.big .carve svg{width:min(72vw,250px)}.doorrow.big .carve svg.wide{width:min(88vw,400px)}
+@media (max-height:480px) and (orientation:landscape){.final .seedline{display:none}.doorrow.big .carve svg{width:210px}.doorrow.big .carve svg.wide{width:330px}}
 /* はじめる前に（むずかしさ・ヒントの数） */
 .startwin{height:auto;max-height:calc(100dvh - 20px)}.startwin h3{margin:4px 0 6px;font-size:15px}.startwin h3 small{font-weight:400;font-size:12.5px}
 .pickd{display:grid;gap:6px;margin-bottom:12px}
-.pickd button{display:grid;grid-template-columns:5.4em 6.6em 1fr;align-items:center;gap:4px 8px;min-height:48px;padding:6px 12px;text-align:left;background:rgba(255,255,255,.06);color:#f3efe6;border:1.5px solid rgba(255,255,255,.28);border-radius:8px}
+.pickd button{display:grid;grid-template-columns:5.6em 1fr;align-items:center;gap:4px 8px;min-height:48px;padding:6px 12px;text-align:left;background:rgba(255,255,255,.06);color:#f3efe6;border:1.5px solid rgba(255,255,255,.28);border-radius:8px}
 .pickd i{font-style:normal;font-size:12px;letter-spacing:.05em;color:var(--gold)}.pickd b{font-size:16px}.pickd small{font-size:13px;line-height:1.35;color:#e3dccb}
 .pickh{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
 .pickh button{min-height:46px;background:rgba(255,255,255,.06);color:#f3efe6;border:1.5px solid rgba(255,255,255,.28);border-radius:8px}
@@ -1210,6 +1210,8 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 @media (max-height:480px) and (orientation:landscape){.pickd{grid-template-columns:repeat(3,1fr);margin-bottom:8px}.startwin{width:min(100%,700px)}.pickh button{min-height:44px}.pickd button{grid-template-columns:auto 1fr;min-height:44px;padding:4px 10px}.pickd small{grid-column:1/-1}}
 .stft{flex:none;padding:8px 14px 12px}.stft button{margin:0}
 @media (max-height:480px) and (orientation:landscape){.stft{padding:6px 14px 8px}.startwin header{height:46px}.startwin .sheetbody{padding-top:4px;padding-bottom:0}.endv .dock .cmds{display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(48px,72px);align-content:center}}
+/* まちがえた時に答えの欄が動かないよう、返事の行をはじめから空けておく（背の低い画面は、盤を広く使うため除く） */
+@media (min-height:600px){.pane .card .ans+.fb:empty{display:block}}
 </style>
 </head>
 <body>
@@ -49675,8 +49677,8 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         const all = [["len", a.length], ["has", R.pick(a)], ["not", notc], ["first", a[0]], ["nolast", R.pick(K2.G.filter((c2) => c2 !== a[a.length - 1]))]];
         const cs2 = R.shuffle(all).slice(0, 3);
         const near = R.shuffle(dict.list.filter((e2) => e2.kana !== ans && cs2.filter((c2) => test(c2, e2.kana, K2)).length === cs2.length - 1)).slice(0, 3);
-        const far = R.shuffle(dict.list.filter((e2) => e2.kana !== ans && cs2.filter((c2) => test(c2, e2.kana, K2)).length < cs2.length - 1)).slice(0, 5 - near.length);
-        const words2 = R.shuffle([ans, ...near.map((e2) => e2.kana), ...far.map((e2) => e2.kana)]);
+        const far2 = R.shuffle(dict.list.filter((e2) => e2.kana !== ans && cs2.filter((c2) => test(c2, e2.kana, K2)).length < cs2.length - 1)).slice(0, 5 - near.length);
+        const words2 = R.shuffle([ans, ...near.map((e2) => e2.kana), ...far2.map((e2) => e2.kana)]);
         if (words2.length < 6) continue;
         const d = { words: words2, cs: cs2 };
         const s = this.solve(d, { K: K2 });
@@ -51177,10 +51179,10 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   };
   function fixes2(ds) {
     const out = [];
-    const segs = ds.map((d) => new Set(SEG3[d]));
-    segs.forEach((s, i) => [...s].forEach((k) => {
-      segs.forEach((t, j) => "abcdefg".split("").forEach((m) => {
-        const A3 = segs.map((x) => new Set(x));
+    const segs2 = ds.map((d) => new Set(SEG3[d]));
+    segs2.forEach((s, i) => [...s].forEach((k) => {
+      segs2.forEach((t, j) => "abcdefg".split("").forEach((m) => {
+        const A3 = segs2.map((x) => new Set(x));
         A3[i].delete(k);
         if (A3[j].has(m)) return;
         A3[j].add(m);
@@ -51223,13 +51225,13 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         for (let t = 0; t < 200 && !got; t++) {
           const a = R.int(Math.max(0, c2 - 9), Math.min(9, c2)), b = c2 - a;
           const good = [a, b, ...String(c2).split("").map(Number)];
-          const segs = good.map((d) => new Set(SEG3[d]));
+          const segs2 = good.map((d) => new Set(SEG3[d]));
           const i = R.int(0, good.length - 1), j = R.int(0, good.length - 1);
-          const k = R.pick([...segs[i]]), m = R.pick("abcdefg".split("").filter((x) => !segs[j].has(x) || i === j && x === k));
+          const k = R.pick([...segs2[i]]), m = R.pick("abcdefg".split("").filter((x) => !segs2[j].has(x) || i === j && x === k));
           if (!m || i === j && k === m) continue;
-          segs[i].delete(k);
-          segs[j].add(m);
-          const bad = segs.map((x) => BY[[...x].sort().join("")]);
+          segs2[i].delete(k);
+          segs2[j].add(m);
+          const bad = segs2.map((x) => BY[[...x].sort().join("")]);
           if (bad.some((x) => x === void 0) || val(bad)) continue;
           const f = fixes2(bad);
           if (f.length === 1 && f[0] === good.join(",")) got = bad;
@@ -51621,8 +51623,8 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     gen(ans, R, { K: K2, dict }) {
       for (let t = 0; t < 60; t++) {
         const names = R.shuffle([ans].concat(R.shuffle(dict.list.filter((e2) => e2.kana !== ans && e2.len >= 2)).slice(0, 4).map((e2) => e2.kana)));
-        const ci = names.indexOf(ans), dist3 = R.pick([1, 2]), ref = R.pick([...Array(5).keys()].filter((i) => Math.abs(i - ci) === dist3));
-        const clues = [[(ref < ci ? "right" : "left") + (dist3 === 2 ? "2" : ""), names[ref]], [R.pick(["notEnd", "any"]), null]];
+        const ci = names.indexOf(ans), dist4 = R.pick([1, 2]), ref = R.pick([...Array(5).keys()].filter((i) => Math.abs(i - ci) === dist4));
+        const clues = [[(ref < ci ? "right" : "left") + (dist4 === 2 ? "2" : ""), names[ref]], [R.pick(["notEnd", "any"]), null]];
         const d = { names, clues };
         const s = this.solve(d);
         if (s.length === 1 && s[0] === ans) return d;
@@ -54459,9 +54461,9 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   function optimal(n, from, to) {
     const enc = (s) => s.join("");
     const start = Array(n).fill(from), goal = Array(n).fill(to);
-    const dist3 = /* @__PURE__ */ new Map([[enc(start), 0]]), cnt = /* @__PURE__ */ new Map([[enc(start), 1]]), par2 = /* @__PURE__ */ new Map();
+    const dist4 = /* @__PURE__ */ new Map([[enc(start), 0]]), cnt = /* @__PURE__ */ new Map([[enc(start), 1]]), par2 = /* @__PURE__ */ new Map();
     let q = [start];
-    while (q.length && !dist3.has(enc(goal))) {
+    while (q.length && !dist4.has(enc(goal))) {
       const nq = [];
       for (const s of q) for (let a = 0; a < 3; a++) {
         const da = s.findIndex((p2) => p2 === a);
@@ -54473,19 +54475,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           const t = s.slice();
           t[da] = b;
           const k = enc(t), ks = enc(s);
-          if (!dist3.has(k)) {
-            dist3.set(k, dist3.get(ks) + 1);
+          if (!dist4.has(k)) {
+            dist4.set(k, dist4.get(ks) + 1);
             cnt.set(k, 0);
             nq.push(t);
             par2.set(k, [ks, da, b]);
           }
-          if (dist3.get(k) === dist3.get(ks) + 1) cnt.set(k, cnt.get(k) + (dist3.get(k) === 1 ? 1 : cnt.get(ks)));
+          if (dist4.get(k) === dist4.get(ks) + 1) cnt.set(k, cnt.get(k) + (dist4.get(k) === 1 ? 1 : cnt.get(ks)));
         }
       }
       q = nq;
     }
     const g = enc(goal);
-    if (!dist3.has(g) || cnt.get(g) !== 1) return null;
+    if (!dist4.has(g) || cnt.get(g) !== 1) return null;
     const moves = [];
     for (let k = g; par2.has(k); k = par2.get(k)[0]) moves.unshift(par2.get(k).slice(1));
     return moves;
@@ -54623,9 +54625,9 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   function solvePush(d) {
     const wall = d.wall;
     const key2 = (b, p2) => b * N10 + p2;
-    const dist3 = /* @__PURE__ */ new Map(), q0 = [], q1 = [];
+    const dist4 = /* @__PURE__ */ new Map(), q0 = [], q1 = [];
     const s0 = key2(d.box, d.player);
-    dist3.set(s0, 0);
+    dist4.set(s0, 0);
     let layer = [s0];
     const edges2 = /* @__PURE__ */ new Map();
     let goalD = -1;
@@ -61527,7 +61529,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       }, 1e4);
       btn.classList.add("armed");
       label.textContent = "これで決める";
-      if (fb2) fb2.textContent = msg || "もう一度押すと、この答えで決まる。";
+      if (fb2) fb2.textContent = msg || "この答えで、いい？";
     };
     btn.addEventListener("click", press2);
     inp.addEventListener("keydown", (e2) => {
@@ -61653,7 +61655,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return null;
   }
   var slipHtml = (tw, esc10, seal = "") => `<div class="cs-tw" role="group" aria-label="書き直しのあと"><small>書き直しのあと${seal ? `<b class="seal">${seal}</b>` : ""}</small>${tw.sm.map(([a, b]) => `<span><s>${esc10(a)}</s><i aria-label="を直して">→</i><b>${esc10(b)}</b></span>`).join("")}</div>`;
-  var twistHtml = (tw, esc10) => tw.seal ? `<p class="cs-seal">盤のすみに、小さな印。<b class="seal">${tw.seal}</b></p>` : slipHtml(tw, esc10);
+  var twistHtml = (tw, esc10) => tw.seal ? `<p class="cs-seal">すみに、小さな印。<b class="seal">${tw.seal}</b></p>` : slipHtml(tw, esc10);
   var slipsAt = (g, cells3, esc10) => (g.slips || []).filter((s) => cells3.includes(s.c)).map((s) => slipHtml(g.puzzles.find((p2) => p2.id === s.id).tw, esc10, s.seal)).join("");
   function reachAll(g, at3) {
     const cell = {}, solved = /* @__PURE__ */ new Set();
@@ -61703,12 +61705,21 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return null;
   }
   var twistHints = (hs, tw) => [hs[1], `盤の言葉は、そのままでは通らない。書き直しのあとは、2つとも「${TWIST[tw.key].t}」直してある。`, hs[2]];
+  var INNER = {
+    pip: { how: "道が立ち寄る部屋の札を、点の数だけ数えた字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。彫られた道は、場所から場所へ。小さな点は……その場所の札の字を、いくつめまで数えるか。" },
+    ring: { how: "道が立ち寄る部屋の札を、黒い点は頭から、白い点はうしろから、その数だけ数えた字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。小さな点は、その場所の札の字を、いくつめまで数えるか。けれど、点には黒と白がある。……白いほうは、反対の端から数えたら、どうなるだろう。" },
+    slot: { how: "道が立ち寄る部屋の札を、横に並んだマスと重ね、黒いマスに当たる字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。道が立ち寄る所の、小さなマスの列。数えてみると、その場所の札の字の数と、ぴったり同じだ。" },
+    turn: { how: "ただし、地図は回して彫ってあった。入口の印を合わせてから、道が立ち寄る部屋の札を、点の数だけ数えた字が、本当の答えだった。", clue: "四角の並びに、小さな門の印がひとつ。……入口だ。これは、歩いてきた地図を回したものだ。小さな点は、その場所の札の字を、いくつめまで数えるか。" }
+  };
   var readInner = (g, d = g.inner) => {
     const byCell = {};
     g.puzzles.filter((p2) => p2.tier === "small").forEach((p2) => {
       byCell[p2.cell] = p2;
     });
-    return d.st.map((s) => [...(byCell[s.c] || { answer: "" }).answer][s.k - 1] || "").join("");
+    return d.st.map((s) => {
+      const a = [...(byCell[s.c] || { answer: "" }).answer];
+      return (s.b ? a[a.length - s.k] : a[s.k - 1]) || "";
+    }).join("");
   };
   function makeInner(g, C7, R, K2, len5) {
     const sm = g.puzzles.filter((p2) => p2.tier === "small"), ng = new Set(g.puzzles.map((p2) => p2.answer).concat([g.T, g.B]));
@@ -61729,20 +61740,37 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       if (!go(0)) continue;
       const no = st.map((s) => sm.find((p2) => p2.cell === s.c).tag.no);
       if (no.every((x, i) => !i || x > no[i - 1])) continue;
-      return { U: U2, st };
+      const kind = R.pick(Object.keys(INNER)), L2 = (c2) => [...sm.find((p2) => p2.cell === c2).answer].length;
+      if (kind === "ring") {
+        const w = R.shuffle(st.map((_, i) => i)), n = R.int(2, st.length - 2 || 1);
+        st.forEach((s, i) => {
+          if (w.indexOf(i) < n) {
+            s.b = 1;
+            s.k = L2(s.c) + 1 - s.k;
+          }
+        });
+      }
+      if (kind === "slot") st.forEach((s) => {
+        s.n = L2(s.c);
+      });
+      return { U: U2, st, kind, q: kind === "turn" ? R.int(1, 3) : 0 };
     }
     return null;
   }
   function innerSvg(g) {
-    const { map, inner } = g, S19 = 46, G2 = 20, P6 = 12, W10 = map.W * S19 + (map.W - 1) * G2 + P6 * 2, H6 = map.H * S19 + (map.H - 1) * G2 + P6 * 2;
+    const { map, inner } = g, S19 = 46, G2 = 20, P6 = 12, q = inner.q || 0, [nc, nr] = q % 2 ? [map.H, map.W] : [map.W, map.H], W10 = nc * S19 + (nc - 1) * G2 + P6 * 2, H6 = nr * S19 + (nr - 1) * G2 + P6 * 2;
     const at3 = (c2) => {
-      const x = map.cells[c2];
-      return [P6 + x.c * (S19 + G2) + S19 / 2, P6 + x.r * (S19 + G2) + S19 / 2];
+      const x = map.cells[c2], [r2, k] = q === 1 ? [x.c, map.H - 1 - x.r] : q === 2 ? [map.H - 1 - x.r, map.W - 1 - x.c] : q === 3 ? [map.W - 1 - x.c, x.r] : [x.r, x.c];
+      return [P6 + k * (S19 + G2) + S19 / 2, P6 + r2 * (S19 + G2) + S19 / 2];
     };
     const o = map.cells.map((x) => {
       const [cx, cy] = at3(x.i);
       return `<rect x="${cx - S19 / 2}" y="${cy - S19 / 2}" width="${S19}" height="${S19}" rx="9" fill="#e9dfc8" stroke="#8a7657" stroke-width="2"/>`;
     });
+    if (q) {
+      const [cx, cy] = at3(0);
+      o.push(`<path d="M${cx - 9} ${cy + 13}V${cy - 3}a9 9 0 0 1 18 0V${cy + 13}zM${cx} ${cy - 12}V${cy + 13}" fill="none" stroke="#5d4a30" stroke-width="2.6"/>`);
+    }
     const f12 = (v) => v.toFixed(1), stops2 = inner.st.map((s) => at3(s.c)), used = [];
     inner.st.forEach((s, i) => {
       if (!i) return;
@@ -61761,7 +61789,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           });
           map.cells.forEach((c2) => {
             const [cx, cy] = at3(c2.i);
-            if (!stops2.some((q) => q[0] === cx && q[1] === cy) && Math.abs(x - cx) < S19 / 2 && Math.abs(y - cy) < S19 / 2) bad += 1;
+            if (!stops2.some((q2) => q2[0] === cx && q2[1] === cy) && Math.abs(x - cx) < S19 / 2 && Math.abs(y - cy) < S19 / 2) bad += 1;
           });
           if (used.some(([a, b]) => Math.hypot(x - a, y - b) < 7)) bad += k < 3 || k > 17 ? 4 : 1.5;
         });
@@ -61773,10 +61801,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const PIP = { 1: [[0, 0]], 2: [[-6, 0], [6, 0]], 3: [[-7, 5], [7, 5], [0, -6]], 4: [[-6, -6], [6, -6], [-6, 6], [6, 6]], 5: [[-7, -7], [7, -7], [-7, 7], [7, 7], [0, 0]], 6: [[-6, -9], [6, -9], [-6, 0], [6, 0], [-6, 9], [6, 9]] };
     inner.st.forEach((s, i) => {
       const [cx, cy] = at3(s.c);
-      if (!i) o.push(`<circle cx="${cx}" cy="${cy}" r="17" fill="none" stroke="#9a3b24" stroke-width="2.5"/>`);
-      PIP[s.k].forEach(([x, y]) => o.push(`<circle cx="${cx + x}" cy="${cy + y}" r="4.4" fill="#2b1d12"/>`));
+      if (!i) o.push(`<circle cx="${cx}" cy="${cy}" r="${s.n ? 20.5 : 17}" fill="none" stroke="#9a3b24" stroke-width="2.5"/>`);
+      if (s.n) for (let j = 0; j < s.n; j++) o.push(`<rect x="${(cx + (j - s.n / 2) * 6.6 + 0.6).toFixed(1)}" y="${cy - 3.6}" width="5.4" height="7.2" fill="${j === s.k - 1 ? "#2b1d12" : "#fffaf0"}" stroke="#2b1d12" stroke-width="1.1"/>`);
+      else PIP[s.k].forEach(([x, y]) => o.push(`<circle cx="${cx + x}" cy="${cy + y}" r="${s.b ? 3.7 : 4.4}" fill="${s.b ? "#fffaf0" : "#2b1d12"}" stroke="#2b1d12" stroke-width="${s.b ? 1.7 : 0}"/>`));
     });
-    return `<svg class="cs-svg inner" viewBox="0 0 ${W10} ${H6}" width="${W10}" height="${H6}" role="img" aria-label="四角のならびの上に、矢印の道と、点が彫ってある">${o.join("")}</svg>`;
+    return `<svg class="cs-svg inner${W10 > H6 ? " wide" : ""}" viewBox="0 0 ${W10} ${H6}" width="${W10}" height="${H6}" role="img" aria-label="四角のならびの上に、矢印の道と、${inner.kind === "slot" ? "小さなマスの列" : inner.kind === "ring" ? "黒い点と白い点" : "点"}が彫ってある${q ? "。門の印がひとつ" : ""}">${o.join("")}</svg>`;
   }
 
   // src/cases/mech.js
@@ -62586,7 +62615,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return litSets(d.keys).map((s) => s.slice().sort((x, y) => x.p[0] - y.p[0]).map((k) => k.c).join(""));
     },
     hints: (d, ans) => (d.lv === 1 ? ["字を1つずつ押して、灯りの変わり方を全部見てみる。灯りがつく字と、つかない字がある。", "灯りがつく字だけを使う。左から何番目の灯りかが、その字の順番。"] : ["押した字の灯りは、つけたままにできる。もう一度押すと、もとに戻る。同じ灯りが重なると、消えてしまう。灯りを、残らずつけられないだろうか。", "8つの灯りが全部つく字の組み合わせは、1とおりだけ。重ならず、すき間もないように字を選ぶ。選んだ字を、受け持つ灯りの左から順に読む。"]).concat([head(ans)]),
-    view: (d, h, th) => say3(d, th, "字のボタンと、並んだ灯り。") + `<div class="cs-bulbs${d.lv === 1 ? "" : " keep"}" data-n="${d.n}">${[...Array(d.n).keys()].map(() => "<i></i>").join("")}</div><div class="cs-keys${d.lv === 1 ? "" : " four"}">${d.keys.map((k) => `<button type="button" data-toy="cs_bulb" data-p="${k.p.join()}"${d.lv === 1 ? "" : ' aria-pressed="false"'}>${h.esc(k.c)}</button>`).join("")}</div><p class="cs-lab" aria-live="polite">字を押すと、灯りが変わる。</p>`
+    view: (d, h, th) => say3(d, th, "字のボタンと、並んだ灯り。") + `<div class="cs-bulbs${d.lv === 1 ? "" : " keep"}" data-n="${d.n}">${[...Array(d.n).keys()].map(() => "<i></i>").join("")}</div><div class="cs-keys${d.lv === 1 ? "" : " four"}">${d.keys.map((k) => `<button type="button" data-toy="cs_bulb" data-p="${k.p.join()}"${d.lv === 1 ? "" : ' aria-pressed="false"'}>${h.esc(k.c)}</button>`).join("")}</div><p class="cs-lab" aria-live="polite">灯りは、まだ消えている。</p>`
   };
   TOYS.cs_bulb = (el) => {
     const cs2 = el.closest(".cs"), b = cs2.querySelector(".cs-bulbs"), keep = b.classList.contains("keep"), ks = [...cs2.querySelectorAll(".cs-keys button")], at3 = (x2) => x2.dataset.p ? x2.dataset.p.split(",").map(Number) : [], lab2 = cs2.querySelector(".cs-lab");
@@ -62607,7 +62636,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const all = x === ALL8;
     b.classList.toggle("all", all);
     const p2 = at3(el), rg = p2.length > 1 ? `${p2[0] + 1}〜${p2[p2.length - 1] + 1}` : p2[0] + 1;
-    lab2.textContent = all ? `灯りが、残らずついた。${ks.length > 1 ? "押した字を並べると、言葉になりそうだ。" : ""}` : `「${el.textContent}」を${on ? "押した" : "もとに戻した"}。左から${rg}番目の灯りが変わった。`;
+    lab2.textContent = all ? `灯りが、残らずついた。${ks.length > 1 ? "" : ""}` : `「${el.textContent}」を${on ? "押した" : "もとに戻した"}。左から${rg}番目の灯りが変わった。`;
   };
   var scale2 = {
     id: "scale",
@@ -62797,7 +62826,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         return code2 >> 2 ? `L${x} ${y - q}L${o} ${y}L${x} ${y + q}` : `L${x} ${y - q}C${x + (o - x) * 1.33} ${y - q} ${x + (o - x) * 1.33} ${y + q} ${x} ${y + q}`;
       };
       return `<button type="button" data-toy="cs_torn" aria-label="${p2.c}の切れはし"><svg viewBox="0 0 52 60" width="52" height="60" aria-hidden="true"><path d="M6 2H46${e2(p2.r, 46, 1)}L46 58H6${e2(p2.l, 6, -1)}Z" fill="#f8efd9" stroke="#8a6d43" stroke-width="1.8"/><text x="26" y="38" font-size="21" font-weight="700" fill="#22262e" text-anchor="middle">${h.esc(p2.c)}</text></svg></button>`;
-    }).join("")}</div><p class="cs-lab">2枚を順に押すと、場所が入れかわる。</p>`
+    }).join("")}</div><p class="cs-lab"></p>`
   };
   TOYS.cs_torn = (el) => {
     const box = el.closest(".cs-torn"), a = box.querySelector(".now");
@@ -62871,6 +62900,91 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     view: (d, h, th) => say3(d, th, "同じ棚の、前とあと。") + ["前", "あと"].map((t, q) => `<div class="cs-gone"><small>${t}</small><div>${(q ? d.af : d.bf).map((x) => x ? `<span><i role="img" aria-label="棚の物">${x[1]}</i>${picLen(x[0])}</span>` : "<span></span>").join("")}</div></div>`).join("")
   };
   Object.assign(MECH, { overlay, bulbs, scale: scale2, note: note5, winds, gojuon, torn, depth, gone });
+
+  // src/cases/mech4.js
+  var GL = {
+    あ: "0 1.5 9.6 1.5 6.6 5.2|5 4 4.6 8 1.4 12.8",
+    い: "9 -1 5.4 4.4 0 7.2|5.6 4 5.6 13",
+    う: "5 -1 5 2.6|1.3 6.4 1.3 2.7 8.7 2.7 8 7.4 2.8 13",
+    え: ".8 1.6 9.2 1.6|5 1.6 5 10.4|-1 10.4 11 10.4",
+    お: "-1 3.4 11 3.4|6.8 -1 6.8 13|6.6 3.8 0 10.6",
+    か: "-1 3.4 8.7 3.4 8 11.4 5.8 11|4.4 -1 4 6.4 .2 13",
+    き: "0 3.8 10 2.6|-1 8 11 6.6|4.4 -1 5.8 13",
+    く: "4 -1 3.2 2.6 0 6.8|3.4 2.4 8.8 2.4 7.4 7.8 2 13",
+    け: "3 -1 2.4 3.4 -.4 7|2.6 3.6 11 3.6|6.8 3.6 6.2 8.8 2.8 13.4",
+    こ: "0 1.6 8.7 1.6 8.7 13|-1 10.4 8.7 10.4",
+    さ: "-1 3.7 11 3.7|2.8 -1 2.8 7.8|7.4 -1 7.2 7.6 3.8 13",
+    す: ".6 1.6 8.4 1.6 5.4 7 -.4 12.4|5.6 6.8 10.2 12.6",
+    せ: "-1 5 9.2 3.5 7 7|3.2 -1 3.2 10.6 11 10.6",
+    た: "4 -1 3.2 2.6 0 6.8|3.4 2.4 8.8 2.4 7.4 7.8 2 13|3.4 5.6 7.4 8.6",
+    ち: "8.8 .7 1.4 2|-1 5.6 11 5.6|5.5 1.6 5.4 7.8 2.4 13.2",
+    て: "1.4 1.4 8.6 1.4|-1 5.2 11 5.2|5.5 5.2 5 9 2.2 13.2",
+    と: "3.4 -1 3.4 13|3.4 4.6 9.4 8",
+    な: "-1 3.9 11 3.9|5.8 -1 5.6 7.2 1.8 13.2",
+    に: "1.4 2.4 8.6 2.4|-1 10 11 10",
+    ぬ: ".6 1.6 8.7 1.6 6.4 7.8 .2 13|2.2 5 9.2 11.6",
+    ね: "5 -1 5 1.8|1 3.2 8.6 3.2 -.2 9.4|5.4 6.4 5.4 13|6.4 6.8 10 9.8",
+    の: "8.6 -1 7 6.6 .8 13",
+    は: "3.2 1 2.6 6 -.2 12.6|6.6 1 7.8 6 10.4 12.6",
+    ひ: "2 -1 2 10.6 11 10.6|2 5.8 8.8 4",
+    ふ: "-1 1.7 8.7 1.7 7.4 7.8 1.8 13.2",
+    へ: "-1 8 3.6 3.2 11 10.6",
+    ほ: "-1 3.6 11 3.6|5 -1 5 13|2.5 6.4 .2 11|7.5 6.4 9.8 11",
+    ま: "-1 1.8 8.9 1.8 5.2 7.8|3 5.8 7.6 11.6",
+    み: "1.6 1 8.8 2.6|1.8 5 8.2 6.5|.6 9.4 9.4 11.8",
+    む: "4.8 -1 2 10.4 9 9.5|6.6 6.2 10 13",
+    め: "8.4 -1 6 7 0 13|1.8 3.4 9 10",
+    も: "1.2 1.6 8.8 1.6|-1 5.6 11 5.6|4.4 1.6 4.4 10.5 10.4 10.5",
+    や: "-1 4.8 9.4 2.6 7 6.8|2.8 -1 5.4 13",
+    ゆ: "1.4 2.2 7.4 2.2 6.8 10.3|-1 10.3 11 10.3",
+    よ: ".6 1.5 8.6 1.5 8.6 13|.9 6 8.6 6|0 10.5 8.6 10.5",
+    ら: "1.6 1.3 8.4 1.3|0 5 8.8 5 7.4 9.2 2.4 13.2",
+    り: "2.2 -1 2.2 7.6|7.8 -1 7.6 7.6 3.8 13.2",
+    る: "3 1 2.8 7.4 -.2 12.4|6.2 -1 6.2 10.8 10.4 7.4",
+    れ: "2 -1 2 10.8 9.8 5.4",
+    ろ: "1.3 1.6 8.7 1.6 8.7 10.5 1.3 10.5 1.3 1.2",
+    わ: "1.3 6.4 1.3 1.7 8.7 1.7 8 7.6 2.6 13.2"
+  };
+  var KEYS3 = Object.keys(GL);
+  var segs = (c2) => GL[c2].split("|").map((s) => {
+    const n = s.trim().split(/\s+/).map(Number);
+    return Array.from({ length: n.length / 2 }, (_, i) => [n[i * 2], n[i * 2 + 1]]);
+  });
+  var dist3 = (x, y, [ax, ay], [bx, by]) => {
+    const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(x - ax - t * dx, y - ay - t * dy);
+  };
+  var far = (c2, x, y) => Math.min(...segs(c2).flatMap((p2) => p2.slice(1).map((q, i) => dist3(x, y, p2[i], q))));
+  var CW2 = 44;
+  var CH = 78;
+  var GAP = 9;
+  var SK = "#f4cf96";
+  var BD = "#2c2a3d";
+  MECH.sora = {
+    id: "sora",
+    ok: (w, { K: K2 }) => K2.ok(w) && [...w].length >= 3 && [...w].length <= 6 && [...w].every((c2) => GL[c2]),
+    gen(ans, R, ctx, lv) {
+      const g = [...ans].map((c2) => KEYS3.indexOf(c2)), win = [];
+      [...ans].forEach((c2, k) => {
+        for (let y = 1.2; y < 11.6; y += 1.75) for (let x = 0.9; x < 9.8; x += 1.65) if (far(c2, x, y) > 2 && R() < 0.7) win.push([k, +x.toFixed(1), +y.toFixed(1)]);
+      });
+      return { lv, g, win, flip: lv >= 3 ? 1 : 0, top: Array.from({ length: g.length + 1 }, () => [R.int(3, 13), R.int(0, 2)]) };
+    },
+    solve: (d) => [d.g.map((i) => KEYS3[i]).join("")],
+    hints: (d, ans) => ["建物の形も、窓の数も、ばらばらで決まりが無い。描いた人が見せたかったのは、建物のほうではないのかもしれない。", `建物と建物のあいだの、明るい所の形だけを見る。カタカナが、左から並んでいる。${d.flip ? "水に映っているので、上下はさかさま。" : ""}`, head(ans)],
+    view: (d, h, th) => {
+      const L2 = d.g.length, W10 = L2 * CW2 + (L2 + 1) * GAP, T3 = 24, H6 = T3 + CH + 20, X = (k) => GAP + k * (CW2 + GAP), sx = CW2 / 10, sy = CH / 12;
+      const st = d.g.map((i, k) => `<svg x="${X(k)}" y="${T3}" width="${CW2}" height="${CH}" viewBox="0 0 ${CW2} ${CH}" overflow="hidden">${segs(KEYS3[i]).map((p2) => `<polyline points="${p2.map(([x, y]) => `${(x * sx).toFixed(1)},${(y * sy).toFixed(1)}`).join(" ")}"/>`).join("")}</svg>`).join("");
+      const roof = d.top.map(([hh, kind], k) => {
+        const x = k * (CW2 + GAP), y = T3 - hh;
+        return kind === 0 ? `<path d="M${x} ${T3 + 1}V${y}h${GAP}V${T3 + 1}z"/>` : kind === 1 ? `<path d="M${x} ${T3 + 1}V${y + 4}l${GAP / 2} -7l${GAP / 2} 7V${T3 + 1}z"/>` : `<path d="M${x} ${T3 + 1}V${y + 5}h${GAP}V${T3 + 1}zM${x + GAP / 2 - 0.8} ${y + 6}v-9h1.6v9z"/>`;
+      }).join("");
+      const wins = d.win.map(([k, x, y]) => `<rect x="${(X(k) + x * sx - 1.6).toFixed(1)}" y="${(T3 + y * sy - 2.2).toFixed(1)}" width="3.2" height="4.4"/>`).join("");
+      const body = `<g fill="${BD}">${roof}<rect x="0" y="${T3}" width="${W10}" height="${CH}"/></g><g fill="none" stroke="${SK}" stroke-width="8.6" stroke-linejoin="miter">${st}</g><g fill="#e9b04c">${wins}</g>`;
+      const pic = d.flip ? `<g transform="translate(0 ${H6}) scale(1 -1)">${body}</g><rect width="${W10}" height="7" fill="#6d5a45"/><path d="M8 ${H6 - 7}q8 -4 16 0t16 0M${W10 - 62} ${H6 - 11}q8 -4 16 0t16 0M${(W10 / 2 - 14).toFixed(0)} ${H6 - 5}q7 -3 14 0t14 0" fill="none" stroke="#c98f58" stroke-width="1.6"/>` : `${body}<rect y="${H6 - 7}" width="${W10}" height="7" fill="#6d5a45"/>`;
+      return `<p class="cs-say">${d.lv === 1 && th.easy || d.flip && th.flip || th.ask || "夕方の町並みの影絵。"}</p><svg class="cs-svg cs-sora" viewBox="0 0 ${W10} ${H6}" width="${W10}" height="${H6}" role="img" aria-label="${d.flip ? "水に映った、夕方の町並みの影絵" : "夕方の町並みの影絵"}"><rect width="${W10}" height="${H6}" fill="${SK}"/>${pic}</svg>`;
+    }
+  };
 
   // src/cases/keys.js
   var uniq5 = (a) => [...new Set(a)];
@@ -63408,7 +63522,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     swap: { no: (k, L2) => k % 2 ? k : k + 2 <= L2 ? k + 2 : k + 1, t: "札を番号の順に並べて、1番と2番、3番と4番を入れ替えて（5番は、そのまま）取り" },
     spin: { no: (k, L2) => (k + 1) % L2 + 1, t: "札を2番から順に取り、最後に1番の札を取って" }
   };
-  var CH = {
+  var CH2 = {
     first: { ch: (w) => w[0], t: "はじめの字" },
     last: { ch: (w) => w[w.length - 1], t: "最後の字" },
     second: { ch: (w) => w[1], t: "2文字目" },
@@ -63421,7 +63535,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const o = { ...C7, rules: { ...C7.rules }, rule: { ...C7.rule }, finalHints: { ...C7.finalHints }, how: { ...C7.how }, openBy: {} };
     const tail = C7.tail || (Object.values(C7.how)[0].match(/字を(?:順に)?読むと、?(.+)$/) || [])[1] || "本当の答えになる。";
     for (const [id2, m] of Object.entries(C7.more)) {
-      const O2 = ORD2[m.ord], H6 = CH[m.ch], step2 = `${O2.t}、言葉の${H6.t}を読む`.replace("言葉の、奇", "言葉は、奇").replace(/札/g, C7.tagWord || "札");
+      const O2 = ORD2[m.ord], H6 = CH2[m.ch], step2 = `${O2.t}、言葉の${H6.t}を読む`.replace("言葉の、奇", "言葉は、奇").replace(/札/g, C7.tagWord || "札");
       o.rules[id2] = { no: (k, B2) => O2.no(k, B2.length), ch: H6.ch };
       o.rule[id2] = m.say;
       o.finalHints[id2] = [m.hint, step2 + "。"];
@@ -63595,7 +63709,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         mech: "bulbs",
         name: "名のない鍵盤",
         thing: "字のついた鍵盤",
-        th: { ask: "字のついた鍵盤を押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "字のついた鍵盤と、小さな灯りの列。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "楽器の先生",
         talk: "この楽器はね、音のかわりに灯りで曲を覚えるんだよ。",
         after: "この曲は、昔ここで働いていた人が、昼休みにひいていたものなんだ。",
@@ -63696,6 +63810,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     finalScene: "正面扉のロックに、合言葉を入れる窓が{{windows}}つ並んでいる。パネルの上に、小さく「この館の本当の宝を」と刻まれている。",
     finalHints: { front: ["箱の合言葉は、宝の名前ではなかった。札には、まだ使っていないものが残っている。", "札の「番号」を、順番ではなく「何文字目か」として使う。第1号なら1文字目、第2号なら2文字目。"], back: ["箱の合言葉は、宝の名前ではなかった。札には、まだ使っていないものが残っている。", "札の「番号」を、言葉のうしろから数えて何文字目かとして使う。第1号ならいちばん後ろの字。"] },
     how: { front: "展示札の番号は、並べる順番だけでなく、言葉の「何文字目か」も表していた。番号の順に、その字を読むと本当の宝になる。", back: "展示札の番号は、言葉のうしろから数えて「何文字目か」も表していた。番号の順に、その字を読むと本当の宝になる。" },
+    taleGood: "正面扉のロックに「{T}」と入れた。窓がひとつずつ灯り、扉が開いた。",
     good: [
       "正面扉のロックに「{T}」と入れた。窓がひとつずつ灯り、扉が開いた。同時に、番号のない箱の底板が、ことりと外れた。",
       "出てきたのは、古い帳面。骨を組んだ人、鍵盤を直した人、札を書いた人。この館で働いたすべての人の名前が、びっしり並んでいる。",
@@ -63755,7 +63870,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         mech: "bulbs",
         name: "光る鍵盤",
         thing: "光る鍵盤",
-        th: { ask: "字のついた鍵盤を押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "字のついた鍵盤と、小さな灯りの列。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "合唱部の子",
         talk: "その鍵盤、押すたびに光り方がちがうの。順番に歌え、ってことかしら。",
         after: "転校生の子、歌がとっても上手なの。合唱部に入ってくれないかな。",
@@ -63799,6 +63914,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       },
       {
         art: "rooftop",
+        alt: { mech: "sora", name: "町の影絵", thing: "夕方の町の影絵", th: { ask: "フェンスに、夕方の町を写した影絵が掛けてある。", flip: "フェンスの影絵は、川に映った町を写したものらしい。", easy: "建物と建物のあいだの、明るい所を見る。カタカナが、左から並んでいる。" }, talk: "影絵は、わたしが切ったの。作るときはね、残すところより、切りぬくところのほうが大事なんだよ。" },
         short: "屋上",
         mech: "gojuon",
         name: "向かいの校舎",
@@ -63929,6 +64045,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       },
       {
         art: "watertower",
+        alt: { mech: "sora", name: "遠くの町の影絵", thing: "遠くの町の影絵", th: { ask: "給水塔の壁に、線路の先の町を描いた影絵が掛けてある。", flip: "給水塔の壁に、池に映った町の影絵が掛けてある。", easy: "建物と建物のあいだの、明るい所を見る。カタカナが、左から並んでいる。" }, talk: "下手な絵だろう。家の形が、どれもでたらめだ。だが、描いた人は満足そうだったよ。" },
         short: "給水塔",
         mech: "winds",
         name: "風向きの板",
@@ -64128,6 +64245,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     finalScene: "救命ボートの鍵箱には、文字を合わせるダイヤルが{{windows}}つ。ふたの裏に「この船を動かす宝を」と刻んである。",
     finalHints: { heart: ["羅針盤の絵は、もう使い終わった。機関士の紙は、札の言葉のどこを見ろと言っているだろう。", "札を番号の小さい順に並べて、それぞれの言葉の、ちょうど真ん中の字を読む。"] },
     how: { heart: "船の心臓は真ん中にある。札を番号の順に並べ、言葉の真ん中の字を読むと、船を動かしているものの名になる。" },
+    taleGood: "鍵箱のダイヤルを「{T}」に合わせた。かちりと揃い、鍵箱のふたが開いた。中のハンドルを回すと、足の下で、止まっていた歯車がゆっくり動きだした。",
     good: ["鍵箱のダイヤルを「{T}」に合わせた。かちりと揃い、鍵箱のふたが開いた。", "中にあったのは、歯車を回すための、すり減ったハンドルだった。{people}が、つぎつぎに機関室へ下りてきた。", "みんなでハンドルを押すと、歯車がゆっくりと回りはじめた。機関士の顔が、煤だらけのまま笑っている。", "船長が帽子を取った。「『{B}』なら、港へ着けば下ろしてしまう。下ろせない宝が、この船にはある」"]
   };
 
@@ -64207,7 +64325,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         mech: "bulbs",
         name: "呼び出しの箱",
         thing: "呼び出しの箱",
-        th: { ask: "字のボタンがついた呼び出しの箱。押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "字のボタンと小さな灯りのついた呼び出しの箱。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "はしごの上の声",
         talk: "上から見てるとね、その箱、押すたびにちがう所が変わるのよ。",
         after: "上から見るとね、二冊の背表紙が、おたがいのほうへ少し傾いていたの。",
@@ -64362,6 +64480,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       {
         art: "coaster",
         desc: "コースターの降り口。壁に、記念写真が貼ってある。",
+        alt: { mech: "sora", name: "てっぺんからの影絵", thing: "てっぺんからの眺めの影絵", th: { ask: "コースターの降り口に、てっぺんから見た町の影絵が掛けてある。", flip: "コースターの降り口に、池に映った町の影絵が掛けてある。", easy: "建物と建物のあいだの、明るい所を見る。カタカナが、左から並んでいる。" }, talk: "てっぺんからの眺めだそうだ。わたしは、いつも空のほうしか見ないがね。" },
         short: "コースター",
         mech: "photo",
         name: "2枚の記念写真",
@@ -64500,7 +64619,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         mech: "bulbs",
         name: "自動演奏の鍵盤",
         thing: "字のついた鍵盤",
-        th: { ask: "字のついた鍵盤を押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "字のついた鍵盤と、小さな灯りの列。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "自動演奏のピアノ",
         talk: "どの鍵を、何番目に弾くのか。わたしは、灯りで覚えているんです。",
         after: "わたしの最後の音は、いつも館の主と一緒に弾いたもの。ひとりでは弾けない曲なのです。",
@@ -64651,6 +64770,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       },
       {
         art: "window",
+        alt: { mech: "sora", name: "町並みの切り絵", thing: "町並みの切り絵", th: { ask: "天窓のわくに、夕方の町並みの切り絵が貼ってある。", flip: "天窓のわくに、水に映った町並みの切り絵が貼ってある。", easy: "建物と建物のあいだの、明るい所を見る。カタカナが、左から並んでいる。" }, talk: "この切り絵ね、昼間より、光が通るときのほうが、おもしろいのよ。" },
         short: "天窓",
         mech: "gojuon",
         name: "向かいの家の窓",
@@ -64667,7 +64787,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         mech: "bulbs",
         name: "敷物の下の箱",
         thing: "字のついた箱",
-        th: { ask: "敷物の下に、字のボタンがついた箱があった。押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "敷物の下に、字のボタンと小さな灯りのついた箱があった。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "敷物の模様",
         talk: "わたしの下に、ずっと隠してあったの。押すと、ちらちら光ってくすぐったいのよ。",
         after: "わたしは遠い国の市場から来たの。旦那さまは、いつかふたりで行こうと話していたわ。",
@@ -64763,7 +64883,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         mech: "bulbs",
         name: "木のからくり箱",
         thing: "字のついた木箱",
-        th: { ask: "字のボタンがついた木箱。押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "字のボタンと小さな灯りのついた木箱。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "木くず",
         talk: "あの人が、旅の合言葉を忘れないように作った箱だよ。押してごらん。",
         after: "絵はがきの宛先はね、ぜんぶこのアトリエなんだ。自分で自分に出していたのさ。",
@@ -64807,6 +64927,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       },
       {
         art: "weathervane",
+        alt: { mech: "sora", name: "屋根の並ぶ下絵", thing: "屋根の並ぶ下絵", th: { ask: "夕方の屋根を描いた下絵が、小窓のわきに留めてある。", flip: "水たまりに映った屋根の下絵が、小窓のわきに留めてある。", easy: "建物と建物のあいだの、明るい所を見る。カタカナが、左から並んでいる。" }, talk: "あの人は、屋根を描くと言いながら、空ばかり見ていたよ。" },
         short: "風見鶏",
         mech: "winds",
         name: "風向きの板",
@@ -64884,7 +65005,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         mech: "bulbs",
         name: "照明の操作盤",
         thing: "照明の操作盤",
-        th: { ask: "字のボタンが並んだ操作盤。押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "字のボタンと小さな灯りが並んだ操作盤。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "クラゲ係の女の人",
         talk: "照明のボタン、押すとちがう所が変わるの。関係ないボタンも、まざっているみたい。",
         after: "夜になると、ステージのほうから声がするの。だれかを呼んでいるみたいな声よ。",
@@ -65059,11 +65180,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       },
       {
         art: "belltower",
+        alt: { mech: "sora", name: "港町の影絵", thing: "港町の影絵", th: { ask: "鐘楼の壁に、夕方の港町の影絵が描いてある。", flip: "鐘楼の壁に、海に映った港町の影絵が描いてある。", easy: "建物と建物のあいだの、明るい所を見る。カタカナが、左から並んでいる。" }, talk: "むかしの鐘つきが描いたんだって。こんな形の家、町には一軒もないのにね。" },
         short: "鐘楼",
         mech: "bulbs",
         name: "鐘の合図の箱",
         thing: "鐘の合図の箱",
-        th: { ask: "字のボタンがついた箱。押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "字のボタンと小さな灯りのついた箱。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "鐘つきの少年",
         talk: "どの鐘を何番目に鳴らすか、この箱で練習するんだ。にせのボタンもあるから、気をつけて。",
         after: "霧の日は、姉ちゃんの船にも聞こえるように鳴らすんだ。町はここだよって。",
@@ -65183,7 +65305,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         mech: "bulbs",
         name: "湯守の合図板",
         thing: "湯守の合図板",
-        th: { ask: "字のボタンがついた合図板。押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "字のボタンと小さな灯りのついた合図板。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "湯守",
         talk: "どの湯を何番目にあけるか、その板で覚えるんだ。使わないボタンも、まざっているがね。",
         after: "湯あがりの顔を見ると分かるんだ。ああ、この人はまた来てくれるなって。",
@@ -65443,7 +65565,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         mech: "bulbs",
         name: "操縦盤のボタン",
         thing: "操縦盤のボタン",
-        th: { ask: "字のボタンが並んだ操縦盤。押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "字のボタンと小さな灯りが並んだ操縦盤。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "副操縦士のロボ",
         talk: "全部のボタンが必要とは、かぎりません。反応を、よく観察してください。",
         after: "このステーションは、一日に地球を十六周します。帰り道は、いつも来た道の逆回りです。",
@@ -65582,6 +65704,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     rooms: [
       {
         art: "windowseat",
+        alt: { mech: "sora", name: "夕方の町の影絵", thing: "夕方の町の影絵", th: { ask: "窓ぎわの壁に、夕方の町を切りぬいた影絵が掛けてある。", flip: "窓ぎわの壁に、水たまりに映った町の影絵が掛けてある。", easy: "建物と建物のあいだの、明るい所を見る。カタカナが、左から並んでいる。" }, talk: "この影絵の町、住んでみたいけど、どのお家も、へんな形なのよ。" },
         short: "窓ぎわの席",
         mech: "gojuon",
         name: "向かいの建物の窓",
@@ -65649,7 +65772,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         mech: "bulbs",
         name: "忘れ物の箱",
         thing: "字のついた箱",
-        th: { ask: "傘立てのわきに、字のボタンがついた箱。押すと、小さな灯りが変わる。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
+        th: { ask: "傘立てのわきに、字のボタンと小さな灯りのついた箱。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "赤い傘",
         talk: "だれかの忘れ物なの。何度か押してみたけど、光り方がまちまちなのよね。",
         after: "雨やどりのつもりが、いつのまにか常連さん。この店、そういう人ばかりなの。",
@@ -65705,6 +65828,234 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     good: ["ドアの文字盤を「{T}」に合わせた。輪がかちりとそろい、ドアが開いた。", "つぼのラベルを貼り直すと、プリンはいつもの味に戻った。雨も、いつのまにか上がっている。", "{people}が、窓の外の明るい空を見上げた。", "マスターが、できたてのプリンを差し出した。「はじめは『{B}』。でも、さいごは『{T}』。どうぞ、ごゆっくり」"]
   };
 
+  // src/cases/voices/museum.js
+  var museum_default2 = {
+    plain: { 骨: "夜の展示室は、昼より広く見えるだろう。骨も、のびをしているのさ。", 時計: "ここの時計は、みんな少しずつ性格がちがってね。つきあいは長いよ。", 竪琴: "弾く人がいない夜も、弦は少しだけ鳴っているんだよ。", 蝶: "羽の模様はね、一匹ずつちがうんだ。名札より、よほど確かだよ。", お土産: "閉館したあとの売店って、ちょっと秘密基地みたいでしょう。", 石: "石と話すこつはな、急がんことだよ。", 絵: "夜のほうが、絵の中の人と目が合うんだよね。", 星: "曇りの夜でも、ここなら星が見えるんだよ。" },
+    tail: { 骨: "一本抜けただけで、こいつは眠れないらしい。ゆうべは、ひと晩じゅう、みしみし言ってたよ。", 時計: "夕方、館長がここを通ってね。やけにふくらんだ上着だったな。", お土産: "館長さん、机の書類が風で飛ぶって、いつもぼやいてるの。", 石: "持ち出したやつは、軽い気持ちだったんだろうさ。骨のほうは、ずしりと重いがね。" },
+    flute: { 竪琴: "鳴らない楽器なんて、ないんだよ。鳴らし方を、忘れられているだけさ。", お土産: "その国の人がね、いきなり吹いちゃだめよって、笑ってた気がするの。", 絵: "笛を吹く人の絵を、見たことがあるんだ。吹く前に、口が何か言ってるんだよね。", 星: "知らない国の曲でも、題を聞くと、もう半分わかった気がするんだよ。" },
+    sky: { 星: "昼間の子どもたち、指きりまでしていったんだよ。ひとりずつ、全員とね。", 竪琴: "昼間は、ここまで子どもの声が聞こえてきたよ。天井を向いて、何か叫んでいたな。", お土産: "星の絵はがきがね、今日は子どもたちに売り切れちゃったの。", 石: "石は光らんが、待つのは得意だ。あの子たちも、夜まで待っとるんだろう。" },
+    butterfly: { 蝶: "ピンが一本だけ、まだあたたかいんだ。ついさっきまで、いたみたいにね。", 石: "月の晩は、わしの部屋もにぎやかでな。石が光ると、何やらひらひら来るんだよ。", 絵: "花の絵の前で待ってみたけど、来なかったよ。花には、あきちゃったのかな。", 星: "満月の夜は、虫たちが道にまようんだって。月とまちがえて、べつの所へ行ってしまうんだよ。" },
+    frame: { 絵: "掛けたのは、ぼくじゃないよ。でも、となりに並べると、空の色がおんなじなんだよね。", 石: "山の石も、しまいには海の砂になる。長い話だがな。", お土産: "絵はがきは、二枚組で売っているの。ばらばらに買う人が、多いけれどね。", 蝶: "題を決めるときはね、絵を横に並べて見るんだ。話が、聞こえてくることがあるから。" },
+    midnight: { 時計: "針は直せる。だが、鳴る気になるかどうかは、時計しだいでね。", 竪琴: "鐘にもね、歌い出しの合図がいるのさ。だれかが、声をかけてやらないと。", お土産: "来年の暦、もう売り切れちゃった。今年も、あと少しなのね。", 骨: "こいつは、年越しなら六千万回はやってるな。毎年、あいさつだけはしてやるんだ。" },
+    stone: { 石: "名札が白い？　書くことがあっても、書かんのさ。聞かれもしないからな。", お土産: "あのおじいさん、開館の日の写真にも写ってるの。今と、おんなじ帽子で。", 時計: "石のじいさまなら、この大時計が来るより前から、ここに通っているらしいよ。", 骨: "石にはね、拾った日の天気まで残るもんだ。雨の日の石は、匂いがちがう。" },
+    loupe: { 骨: "虫めがねか。わたしも昔、いいのをひとつ持っていたよ。どこへやったか、もう二十年になるな。", お土産: "忘れ物の箱に入れておいたんだけど、だれも名乗り出ないの。いい物なのにね。", 絵: "細かい所なら、ぼくは目を細めるだけで見えるよ。あれは、ぼくのじゃないな。", 石: "柄に、汚れがついとったろう。ただの汚れじゃない。ずいぶん昔の匂いがする。" },
+    bird: { 絵: "毎日かいてたから、分かるんだ。あの子、ゆうべから、そわそわしてた。", 蝶: "標本の鳥は、飛ばないよ。でも、絵の鳥のことは、わたしには分からないな。", 時計: "旅に出る前は、だれだって、あいさつ回りをするもんだよ。", お土産: "その絵のはがき、今日で売り切れなの。みんな、お別れを言いに来たみたい。" },
+    doll: { 時計: "あの人形は、夜の係だ。わたしの仕事が終わるころに、あいつの仕事が始まる。", 竪琴: "灯りが消えていくのは、曲の終わりに似ているよ。だんだん、静かになっていくんだ。", 星: "天井の星は、館の灯りが落ちてから光るんだ。人形くんが来ないと、出番がなくてね。", 骨: "寝る前のひとことは、骨にだって必要さ。わたしは毎晩、かけているよ。" }
+  };
+
+  // src/cases/voices/cafe.js
+  var cafe_default2 = {
+    plain: { 窓ぎわの席: "雨つぶにも、好きな窓があるの。ここは、いい窓よ。", レコード: "針が下りる前の、あの一瞬がいちばん好きよ。", メニュー: "おすすめの字は、お客さんの顔を見てから書くの。", キッチン: "マスターはね、鼻歌を歌いながら火かげんを見てるんだ。", ケーキの棚: "えらばれるのを待つのって、どきどきするのよ。", 傘立て: "忘れられた傘どうし、けっこう話が合うの。", 壁の時計: "雨の日は、時計も少しゆっくり歩くのです。", 本だな: "読みかけのまま置いていく人が多くてね。続きが気になって、眠れないよ。" },
+    card7: { キッチン: "七枚目の日はね、マスター、なべの前でずっと黙っているんだ。", メニュー: "材料の欄には、書けるものしか書かないの。書けないものは、空けておくのよ。", ケーキの棚: "甘いだけの子は、すぐあきられちゃうの。わたしが言うんだから、ほんとうよ。", 本だな: "料理の本にはね、分量は載ってるけど、いちばん大事なことは載ってないんだ。" },
+    basket: { キッチン: "木曜の分だけは、マスター、詰めおわってから三回ものぞくんだ。", 窓ぎわの席: "木曜の雨は、マスターの肩を濡らすから、わたしたち、少し遠慮して降るの。", 傘立て: "木曜の帰りはね、傘といっしょに、古い写真の匂いがするのよ。", 本だな: "マスターが配達から戻る日は、写真集が一冊ふえてることがあるんだ。" },
+    dango: { 窓ぎわの席: "雲のむこうに、ちゃんといるわ。見えないだけで、丸いのよ。", 壁の時計: "先代は、いつも二杯ぶんのお湯をわかしていました。だれもいない朝も。", レコード: "先代の好きだった曲、今のマスターも口ずさんでるのよ。本人は気づいてないけど。", メニュー: "先代の字はね、丸くて、のんびりしてるの。材料を書くはずが、思い出ばかり書いちゃって。" },
+    sign: { 窓ぎわの席: "看板なら、ここから見えるわ。ほら、あの絵のところ。今、動かなかった？", ケーキの棚: "うさぎさん、わたしのいちごには見向きもしないの。いそがしいんですって。", 傘立て: "雨がやんだら、看板を見てごらんなさい。濡れた絵は、よく動くのよ。", 壁の時計: "満月の夜は、どこかで、とん、とん、と音がします。わたしの音では、ありません。" },
+    toji: { キッチン: "今日は、なべも冷たくてね。その気になるまで、もう少しかかるんだ。", 壁の時計: "今日は、わたしが一年でいちばん長く、暗い所を回る日です。", ケーキの棚: "黄色い子が来ると、棚がぱっと明るくなるの。毎年、いちばん人気なのよ。", 窓ぎわの席: "外は寒いわ。みんな、ドアを開けたとたん、ほうって息をつくの。" },
+    can: { キッチン: "缶の話になると、マスター、急に火を強くするんだ。あわててるんだよ。", 本だな: "むかしの雑誌に、マスターが載ってるよ。どのページかは……言うなって言われてる。", 傘立て: "むかしの常連さんがね、マスターに勝てた人はいないって言ってたわ。何の勝負かしら。", レコード: "マスターはね、考えごとをすると、鼻歌が止まるの。答えが出ると、また鳴るのよ。" },
+    bell: { 傘立て: "あのお客さんね、傘を持ってこないの。足あとも、つかないのよ。", 窓ぎわの席: "軒の下は濡れないの。だから、わたしたち雨つぶは、入れてもらえないのよ。", ケーキの棚: "からんって鳴ると、小さな声がするの。おなかが、すいてるみたい。", レコード: "ベルの音に、合いの手が入るのよ。雨の日だけ。とっても高い声でね。" },
+    heir: { キッチン: "お孫さん、味見のときに、マスターと同じ顔をするんだ。びっくりしたよ。", 壁の時計: "五十年、一度も止まりませんでした。マスターも、わたしも。", 傘立て: "開店の日も、雨だったんですって。最初のお客さんは、雨やどりの人だったそうよ。", メニュー: "開店のころの黒板はね、豆の名前でいっぱいだったの。今は、お客さんの名前のほうが多いわ。" },
+    order: { キッチン: "注文の多い子がいてね。マスター、あの子が来た日は、腕まくりをしたんだ。", ケーキの棚: "いつも、わたしを横目で見ながら、ホットケーキを頼む子がいたの。ちょっと、くやしかったわ。", 窓ぎわの席: "小さな長靴の子でしょう。くつの音で、すぐ分かったわ。", 本だな: "絵本を読みながら待ってた子だね。書いちゃいけない所に名前を書いて、叱られてた。" },
+    heart: { レコード: "今日は、あの二人の曲をかける日なの。年に一度だけの、出番なのよ。", 壁の時計: "お二人は、いつもそろって来ます。片方が遅れる日は、もう片方も遅れます。", 窓ぎわの席: "いちばん景色のいい席なのに、二人とも、ちっとも外を見ないのよ。", メニュー: "二人の注文は、黒板に書かなくていいの。マスターが、覚えちゃってるから。" }
+  };
+
+  // src/cases/voices/school.js
+  var school_default2 = {
+    plain: { 教室: "日直の日誌、今日は書くことがいっぱいだよ。", 理科室: "夜の理科室も、わるくないだろう。骨の模型のことは、気にするな。", 音楽室: "だれもいない音楽室って、自分の声がちゃんと返ってくるの。", 図書室: "返すのが遅れても、怒らないよ。ちゃんと読んだなら、いいの。", 体育館: "夜の体育館って、ボールの音がすっごく響くんだぜ。", 校庭: "校庭は、夜のあいだに休むんだ。昼間、さんざん踏まれるからな。", 屋上: "ここ、町でいちばん空に近いんだよ。たぶんね。", 職員室前: "こんな時間まで残って……いや、今日は見なかったことにしよう。" },
+    badge: { 教室: "朝は、ちゃんとついてたんだ。花の世話をして、廊下をふいて、それから……あれ？", 校庭: "花だんの土は、わしが全部見た。光るもんは、落ちとらんよ。", 理科室: "金属は水に沈む。小さな音は、水が飲みこんでしまうんだ。", 職員室前: "保健室の花びんの花、今日はやけに元気だったな。だれかが世話をしてくれたらしい。" },
+    return: { 図書室: "三十年前の図書委員って、どんな人だったのかな。カードの字は、すごくやさしいの。", 職員室前: "催促の手紙は、一度も出ていないんだ。当時の委員が、止めていたらしい。", 教室: "読むのが遅い子って、いるよね。でも、だれよりちゃんと読んでるんだよ。", 屋上: "今夜の星の光も、三十年前に出たやつなんだって。やっと着いたんだね。" },
+    meteor: { 屋上: "メモ、引っこしの日にもらったのに。ずっと先のことだと思って、しまいこんじゃった。", 図書室: "転校した子ね、星の本ばかり借りてたよ。今も、あっちの図書室で借りてるって。", 教室: "あの子の席、まだ空けてあるんだ。なんとなく、ね。", 職員室前: "今夜は、屋上の鍵を開けておくぞ。わたしは、何も見ていないからな。" },
+    piano: { 音楽室: "いつも、同じところで止まるの。弾いてる子、つづきを知らないんじゃないかな。", 職員室前: "七不思議の五番目か。あれだけは、こわいというより、さみしい話なんだよ。", 体育館: "夜の練習のとき、聞こえるんだよ。急に止まるから、気になってシュートが外れるんだ。", 図書室: "古い楽譜は、ページが抜けやすいの。どこかにはさまったまま、忘れられちゃうんだよね。" },
+    line: { 校庭: "線はわしが引いた。だが、あの一本だけは、粉の色が古いんだ。", 体育館: "去年のアンカー、すごかったんだぜ。走り終わってから、しばらくどこかに消えてたけど。", 教室: "明日のリレー、まだ何か足りない気がするんだよね。何だったかな。", 職員室前: "去年の六年生が、来年の分もしまっておくと言っていたな。何のことかは、聞きそびれた。" },
+    drawer: { 教室: "保健室の先生ね、休んだ子には、かならず電話するんだよ。", 体育館: "けがしたときさ、先生、薬より先に、話を聞いてくれるんだ。", 理科室: "あの引き出しに、値の張る物は入っとらんよ。先生は、紙を大事にする人だから。", 図書室: "保健室の先生、便せんの本を借りていったことがあるの。返事を書くんだって。" },
+    water: { 理科室: "床がぬれていないのが、気になるんだ。こぼしたのなら、あとが残るはずだろう。", 音楽室: "わたし？　べつに、何も……。ねえ、コップって、いい音がすると思わない？", 教室: "みんなで、あの子だって言っちゃった。でも、見た人は、だれもいないんだよね。", 体育館: "放課後、コップを何個もかかえて走ってく子、見たぜ。笑ってたな。" },
+    board: { 教室: "黒板って、消しても消しても、うっすら残るんだよね。", 校庭: "旧校舎の柱は、わしが磨いてきた。傷のひとつひとつに、持ち主がおるんだよ。", 職員室前: "校長先生も、あの校舎の卒業生なんだ。今日は朝から、ずっと黙っておられる。", 図書室: "卒業アルバムの写真ね、どの年も、あの黒板の前で撮ってあるの。" },
+    chime: { 職員室前: "鳴らないと、さびしいもんだな。急かされているようで、好きじゃなかったんだが。", 音楽室: "チャイムって、よく聞くと歌みたいなの。歌詞、あるのかな。", 理科室: "機械というのは、作った人に似るものだ。あれは、話し好きの人が作ったんだろう。", 教室: "チャイムが鳴らないと、みんな、帰るきっかけがないんだよ。" },
+    desk: { 教室: "三年二組の机ね、手をのせると、あったかいんだよ。ほんとだよ。", 校庭: "裏の切り株に、毎年、新しい芽が出るんだ。だれが植えた木だったかねえ。", 職員室前: "机から手紙が来たのは、教師になって初めてだよ。なかなかの達筆だった。", 理科室: "年輪は、木の日記だ。机になっても、日記は消えない。" }
+  };
+
+  // src/cases/voices/station.js
+  var station_default2 = {
+    plain: { ホーム: "夜のホームは、足音がよく響くんだ。だれが来たか、音で分かるよ。", 貨車: "揺れない夜は、かえって寝つけないのさ。", 踏切: "警報機はな、静かなときのほうが気になるもんだ。", 商店: "何か飲む？　お客さんがいるうちは、閉めないことにしてるの。", 時刻表: "時刻表を読むのが好きなんです。行かない駅の名前まで。", 給水塔: "上から見ると、森は海みたいなもんだよ。", 鉄橋: "橋はな、毎日さわってやると、長持ちするんだ。", 切り株: "ここ、わたしの特等席なの。半分、すわる？" },
+    hat: { 切り株: "帽子？　しらないよ。……ゆうべは、よく眠れたなあ。あったかくて。", ホーム: "駅長さん、帽子がないと、となりのおじさんにしか見えないんだ。", 給水塔: "今日の風は強かったよ。軽い物なら、ずいぶん遠くまで行っただろうさ。", 時刻表: "発車の時刻なのに、列車が出ない。でも、だれも怒っていない。いい駅ですね。" },
+    ramune: { 商店: "渡すときのひとことも、毎年決まってるのよ。言わないと、受け取ってくれないんだから。", ホーム: "今日の汽笛は、いつもより短かったよ。何か、忘れ物をしたみたいにね。", 貨車: "ビー玉の音が、毎年この日だけ聞こえるんだ。あれで、季節がひとつ終わる。", 給水塔: "年に一度のことってのは、毎日のことより、忘れないもんさ。" },
+    sleeper: { 鉄橋: "あの印はな、雨にも雪にも消えないんだ。ずいぶん、力をこめて塗ったらしい。", 踏切: "夜になると、向こう岸で灯りがちらちらするんだ。釣り人かと思ってたがね。", 切り株: "むかし、ここで二人の子が、おべんとうを半分こしてたの。木が、教えてくれたの。", ホーム: "子どものころの字ってね、大人になっても、どこか残るものだよ。" },
+    stump: { 切り株: "いつもは、ちゃんとお話ししてくれるの。今日は、しいっ、て言われてる気がする。", 給水塔: "静かな晩は、水の音まで小さくなる。みんな、気をつかってるのさ。", 踏切: "こんな時間に警報機を鳴らすとな、だれかに、しかられる気がするんだ。", 貨車: "この貨車の板も、あそこの木さ。夜中に、みしっと寝返りを打つよ。" },
+    board: { 時刻表: "待つのは、かまわないんです。さがしている駅の名前だけ、どうしても思い出せなくて。", 切り株: "数字って、ぴかぴかしてて、木の実みたい。……ううん、わたしじゃないよ。", ホーム: "今夜は、時刻表にない列車の音がするんだ。耳のせいかな。", 商店: "あの旅の人ね、どこへ行くのって聞いたら、看板を見れば分かる、だって。" },
+    firefly: { ホーム: "ほたるが来ない晩は、駅がやけに明るく見えるんだよ。どうしてだろうね。", 踏切: "灯りの番が、わしの仕事さ。休んでいい晩があるなんて、考えたこともなかったよ。", 商店: "今夜は早じまいにしようかしら。看板も、まぶしいだけだものね。", 切り株: "ほたるさん、はずかしがりやなの。じろじろ見られると、出てこないの。" },
+    ladder: { 給水塔: "はしごの上？　内緒さ。……ところで、小魚の余りを持ってないかね。", 切り株: "夜になると、てっぺんで、ほうって聞こえるの。風じゃないよ。", 商店: "給水係さん、このごろ毎晩、肉の切れはしを買っていくの。猫でも飼ったのかしら。", 踏切: "大きな影が、毎晩同じ道を飛ぶんだ。給水塔と森を、行ったり来たりね。" },
+    arrow: { 踏切: "板を立てたのは、先代さ。立ててから、しばらくスコップを洗っていたっけ。", 鉄橋: "橋を直したとき、むかしの道具がごろごろ出たよ。昔の人は、何でもしまいこむんだ。", 切り株: "根っこにぶつかる物があるって、もぐらさんが言ってたよ。かたくて、四角いの。", ホーム: "駅の昔の写真は、一枚も残っていないんだ。だれかが、しまいこんだままらしいよ。" },
+    lever: { 踏切: "今夜の列車にも、いつもどおり旗を振るさ。いつもどおりが、いちばんむずかしいがね。", ホーム: "お見送りのときは、いつも同じことを言うんだ。今日は、うまく言えるかな。", 商店: "列車が来なくなっても、店は開けておくわ。来る人は、歩いてでも来るものよ。", 鉄橋: "列車が通らなくても、橋は残る。渡る人がいるかぎり、おれも見回るよ。" },
+    letter: { 貨車: "その袋はな、床板のすきまに落ちてたんだ。五十年も、よく待ったもんだ。", ホーム: "柱の背くらべの傷は、駅長さんと、もうひとりのだよ。いつも、いい勝負だったって。", 商店: "駅長さんね、最終列車が着くたびに、降りてくる人をひとりずつ見てるの。毎晩よ。", 時刻表: "ひとつ手前の駅で、ずいぶんそわそわした人を見ましたよ。わたしと同じ、白い髪でね。" }
+  };
+
+  // src/cases/voices/ship.js
+  var ship_default2 = {
+    plain: { 甲板: "夜の海はね、何も見えないくらいが、ちょうどいいんだ。", 食堂: "腹がへったら、言いな。夜中でも、何か出してやる。", 図書室: "船の本棚にはね、揺れても落ちない工夫があるの。", ホール: "床が揺れたら、揺れに合わせて踊ればいいのよ。", 医務室: "顔色は、悪くないね。よく歩いているからだろう。", 倉庫: "荷物の声が聞こえるようになったら、一人前さ。", 展望台: "星は、急いでいる者には見えんのさ。", 通路: "夜の通路のことなら、わたしがいちばんよく知ってるの。" },
+    dish: { 食堂: "最後のひと皿はな、客には出さん。むかしから、そう決めてるんだ。", 通路: "いいにおいがするとね、下へおりる階段の扉が、すこしだけ開くの。毎晩よ。", 倉庫: "歯車の番をしてる連中は、いつも立ったまま食うんだ。座って食うところは、見たことがねえ。", 医務室: "具合が悪くても、言わない人たちがいるんだ。腹がへったとも、言わないがね。" },
+    anchor: { ホール: "古い形のバッジね。今の人たちのは、もう少し小さいのよ。", 図書室: "その錨の形、古い航海の記録で見たわ。ずいぶん前に、変わったはずよ。", 甲板: "船長は、ホールにだけは近づかないんだ。踊りで、だれかの足を踏んだとかで。", 医務室: "船長の上着の胸に、小さな穴がひとつあってね。つくろえと言っても、聞かないんだ。" },
+    light: { 甲板: "あの光、むずかしい話じゃない気がするんだ。ただ、返事がほしいんじゃないかな。", 展望台: "霧の夜は、あちらからも、こちらの灯りをさがしておるのさ。", 倉庫: "灯台に荷を届けたことがある。ひとり分の食料と、ひとり分の石炭。それだけだったよ。", 図書室: "灯台の本はね、おしまいがみんな似てるの。だれかが、手をふって終わるのよ。" },
+    plates: { 通路: "札はぜんぶ拾ったし、ぜんぶ掛けたの。なのに、どうして合わないのかしらね。", 倉庫: "あのかばん、やけに軽いんだ。だれかへのみやげじゃねえかな。", ホール: "夕方ね、小さな子が、扉をひとつずつ数えて歩いていたわ。", 医務室: "船では、迷子になるのは人より荷物のほうだよ。荷物は、道を聞けないからね。" },
+    star: { 展望台: "あの弟子は、星を見つけるのは下手だったが、待つのは上手でな。", 甲板: "霧のむこうに、さっきから、低い灯りがひとつあるんだ。星にしては、揺れるんだよね。", 図書室: "星読みさんあての手紙、港ごとに届くの。いつも、日付だけは同じよ。", ホール: "遠くにいる人とだって、いっしょに踊れるのよ。時刻さえ合わせればね。" },
+    coin: { 食堂: "いつもの客が、今日は魚をやっても出てこないんだ。何か、隠してる顔だったな。", 倉庫: "ねずみは銀貨なんか持っていかねえよ。光る物が好きなのは、もうひとりのほうさ。", 通路: "船長室の前にね、小さな足あとがあったの。ふいても、また付いてるのよ。", 甲板: "夜の見張りは、ひとりじゃないんだ。相棒は、しっぽが長くてね。" },
+    bottle: { 医務室: "噂を流したのは、だれだろうねえ。わたしは、知らないよ。", 食堂: "船医さんに頼まれてな、港でいちばんの花畑から、仕入れてきたことがあるんだ。", ホール: "船酔いの子がね、医務室から戻ると、口のまわりをなめているのよ。", 通路: "あの部屋をそうじするとね、棚のあたりが、ちょっとべたつくの。" },
+    book: { 図書室: "返ってこないはずの本なのに、港に着くころには、ちゃんと棚に戻ってるの。ふしぎでしょう。", 通路: "子ども部屋の前を通るとね、低い声がするの。ぼそぼそ、ずうっと。", 医務室: "こわくて泣く子に、薬はいらないよ。いちばん効くのは、だれかの声だ。", 甲板: "船長は、号令より、小さい声のほうが上手なんだ。あ、今のは内緒だよ。" },
+    ticket: { 倉庫: "その券の客なら、よく覚えてるよ。船が着いたのに、荷物を下ろさなかったんだ。", 食堂: "最初の航海の献立は、いまも残ってるぜ。おかわりした客が、ひとりいてな。", ホール: "この船にはね、降りそこねた人が何人もいるの。わたしも、そのひとりよ。", 図書室: "最初の航海の名簿ね、着いたあとの船員が、出るときより、ひとり多いの。" },
+    whistle: { 甲板: "汽笛が鳴ったら、みんなで手をふる。だれに、って聞かれると、困るんだけどね。", ホール: "十二時の曲は、いつも同じなの。おやすみの曲じゃないのよ。お別れの曲。", 展望台: "時計が止まっても、星は回っておる。今日は、もうすぐ行ってしまうぞ。", 通路: "わたしね、十二時にはモップを置くの。その日のよごれは、その日のうちにね。" }
+  };
+
+  // src/cases/voices/library.js
+  var library_default2 = {
+    plain: { 書架: "本にはね、味があるんだよ。いや、かじったことはないけどね。", 閲覧机: "目がつかれたら、わたしを少し遠くへ動かしてね。", おはなし: "ぼく、ひざの上で聞くお話が、いちばんすき。", 辞書: "言葉に迷ったら、いつでも引きにおいで。重いから、持っては行けんがのう。", はしご: "いちばん上の棚にもね、ちゃんと読者はいるのよ。", 地図: "回してごらん。ここからでも、どこへでも行けるさ。", 大時計: "閉館したあとの時間は、ゆっくり流れるものだ。", 新聞: "昨日のことなら、わしに聞け。明日のことは、知らん。" },
+    flute: { おはなし: "笛の子ね、ぼくが「もういっかい」って言うと、すっごくうれしそうにするんだ。", 書架: "あの本、もう七年もだれも開いていないんだよ。ほこりの味で分かるんだ。", はしご: "夜中に、かすかな音がするのよ。だれもいないほうの棚から。", 辞書: "「演奏」という字を引いてごらん。奏でる者のことしか、書いておらん。足りんのう。" },
+    marker: { 閲覧机: "窓ぎわの席の人ね、本を読み終えると、かならず小さな丸をひとつ書くのよ。", 書架: "しおりの落ちた本は、さみしがるものさ。でもあの本は、けろっとしていたよ。", 大時計: "帰ったからといって、やめたとは限らん。戻ってくる足音を、わしは何度も聞いた。", はしご: "去年の冬ね、同じ本を、はじめから読みなおしてる人がいたわ。" },
+    card: { 辞書: "「また」という言葉はな、約束の中で、いちばん短いやつじゃ。", 新聞: "いつだったか、新しい作家の記事が載ったぞ。子どものころ、図書館に通ったそうだ。", おはなし: "ぼくのこと、ぎゅってしたまま本を読む子がいたの。あの子、大きくなったかなあ。", はしご: "今月入った新しい本ね、一冊だけ、前からここにいたみたいな顔をしてるの。" },
+    swan: { 閲覧机: "ゆうべ、わたしを消したのに、机の上がまだ明るかったの。どうしてかしらね。", はしご: "いちばん上まで登ったけど、星のぬけたあとがあるだけだったわ。", 書架: "今夜はやけに、あたたかい場所があるんだ。いい寝床だよ。", 地図: "星は、旅人の足もとを照らすためにある。空にいるとは、かぎらないさ。" },
+    airing: { 書架: "あの本、さわろうとすると、ぎゅっとなるんだ。ぼくがかじると思ってるのかな。", おはなし: "ぼくも、おなかのぬいめに、宝物をかくしてるよ。さわらないでね。", 閲覧机: "明るくすればするほど、かたくなる子もいるの。そういうときは、少し離れて待つのよ。", 新聞: "わしなんぞ、毎日みんなに読まれて、かくし事のひとつもない。うらやましいのう。" },
+    author: { 閲覧机: "あの人ね、閉館したあと、ここで何か書いていたの。もう、ずっと昔の話だけど。", 書架: "題名のない本の匂いはね、カウンターの引き出しと同じなんだよ。", 辞書: "若いころの司書は、わしをよく引いた。「はずかしい」のページが、まだ折れておる。", 大時計: "あの本の話になると、司書さんは、かならずこっちを見て時刻を気にするんだ。" },
+    nibble: { 書架: "か、怪物？　こわいねえ。……ところで、この角、きれいにかじれてるだろう？", はしご: "上から見るとね、欠けた角が、ずうっとつながって見えるの。", おはなし: "怪物さん、きっとやさしいよ。字のところは、ひとつもかじってないもん。", 地図: "印をつけながら歩くのは、旅の基本さ。体の小さい者なら、なおのことね。" },
+    fox: { おはなし: "ゆうべ、窓のところに、ぼくと同じくらいの手が見えたの。あったかそうな手。", 大時計: "ゆうべは雪でな。小さな足あとが、森から窓口までまっすぐ続いておった。", 辞書: "葉っぱの字は、習ったばかりの字じゃ。ひと晩じゅう、練習したんじゃろう。", 閲覧机: "字が分からなくてもね、だれかの声があれば、ちゃんとお話になるのよ。" },
+    orders: { 閲覧机: "奥の部屋の灯りはね、朝まで消えないの。だれも、消したがらないから。", 書架: "奥の部屋から、帰りたくないって声がしたよ。助けて、じゃなくてね。", 新聞: "行方不明の記事なら、載っておらんぞ。みな、朝にはけろりと帰ってくる。", はしご: "奥へ行く人は、みんな靴をぬいで、にこにこしながら入っていくのよ。" },
+    moving: { 書架: "箱に入るのは、いやじゃないよ。ただ、ここの柱の匂いも、わりと好きだったんだ。", 大時計: "わしは、壁に作りつけでな。いっしょには行けんのだ。なに、慣れておるさ。", おはなし: "ねえ、からっぽになったおうちって、さみしくないのかな。", 新聞: "引っ越しの記事は、もう書いてある。ただ、置いていかれる側のことは、一行もないのう。" }
+  };
+
+  // src/cases/voices/park.js
+  var park_default2 = {
+    plain: { 時計塔: "夜の園は、昼とちがう音がするだろう。歯車には、よく聞こえるんだ。", 鏡: "わたしのほうから見ると、あなたが鏡の中なのよ。", 洋館: "びっくりした？　……してくれた？　よかった。", 木馬: "夜の木馬は、走る夢を見てるんだよ。起こさないでやってくれ。", 屋台: "焼きたての匂いは、閉園したあとも残るんだ。腹がへるだろう。", コースター: "いちばん高い所は、風の音しかしないよ。きらいじゃないがね。", ステージ: "だれもいない客席にも、いちおう手はふるんだ。くせでね。" },
+    clown: { ステージ: "最後のやつは、練習ができなくてね。練習したら、泣いちまいそうでさ。", 屋台: "道化師のやつ、客席に何か言いかけて、やめるんだ。今日だけで三回だぜ。", 鏡: "あの人、今日はここで、まじめな顔をしていたのよ。似合わなかったわ。", 木馬: "芸なら、見あきるほど見たよ。だが、あいつが素のまま話すのは、聞いたことがない。" },
+    clock: { 時計塔: "どこも悪くないのに動かない。人間なら、だだをこねてるって言うところだね。", 洋館: "鐘が鳴ると、みんな行っちゃうでしょ。ぼく、あの音、ちょっときらいなんだ。", 屋台: "今夜は鐘が鳴らないから、店じまいの時刻が分からないよ。まあ、いいか。", コースター: "機械にも性格があってね。あの塔は、人がたくさんいる日ほど、調子がいいんだ。" },
+    gondola: { コースター: "あのおじいさん、混んでる日でも、七番だけは空のまま通すんだ。わけは、聞いても笑うだけ。", 木馬: "前に乗っていた子が、今度は自分の子を抱いて来る。この仕事の、いちばんいい所だよ。", 屋台: "さっき、なつかしい顔がいてね。小さい子に「この味だよ」って教えてたな。", 鏡: "大きくなるとね、だれだって、自分から名乗らないと分からないものよ。" },
+    ghost: { 洋館: "ぼくだけ、絵がないの。……わすれられちゃったのかな。", 鏡: "あの子、ここにも映らないって泣いてたわ。でもね、閉園したあとは、ちゃんと映っていたのよ。", 時計塔: "洋館の画家は、変わり者でね。仕事は、いつも夜中だったよ。", ステージ: "おばけの絵？　あるはずだよ。いちばん時間をかけた一枚だって、画家が言ってた。" },
+    popcorn: { 屋台: "売らないよ。毎晩、ちゃんとだれかのものになるんだ。", 時計塔: "閉園の鐘のあとも、屋台の灯りだけは、しばらくついているんだ。", ステージ: "迷子の子はね、泣きやませるより、いっしょに待ってやるのがいちばんさ。", 洋館: "屋台のおじさん、いつも出口のほうを見てるの。だれかをさがしてるみたいに。" },
+    bottle: { コースター: "ボートのあの二人、三十年も組んでるんだ。会話は、右、左、だけだがね。", ステージ: "面と向かって言えないことは、芸にするか、手紙にするしかないのさ。", 鏡: "いつも見ている人のことって、かえって見えにくいのよ。", 屋台: "その小瓶なら、うちのさ。ゆうべ、ボートの若いほうが、一本くれって言ってね。" },
+    horse: { 木馬: "リボンを結んでやると、みんな首をのばすんだ。残りの一頭が、待ちくたびれてるよ。", 屋台: "木馬の番人かい。ここが開いた日から、休んだところを見たことがないよ。", 時計塔: "わたしは三代目だが、あの番人は初代だ。木馬と、おんなじだね。", 鏡: "番人さんね、自分のうしろ姿は、一度も見に来たことがないの。" },
+    gate: { ステージ: "案内係の子、今夜は何度も数え直してるよ。どうしても、ひとり足りないんだって。", コースター: "電球なら、さっき見たよ。新品さ。つかない理由が、分からないんだ。", 洋館: "ぼくもひとつ、つけさせてもらったんだよ。胸のあたりが、あったかくなった。", 木馬: "毎年、あの門で写真を撮ってくれる人がいてね。そういえば、本人が写ったのは一枚もないな。" },
+    bear: { ステージ: "ほしくまの頭？　知らないね。……いてっ。いや、指に何か刺さっただけさ。", 屋台: "ほしくまは人気者だろう。子どもがみんな、同じ所を引っぱるんだ。", 鏡: "ゆうべ、ここを首だけの影が通ったの。わたしでも、びっくりしたわ。", コースター: "道具箱から、いちばん細い針がなくなってるんだ。整備には使わないやつだがね。" },
+    lantern: { 時計塔: "園長は、見送りがすむまで、絶対に帰らないんだ。今夜も、門のところにいるよ。", 木馬: "今夜は、ずいぶん熱心に回ってる人がいるねえ。いや、あんたのことだよ。", 屋台: "もらったランタン、大人になっても飾ってる人がいるらしいよ。", 洋館: "ぼく、火はこわいけど、あのランタンだけは、こわくないんだ。" }
+  };
+
+  // src/cases/voices/mansion.js
+  var mansion_default2 = {
+    plain: { 書斎: "主の字はね、うれしい日ほど、右上がりになるの。", 温室: "からくりの花も、本物の花も、声をかけると機嫌がいいんだ。", 時計の間: "小窓の中って、けっこう快適なんだよ。せまいけどね。", 地下工房: "先生の道具は、みんな手の形にへこんでいるんです。", 台所: "客が来ると、なべもはりきるの。ほら、いい音でしょう。", 音楽室: "夜の館は、よく響きます。くしゃみひとつでも、曲になりますよ。", 廊下: "絵の中は退屈でな。人が通ると、うれしいのじゃ。", 人形工房: "夜になると、みんなでおしゃべりするの。内容は、ひみつよ。" },
+    flower: { 温室: "毎年、ねじは念入りに巻くんだ。それなのに、冬至のほかの夜は、ぴくりともしない。", 時計の間: "冬至の夜はね、ぼくも早く寝るの。まっくらなほうが、よく眠れるもん。", 書斎: "あの設計図のとき、主はペンを置いて、ずっと窓の外を見ていたわ。", 人形工房: "温室はね、夜になっても明るいの。庭師さんが、心配で灯りを消せないから。" },
+    eye: { 時計の間: "ぼく、いま、いそがしいの。あんまり動けないんだ。……あたためてるから。", 人形工房: "片目でも、見えるのよ。みんなの指の先、上のほうでしょう。", 廊下: "さっき、羽音がひとつ、廊下を通っていったぞ。何か、くわえておったな。", 台所: "パンくずをまいても、今日はハトが下りてこないの。具合でも悪いのかしら。" },
+    bar: { 音楽室: "最後の小節だけは、わたしの指では届かないのです。機械の指でも、ですよ。", 廊下: "主はな、あの曲を弾くとき、いつも椅子の片側に寄って座っておった。", 人形工房: "わたしも弾いてみたいけど、手が小さいの。だれか、となりに来てくれないかしら。", 書斎: "あの楽譜はね、一段多いの。書きまちがいかしらって、ずっと思っていたのよ。" },
+    plan: { 地下工房: "先生は、答えを教えてくれない人でした。聞くと、かならず白い紙をくれるんです。", 書斎: "最後の一枚はね、主が三日も眺めて、とうとう何も書き足さなかったの。", 廊下: "弟子が初めて来た日を覚えておる。主は、やけに機嫌がよくてな。", 台所: "主はあのお弟子さんの話ばかりしていたわ。本人には、一度も言わなかったけどね。" },
+    portrait: { 廊下: "となりの婦人？　……うむ。百年、正面から見ておるが、話したことはないのじゃ。", 音楽室: "夜中に、せきばらいが二つ聞こえます。片方がすると、もう片方が、かならず。", 人形工房: "あのお二人ね、だれもいないと、ちらちら見あってるの。わたしたち、みんな知ってるわ。", 書斎: "主はね、人の恋の話になると、急に手先が器用になるの。" },
+    cake: { 台所: "粉も卵も、去年と同じ。なのに、ひと口食べると、台所がやけに広く感じるの。", 地下工房: "先生の誕生日は、いつもここの仕事を止めて、全員で台所に押しかけたものです。", 温室: "今年は、呼ばれなかったんだ。遠慮したのかな、料理番も。", 音楽室: "去年は、わたしも台所まで聞こえるように弾きました。今年は、まだです。" },
+    comet: { 廊下: "百年前の夜なら、覚えておるぞ。主はひとりで見上げて、ずいぶん静かじゃった。", 時計の間: "百年に一度だと、ぼく、時刻をおぼえていられるかなあ。", 書斎: "日記の最後のページだけ、インクがにじんでいるの。わたしのせいじゃないわ。", 地下工房: "屋根の歯車、数えたら、ひとりで回せる重さじゃないんです。設計のまちがいかなあ。" },
+    lullaby: { 台所: "こわいわけじゃないのよ。ただ、ふたをしておくと、安心なだけ。", 地下工房: "小さいころ、ここで寝てしまうと、いつのまにか毛布がかかっていたんです。", 音楽室: "あの節は、わたしの曲ではありません。人の声のために作った節ですよ。", 人形工房: "あの歌を聞くと、まぶたが重くなるの。わたしのは、もともと重いんだけど。" },
+    dove: { 時計の間: "最後だと思うと、のどがきゅっとなるの。いつもは、考えないで鳴けたのにね。", 台所: "あの子が鳴くと、おなべを火から下ろしてたの。明日から、どうしようかしら。", 廊下: "毎日聞いておると、礼を言うのを忘れるもんじゃな。", 地下工房: "時計は直せます。でも、ハトの気持ちは、設計図にのっていないんです。" },
+    gift: { 温室: "主に預かったのは、わたしがまだ若いころさ。すぐ取りに来ると、言っていたんだがね。", 廊下: "主は、道に迷う男でな。地図だけは、やたらとていねいに描くのじゃ。", 音楽室: "その曲、主が何度も試していました。だれかが口ずさんでいたのを、思い出しながらね。", 書斎: "宛名を書くとき、主は笑っていたわ。約束したからな、って。" }
+  };
+
+  // src/cases/voices/study.js
+  var study_default2 = {
+    plain: { 本棚: "紙の匂いで、読まれた回数が分かるのよ。", 地球儀: "ここにいると、一日で世界を何周もできるんだ。目は回るけどね。", 暖炉: "火が消えたあとも、しばらくはあたたかいの。そこが好きよ。", 長いす: "つかれたら、座ってちょうだい。そのための、わたしだもの。", 鏡台: "いい顔をしているわ。探しものをしている人の顔ね。", 柱時計: "この部屋の時間は、すこし遅い。急がんでいいぞ。", 天窓: "今夜は、よく見えるわ。上も、下もね。", 敷物: "足の裏って、その人の気分がよく分かるのよ。" },
+    globe: { 地球儀: "その「？」だけはね、旅から帰ってくるたびに、じいさんが指でなでてたんだ。", 本棚: "旅の本は、どれも最後の章に線が引いてあるの。帰り道の話のところよ。", 天窓: "屋根の色をごらんなさい。上から見ると、このあたりは、よく目立つのよ。", 柱時計: "旅に出ても、旦那さまは三日もすると、時差を数えて、ここの時刻を気にしておった。" },
+    thimble: { 長いす: "ミケならさっき、となりへ行ったわ。何か、くわえてね。とても大事そうに。", 敷物: "あの子の足音は、いそいそしてたわ。いたずらのときは、もっと忍び足よ。", 暖炉: "おばあさまの縫いものの音、ミケは大好きだったの。いつも、ひざで眠ってた。", 鏡台: "おばあさまの部屋の戸は、少しだけ開けてあるの。ミケが、通れるだけ。" },
+    button: { 鏡台: "あの外套、色ちがいのボタンのところだけ、よくなでてあって、つやつやなの。", 暖炉: "寒い日の話をするとね、おじいさまは、なぜかあたたかそうな顔をするのよ。", 柱時計: "新しいボタンなら、引き出しに山ほどある。それでも、付け替えんかった。", 長いす: "おばあさまの上着も、ここに掛かっていたのよ。ひとつ、足りないままでね。" },
+    draft: { 暖炉: "あの手紙だけは、燃やされなかったの。燃やしかけて、手をひっこめてね。", 長いす: "庭を見て、ペンを持って、ため息。ひと晩じゅう、そのくりかえしだったわ。", 鏡台: "手紙を書く前の顔ね、あのころは、笑う練習もうまくいっていなかったわ。", 本棚: "手紙の書き方の本が、三冊も出しっぱなしだったのよ。どれも、書き出しのページで。" },
+    carving: { 暖炉: "わたしの上は、もう一匹ぶん、あけてあるの。だれも、つめようとしないのよ。", 敷物: "木くずがね、まだ残ってるの。くすぐったいけど、払わないで。", 柱時計: "旦那さまは、最後の一匹だけは、わざと手を止めておった。にやにやしながらな。", 天窓: "雪雲が来てるわ。でも、まだ降らないの。何かを、待ってるみたいに。" },
+    cover: { 本棚: "題名のいいかげんな本ほど、中身はおもしろいの。長年かじってきた、わたしが言うのよ。", 鏡台: "カバーをかけ替えながら、耳を赤くしていたわ。いたずらにしては、変でしょう。", 長いす: "小さかったあなたの背たけを、ひざの上で測っては、何か書いていたのよ。", 地球儀: "じいさんはね、大事な物ほど、でたらめな名前をつけるんだ。船も、猫も。" },
+    cushion: { 長いす: "おなかが四角くって、寝返りが打てないの。でも、だれのせいかは言えないわ。", 敷物: "ミケは、ここ何日か、長いすには近づいてもいないわよ。", 柱時計: "もうすぐ、大事な日じゃな。……おっと、口がすべった。", 鏡台: "おじいさま、うれしい隠し事があると、鼻歌が止まらなくなるの。" },
+    vase: { 鏡台: "くもりをふかないでね。毎年この日だけ、指で字を書くのよ、おばあさまに。", 天窓: "裏のほうに、朝から日が当たっているの。あそこだけ、いつも土がやわらかいわ。", 敷物: "この日の旦那さまは、かならず靴に土をつけて帰ってくるの。出かけて、すぐにね。", 本棚: "花の育て方の本はね、手あかでまっくろ。かじる気にも、ならないくらいよ。" },
+    stamp: { 地球儀: "その友だちはね、じいさんの印のうち、いちばん遠いやつの近くに住んでるんだ。", 本棚: "切手帳のそのページ、開けたり閉じたり、五十年よ。すっかり、くせがついちゃって。", 長いす: "手紙が来るとね、封を切る前に、ここでしばらく、にこにこしているの。", 柱時計: "返事は急がん、というのが二人の決まりでな。そのくせ、遅れたことは一度もない。" },
+    skylight: { 天窓: "新しいガラスは、きっとよく見えるわ。でも、あの星だけは、古いほうにしかないの。", 長いす: "小さいころ、ここであなたが、わんわん泣いた晩があるの。覚えていないでしょうね。", 敷物: "月の晩にはね、わたしの上に、小さな星がひとつ落ちてくるのよ。", 暖炉: "あの晩、おじいさまは、はしごを出してきたの。雨がざあざあ降っていたのにね。" }
+  };
+
+  // src/cases/voices/atelier.js
+  var atelier_default2 = {
+    plain: { 画架: "描きかけって、わるくないのよ。まだ、何にでもなれるもの。", 絵の具: "ふたはちゃんと閉めてね。かわくと、気むずかしくなるんだ。", 天窓の下: "夜のわたしは、月に借りた光なんですよ。", 作業台: "そうじされなかったおかげで、いろんな話を知ってるよ。", たる: "おいらに寄りかかるやつは多いけど、話しかけるやつは、めずらしいね。", 帽子かけ: "帽子を取ると、みなさん、本当の顔になりますね。", 石こう像: "動かないのも、あれで、なかなか疲れるのだよ。", 風見鶏: "下の連中は、風が吹くまで空を見やしない。" },
+    colour: { 絵の具: "あの色を混ぜるときね、画家はいつも、パレットを持って外へ出ていったんだ。", 天窓の下: "夕方になると、天窓のわくに手をかける音がしたものです。毎日、同じ時刻に。", 画架: "わたしのうしろの夕焼けもね、日によって、少しずつ色がちがうのよ。", 風見鶏: "夕方には、となりに客が来てたよ。ズボンのすそを、絵の具だらけにしてね。" },
+    carved: { 作業台: "左の羽を彫り終えたら、画家は道具を置いて、窓ばかり見ていたよ。", 絵の具: "あの小鳥、まだ色をぬってないんだ。ぬるのも、待ってるんだってさ。", 石こう像: "子どもの手というのは、来るたびに大きくなっているものだよ。", 天窓の下: "窓辺には、鳥の足に合わせた小さなくぼみが、もう彫ってありますよ。" },
+    vane: { 風見鶏: "わしが北を向く夜はな、下であわてる足音がするんだ。毎年だよ。", 天窓の下: "北風の夜は、ここにいると首すじがひやりとします。古い窓ですからね。", 画架: "絵が自分で歩くのなら、わたしだって、とっくにとなりの部屋を見に行っているわ。", たる: "寒い夜は、床がところどころ濡れてるんだ。だれか、水でもこぼしたのかね。" },
+    hat: { 帽子かけ: "手がふるえる日ほど、しっかりかぶっておられましたよ。わけは、頭の上にございます。", 画架: "真っ白な布の前に立つとね、あの人でも、足がすくんでいたのよ。", 石こう像: "ほめ言葉は、石より長もちするのだ。言ったほうは、忘れているがね。", 作業台: "小さい紙を、ていねいに切ってたよ。画家にしては、めずらしく震えながらね。" },
+    barrel: { たる: "……しいっ。今、寝返りを打ったんだ。くすぐったくて、鳴るに鳴れないのさ。", 作業台: "わたしの仲間が、ずいぶん減ってるんだ。夜のうちに、少しずつ運ばれていったよ。", 風見鶏: "冬のすきま風は、小さい者から順にこごえさせるんだ。", 絵の具: "画家がね、しばらくは静かに歩けって。ぼくら、足はないんだけど。" },
+    plinth: { 石こう像: "高い所は、見晴らしはいい。だが、声が遠くてね。", 作業台: "像の台を替えるとき、画家は何度もしゃがんで、高さをたしかめてたよ。", 帽子かけ: "お子さんは、わたしにも届かないと言って、よく背のびをしていましたよ。", 画架: "あの像、近所の子が来た日だけ、口もとがやわらかいの。気のせいじゃないわ。" },
+    light: { 天窓の下: "一年にいちどだけ、わたしの足が、いちばん奥まで届くんです。", 帽子かけ: "冬至の夕方だけは、帽子を取って、しばらく床を見ておられました。", 作業台: "短いチョークは捨てないんだ。あれは、いっぺんに一つしか使わないやつだから。", 風見鶏: "ここからだと、遠くの町の屋根にも、同じ光が落ちるのが見えるよ。" },
+    spider: { 画架: "下絵の線は、日に当たると消えていくの。あの子は、それを知っていたのね。", 天窓の下: "朝いちばんの光は、露をよく光らせます。もう少し、待ってくれませんか。", 作業台: "くもは、ひと晩じゅう行ったり来たりしてたよ。えさを取る巣には、見えなかったね。", 絵の具: "線がうすくなって、画家も、もうかけないって言ってたんだ。残ってたら、いいのにな。" },
+    skies: { 画架: "今までの空はね、どれも広くて、少しさみしかったのよ。", 絵の具: "空の色はもう足りてるのに、肌の色ばかり、たくさん混ぜてたんだ。へんだろう。", 帽子かけ: "このごろは、お客さまが来るたびに、お顔をじいっと見ておられました。", たる: "客が来ると、帰ったあとに、鉛筆の音がするんだ。さらさらっとね。" },
+    portrait: { 作業台: "紙に包んでから、三回ほどいて、また包んでたよ。渡すのが惜しくなったのかね。", 石こう像: "動くなと言われて動かないのは、わたしくらいのものだ。あの子は、三つも数えられなかった。", 画架: "下絵は何枚もあるのに、笑った顔しかないの。笑うと、手が止まらなかったんですって。", 風見鶏: "さっきから、門の前で行ったり来たりしている大人がいるよ。なつかしそうにね。" }
+  };
+
+  // src/cases/voices/aquarium.js
+  var aquarium_default2 = {
+    plain: { 大水槽: "夜の水槽は、昼よりよく見えるんだ。こっちが暗いからね。", クラゲ: "クラゲを見ていると、息がゆっくりになるでしょう。", ペンギン: "夜でもね、半分は起きてるんだ。だから、小声でたのむよ。", イルカ: "片目ずつ眠るんだよ。今は、右目がこっちを見てるね。", 水辺: "手をひたすとね、海がすこしだけ近くなるの。", 深海: "静かだろう。ここは、館でいちばん遠い海なんだ。", 海の売店: "閉館のあとだけどね、気に入ったものがあったら、取っておくよ。", トンネル: "見回りのときも、ここだけは、つい上を見てしまうんだ。" },
+    eggs: { 深海: "その親は、光の届かない所でしか暮らさない。だから、だれも子を見たことがないんだ。", クラゲ: "生まれたばかりの子はね、照明を当てると、びっくりして動かなくなっちゃうの。", トンネル: "今夜は、早めに見回りを終えるつもりだ。灯りをつけて歩くのも、気が引けてな。", 大水槽: "箱を開けたときだけ、一瞬、ぽうっと明るくなったんだ。灯りの下では、だんまりだけど。" },
+    stamp: { イルカ: "毎週来てた子だよ。イルカのほうが、先に気づくくらいでね。", 海の売店: "あの子ね、最後の日は、おこづかいを使わずに帰ったの。何か言いたそうにして。", ペンギン: "引っ越し先には、海がないんだってさ。ペンギンに話してるのが、聞こえちゃってね。", トンネル: "台紙を拾ったのはわたしだ。ほかの欄には、どれも、係の字が入っていたな。" },
+    ray: { トンネル: "願いごとか？　……いや、わたしのは、口に出すほどのものでは。", 大水槽: "あのエイ、掃除のあいだも、人の話を聞いてるみたいに寄ってくるんだ。", 水辺: "入口の貼り紙、見た？　この冬の入場者の数。みんな、口には出さないけどね。", 海の売店: "来年のカレンダー、仕入れていいのか、まだ返事がもらえないの。" },
+    band: { ペンギン: "黄色の子ね、このごろ、えさのときも、うしろのほうで遠慮してたんだ。", イルカ: "ペンギンのくちばしって、器用なんだよ。ぼくの靴ひもも、よくほどかれる。", 水辺: "夜中にね、ペンギンの所から、ぺたぺた歩く音がしたの。一羽だけ。", 海の売店: "赤い子は、よくばりって言われてるけど、わたしは、そうは思わないのよ。" },
+    moon: { クラゲ: "椅子は、ちゃんと人数ぶん並べたの。でも、みんな、いそがしいって。", 大水槽: "去年の満月はね、掃除の手を止めて、ぼくも見に行ったんだ。よかったよ、あれは。", イルカ: "水の中って、音がよく届くんだよ。歌なんか、とくにね。", トンネル: "去年は、見回りの途中で、つい口ずさんでしまってな。……忘れてくれ。" },
+    chart: { ペンギン: "えさの表のあの行？　さあ、ぼくは何も。……雨の日は、多めにしてあるけど。", 海の売店: "ごみ箱がね、一度も荒らされたことがないの。裏に住んでる子は、お行儀がいいのよ。", トンネル: "見回りで、裏口の戸だけは、少し開けておけと言われている。わけは聞いていない。", イルカ: "イルカがね、ときどき水の外の、低い所をじっと見るんだ。床のあたりを。" },
+    starfish: { 水辺: "あの子、わたしが声をかけたら、走って行っちゃったの。こわがらせちゃったかしら。", 大水槽: "ヒトデはね、半日見てると、動いてるのが分かるよ。掃除のほうが、ひまだとね。", 深海: "海の生き物に、急ぐ理由はない。ひと晩あれば、ずいぶん遠くまで行けるものだ。", 海の売店: "男の子なら、ここで貝の図鑑をずっと見ていたわ。盗むような目じゃ、なかったけど。" },
+    mark: { 大水槽: "外からは、つるつるなんだ。さわっても、何もない。どういうことだろうね。", トンネル: "この館ができた年の職人は、最後の日、なかなか帰らなかったそうだ。", 深海: "魚は、人が思うより、こちらをよく見ているよ。", イルカ: "朝いちばんに扉が開くと、魚たちがさっと寄ってくるんだ。お客さんが、好きなのかな。" },
+    tide: { トンネル: "見回りの決まりでな。最後のひとりが帰るまで、鐘は鳴らさんのだ。", 水辺: "さっき、小さい子が、水槽の前にすわりこんでいたの。おうちの人、まだかしら。", 海の売店: "店を閉めようとしたらね、まだ閉めなくていいって、だれかに言われた気がしたの。", 大水槽: "ぼくの先輩も、そのまた先輩も、あの針が止まる夜があるって言ってたよ。" },
+    cards: { クラゲ: "わたしのカード？　ふふ、ないしょ。となりの人のも、わたしは知らないの。", ペンギン: "今日はね、うしろで足音がするんだよ。ふりむくと、だれもいないんだけど。", 海の売店: "館長さん、二十年前は、うちでキーホルダーを売ってたのよ。計算が、おそくてね。", 水辺: "さっき、貝がらの下にかくしてたら、柱のかげで、だれかが、くすって笑ったの。" }
+  };
+
+  // src/cases/voices/lighthouse.js
+  var lighthouse_default2 = {
+    plain: { 漁港: "海がしずかな朝ほど、道具の手入れをしておくもんさ。", パン屋: "焼きたての匂いは、霧の中でも迷わないのよ。", 郵便局: "坂の多い町だからね。手紙は、足で届けるんだよ。", 船着き場: "波の音はね、毎日ちがうことを言ってるんだよ。", 鐘楼: "ここから見ると、町がまるごと、おもちゃみたいなんだ。", 朝市: "霧の日はお客が少ない。その分、おまけが多いよ。", 食堂: "海の町のスープは、うすめでいいんだ。塩は、風が足してくれる。", 砂浜: "きれいな貝はね、だれも見てないときに流れ着くんだよ。" },
+    scarf: { 船着き場: "四十年、沖を見るのがくせになっちまってね。首が、そっちへ曲がるのさ。", 漁港: "あの夫婦かい。じいさんのほうは、いつも荷物で顔が見えねえんだ。", 食堂: "うちには、いつも二人で来るよ。おばあさんは、窓の外しか見てないけどね。", 鐘楼: "上から見ると、おばあさんのうしろに、いつも同じ人がいるんだ。" },
+    bread: { パン屋: "配達の子、しかってなんかいないのよ。パンなら、また焼けばいいんだから。", 砂浜: "岩のほうが、今日はやけにさわがしいんだ。いつもは、ばらばらに飛んでるのに。", 朝市: "空の連中が、うちの店には見向きもしないんだ。今日は、よそでごちそうらしいな。", 郵便局: "配達で道に迷うのは、だれでも通る道さ。ぼくなんか、三日続けて迷ったよ。" },
+    bells: { 鐘楼: "姉ちゃんね、耳がいいんだ。町を出るときも、ぼくの声だけは聞こえたって。", 船着き場: "沖の船はね、合図がないと入ってこられないんだよ。待たせるのは、つらいねえ。", 食堂: "霧の日には、鍋のふたをたたいて船を呼んだもんさ。昔は、町じゅうでね。", パン屋: "お姉さん、この丸パンが好きだったの。今朝は、七つ取ってあるのよ。" },
+    white: { 船着き場: "迷った船はね、灯りが見えていても、どっちへ行けばいいのか分からないんだよ。", 漁港: "あの船な、近くで見ると、ひどく古い造りなんだ。おれのじいさんのころより、もっとだ。", 郵便局: "宛先のない物が、海から届くことがあるんだ。そういう日は、決まって霧でね。", 砂浜: "ぼくのなくした物？　青いビー玉。……べつに、もういいんだけどさ。" },
+    labels: { 漁港: "昨夜は暑くてな、氷がずいぶん溶けちまった。まあ、朝までもつとは思うんだが。", 食堂: "うちの裏口にも、ときどき来るよ。古い魚には、ぜったい口をつけないんだ。", 朝市: "においのことなら、人間は、あいつにかなわないよ。", 郵便局: "札のまちがいなら、毎日見てるけどね。あれは、まちがいには見えなかったな。" },
+    flag: { 船着き場: "旗に足すものがあるのは、いい年だよ。何十年見ても、いいもんだ。", パン屋: "船長さんのおうち、このごろ、朝早くから灯りがついているの。夜中にもよ。", 食堂: "船長のやつ、三日ほど、うちに飲みに来ないんだ。急いで帰る用があるらしくてね。", 漁港: "船長が針仕事だとさ。あの太い指でだぞ。見ものだったなあ。" },
+    shell: { 砂浜: "ぼ、ぼくじゃないってば。……毎朝って、だれかが数えてるの？", パン屋: "ひどい霧の夜があったでしょう。あの晩、小さい子がひとり、なかなか帰らなくてね。", 船着き場: "灯りに助けられた者は、忘れないよ。ただね、言うのが照れくさいんだ。", 鐘楼: "朝の鐘を鳴らす前に、階段で小さい足音がするんだ。だれかは……内緒。" },
+    apple: { 鐘楼: "ぼくじゃないよ。でも、だれかは見た。言いつけるのは、いやなんだ。", 朝市: "不思議なことに、このごろ、朝の荷運びをしなくてすんでるんだ。だれが運んでるのかね。", 漁港: "夜明け前に、ぱかぱか歩く音がするぞ。坂を上って、朝市のほうへな。", パン屋: "売れ残ったにんじんを裏に出しておくとね、朝には無いの。皮まで、きれいに。" },
+    horn: { 鐘楼: "このごろ、霧笛のほうへ、えさをくわえた親が何度も入っていくんだ。", 漁港: "霧笛が鳴らんでも、声があるさ。昔の漁師は、みんなそうやって帰ってきた。", 食堂: "灯台守さんは、やさしい人だからね。鳴らさないんじゃなくて、鳴らせないのかもしれないよ。", 砂浜: "らっぱに耳をつけたらね、ちいちゃい音がした。機械の音じゃ、なかったよ。" },
+    letter: { 郵便局: "長くやってるとね、届かなかった手紙ほど、よく覚えてるんだ。", 船着き場: "若いころは、窓ぎわに灯りを置いて寝たもんさ。船が、見つけやすいようにね。", パン屋: "五十年前の灯台守さん？　おとなしい人でね。毎晩、町のほうばかり見ていたそうよ。", 食堂: "言えなかったひとことってのは、冷めたスープと同じでね。温め直せば、まだ飲めるのさ。" }
+  };
+
+  // src/cases/voices/onsen.js
+  var onsen_default2 = {
+    plain: { 離れ: "雪の夜は、離れがいちばん静かなんですよ。", 廊下: "長い廊下でしょう。ふくのも、よい運動になります。", 大浴場: "湯はね、せかすと機嫌が悪くなるんだ。", 庭: "雪の庭は、足あとがいちばんの飾りでね。", お座敷: "この宿の茶は、二杯目からがうまいんじゃ。", 足湯: "足だけあったかいと、なんだか、くすぐったいんだよ。", 卓球場: "浴衣でやると、なぜか強くなった気がするんだよねえ。", 厨房: "湯あがりの人の腹の音は、ここまで聞こえるんですよ。" },
+    cup: { お座敷: "あの湯のみはな、手になじんでおるんじゃ。無いと、茶の味まで、よそよそしい。", 厨房: "見習いの子の指に、金色の粉がついていてね。聞いたら、あわてて隠すんだよ。", 廊下: "夜中に、納戸の灯りがついているんです。のぞいたら、すぐに消えましたけど。", 離れ: "割れた物を黙っているのは、つらいでしょうね。いえ、だれとは申しませんが。" },
+    towel: { 卓球場: "似た柄はいくつもあったけど、これだけ、やけにやわらかいんだよねえ。", 離れ: "先輩が辞めた日、針箱がひと晩、出しっぱなしでした。どなたも、何もおっしゃらなくて。", 大浴場: "辞めていった連中も、年に一度は湯に入りに来るんだ。みんな、いい顔でね。", 廊下: "わたしも、いつかここを出る日には、ひと針、縫ってみたいものです。……何の話でしたっけ。" },
+    pingpong: { 卓球場: "去年ね、最後の一球、番頭さんなら取れたはずなんだよ。おかしいよねえ。", お座敷: "三十年、あの勝負を見ておるがな。勝った負けたの話は、一度も聞いたことがない。", 廊下: "番頭さんのたもとが、歩くたびに、からころ鳴るんです。何か入れているんでしょうか。", 厨房: "番頭が、台所をうろうろしててね。丸くて固い物はないか、なんて聞くんですよ。" },
+    stone: { 庭: "七つ目だけは、毎年、わざわざ雪をのけないでおくんだ。寒いだろうからね。", 足湯: "七つ目の石に耳をつけると、すうすう言ってるんだよ。ほんとだよ。", 大浴場: "湯の流れが、あの石の下を通っていてね。冬でも、あそこだけは、ほんのりあたたかい。", お座敷: "決まりごとには、たいてい、だれかを守るわけがあるもんじゃ。" },
+    tags: { 大浴場: "夜中に、湯の減り方が早いんだ。十人ぶんは、減ってるね。", 庭: "山のほうから、足あとが列になって下りてきてる。きれいに、一列でね。", 足湯: "きのうの夜ね、湯気のむこうで、だれかが頭に手ぬぐいをのせてたよ。小さい人だった。", 厨房: "裏に干しておいた柿が、ひとつだけ減ってましてね。代わりに、木の実が置いてあるんですよ。" },
+    yuzu: { 廊下: "最後のちょうちんね、油も芯も、ちゃんとしているんです。つかないはずは、ないんですが。", 厨房: "見習いの子が、火打ち石の練習をしていてね。もう、わたしより上手だよ。", 足湯: "番頭さんがね、来年は、ぼくらの足湯にも、若い人が来るよって言ってた。", 離れ: "番頭さん、今年はやけに、廊下の歩き方まで教えていらっしゃるんです。" },
+    pinch: { 厨房: "若いころのわたしは、せっかちでね。だしに、何度も泣かれたもんです。", お座敷: "料理長が鍋の前で黙っておる、あの間がええんじゃ。待つのも、味のうちじゃよ。", 離れ: "あの紙包み、いつ見ても、ぺたんこなんですよ。何が入っているんでしょうね。", 大浴場: "湯も同じだよ。いちばんよくなるのは、手を出さずに待ってるときさ。" },
+    cushion: { 離れ: "寒くありませんかとお聞きしたら、いいえ、ちっとも、とおふたりで笑われて。", お座敷: "若いころは、わしもな、わざと傘を忘れたもんじゃ。", 庭: "縁側の雪が、二人ぶんの幅だけ、早くとけていてね。", 足湯: "おじいさんとおばあさん、足湯でも、くっついて座ってるよ。広いのに。" },
+    tanuki: { 足湯: "……お湯、止まっちゃったね。ちいさい子が、泣かなくなったから、いいけど。", 大浴場: "湯口の熱さは、大人に合わせてあるんだ。変える人は、いないと思うが。", 庭: "たぬきの足もとに、小さい長靴のあとがあったよ。背のびした、つま先だけのあとがね。", 廊下: "さっき、足湯で「今日はちょうどいい」って、小さい子が喜んでいましたよ。" },
+    hundred: { 厨房: "粉も水も、昔のままなんです。それでも違うと、おばあさんは言うんですよ。", お座敷: "ここは、あたたかすぎるのかもしれんな。いや、ありがたい話じゃが。", 庭: "表の床几は、開業の年からあるんだ。冬は、だれも座らなくなったがね。", 離れ: "寒いところから入ってきて、ひと口目を召し上がった方が、いちばんいいお顔をなさいます。" }
+  };
+
+  // src/cases/voices/shotengai.js
+  var shotengai_default2 = {
+    plain: { 時計屋: "店じゅうの時計が少しずつずれてるから、時報がずっと続くんだよ。", 八百屋: "売れ残り？　うちじゃ、おれの晩めしって呼ぶんだ。", 本屋: "立ち読みは歓迎だよ。ただし、椅子は一つしかないがね。", 豆腐屋: "朝が早いからよ、もう半分、夢の中でしゃべってんだ。", 魚屋: "祭りの夜くらい、魚も踊りたいだろうさ。", 自転車: "パンクってのは、急いでる日に限ってするもんだよ。", 喫茶店: "雨の日のお客は、長居します。それで、よいのです。", 銭湯: "湯あがりの人は、みんな同じ顔になるのよ。いい顔。" },
+    clock: { 時計屋: "五時になると、昔は決まって、下で「ただいま」って声がしたもんさ。", 魚屋: "先代の店の子ね、祭りが大好きだったのよ。毎年、いちばん前にいてさ。", 自転車: "さっき、大きなかばんの人に道を聞かれてね。通りの名前は、よく知ってたよ。", 銭湯: "時計が止まってるあいだは、遅刻にならないのよね。やさしい時計だわ。" },
+    slip: { 豆腐屋: "先代は、毎朝二丁だ。一人ぐらしの年もよ。よく食うな、と思ってたんだが。", 八百屋: "うちでも先代は、何でも二つだった。大根まで二本。重いだろうに。", 銭湯: "足が悪くなって、ここまで来られなくなった人もいてね。湯気だけでも届けたいわ。", 本屋: "先代は、荷物をさげて、かならず一軒、寄り道をして帰っておったよ。" },
+    milk: { 銭湯: "お金が足りなくてね、「大きくなったら払う」って言ったの。約束だから、冷やしてあるのよ。", 自転車: "子どもはすぐ大きくなる。サドルを上げてやるたびに、そう思うね。", 喫茶店: "顔は変わっても、飲みっぷりは変わりません。わたしは、それで見分けます。", 魚屋: "さっき、肩車した親子が、銭湯の前を三べんも通ったよ。入ればいいのにねえ。" },
+    coin: { 八百屋: "おれも投げたさ。店が続きますように、ってな。……三十年、毎年だよ。", 喫茶店: "みなさん、投げるときは、お顔が若くなりますね。", 自転車: "管がつまってるんじゃない。ありゃあ、腹いっぱいって音だよ。", 本屋: "先代は、願いごとを貯金と呼んでおった。使わにゃ、ただの重しだ、とも言うてな。" },
+    fish: { 魚屋: "ゆうべの雨で、字がだいぶにじんでたのよ。書き直さなきゃって、家で言ってはいたんだけどさ。", 本屋: "小さなお客が、魚の図鑑を開いておったよ。背のびをしてな。", 豆腐屋: "早起きしてる子がいたぜ。手を真っ黒にして、うれしそうに帰ってった。", 八百屋: "字はへたでも、値段はぴったりだ。数えるのが好きな子なんだろうな。" },
+    wish: { 銭湯: "短冊を書くときね、筆を持ったまま、ずっと笑ってる人がいたわ。", 時計屋: "先代は昔から、いちばん欲しい物を聞かれると、困った顔をしたもんだ。", 喫茶店: "いつもの席に、いつもの人。それより上の願いごとは、なかなかございません。", 魚屋: "白紙のまま下げてくれって、頼まれた子がいるんだって。だれにかは、内緒だってさ。" },
+    gap: { 本屋: "本はな、棚から消えても、無くなったわけじゃない。", 喫茶店: "引っ越しの日、先代は、本を一冊抱えたまま、店の前を行ったり来たりしていましたよ。", 自転車: "あのすき間のことを聞くとな、じいさんは、かならず咳払いをするんだ。", 豆腐屋: "返しそびれた物ってのは、日がたつほど、重くなるんだよな。" },
+    bicycle: { 自転車: "油を切らすと、返事ができなくなるだろう。だからさ、毎晩な。", 豆腐屋: "あの家の子は、帰りが遅いと、角を曲がる前からベルを鳴らしてたもんだ。", 時計屋: "夜の、ちょうど夕飯どきに鳴るんだよ。毎晩、きっちりね。", 魚屋: "駅のほうから、大きなかばんの人が歩いてきたよ。自転車を、じいっと見てた。" },
+    cafe: { 喫茶店: "冷めたら、おいしくありませんからね。いつ、いらしてもいいように。", 本屋: "先代が、一度だけ走ったのを見たよ。約束に遅れた日だ。間に合わんかったらしい。", 時計屋: "あの店の時計だけは、少し遅らせてくれって頼まれてるんだ。もう、ずっとね。", 銭湯: "封筒を持ってきた人ね、杖をついてたの。何度も休みながら、歩いてたわ。" },
+    scale: { 八百屋: "こいつは、いちばん大事な重さを覚えてるんだ。忘れさせちゃ、かわいそうだろう。", 魚屋: "大将の娘さん、小さいころは、いつもはかりの横で昼寝してたのよ。", 銭湯: "大将がね、今朝いちばんに湯に入りに来たの。だれか、帰ってくるのかしら。", 時計屋: "針が止まってるんじゃない。止めてあるのさ。わたしには、分かるよ。" }
+  };
+
+  // src/cases/voices/space.js
+  var space_default2 = {
+    plain: { 操縦室: "異常はありません。退屈も、いまのところ、異常には入りません。", 温室: "ここの葉っぱは、上がどっちか、自分で決めるんだよ。", 食堂: "スープは飛ばすなよ。あとで、天井から降ってくるんだ。", 展望窓: "きれいですよ。何回見ても、数えるのを忘れます。", 通信室: "こちらの「おはよう」が届くころ、むこうは「おやすみ」なんですよ。", 倉庫: "なくし物は、たいてい、換気口の前に集まります。", 動力室: "機械の音が変わったら、起こしてくれ。変わらなかったら、寝かせといてくれ。", 観測デッキ: "星は逃げないよ。逃げるのは、いつも鉛筆のほうさ。" },
+    whistle: { 操縦室: "あのロボは、笛が鳴る二秒前に、もう動きだしています。記録に、残っています。", 倉庫: "漂流物の一覧に、ホイッスルはありません。一度も、漂っていないようです。", 食堂: "お世話ロボのやつ、今日は胸のふたを、さわられるのをいやがるんだ。", 動力室: "呼ばれなくても来るやつは、信用できる。機械でも、人でもな。" },
+    parcel: { 倉庫: "この荷物は、揺らすと、さらさらと鳴ります。とても、小さな音です。", 温室: "宇宙で一度過ごした子はね、地球に戻ると、元気に背を伸ばすんだよ。", 通信室: "このあいだ、教室と交信したんです。いちばん前の子が、ずっと背のびをしていました。", 展望窓: "地球の小さい町にも、窓がたくさんあるんです。どこかの窓辺に、届くんでしょうね。" },
+    tomato: { 温室: "急いで赤くしたら、いちばん大事なところを、見せてやれないからね。……いや、独り言だ。", 食堂: "博士が、赤いのをひとつ味見させろと言ったら、怖い顔をしたよ。まだ緑なのにさ。", 通信室: "お孫さんからの通信は、毎回「もう赤い？」の一言です。", 操縦室: "苗の重さも、帰りの船の計算に入っています。博士が、先月から頼んでいましたから。" },
+    lights: { 展望窓: "ふるさとの上を通るのは、ほんの一分なんです。でも、一日じゅう、その一分を待っています。", 通信室: "あの町から、このステーションの通る時刻を、何度も問い合わせてきていますよ。", 観測デッキ: "地球の灯りは、ふつうは瞬かないんだ。だれかが、消したり、つけたりしない限りはね。", 動力室: "窓ぎわの灯りのスイッチ、今夜は好きに使っていいと、言ってあるんだ。" },
+    nametag: { 操縦室: "名札は、正しい持ち主につけるべきです。わたしたちは、そう考えました。……一般論です。", 倉庫: "いちばん小さな宇宙服は、船長が、自分で運びこみました。中身のことは、聞いていません。", 展望窓: "船長は、エアロックの前を通るとき、いつも少しだけ、かがむんです。", 通信室: "船長は、子どもからの手紙にだけは、必ず自分で返事を書くんですよ。" },
+    meal: { 食堂: "材料は合ってる。分量も合ってる。……なのに、ちがう。", 通信室: "コックさん、家族との通信のとき、「あれ、どんな色だった？」とだけ聞いたんです。", 温室: "畑の匂いをかがせてくれって、毎晩来るんだよ、コックは。目をつむってね。", 動力室: "夜中の食堂から、いい匂いがしてな。ひとりで食うには、もったいない匂いだ。" },
+    hum: { 動力室: "あの炉はな、わたしより先輩なんだ。古いのは、手がかかるが、かわいいもんさ。", 操縦室: "夜間の振動は、ある時刻から急に小さくなります。毎晩、同じ時刻です。", 食堂: "技師のやつ、寝る前に、きまって何かのねじを巻いてるんだ。", 展望窓: "歌が聞こえると、眠くなるんです。わたしだけじゃ、ないと思いますよ。" },
+    laststar: { 観測デッキ: "いちばん見たい星だけは、二十年、後回しにしてきたんだ。いつでも見られると思ってね。", 展望窓: "隊長は、こっちの窓には、めったに来ないんです。遠くを見るのが、仕事だからって。", 倉庫: "隊長の荷物は、もう積みました。古い写真が一枚。庭と、家と、犬が写っています。", 温室: "隊長がね、土の匂いをかがせてくれと言うんだ。そんなこと、初めてだよ。" },
+    blink: { 操縦室: "過去の記録では、このランプは、だれかが帰る日にしか点滅していません。", 動力室: "電気の流れは、きれいなもんだ。むしろ、きげんがいいくらいだね。", 通信室: "この間かく、どこかで聞いた覚えがあるんです。前の乗組員の、手のくせに似ています。", 食堂: "前の連中は、いたずら好きでね。棚の奥から、いまだに寄せ書きが出てくるんだ。" },
+    snow: { 通信室: "しゃき、しゃき、と、雑音にしては、やさしい音なんです。", 倉庫: "乗組員のひとりが、紙を折って遊ぶ道具を、荷物に入れていました。お子さんから、だそうです。", 展望窓: "地球の北のほうは、もう真っ白です。雪だるまの一つも、作ってやりたいですね。", 観測デッキ: "形のある雑音は、もう雑音じゃない。だれかの声だよ。" }
+  };
+
+  // src/cases/voices/index.js
+  var VOICE = { museum: museum_default2, cafe: cafe_default2, school: school_default2, station: station_default2, ship: ship_default2, library: library_default2, park: park_default2, mansion: mansion_default2, study: study_default2, atelier: atelier_default2, aquarium: aquarium_default2, lighthouse: lighthouse_default2, onsen: onsen_default2, shotengai: shotengai_default2, space: space_default2 };
+
   // src/cases/tale.js
   var words = (s) => {
     const [a, b] = s.split("|").map((x) => x.split(" "));
@@ -65714,8 +66065,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const [ord, ch, say4, hint] = t.rd, cut2 = C7.bigAsk.indexOf("　"), rest = cut2 < 0 ? "" : C7.bigAsk.slice(cut2), quote = (s) => s && s.replace(/^「[^」]*」/, () => t.ask);
     const bn2 = t.bn || C7.taleBn, ren = (s) => bn2 && typeof s === "string" ? s.split(bn2[0]).join(bn2[1]) : s, big2 = Object.fromEntries(Object.entries(C7.big).map(([k, v]) => [k, ren(v)]));
     const hard = [ren(C7.open.hard[0]), t.box, "「{rule}」"];
+    const V2 = VOICE[C7.id] || { plain: {} }, rooms = C7.rooms.map((r2) => ({ ...r2, after: (V2[t.id] || {})[r2.short] || V2.plain[r2.short] || r2.after, other: null }));
     return withReads({
       ...C7,
+      rooms,
       tale: t.id,
       title: t.title,
       prologue: t.pro.concat(C7.prologue.slice(-(C7.carry || 1))),
@@ -65736,7 +66089,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       near: t.near,
       bad: t.bad || t.near,
       finalScene: C7.finalScene.replace(/。.*$/, "。") + (t.fs || ""),
-      good: [C7.good[0]].concat(t.end),
+      good: [C7.taleGood || C7.good[0]].concat(t.end),
       hintLine: t.line || null,
       announce: null,
       ...t.over || {}
@@ -65766,7 +66119,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   };
 
   // src/cases/tales/cafe.js
-  var cafe_default2 = [
+  var cafe_default3 = [
     {
       id: "card7",
       title: "七枚目のカード",
@@ -65782,13 +66135,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     {
       id: "basket",
-      title: "坂の上へのバスケット",
-      pro: ["毎週木曜、マスターは坂の上の家にサンドイッチを届けている。今週はバスケットがカウンターに置かれたまま。届け先のカードが、雨でにじんで白くなっていた。", "植木鉢の下の木箱には、「いつもの中身を、{len}文字で」と書いてある。届け先の控えは、この中らしい。"],
+      title: "木曜日のバスケット",
+      pro: ["毎週木曜、マスターはある人の家へ、昼ごはんを届けている。今週はバスケットがカウンターに置かれたまま。届け先のカードが、雨でにじんで白くなっていた。", "植木鉢の下の木箱には、「いつもの中身を、{len}文字で」と書いてある。届け先の控えは、この中らしい。"],
       ask: "「いつもの中身は」",
       B: "はむかつ とりはむ ひれかつ|はむやさい つなやさい ちきんかつ",
       T: "さかみち まちなか やまのて|さかのうえ ふるいいえ しろいいえ おかのうえ あおいやね",
       box: "中には、届け先の控え。「行き方は、詰めた順に聞いてくれ」と書いてある。",
-      rd: ["swap", "first", "坂道は、まっすぐには登れない。となりどうしの札を、入れかえながら登れ。見えるのは、どれも玄関の側だけ", "1番と2番、3番と4番。となりどうしで、先とあとが逆になる。"],
+      rd: ["swap", "first", "行き道は、まっすぐではない。となりどうしの札を、入れかえながら進め。見えるのは、どれも玄関の側だけ", "1番と2番、3番と4番。となりどうしで、先とあとが逆になる。"],
       near: "バスケットの中身は合っている。けれど、それを、どこへ運べばいいのだろう。",
       fs: "横に「行き先を告げてから、お出かけください」と書いてある。",
       end: ["白いカードに、字が浮かんだ。「{T}　写真館のおじいさんへ」", "マスターがバスケットを持ち上げる。中の「{B}」は、まだあたたかい。", "「雨も小降りだ。いっしょに行くかい」"]
@@ -65900,7 +66253,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/school.js
-  var school_default2 = [
+  var school_default3 = [
     {
       id: "badge",
       title: "落とした校章",
@@ -66034,7 +66387,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/museum.js
-  var museum_default2 = [
+  var museum_default3 = [
     {
       id: "tail",
       title: "足りない骨",
@@ -66168,7 +66521,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/station.js
-  var station_default2 = [
+  var station_default3 = [
     {
       id: "hat",
       title: "飛んでいった帽子",
@@ -66302,7 +66655,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/ship.js
-  var ship_default2 = [
+  var ship_default3 = [
     {
       id: "dish",
       title: "最後のひと皿",
@@ -66436,7 +66789,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/library.js
-  var library_default2 = [
+  var library_default3 = [
     {
       id: "flute",
       title: "挿絵から消えた少年",
@@ -66570,7 +66923,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/park.js
-  var park_default2 = [
+  var park_default3 = [
     {
       id: "clown",
       title: "白紙の最後の演目",
@@ -66704,7 +67057,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/mansion.js
-  var mansion_default2 = [
+  var mansion_default3 = [
     {
       id: "flower",
       title: "冬至に咲く鉢",
@@ -66838,7 +67191,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/study.js
-  var study_default2 = [
+  var study_default3 = [
     {
       id: "globe",
       title: "地球儀の「？」",
@@ -66972,7 +67325,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/atelier.js
-  var atelier_default2 = [
+  var atelier_default3 = [
     {
       id: "colour",
       title: "一本だけ無い絵の具",
@@ -67106,7 +67459,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/aquarium.js
-  var aquarium_default2 = [
+  var aquarium_default3 = [
     {
       id: "eggs",
       title: "深海からの小箱",
@@ -67240,7 +67593,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/lighthouse.js
-  var lighthouse_default2 = [
+  var lighthouse_default3 = [
     {
       id: "scarf",
       title: "赤いスカーフ",
@@ -67374,7 +67727,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/onsen.js
-  var onsen_default2 = [
+  var onsen_default3 = [
     {
       id: "cup",
       title: "いつもの湯のみ",
@@ -67508,7 +67861,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/shotengai.js
-  var shotengai_default2 = [
+  var shotengai_default3 = [
     {
       id: "clock",
       title: "五時で止まった大時計",
@@ -67643,7 +67996,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
 
   // src/cases/tales/space.js
   var bn = ["お祝いの箱", "銀の箱"];
-  var space_default2 = [
+  var space_default3 = [
     {
       id: "whistle",
       title: "銀のホイッスル",
@@ -67787,7 +68140,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   ];
 
   // src/cases/tales/index.js
-  var TALES = { cafe: cafe_default2, school: school_default2, museum: museum_default2, station: station_default2, ship: ship_default2, library: library_default2, park: park_default2, mansion: mansion_default2, study: study_default2, atelier: atelier_default2, aquarium: aquarium_default2, lighthouse: lighthouse_default2, onsen: onsen_default2, shotengai: shotengai_default2, space: space_default2 };
+  var TALES = { cafe: cafe_default3, school: school_default3, museum: museum_default3, station: station_default3, ship: ship_default3, library: library_default3, park: park_default3, mansion: mansion_default3, study: study_default3, atelier: atelier_default3, aquarium: aquarium_default3, lighthouse: lighthouse_default3, onsen: onsen_default3, shotengai: shotengai_default3, space: space_default3 };
 
   // src/cases/index.js
   var ruleText = (g) => g.lv >= 3 && (HARD[g.case] || {})[g.rule] || g.C.rule[g.rule];
@@ -67875,7 +68228,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const C7 = pickTale(C0, seed, opts.tale);
     const { K: K2 } = ctx, D3 = diffOf(opts.d), lv = LV2[D3], n = lv === 1 ? 4 : 5;
     const P6 = createRng(seed + ":case:" + C7.id);
-    const rooms = C7.rooms.map((r2) => ({ ...r2, words: [...new Set(r2.words.split(" ").concat(r2.any ? ctx.dict.list.filter((e2) => e2.len >= 3 && e2.len <= 6).map((e2) => e2.kana) : []))].filter((w) => K2.ok(w)), fit: {} }));
+    const altR = createRng(seed + ":alt:" + C7.id);
+    const rooms = C7.rooms.map((r2) => r2.alt && altR() < 0.5 ? { ...r2, ...r2.alt } : r2).map((r2) => ({ ...r2, words: [...new Set(r2.words.split(" ").concat(r2.any ? ctx.dict.list.filter((e2) => e2.len >= 3 && e2.len <= 6).map((e2) => e2.kana) : []))].filter((w) => K2.ok(w)), fit: {} }));
     const cx = { ...ctx, words: new Set(rooms.flatMap((r2) => r2.words).concat(BANK)) };
     const Ts = P6.shuffle(C7.T[n].flatMap((T3) => Object.keys(C7.rules).filter((r2) => lv > 1 || r2 === C7.easyRule || C7.more && C7.more[r2]).map((rule2) => [T3, rule2])));
     for (let t = 0; t < 300; t++) {
@@ -67977,7 +68331,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         g.inner = makeInner(g, C7, createRng(`${seed}:${C7.id}:inner`), K2, n);
         if (!g.inner) continue;
         if (!(g.slips = placeSlips(g, createRng(`${seed}:${C7.id}:slips`)))) continue;
-        g.how += `けれど、その「${T3}」も、まだ途中。扉に彫られた道を地図に重ね、道が通る部屋の札で、点の数だけ進んだ字を順に読むと、本当の答えになる。`;
+        g.how += `けれど、「${T3}」もまだ途中。扉に彫られていたのは、歩いてきた地図。${INNER[g.inner.kind].how}`;
       }
       if (verifyCase(g, cx).length) continue;
       return g;
@@ -68026,14 +68380,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var C22 = (g) => g.lv >= 3 || g.C.quiet && g.lv === 2 ? g.C.open.hard : g.C.openBy[g.rule] || g.C.open.guide;
   var nearLine = (g) => g.C.near;
   var falseLines = (g, v) => [(g.C.good[0].match(/^.*?(?:開いた|変わった|外れた)。/) || [g.C.good[0]])[0].replace(/\{T\}/g, v), v === g.B ? g.C.bad || g.C.near : "出ていこうとした手が、扉の飾りにふれた。", falseClue(g, v), "謎は、まだ終わっていない。"];
-  var falseClue = (g, v) => v !== g.B ? "四角の並びは、歩いてきた地図とそっくりだ。道が、場所から場所へ続いている。小さな点は、その場所の札の字を数える印らしい。" : `箱の答えは、${g.C.tagName}のすみの絵を、番号の順に読んだだけ。絵には、もう用がない。残っているのは、まだ一度も使っていない、${g.C.tagName}の言葉。扉の古い字が言っているのは、どの順に、言葉のどこの字を一つずつ拾うか、ではないだろうか。`;
+  var falseClue = (g, v) => v !== g.B ? INNER[(g.inner || {}).kind || "pip"].clue : `すみの絵が教えてくれたのは、箱の答えまで。絵に、もう用はない。けれど${g.C.tagName}の言葉のほうは、まだ一度も使っていない。扉の古い字……あれは、どの順に、言葉のどこの一字を拾うかの話だ。`;
   var afterOf = (g, r2) => r2.other && g.rule !== g.C.easyRule ? r2.other : r2.after;
   var placeOf = (g, a) => {
     const r2 = g.C.rooms.find((x) => x.art === a.art), d = PLACE[g.C.id] && PLACE[g.C.id][a.art];
     return { ...a, desc: d || a.desc, npc: r2 && a.npc ? { ...a.npc, name: r2.who, lines: [afterOf(g, r2)] } : a.npc };
   };
   var roomLines = (p2) => p2.room && p2.room.seen ? [{ t: `${p2.room.seen}そばで、${p2.room.who}が様子を見ている。` }] : p2.room && p2.room.talk ? [{ who: p2.room.who, t: p2.room.talk }] : [];
-  var afterLines = (g, p2) => p2.tier === "small" ? [...g.C.lights ? [{ t: `${p2.room.short}に、灯りが戻った。` }] : [], { t: g.C.wheel ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」と書いてあり、すみに2本の矢印が描いてある。` : g.C.key ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」と書いてあり、すみに${g.C.stampName}が描いてある。` : `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」と書いてあり、${g.C.stampName}は「${p2.tag.stamp}」。` }, { who: p2.room.who, t: afterOf(g, p2.room) }] : p2.tier === "mid" ? [{ t: `${g.C.tagName}の番号が、すべて分かった。` }] : openLines(g).map((t) => ({ t }));
+  var afterLines = (g, p2) => p2.tier === "small" ? [...g.C.lights ? [{ t: `${p2.room.short}に、灯りが戻った。` }] : [], { t: g.C.wheel ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」。すみに、2本の矢印。` : g.C.key ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」。すみに、${g.C.stampName}。` : `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」。${g.C.stampName}は「${p2.tag.stamp}」。` }, { who: p2.room.who, t: afterOf(g, p2.room) }] : p2.tier === "mid" ? [{ t: `${g.C.tagName}の番号が、そろった。` }] : openLines(g).map((t) => ({ t }));
   function tagsHtml(A3, big2) {
     const { G: G2, S: S19, esc: esc10 } = A3, knowNo = !!S19.solved.m1, sm = G2.puzzles.filter((p2) => p2.tier === "small");
     const list = knowNo && G2.lv === 1 ? sm.slice().sort((a, b) => a.tag.no - b.tag.no) : sm;
@@ -68049,11 +68403,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       <div class="cs-nos cs-night${C7.trace ? " day" : ""}" data-n="${p2.digits}">${p2.data.ids.map((id2) => {
       const q = G2.puzzles.find((x) => x.id === id2);
       return `<button type="button" class="cs-no" data-toy="cs_no" data-v="0">${C7.trace ? TRACE[C7.trace](q.tag.no, p2.digits) : blink(q.tag.no)}<span>${esc10(q.room.short).replace(/(の|観測|職員室)(?=.)/, "$1<wbr>")}</span><b>？</b></button>`;
-    }).join("")}</div><p class="cs-lab">${C7.trace ? "札" : "乗り物"}を押すたびに、その番号が変わる。全部決めたら「答える」。</p></div>`;
+    }).join("")}</div></div>`;
     if (p2.tier === "mid") {
       const nm = (id2) => G2.puzzles.find((q) => q.id === id2).room.short;
       return `<div class="cs"><p class="cs-say">${esc10(C7.midAsk)}</p><ul class="cs-log">${p2.data.clues.map((c2) => `<li>${esc10(clueText(c2, nm))}</li>`).join("")}</ul>
-      <div class="cs-nos" data-n="${p2.digits}">${p2.data.ids.map((id2) => `<button type="button" class="cs-no" data-toy="cs_no" data-v="0"><span>${esc10(G2.puzzles.find((q) => q.id === id2).room.short)}</span><b>？</b></button>`).join("")}</div><p class="cs-lab">押すたびに番号が変わる。全部決めたら「答える」。</p></div>`;
+      <div class="cs-nos" data-n="${p2.digits}">${p2.data.ids.map((id2) => `<button type="button" class="cs-no" data-toy="cs_no" data-v="0"><span>${esc10(G2.puzzles.find((q) => q.id === id2).room.short)}</span><b>？</b></button>`).join("")}</div></div>`;
     }
     if (p2.data.st) {
       const ls = G2.puzzles.filter((q) => q.tier === "small"), l2 = G2.lv === 1 ? ls.slice().sort((a, b) => a.tag.no - b.tag.no) : ls, k = KEY3[C7.key];
@@ -68302,8 +68656,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         const it = W10.items[id2];
         return `<span class="key${used.includes(id2) ? " in" : ""}">${used.includes(id2) ? esc10(it.mark) : `<i class="ghost">${esc10(it.mark)}</i>`}<small>${esc10(it.name)}</small></span>`;
       }).join("")}</div>
-      <p class="small center">鍵穴が${p2.lock.length}つある。${used.length ? `${used.length}つ埋まった。` : ""}${G2.puzzles.some((q) => W10.items[q.id] && haveItem(S19, q.id)) ? "" : "合う道具は、謎を解いた部屋の小箱に入っている。"}</p></div></div>
-      ${G2.case ? `<div class="row door-act">${p2.lock.every((id2) => used.includes(id2) || haveItem(S19, id2)) ? `<button class="pri" data-useall="${p2.id}">鍵を差して開ける</button>` : '<button data-cmd="items">どうぐを見る</button>'}</div>` : `<div class="row door-act"><button class="pri" data-use="${p2.id}"${sel ? "" : " disabled"}>${sel ? `${esc10(sel.mark)} ${esc10(sel.name)}を使う` : "持ち物を選んで使う"}</button>${used.length ? `<button data-pull="${p2.id}">差した道具を抜く</button>` : ""}<button data-cmd="items">どうぐを選ぶ</button>${p2.lock.some((id2) => haveItem(S19, id2) && !used.includes(id2)) ? `<button data-useall="${p2.id}">合う鍵をまとめて差す</button>` : ""}</div>`}${(S19.stuck || 0) >= 3 ? `<div class="row"><button class="wide" data-force="${p2.id}">どうしても開かない（扉を開ける）</button></div>` : ""}<p class="fb" id="fb-door"></p></section>`;
+      <p class="small center">鍵穴が${p2.lock.length}つある。${used.length ? `${used.length}つ埋まった。` : ""}${G2.puzzles.some((q) => W10.items[q.id] && haveItem(S19, q.id)) ? "" : "ぴったりの鍵は、まだ持っていない。"}</p></div></div>
+      ${G2.case ? `<div class="row door-act">${p2.lock.every((id2) => used.includes(id2) || haveItem(S19, id2)) ? `<button class="pri" data-useall="${p2.id}">鍵を差して開ける</button>` : '<button data-cmd="items">どうぐを見る</button>'}</div>` : `<div class="row door-act"><button class="pri" data-use="${p2.id}"${sel ? "" : " disabled"}>${sel ? `${esc10(sel.mark)} ${esc10(sel.name)}を使う` : "どれを使う？"}</button>${used.length ? `<button data-pull="${p2.id}">差した道具を抜く</button>` : ""}<button data-cmd="items">どうぐを選ぶ</button>${p2.lock.some((id2) => haveItem(S19, id2) && !used.includes(id2)) ? `<button data-useall="${p2.id}">合う鍵をまとめて差す</button>` : ""}</div>`}${(S19.stuck || 0) >= 3 ? `<div class="row"><button class="wide" data-force="${p2.id}">力ずくで開ける</button></div>` : ""}<p class="fb" id="fb-door"></p></section>`;
     } else {
       const rm = W10.room[S19.pos], pf = rm.furn.find((f2) => f2.role === "puzzle");
       let look = S19.look[S19.pos];
@@ -68319,14 +68673,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const f = look != null ? rm.furn[look] : null;
       const zoom = (t, b) => `<section class="card zoom"><header><h3>${esc10(t)}</h3></header><div class="fit"><div class="fitin">${b}</div></div></section>`;
       if (G2.case && p2.tier === "big" && S19.solved[p2.id]) hereH += openedHtml(A3);
-      else if (!f) hereH += zoom("部屋の中", '<p class="center">気になる物はあるだろうか。</p>');
+      else if (!f) hereH += zoom("部屋の中", '<p class="center">静かだ。</p>');
       else {
         const mine = !coop || f.role !== "flavor" || f.j % np === me;
-        if (!mine) hereH += zoom(f.name, "<p>こちらからは裏側しか見えない。ほかの人の画面で調べられる。</p>");
+        if (!mine) hereH += zoom(f.name, "<p>こちらからは、裏側しか見えない。だれかの所からなら——</p>");
         else if (f.role === "puzzle") hereH += S19.solved[p2.id] ? zoom(f.name, "<p>ここの謎は解いた。</p>" + (G2.H === "HR" && p2.lens ? S19.lens && S19.lens[p2.id] ? `<p>道具のかげに、小さく「<b>${esc10(p2.lens)}</b>」と浮かんでいる。</p>` : S19.sel && haveItem(S19, S19.sel) ? `<button class="wide" data-lens="${p2.id}">選んだ道具をかざす</button>` : "" : "")) : cardHtml(A3, p2, false);
         else if (f.role === "safe") {
           const it = W10.items[p2.id];
-          hereH += `<section class="card zoom" id="safe"><header><h3>${esc10(f.name)}</h3></header><div class="fit"><div class="fitin"><div class="doorart" aria-hidden="true">${S19.solved[p2.id] ? artHtml(ST, "safeopen", "📭", "furniture") + (haveItem(S19, p2.id) ? "" : `<b class="inbox">${esc10(it.mark)}</b>`) : artHtml(ST, "safe", "🔐", "furniture")}</div>${!S19.solved[p2.id] ? "<p>しっかり閉まっている。この部屋の謎が解ければ開きそうだ。</p>" : haveItem(S19, p2.id) ? "<p>空っぽだ。中身はもう持っている。</p>" : `<p>ふたが開いている。中に <b>${esc10(it.mark)} ${esc10(it.name)}</b> が入っている。</p>`}</div></div>${S19.solved[p2.id] && !haveItem(S19, p2.id) ? `<button class="pri wide" data-take="${p2.id}">拾う</button>` : ""}</section>`;
+          hereH += `<section class="card zoom" id="safe"><header><h3>${esc10(f.name)}</h3></header><div class="fit"><div class="fitin"><div class="doorart" aria-hidden="true">${S19.solved[p2.id] ? artHtml(ST, "safeopen", "📭", "furniture") + (haveItem(S19, p2.id) ? "" : `<b class="inbox">${esc10(it.mark)}</b>`) : artHtml(ST, "safe", "🔐", "furniture")}</div>${!S19.solved[p2.id] ? "<p>しっかり閉まっている。</p>" : haveItem(S19, p2.id) ? "<p>もう、空っぽだ。</p>" : `<p>ふたが開いている。中に <b>${esc10(it.mark)} ${esc10(it.name)}</b> が入っている。</p>`}</div></div>${S19.solved[p2.id] && !haveItem(S19, p2.id) ? `<button class="pri wide" data-take="${p2.id}">拾う</button>` : ""}</section>`;
         } else hereH += zoom(f.name, `<p>${esc10(f.text)}</p>`);
       }
     }
@@ -68335,7 +68689,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const it = W10.items[q.id];
       const spent = Object.values(S19.used || {}).some((u2) => u2.includes(q.id));
       return `<button class="item${S19.sel === q.id ? " on" : ""}${spent ? " spent" : ""}" data-sel="${q.id}" aria-pressed="${S19.sel === q.id}"><span class="mk">${esc10(it.mark)}</span><span>${esc10(it.name)}${spent ? `<small>${heldBy(A3.G, S19, q.id) ? "差したまま" : "使用ずみ"}</small>` : ""}</span>${spent && A3.G.H === "HQ" && q.engr ? `<small class="engr">裏に、小さく「${esc10(q.engr)}」と彫ってある。</small>` : ""}</button>`;
-    }).join("")}</div><p class="small soft">${G2.case ? "鍵の名前は、開けられる場所の名前。その場所へ行くと使える。鍵穴がいくつもある場所は、合鍵を全部そろえて差す。" : "鍵の名前は、最初に開けられる部屋の名前。選んでから、その扉の前で「使う」。大きな扉は、鍵をいくつもそろえて差す。扉を開けた鍵は手元に戻る。"}</p>` : '<p class="small soft">まだ何も持っていない。謎を解くと、小箱から道具が手に入る。</p>'}</section>`;
+    }).join("")}</div><p class="small soft">${G2.case ? "どの鍵にも、場所の名前がついている。" : "どの鍵にも、部屋の名前がついている。"}</p>` : '<p class="small soft">まだ、何も持っていない。</p>'}</section>`;
     const html = `<section class="pane" data-pane="map">${map}</section><section class="pane" data-pane="here">${hereH}</section><section class="pane" data-pane="items">${invH}</section><section class="pane" data-pane="final">${finalHtml(A3)}</section>`;
     return { html, cmds: cmdHtml(A3, canTalk, inv.length, solvedN, ST.mapCmd), msg: exploreMsg(A3, W10, solvedN), panes: ["map", "here", "items", "final"], labels: { map: ST.mapName || "地図", here: ar.name, items: "どうぐ", final: ST.finalTitle }, def: "map", wide: ["map", "final"], place: ar.name, inv: inv.length };
   }
@@ -68359,18 +68713,18 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         S19.shiftAt = ev.n;
       }
       const shL = sh3 && S19.shiftAt === ev.n ? [{ t: sh3.line }] : [];
-      if (G2.case) return { key: "solve" + ev.n, lines: afterLines(G2, p2).flatMap((l) => lines2(l.t, l.who)).concat(W10.items[p2.id] ? [{ t: "この部屋の小箱から、かちりと音がした。" }] : []) };
-      return { key: "solve" + ev.n, lines: [{ who: "手帳", t: `「${titleOf(A3.G, p2)}」を解いた。答えは手帳に残してある。` }].concat(W10.items[p2.id] ? [{ t: "この部屋の小箱から、かちりと音がした。" }] : []).concat(shL).concat(lines2(ST.announceLines[solvedN % ST.announceLines.length], ST.announce)) };
+      if (G2.case) return { key: "solve" + ev.n, lines: afterLines(G2, p2).flatMap((l) => lines2(l.t, l.who)).concat(W10.items[p2.id] ? [{ t: "小箱が、かちりと鳴った。" }] : []) };
+      return { key: "solve" + ev.n, lines: [{ who: "手帳", t: `「${titleOf(A3.G, p2)}」、解けた。手帳に書いておこう。` }].concat(W10.items[p2.id] ? [{ t: "小箱が、かちりと鳴った。" }] : []).concat(shL).concat(lines2(ST.announceLines[solvedN % ST.announceLines.length], ST.announce)) };
     }
-    if (!solvedN && S19.pos === 0 && (S19.seen || []).length <= 1) return { key: "pro", lines: (A3.introNow ? [] : openingLines(A3).flatMap((l) => lines2(l.t, l.who))).concat([{ t: "まずは、地図で行き先を決めよう。" }]) };
+    if (!solvedN && S19.pos === 0 && (S19.seen || []).length <= 1) return { key: "pro", lines: (A3.introNow ? [] : openingLines(A3).flatMap((l) => lines2(l.t, l.who))).concat([{ t: "さて、どこから行こう。" }]) };
     const L2 = lines2(ar.desc, ar.name);
-    if (here.kind !== "puzzle") L2.push({ t: `${ar.npc.name}がいる。` });
+    if (here.kind !== "puzzle") L2.push({ t: `${ar.npc.name}が、何か言いたそうだ。` });
     else if (G2.case && W10.at[S19.pos] && !S19.solved[W10.at[S19.pos].id] && isOpen(S19, W10.at[S19.pos])) {
       const q = W10.at[S19.pos], x = q.tier === "mid" ? ST.midIntro : q.tier === "big" ? ST.bigIntro : "";
       L2.push(...x ? lines2(x) : roomLines(q).flatMap((l) => lines2(l.t, l.who)));
     } else {
       const p2 = W10.at[S19.pos];
-      if (p2 && !S19.solved[p2.id]) L2.push({ t: isOpen(S19, p2) ? "ここに謎がある。解くと、この部屋の小箱が開く。" : G2.case ? "鍵がかかっている。" + (ready(S19, p2) ? "持っている鍵で開けられる。" : "合う鍵は、ほかの部屋の小箱にある。") : "扉に鍵がかかっている。「どうぐ」から合う道具を選んで使う。" });
+      if (p2 && !S19.solved[p2.id]) L2.push({ t: isOpen(S19, p2) ? "何かある。" : G2.case ? "鍵がかかっている。" + (ready(S19, p2) ? "この鍵が、合いそうだ。" : "合う鍵は、まだない。") : "扉に、鍵がかかっている。" });
     }
     return { key: "here" + S19.pos, lines: L2 };
   }
@@ -68468,7 +68822,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     }
     return "";
   }
-  var USE_MSG = { nofit: "この鍵穴には合わない。", already: "それはもう差してある。", held: "その道具は、ほかの扉に差したままだ。その扉で抜いてから使おう。", pull: "差してあった道具を抜いた。", fit: "かちり。鍵穴が一つ埋まった。", open: "" };
+  var USE_MSG = { nofit: "この鍵穴には合わない。", already: "それはもう差してある。", held: "あれは、ほかの扉に差したままだ。", pull: "差してあった道具を抜いた。", fit: "かちり。鍵穴が一つ埋まった。", open: "" };
   var PRE = /* @__PURE__ */ new Set();
   function preloadWorld(A3) {
     if (typeof Image === "undefined" || !A3.G || A3.G.flow !== "explore") return;
@@ -68573,44 +68927,43 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const S19 = A3.S, esc10 = A3.esc, solved = !!S19.solved[p2.id];
     const pin = readonly ? `<button class="pin${(S19.pins || []).includes(p2.id) ? " on" : ""}" data-pin="${p2.id}" aria-label="ピン留め">ピン</button>` : "";
     const tail = p2.noans ? `<button class="pri wide" data-pane="final">${esc10(A3.G.C.toFinal || "正面の扉へ")}</button>` : solved ? `<div class="got">${[...p2.answer].map((c2) => `<span class="tile">${esc10(c2)}</span>`).join("")}</div>` : `<form class="ans" data-id="${p2.id}"><input id="in-${p2.id}" autocomplete="off" autocapitalize="off" placeholder="${p2.digits ? p2.digits + "けたの番号" : "ひらがなで"}"${p2.digits ? ' inputmode="numeric"' : ""} enterkeyhint="done" aria-label="${esc10(titleOf(A3.G, p2))}の答え"><button class="pri">答える</button></form><p class="fb" id="fb-${p2.id}"></p>`;
-    const keep = !solved && p2.memoNote ? `<div class="keep"><b>覚えておく</b>${esc10(p2.memoNote)}<small>覚えておくと楽。メモ欄を使ってもよい</small></div>` : "";
+    const keep = !solved && p2.memoNote ? `<div class="keep"><b>覚えておく</b>${esc10(p2.memoNote)}</div>` : "";
     const glow2 = readonly && (A3.glow || []).includes(p2.id) ? " glow" : "";
     return `<section class="card${readonly ? "" : " cscard"}${solved ? " solved" : ""}${glow2}" id="${readonly ? "b-" : "c-"}${p2.id}"><header>${partMark(esc10, p2)}<h3>${esc10(titleOf(A3.G, p2))}</h3>${pin}${p2.room ? "" : `<span class="pg">p.${p2.page}</span>`}${hintBtn(A3, p2.id, readonly, p2.related)}</header>
-    <div class="fit"><div class="fitin">${bodyHtml(A3, p2)}${p2.noans ? `<p class="small center">ここには、答えを入れる所が無い。「答えは、${esc10(A3.ST.finalTitle)}へ」</p>` : ""}${keep}${readonly || solved ? hintList(A3, p2.id, p2.hints) : ""}${solved && p2.note ? `<p class="note">✎ ${esc10(p2.note)}</p>` : ""}</div></div>${solved ? "" : memoHtml(S19, esc10, p2.id)}${tail}</section>`;
+    <div class="fit"><div class="fitin">${bodyHtml(A3, p2)}${p2.noans ? `<p class="small center">「答えは、${esc10(A3.ST.finalTitle)}へ」</p>` : ""}${keep}${readonly || solved ? hintList(A3, p2.id, p2.hints) : ""}${solved && p2.note ? `<p class="note">✎ ${esc10(p2.note)}</p>` : ""}</div></div>${solved ? "" : memoHtml(S19, esc10, p2.id)}${tail}</section>`;
   }
   var DIFF_NAME = { intro: "見習い", easy: "助手", normal: "探偵", hard: "名探偵", master: "伝説の探偵" };
-  var DIFF_SAY = { intro: "解き方も書いてある", easy: "自分で気づく", normal: "手がかりは遠回し", hard: "謎に謎が重なる", master: "手がかりが散らばる" };
-  var DIFF_OPTS = Object.keys(DIFF_NAME).map((k) => `<option value="${k}">${DIFF_NAME[k]}（${DIFF_SAY[k]}）</option>`).join("");
+  var DIFF_OPTS = Object.keys(DIFF_NAME).map((k) => `<option value="${k}">${DIFF_NAME[k]}</option>`).join("");
   function sceneOf(t, G2) {
     if (G2.hidden) return t;
     const s = String(t).split(/(?<=[。」])/), k = s.findIndex((x) => x.includes("{{windows}}"));
     return k >= 0 ? s.slice(0, k + 1).join("") : t;
   }
   var SCENE_NUDGE = {
-    HA: "はじめに見た落書きに書いてあった「名前」は、どの字のことだろう。",
-    HF: "はじめに見た落書きに書いてあった「名前」は、どの字のことだろう。",
-    HG: "はじめに見た落書きに書いてあった「名前」は、どの字のことだろう。",
-    HH: "はじめに見た落書きに書いてあった「名前」は、どの字のことだろう。",
-    HI: "はじめに見た落書きに書いてあった「名前」は、どの字のことだろう。",
-    HU: "題名の字の書き方を、もう一度見くらべてみよう。",
-    HV: "題名の中の、かぎ括弧に囲まれた字を、もう一度探してみよう。",
-    HN: "部屋の飾りに彫ってあった小さな字を、もう一度思い出そう。",
-    HP: "手帳の隅の目録と、紙の隅の部品の絵を、見比べてみよう。",
-    HQ: "使い終えた道具の裏の字を、手に入れた順に読んでみよう。",
-    HR: "はじめに手に入れた道具を、解いた謎の部屋で使ってみよう。",
-    HM: "手帳に挟まっていた、穴あきの札を、もう一度見てみよう。",
-    HB: "はじめに気になった、説明のない印を、もう一度見てみよう。",
-    HC: "はじめに気になった、紙の番号を、もう一度見てみよう。",
-    HK: "はじめに見た、紙の隅の部品の絵を、もう一度見てみよう。",
-    HEa: "はじめに見た紙切れの言葉を、もう一度思い出そう。",
-    HEd: "はじめに見た紙切れの言葉を、もう一度思い出そう。",
-    HD: "夜の地図に浮かんだ字を、もう一度思い出そう。"
+    HA: "はじめに見た落書き。あの「名前」とは、何の名前だろう。",
+    HF: "はじめに見た落書き。あの「名前」とは、何の名前だろう。",
+    HG: "はじめに見た落書き。あの「名前」とは、何の名前だろう。",
+    HH: "はじめに見た落書き。あの「名前」とは、何の名前だろう。",
+    HI: "はじめに見た落書き。あの「名前」とは、何の名前だろう。",
+    HU: "題名の字。書き方が、ひとつだけちがわないか。",
+    HV: "題名の、かぎ括弧。どうして、そこだけ。",
+    HN: "部屋の飾りに、小さな字が彫ってあった。",
+    HP: "紙の隅の部品の絵と、手帳の目録。同じ形がある。",
+    HQ: "道具の裏の字。最初に手に入れたのは、どれだったか。",
+    HR: "最初に手に入れた道具。あの部屋で、かざしていたら——",
+    HM: "手帳の、穴あきの札。題名の字と、マスの数が同じだ。",
+    HB: "ひとつだけ、説明のない印があった。",
+    HC: "紙の番号は、どうして飛び飛びなのだろう。",
+    HK: "紙の隅の、部品の絵。よく見ると、字がある。",
+    HEa: "はじめに見た紙切れは、使われずに残ったものの話だった。",
+    HEd: "はじめに見た紙切れは、使われずに残ったものの話だった。",
+    HD: "夜の地図に、字が浮かんでいた。"
   };
   function finalHints(G2) {
     if (!G2 || !G2.hidden) return [];
     if (G2.case) return G2.finalHints;
     const key2 = G2.H === "HE" ? G2.heDir === "desc" ? "HEd" : "HEa" : G2.H;
-    return ["この扉は、表の答えとは別の答えで開くのかもしれない。はじめのほうで気になったことを思い出そう。", SCENE_NUDGE[key2] || "気になった所を、もう一度見直そう。", `本当の答えは「${[...G2.T][0]}」で始まる${[...G2.T].length}文字。`];
+    return ["扉は、ほかの答えを待っている。はじめのほうで、何か気になったはず。", SCENE_NUDGE[key2] || "気になったまま、置いてきたことがある。", `本当の答えは「${[...G2.T][0]}」で始まる${[...G2.T].length}文字。`];
   }
   function finalHtml(A3) {
     const { G: G2, S: S19, ST, esc: esc10 } = A3;
@@ -68619,7 +68972,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return `<section class="card final${hn ? " hinted" : ""}" id="c-final"><header><h3>${esc10(ST.finalTitle)}</h3>${hs.length ? hintBtn(A3, "final", false, G2.hiddenRelated) : ""}</header>
     <div class="fit"><div class="fitin">
     <p class="scene">${esc10(fill(sceneOf(ST.finalScene, G2), G2))}</p>
-    ${G2.inner ? `<div class="doorrow${A3.carveBig ? " big" : ""}">` : ""}${G2.case && Object.keys(S19.solved).length ? tagsHtml(A3) : ""}${G2.inner ? `<button type="button" class="carve" id="bCarve" aria-label="飾り彫りを大きくする・戻す">${innerSvg(G2)}<small>${A3.carveBig ? "押すと戻る" : "押すと拡大"}</small></button></div>` : ""}${wins}
+    ${G2.inner ? `<div class="doorrow${A3.carveBig ? " big" : ""}">` : ""}${G2.case && Object.keys(S19.solved).length ? tagsHtml(A3) : ""}${G2.inner ? `<button type="button" class="carve" id="bCarve" aria-label="飾り彫りを大きくする・戻す">${innerSvg(G2)}<small>${A3.carveBig ? "−" : "＋"}</small></button></div>` : ""}${wins}
     <p class="small center soft seedline">種 ${esc10(S19.seed)}　${DIFF_NAME[S19.d] || ""}${S19.mode !== "solo" ? "　" + { race: "早解き対戦", coop: "協力" }[S19.mode] + " " + S19.n + "人・" + S19.p + "番" : ""}${S19.k ? "　知識あり" : ""}</p>
     </div></div>
     <div class="ans"><input id="in-final" autocomplete="off" placeholder="答えが分かったら、ここに" enterkeyhint="done" aria-label="${esc10(ST.finalTitle)}の答え"><button class="hold" id="bFinal"><span>答える</span></button></div>
@@ -68665,7 +69018,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     if (!solvedN) msg = { key: "pro", lines: openingLines(A3).flatMap((l) => lines2(l.t, l.who)).concat(lines2(G2.flow === "open" ? ST.openIntro : ST.smallIntro)) };
     else {
       const last = G2.puzzles.find((p2) => p2.id === S19.lastSolved) || order2.filter((p2) => S19.solved[p2.id]).pop();
-      const L2 = [{ who: "手帳", t: `「${titleOf(G2, last)}」を解いた。答えは手帳に残してある。` }];
+      const L2 = [{ who: "手帳", t: `「${titleOf(G2, last)}」、解けた。` }];
       let line2 = "";
       if (!vis2.length) line2 = ST.blank;
       else {
@@ -68691,7 +69044,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const cells3 = (f) => sm.map((p2, i) => `<div class="stor">${[...Array(W10).keys()].map((q) => f(p2, i, q)).join("")}</div>`).join("");
     const led = cells3((p2, i, q) => `<span>${got.has(p2.id) ? esc10([...p2.title][q] || "") : ""}</span>`);
     const card2 = cells3((p2, i, q) => `<span class="${G2.stencil[i] === q ? "hole" : "sol"}"></span>`);
-    return `<div class="stwrap"><p class="small center soft">解いた謎の題名の控え。手帳の隅には、穴あきの札が挟まっている（押すと動く）。</p>
+    return `<div class="stwrap"><p class="small center soft">手帳の隅に、穴あきの札がはさまっている。</p>
     <div class="stbox" id="stBox" style="--rows:${sm.length}"><div class="stled">${led}</div><button type="button" class="stcard" data-toy="stencil_move" aria-label="穴あきの札">${card2}</button></div></div>`;
   }
   function bookHtml(A3) {
@@ -68702,12 +69055,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const rest = solved.filter((p2) => !pins.includes(p2.id));
     return `${pinned.length ? `<div class="compare n${pinned.length}">${pinned.map((p2) => `<div class="pane">${cardHtml(A3, p2, true)}</div>`).join("")}</div>` : ""}
     <div class="story"><div class="mk">${A3.icon}</div>${ST.sub ? `<p class="small center soft">${esc10(ST.sub)}</p>` : ""}${ST.prologue.map((t) => `<p>${esc10(t)}</p>`).join("")}</div>
-    ${G2.case ? `<div class="kizuki"><b>あつめた${esc10(G2.C.tagName)}</b>${tagsHtml(A3)}${G2.slips ? `<b>ひろった紙切れ</b>${slipsAt(G2, S19.seen || [0], esc10) || '<p class="small soft">まだ無い。</p>'}` : ""}${(S19.falses || []).length ? `<b>偽りの結末で、分かったこと</b>${S19.falses.map((v) => `<p>${esc10(falseClue(G2, v))}</p>`).join("")}` : ""}${S19.solved.b1 ? openLines(G2).map((t) => `<p>${esc10(t)}</p>`).join("") : ""}</div>` : ""}
-    ${G2.hidden && !G2.case ? `<div class="kizuki"><b>気になったこと</b><ul>${[ST.foreshadow && ST.foreshadow.plant].concat(solved.filter((p2) => p2.note).map((p2) => p2.note)).filter(Boolean).map((t) => `<li>${esc10(t)}</li>`).join("")}</ul><p class="small soft">答えにつながる、かもしれない。</p></div>` : ""}
+    ${G2.case ? `<div class="kizuki"><b>あつめた${esc10(G2.C.tagName)}</b>${tagsHtml(A3)}${G2.slips ? `<b>ひろった紙切れ</b>${slipsAt(G2, S19.seen || [0], esc10) || '<p class="small soft">まだ無い。</p>'}` : ""}${(S19.falses || []).length ? `<b>偽りの結末で、気づいたこと</b>${S19.falses.map((v) => `<p>${esc10(falseClue(G2, v))}</p>`).join("")}` : ""}${S19.solved.b1 ? openLines(G2).map((t) => `<p>${esc10(t)}</p>`).join("") : ""}</div>` : ""}
+    ${G2.hidden && !G2.case ? `<div class="kizuki"><b>気になったこと</b><ul>${[ST.foreshadow && ST.foreshadow.plant].concat(solved.filter((p2) => p2.note).map((p2) => p2.note)).filter(Boolean).map((t) => `<li>${esc10(t)}</li>`).join("")}</ul></div>` : ""}
     ${rest.map((p2) => cardHtml(A3, p2, true)).join("")}
-    ${G2.H === "HP" && G2.partTable ? `<div class="ptab"><p class="small center soft">手帳の隅に貼ってあった、道具箱の目録。</p><div class="ptrow">${G2.partTable.map((r2) => `<span class="ptc">${spr(r2.part, 34)}<b>${esc10(r2.ch)}</b></span>`).join("")}</div></div>` : ""}
+    ${G2.H === "HP" && G2.partTable ? `<div class="ptab"><p class="small center soft">道具箱の目録。</p><div class="ptrow">${G2.partTable.map((r2) => `<span class="ptc">${spr(r2.part, 34)}<b>${esc10(r2.ch)}</b></span>`).join("")}</div></div>` : ""}
     ${G2.H === "HM" && G2.stencil ? stencilHtml(A3, solved) : ""}
-    ${!solved.length ? '<p class="sec">まだ解いた謎はない。</p>' : '<p class="small center">「ピン」で2枚まで上に並べて見比べられる。</p>'}
+    ${!solved.length ? '<p class="sec">まだ、まっ白だ。</p>' : ""}
     <div class="row center" style="margin:16px 0"><button class="pri" id="bBack">いまのページへ戻る</button></div>`;
   }
 
@@ -68878,7 +69231,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
     const s = Math.floor(ms / 1e3), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
     return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0");
   };
-  var FLOW_NAME = { "": "おまかせ（物語の回）", mix: "寄せ集めの謎", explore: "広い舞台を歩く", room: "部屋を調べる", page: "謎だけ解く" };
+  var FLOW_NAME = { "": "物語", mix: "寄せ集めの謎", explore: "広い舞台を歩く", room: "部屋を調べる", page: "謎だけ解く" };
   var KEY_CASEH = "nazo.v6.caseHist";
   var KEY_HINT = "nazo.v6.hintMax";
   var KEY_DIFF = "nazo.v6.diff";
@@ -69064,82 +69417,54 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       nudge = 0;
       const sv2 = savedOk(store.get(KEY_SAVE, null)), hist = store.get(KEY_HIST, []).slice(-5).reverse(), ai = AI.cfg(), mm = memo(), es = envSet();
       const sheet = (id2, title, body) => `<div class="sheet" id="sh-${id2}" hidden role="dialog" aria-modal="true" aria-label="${title}"><div class="win sheetwin"><header><h2>${title}</h2><button class="close" data-close aria-label="閉じる">✕</button></header><div class="sheetbody">${body}</div></div></div>`;
-      const help = `<div class="help">
-        <h4>遊び方</h4><ul>
-          <li>謎を解くたびに、物語が先へ進む。答えは謎ごとの欄に入れて「答える」。</li>
-          <li>最後の答え（「こたえ」）は、分かったらいつ出してもよい。ボタンを2回押して決める。</li>
-          <li>ヒントは謎ごとに3段階。見た回数は記録に残る。出す数は、始める前に0〜3から選ぶ（途中でも、設定の「遊ぶ環境」で変えられる）。</li>
-          <li>むずかしさは5つ。${Object.keys(DIFF_NAME).map((k) => `${DIFF_NAME[k]}＝${DIFF_SAY[k]}`).join("、")}。</li>
-          <li>上の帯の「文字表」で、五十音表・キーボード・フリック入力の並び・アルファベット・数字をいつでも見られる。</li>
-          <li>手帳で、解いた謎を見返せる。2枚まで並べて見比べられる。</li>
-          <li>進み具合はこの端末に自動で保存され、表紙の「つづきから」で戻れる。</li></ul>
-        <h4>操作</h4><ul>
-          <li>ボタンや札は、箱のどこを押しても反応する。長押しは使わない。</li>
-          <li>下の窓の文は、窓を押すか Enter で先へ進む。▼ は次の文がある印。</li>
-          <li>PCでは、矢印キーでボタンの間を動き、Enter で決める。◀▶ の矢印キーで謎の札を切り替える。</li></ul>
-        <h4>地図と部屋</h4><ul>
-          <li>「ちず」で行きたい場所を選ぶと、そこまで歩く。</li>
-          <li>部屋では家具を押して調べる。開いた小箱の道具は「拾う」で持てる。</li>
-          <li>「…」の印が出ている人とは、話ができる。</li>
-          <li>鍵のかかった場所は、合う鍵を持って行くと開けられる。</li></ul>
-        <h4>種・対戦・協力</h4><ul>
-          <li>種は謎の番号。同じ種なら、同じ謎になる。</li>
-          <li>対戦：全員が同じ種を入れ、遊び方を「早解き対戦」にして始める。時間を比べる。</li>
-          <li>協力：全員が同じ種と人数を入れ、自分の番号だけ別にする。手がかりが分かれて見える。</li>
-          <li>「知識を使う謎も出す」にすると、連想・語呂合わせ・反対語などの謎も出る。</li><li>遊び方は、広い舞台の地図を歩く「広い舞台を歩く」、一つの部屋を調べる「部屋を調べる」、舞台なしで謎だけ解く「謎だけ解く」から選べる。</li><li>「おまかせ」は、物語と謎がひとつながりになった「物語の回」。「寄せ集めの謎」にすると、200種類以上の謎から毎回ちがう組み合わせで出る。協力と「知識を使う謎も出す」のときも、寄せ集めになる。</li></ul>
-        <h4>遊ぶ環境</h4><ul>
-          <li>スマホかPCか、イヤホンで左右の音が分かるかで、出る謎が少し変わる。どの謎も、その1台だけで解ける。</li>
-          <li>2台以上で遊ぶときは、全員が同じ環境の設定にする（共有の文に入る）。</li></ul>
-        <h4>音</h4><ul>
-          <li>最初は音が出ない。遊ぶ画面の右上にあるスピーカーの印で、効果音とBGMを別々にオンにできる。</li></ul>
-        <h4>思い出の設定</h4><ul>
-          <li>遊ぶ人の名前（4人まで）や場所・出来事を入れると、物語の始めと結末に出てくる。</li>
-          <li>合言葉を本当の答えにすると、ひとりで遊ぶときに自分たちだけの謎になる。</li>
-          <li>この端末にだけ保存し、共有カードやURLには入らない。</li></ul>
-      </div>`;
-      const envP = `<p class="small soft">スマホかPCか、イヤホンをしているかで、出る謎が少し変わる。どの謎もこの1台で解ける。2台以上で遊ぶときは、全員を同じにする。</p>
-      <label>端末<select id="eDev"><option value="auto">自動で判定（いまは${detectDevice() === "phone" ? "スマホ" : "PC"}）</option><option value="phone">スマホ</option><option value="pc">PC</option></select></label>
-      <label>イヤホン<select id="eEar"><option value="0">なし</option><option value="1">あり（左右の音が分かる）</option></select></label>
-      <div class="row"><button id="eTest">テスト音</button><span class="small" id="eMsg"></span></div>
-      <p class="small soft">テスト音は、左の耳→右の耳の順に鳴る。そう聞こえれば「あり」にする。「あり」のときだけ、左右の音を聞き分ける謎が出る。</p>
-      <label>むずかしさ（「新しく始める」のとき）<select id="eDiff">${DIFF_OPTS}</select></label>
-      <label>ヒントの数（謎1つにつき）<select id="eHint"><option value="3">3つまで</option><option value="2">2つまで</option><option value="1">1つだけ</option><option value="0">出さない</option></select></label>
-      <p class="small soft">少なくすると、答えに近いほうのヒントから出なくなる。「${DIFF_NAME.hard}」と「${DIFF_NAME.master}」の最後の扉には、いつもヒントが出ない。</p>`;
-      const memoP = `<p class="small soft">遊ぶ人の名前や、思い出の場所・出来事を入れると、物語の始めと結末に出てくる。空欄なら普段どおり。合言葉はひらがな3〜5文字で、本当の答えにできるのは、ひとりで「${DIFF_NAME.normal}」から上を遊ぶときだけ（隠し謎のある回）。この端末にだけ保存し、共有カードやURLには入らない。</p>
+      const help = `<div class="help"><ul>
+          <li>「!」の部屋に、謎がひとつ。</li>
+          <li>「…」の場所に、だれかがいる。</li>
+          <li>最後の答えは、分かったときに。</li>
+          <li>行きづまったら、手帳。</li></ul>
+        <h4>種</h4><p>謎の番号。同じ種からは、同じ謎が生まれる。</p>
+        <h4>早解き対戦</h4><p>みんなで同じ種。いちばん早く解いた人の勝ち。</p>
+        <h4>協力</h4><p>みんなで同じ種、番号だけ別々。手がかりが、ひとりずつの画面に分かれる。</p></div>`;
+      const envP = `<label>端末<select id="eDev"><option value="auto">自動（${detectDevice() === "phone" ? "スマホ" : "PC"}）</option><option value="phone">スマホ</option><option value="pc">PC</option></select></label>
+      <label>イヤホン<select id="eEar"><option value="0">なし</option><option value="1">あり</option></select></label>
+      <div class="row"><button id="eTest">左右の音をたしかめる</button><span class="small" id="eMsg"></span></div>
+      <label>むずかしさ<select id="eDiff">${DIFF_OPTS}</select></label>
+      <label>ヒント<select id="eHint"><option value="3">3つ</option><option value="2">2つ</option><option value="1">1つ</option><option value="0">なし</option></select></label>`;
+      const memoP = `<p class="small soft">物語のどこかに、そっと出てくる。残るのは、この端末の中だけ。</p>
         <div class="names">${[0, 1, 2, 3].map((i) => `<input id="mN${i}" maxlength="10" placeholder="名前${i + 1}" value="${esc9(memoNames(mm)[i] || "")}">`).join("")}</div>
         <input id="mPl" maxlength="16" placeholder="場所や出来事" value="${esc9(mm.place || "")}">
-        <input id="mW" maxlength="8" placeholder="合言葉" value="${esc9(mm.word || "")}">
+        <input id="mW" maxlength="8" placeholder="合言葉（ひらがな3〜5文字）" value="${esc9(mm.word || "")}">
         <label class="chk"><input type="checkbox" id="mUse"${mm.useT ? " checked" : ""}> 合言葉を本当の答えにする</label>
         <div class="row"><button id="mSave">保存</button><button id="mClear">消す</button></div><p class="small soft" id="mMsg"></p>`;
-      const aiP = `<select id="aiUse"><option value="claude">Claude（claude.ai の公開ページでだけ）</option><option value="none">なし</option><option value="gemini">Gemini</option></select>
-        <p class="small soft">Claude：毎回ちがう物語と、人物との会話が付く。使えるのは claude.ai の公開ページを開いたときだけで、開いた人の Claude の利用枠を使う。</p>
-        <div id="aiMore"><p class="small soft">キーはこの端末のブラウザにだけ保存する。使い道は、物語の一言と、間違えた答えへのひとこと。</p>
+      const aiP = `<select id="aiUse"><option value="claude">Claude（claude.ai で開いたとき）</option><option value="none">なし</option><option value="gemini">Gemini</option></select>
+        <p class="small soft">登場人物と、話ができるようになる。Claude の利用枠は、開いた人のもの。</p>
+        <div id="aiMore"><p class="small soft">キーが残るのは、この端末の中だけ。</p>
         <input id="aiKey" type="password" autocomplete="off" placeholder="APIキー" value="${esc9(ai.key || "")}">
         <div class="row"><button id="aiSave">保存</button><button id="aiTest">接続を確かめる</button></div><p class="small soft" id="aiMsg"></p></div>`;
       const creditP = `<div class="credit"><p>言葉の辞書の一部に JMdict（Electronic Dictionaries Research Group）を CC BY-SA 4.0 のもとで使っている。<a href="https://www.edrdg.org/edrdg/licence.html" target="_blank" rel="noopener">www.edrdg.org</a></p><p>文字：Zen Kaku Gothic New・Zen Old Mincho（SIL Open Font License 1.1）</p></div>`;
       const TABS = [["help", "ヘルプ", help], ["env", "遊ぶ環境", envP], ["memo", "思い出", memoP], ["ai", "AI", aiP], ["credit", "クレジット", creditP]];
       root2.innerHTML = `<div class="cover"><div class="covertop">${COVER_ART}
     <h1>くりかえしの<br>謎解き帖</h1>
-    <p>謎を解くたびに、物語が先へ進む。<br>答えが分かったと思ったら、いつでも。</p></div>
+    <p>めくるたび、ちがう謎。</p></div>
     <div class="win menu" role="menu">
       <button class="pri" id="bNew" role="menuitem">新しく始める</button>${sv2 && sv2.result !== "true" ? '<button id="bCont" role="menuitem">つづきから</button>' : ""}
-      <button data-sheet="opt" role="menuitem">種・遊び方を決めて始める</button>
+      <button data-sheet="opt" role="menuitem">遊び方をえらぶ</button>
       <button data-sheet="set" role="menuitem">設定</button>
       ${hist.length ? '<button data-sheet="hist" role="menuitem">これまでの記録</button>' : ""}
     </div>
     ${metaHtml()}
     </div>
-    ${sheet("opt", "種・遊び方を決めて始める", `<label>種<input id="fSeed" placeholder="空なら自動" maxlength="40"></label>
+    ${sheet("opt", "遊び方をえらぶ", `<label>種<input id="fSeed" placeholder="おまかせ" maxlength="40"></label>
       <label>遊び方<select id="fMode"><option value="solo">ひとり</option><option value="race">早解き対戦</option><option value="coop">協力</option></select></label>
       <div class="row"><label>人数<select id="fN">${[1, 2, 3, 4].map((i) => `<option>${i}</option>`).join("")}</select></label><label>自分の番号<select id="fP">${[1, 2, 3, 4].map((i) => `<option>${i}</option>`).join("")}</select></label></div>
       <div class="row"><label>むずかしさ<select id="fD">${DIFF_OPTS}</select></label>
-      <label>ヒントの数<select id="fH"><option value="3">3つまで</option><option value="2">2つまで</option><option value="1">1つだけ</option><option value="0">なし</option></select></label>
-      <label>構成<select id="fF"><option value="">おまかせ（物語の回）</option><option value="mix">寄せ集めの謎（200種類以上から）</option><option value="explore">広い舞台を歩く</option><option value="room">部屋を調べる</option><option value="page">謎だけ解く</option></select></label>
+      <label>ヒント<select id="fH"><option value="3">3つ</option><option value="2">2つ</option><option value="1">1つ</option><option value="0">なし</option></select></label>
+      <label>構成<select id="fF"><option value="">物語</option><option value="mix">謎の寄せ集め</option><option value="explore">寄せ集め・広い舞台</option><option value="room">寄せ集め・ひとつの部屋</option><option value="page">寄せ集め・謎だけ</option></select></label>
       <label>舞台<select id="fS"><option value="">おまかせ</option>${stages.map((s) => `<option value="${esc9(s.id)}">${esc9(s.title)}${s.draft ? "（試作）" : ""}</option>`).join("")}</select></label></div>
-      <label class="chk"><input type="checkbox" id="fK"> 知識を使う謎も出す</label>
-      <p class="small soft" id="fEnv">遊ぶ環境：${esc9(ENV_NAME(envNow()))}（設定で変えられる）</p>
-      <button class="pri wide" id="bGo">この設定で始める</button>
-      <p class="small soft">同じ種なら同じ謎になる。2〜4台で遊ぶときは、全員が同じ種・人数・遊ぶ環境を入れ、番号だけ別にする。</p>`)}
+      <label class="chk"><input type="checkbox" id="fK"> 知識の謎もまぜる</label>
+      <p class="small soft" id="fEnv">${esc9(ENV_NAME(envNow()))}</p>
+      <button class="pri wide" id="bGo">はじめる</button>
+      <p class="small soft" id="fMany" hidden>種と人数はみんな同じ、番号だけ別々に。</p>`)}
     ${sheet("set", "設定", `<div class="tabs" role="tablist">${TABS.map(([k, t], i) => `<button role="tab" data-tab="${k}" aria-selected="${i === 0}">${t}</button>`).join("")}</div>${TABS.map(([k, , b], i) => `<div class="tabp" data-tabp="${k}"${i ? " hidden" : ""}>${b}</div>`).join("")}`)}
     ${hist.length ? sheet("hist", "これまでの記録", `<div class="hist">${hist.map((h) => `<p>${esc9(h.date)}　${esc9(h.title)}　${h.cleared ? "クリア" : "失敗"}<br><span class="small">${fmt(h.ms)}・ヒント${h.hints}・偽の結末${h.fails || 0}</span></p>`).join("")}</div>`) : ""}`;
       let opener = null;
@@ -69181,11 +69506,16 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       const envSave = () => {
         store.set(KEY_ENV, { device: $("eDev").value, ear: $("eEar").value === "1" });
         $("eMsg").textContent = "保存した。";
-        if ($("fEnv")) $("fEnv").textContent = `遊ぶ環境：${ENV_NAME(envNow())}（設定で変えられる）`;
+        if ($("fEnv")) $("fEnv").textContent = ENV_NAME(envNow());
       };
       $("eDev").onchange = envSave;
       $("eEar").onchange = envSave;
       const dNow = diffOf(store.get(KEY_DIFF, "normal"));
+      const manyShow = () => {
+        $("fMany").hidden = $("fMode").value === "solo";
+      };
+      manyShow();
+      $("fMode").addEventListener("change", manyShow);
       $("eDiff").value = dNow;
       $("fD").value = dNow;
       $("fH").value = String(A3.hintMax());
@@ -69202,9 +69532,9 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       };
       $("eTest").onclick = () => {
         playTones("4L,4L,0R,0R");
-        $("eMsg").textContent = "左 → 右 の順に鳴っている…";
+        $("eMsg").textContent = "左…　右…";
         setTimeout(() => {
-          if ($("eMsg")) $("eMsg").textContent = "左右が分かれて聞こえたら「あり」。";
+          if ($("eMsg")) $("eMsg").textContent = "左、右の順に聞こえたら「あり」。";
         }, 2600);
       };
       $("bNew").onclick = () => pickStart(diffOf(store.get(KEY_DIFF, "normal")), (d) => beginSoon({ seed: newSeedString(), auto: true, mode: "solo", n: 1, p: 1, d, k: false, f: "", env: envNow() }));
@@ -69224,7 +69554,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       $("mSave").onclick = () => {
         const w = normalize($("mW").value), K2 = ctxOf(false).K;
         if (w && !(K2.ok(w) && [...w].length >= 3 && [...w].length <= 5)) {
-          $("mMsg").textContent = "合言葉は、濁点や小さい文字のないひらがな3〜5文字にしてほしい。";
+          $("mMsg").textContent = "使えるのは、濁点や小さい字のない、ひらがな3〜5文字。";
           return;
         }
         store.set(KEY_MEMO, { names: [0, 1, 2, 3].map((i) => $("mN" + i).value.trim()).filter(Boolean), place: $("mPl").value.trim(), word: w, useT: $("mUse").checked && !!w });
@@ -69241,7 +69571,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       if ($("bMeta")) {
         const go = () => {
           const ok = META.tryAnswer($("inMeta").value);
-          $("metaMsg").textContent = ok ? "正解。周回の謎を解いた。次の周回の謎が始まる。" : "ちがうようだ。";
+          $("metaMsg").textContent = ok ? "正解。次の周回が、もう始まっている。" : "ちがうようだ。";
           if (ok) setTimeout(cover, 1500);
         };
         bindLongPress($("bMeta"), 900, go);
@@ -69268,8 +69598,8 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       el.setAttribute("aria-label", "はじめる前に");
       let d = DIFF_NAME[d0] ? d0 : "normal", h = A3.hintMax();
       el.innerHTML = `<div class="win sheetwin startwin"><header><h2>はじめる前に</h2><button class="close" data-close aria-label="閉じる">✕</button></header><div class="sheetbody">
-      <h3 id="stD">むずかしさ</h3><div class="pickd" role="radiogroup" aria-labelledby="stD">${Object.keys(DIFF_NAME).map((k, i) => `<button type="button" role="radio" data-d="${k}"><i aria-hidden="true">${"★".repeat(i + 1)}</i><b>${DIFF_NAME[k]}</b><small>${DIFF_SAY[k]}</small></button>`).join("")}</div>
-      <h3 id="stH">ヒントの数<small>（謎1つにつき）</small></h3><div class="pickh" role="radiogroup" aria-labelledby="stH">${[0, 1, 2, 3].map((n) => `<button type="button" role="radio" data-h="${n}">${n ? n + "つ" : "なし"}</button>`).join("")}</div></div>
+      <h3 id="stD">むずかしさ</h3><div class="pickd" role="radiogroup" aria-labelledby="stD">${Object.keys(DIFF_NAME).map((k, i) => `<button type="button" role="radio" data-d="${k}"><i aria-hidden="true">${"★".repeat(i + 1)}</i><b>${DIFF_NAME[k]}</b></button>`).join("")}</div>
+      <h3 id="stH">ヒント</h3><div class="pickh" role="radiogroup" aria-labelledby="stH">${[0, 1, 2, 3].map((n) => `<button type="button" role="radio" data-h="${n}">${n ? n + "つ" : "なし"}</button>`).join("")}</div></div>
       <footer class="stft"><button class="pri wide" id="stGo">はじめる</button></footer></div>`;
       root2.appendChild(el);
       const show2 = () => {
@@ -69327,7 +69657,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       A3.badge = S19.mode === "coop" ? `あなたは${S19.p}番。しばり：${G2.coopRule[(S19.p - 1) % G2.coopRule.length]}` : S19.mode === "race" ? `早解き対戦（${S19.n}人）。同じ種：${S19.seed}` : "";
       A3.introNow = !S19.introSeen && !solvedN && S19.view !== "book" && !S19.result;
       if (A3.introNow) S19.introSeen = true;
-      const V2 = S19.view === "book" ? { html: `<section class="pane book" data-pane="book">${bookHtml(A3)}</section>`, cmds: bookCmds(), msg: { key: "book", lines: [{ who: "手帳", t: "解いた謎を見返せる。「ピン」で2枚まで並べて見比べられる。" }] }, panes: ["book"], labels: {}, def: "book", wide: [] } : pageHtml(A3);
+      const V2 = S19.view === "book" ? { html: `<section class="pane book" data-pane="book">${bookHtml(A3)}</section>`, cmds: bookCmds(), msg: { key: "book", lines: [{ who: "手帳", t: "これまでの足あと。" }] }, panes: ["book"], labels: {}, def: "book", wide: [] } : pageHtml(A3);
       A3.V = V2;
       setMsg(V2.msg);
       const scene2 = S19.view + ":" + (S19.pos ?? "");
@@ -69386,7 +69716,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
           ov2.className = "pauseov";
           root2.appendChild(ov2);
         }
-        ov2.innerHTML = `<div><p><b>一時停止中</b></p><p class="small">⏱${fmt(S19.paused - S19.start)}　時間は止まっている。進み具合は保存してある。</p><button class="pri" id="bResume">再開する</button></div>`;
+        ov2.innerHTML = `<div><p><b>一時停止中</b></p><p class="small">⏱${fmt(S19.paused - S19.start)}　時計は、止まっている。</p><button class="pri" id="bResume">再開する</button></div>`;
         ov2.onclick = () => {
           S19.start += Date.now() - S19.paused;
           S19.paused = 0;
@@ -69537,7 +69867,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         if (A3.msg.i >= m.lines.length) A3.msg.i = Math.max(0, m.lines.length - 1);
       }
     }
-    const guideText = () => !A3.G ? "" : A3.S && A3.S.view === "book" ? "「もどる」で謎の画面へ。" : A3.G.flow === "explore" ? A3.pane === "final" ? A3.S.falses ? "偽りの結末で分かったことは、手帳に書いてある。" : "集めた札を見て、最後の答えを考える。" : A3.pane === "items" ? "持っている道具の一覧。" : A3.pane === "here" ? A3.G.map && A3.G.map.cells[A3.S.pos].kind !== "puzzle" ? "話を聞いたら、地図から次の場所へ。" : "気になる所を押して調べる。ほかの場所へは、地図から進む。" : "「!」の場所に謎がある。無いときは、「？」の場所へ行ってみる。" : "◀ ▶ で謎を選び、答えを入れる。";
+    const guideText = () => !A3.G ? "" : A3.S && A3.S.view === "book" ? "これまでの足あと。" : A3.G.flow === "explore" ? A3.pane === "final" ? A3.S.falses ? "さっき気づいたことは、手帳に書きとめた。" : "最後の答えは——" : A3.pane === "items" ? "どこかの鍵穴に、合うはず。" : A3.pane === "here" ? A3.G.map && A3.G.map.cells[A3.S.pos].kind !== "puzzle" ? "さて、次はどこへ。" : "ここには、何がある？" : "さて、どこへ行こう。" : "どれから解こう。";
     function msgHtml() {
       const m = A3.msg || { lines: [], i: 0, closed: true };
       if (m.closed) return `<div class="msgwin win closed" id="msgwin" aria-live="off"><p class="say guide">${esc9(guideText())}</p></div>`;
@@ -69845,7 +70175,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       root2.querySelectorAll("[data-around]").forEach((b) => b.onclick = (e2) => {
         if (e2.target.closest("[data-cmd]")) return;
         const W10 = worldOf(A3.G, A3.ST), ar = W10.area[S19.pos], npc = ar.npc || {};
-        ev("look", { t: `あたりを見まわした。${npc.name ? npc.name + "が、こちらを見ている。" : "気になる物はない。"}` });
+        ev("look", { t: `あたりを見まわした。${npc.name ? npc.name + "が、こちらを気にしている。" : "気になる物はない。"}` });
         save();
         render();
       });
@@ -69867,7 +70197,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
           return q && q.lock && q.lock.includes(b.dataset.take);
         });
         const hid = to && !seen.has(to.i) && ![...seen].some((i) => W10.adj[i].includes(to.i));
-        ev("take", { t: `${it.mark} ${it.name}を手に入れた。${hid ? "その場所は、まだ地図に出ていない。" : ""}`, rest });
+        ev("take", { t: `${it.mark} ${it.name}を手に入れた。${hid ? "聞いたことのない場所だ。" : ""}`, rest });
         save();
         render();
       });
@@ -70003,7 +70333,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       if (cv) cv.onclick = () => {
         A3.carveBig = !A3.carveBig;
         cv.parentNode.classList.toggle("big", A3.carveBig);
-        cv.querySelector("small").textContent = A3.carveBig ? "押すと戻る" : "押すと拡大";
+        cv.querySelector("small").textContent = A3.carveBig ? "−" : "＋";
         cv.closest(".fit").scrollTop = 0;
         refit();
       };
@@ -70133,24 +70463,24 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       store.set(KEY_HIST, h.slice(-30));
     }
     const HOW = {
-      HA: "言葉の題名がついた謎の、題名の頭文字を順に読むと本当の答えになっていた。",
-      HK: "謎の紙の隅に添えられた部品の絵に、字が刻まれていた。その字を順に読むと本当の答えになっていた。",
-      HF: "言葉の題名がついた謎の、題名のおしまいの文字を順に読むと本当の答えになっていた。",
-      HG: "言葉の題名がついた謎の、題名の2文字めを順に読むと本当の答えになっていた。",
-      HH: "言葉の題名がついた謎の、題名の3文字めを順に読むと本当の答えになっていた。",
-      HI: "言葉の題名がついた謎の、題名のおしまいのひとつ前の文字を順に読むと本当の答えになっていた。",
-      HU: "題名の中に混じっていた、書き方のちがう字を順に読むと本当の答えになっていた。",
-      HV: "題名の中で、かぎ括弧に囲まれていた字を順に読むと本当の答えになっていた。",
-      HN: "部屋の飾りの裏に彫ってあった小さな字を、地図の左上から右へ順に読むと本当の答えになっていた。",
-      HP: "手帳の隅の目録で、紙の隅の部品の絵に対応する字を、ページの順に読むと本当の答えになっていた。",
-      HQ: "使い終えた道具の裏に彫られていた字を、手に入れた順に読むと本当の答えになっていた。",
-      HR: "はじめに手に入れた道具を、解いた謎の部屋で使うと字が浮かんだ。その字を、解いた順に読むと本当の答えになっていた。",
-      HM: "手帳に挟まっていた穴あきの札を、解いた謎の題名に重ねると、穴から本当の答えが読めた。",
-      HB: "しるしの枠にあった、説明のない「◇」のマスを上から順に読むと本当の答えになっていた。",
-      HC: "言葉の題名がついた謎のページ番号を、五十音の何番目かとして読むと本当の答えになっていた。",
-      HD: "地図を夜にすると浮かぶ文字を、上の段から左から右へ読むと本当の答えになっていた。",
-      HEa: "札の隅に残っていた、使わなかった言葉。その頭の字を、ページ番号の若い順に読むと本当の答えになっていた。",
-      HEd: "札の隅に残っていた、使わなかった言葉。その頭の字を、ページ番号の大きい順に読むと本当の答えになっていた。"
+      HA: "言葉の題名は、どれも最初の一字で本当のことを言っていた。",
+      HK: "紙の隅の、小さな部品の絵。そこに刻まれた字が、順に答えを告げていた。",
+      HF: "言葉の題名は、どれも最後の一字で本当のことを言っていた。",
+      HG: "言葉の題名は、どれも二つめの字で本当のことを言っていた。",
+      HH: "言葉の題名は、どれも三つめの字で本当のことを言っていた。",
+      HI: "言葉の題名は、どれも終わりのひとつ前の字で本当のことを言っていた。",
+      HU: "題名に一字ずつ混じっていた、書き方のちがう字。誤植ではなかった。",
+      HV: "題名の、かぎ括弧の中の一字ずつ。強調ではなく、目印だった。",
+      HN: "部屋の飾りの裏の、小さな字。地図の左上から右へたどると、答えになった。",
+      HP: "紙の隅の部品の絵と、手帳の目録。ページの順に引くと、答えになった。",
+      HQ: "使い終えた道具の裏の字。手に入れた順に並べると、答えになった。",
+      HR: "最初の道具を、解き終えた部屋でかざす。浮かんだ字が、解いた順に答えを告げていた。",
+      HM: "手帳にはさまっていた穴あきの札。題名に重ねると、穴の向こうに答えがあった。",
+      HB: "説明のない「◇」のマスだけが、上から順に答えを告げていた。",
+      HC: "飛び飛びのページ番号は、五十音の番号だった。",
+      HD: "夜の地図に浮かぶ字は、左上から右へ、答えの形に並んでいた。",
+      HEa: "だれにも使われなかった言葉たち。その頭の字が、ページの若いほうから答えを告げていた。",
+      HEd: "だれにも使われなかった言葉たち。その頭の字が、ページの大きいほうから答えを告げていた。"
     };
     function shareText(good) {
       const S19 = A3.S, ms = (S19.end || Date.now()) - S19.start;
@@ -70171,9 +70501,9 @@ ${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTot
     <main class="stage" id="stage"><section class="pane on" data-pane="end"><div class="end win ${good ? "good" : "bad"}"><div class="fit" data-min="0.75"><div class="fitin">
     <h2>${good ? "真の結末" : "偽りの結末"}</h2><p class="tag">${good ? "クリア" : "失敗"}</p>
     <div class="story">${(good ? ST.good.filter((t) => G2.hidden || !t.includes("{{false}}")) : G2.case ? falseLines(G2, S19.submitted) : ST.bad).map((t) => `<p>${esc9(fill(t, G2, S19.submitted))}</p>`).join("")}${good && S19.ai && S19.ai.outro ? S19.ai.outro.map((t) => `<p>${esc9(t)}</p>`).join("") : ""}${good && memoLine(memo()) ? `<p>${esc9(memoLine(memo()))}</p>` : ""}</div>
-    ${good && S19.metaGot ? `<p class="small">文字をひとつ手に入れた：「${esc9(S19.metaGot)}」。集めた文字は表紙で見られる。</p>` : ""}
+    ${good && S19.metaGot ? `<p class="small">文字をひとつ手に入れた：「${esc9(S19.metaGot)}」。</p>` : ""}
     ${good ? `<div class="stats"><div><small>時間</small><b>${fmt(ms)}</b></div><div><small>ヒント</small><b>${hintTotal()}回</b></div>${G2.hidden ? `<div><small>不正解</small><b>${missOf(S19)}回</b></div>` : ""}<div><small>種</small><b>${esc9(S19.seed)}</b></div></div>
-    ${G2.hidden ? `<p class="small">隠されていたしかけ：${esc9(G2.how || HOW[G2.H === "HE" ? G2.heDir === "desc" ? "HEd" : "HEa" : G2.H])}</p>` : ""}` : '<p class="small">ここまでに解いた謎はそのまま残っている。見落としを探して、もう一度挑める（回数は記録に残る）。</p>'}
+    ${G2.hidden ? `<p class="small">隠されていたしかけ：${esc9(G2.how || HOW[G2.H === "HE" ? G2.heDir === "desc" ? "HEd" : "HEa" : G2.H])}</p>` : ""}` : '<p class="small">まだ、間に合う。</p>'}
     <div class="sharecard"><button id="bCopy">共有の文をコピー</button><span class="small" id="copyMsg"></span><details class="tblmore"><summary>文を見る</summary><pre id="shareTxt">${esc9(txt3)}</pre></details></div>
     </div></div></div></section></main>
     <footer class="dock"><div class="cmds">${good ? "" : '<button class="cmd pri" id="bRetry">解き直す</button>'}<button class="cmd${good ? " pri" : ""}" id="bNew2">新しいゲーム</button></div></footer></div>`;
@@ -70187,7 +70517,7 @@ ${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTot
           await navigator.clipboard.writeText(txt3);
           $("copyMsg").textContent = "コピーした。";
         } catch (e2) {
-          $("copyMsg").textContent = "コピーできなかった。「文を見る」の文を選んでほしい。";
+          $("copyMsg").textContent = "コピーできなかった。「文を見る」から写してほしい。";
         }
       };
       if ($("bRetry")) $("bRetry").onclick = () => {
@@ -70223,7 +70553,7 @@ ${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTot
         box.scrollTop = box.scrollHeight;
         return p2;
       };
-      add("note", "どの謎や、どの物が気になるかを聞くと、手がかりを話してくれることがある。");
+      add("note", "何か、知っているかもしれない。");
       log.forEach((m) => add(m.role === "user" ? "me" : "you", m.content));
       const close = () => {
         ac.abort();
@@ -70255,7 +70585,7 @@ ${good ? "クリア" : "まだ途中"}　時間 ${fmt(ms)}　ヒント ${hintTot
           if (A3.S === S19) save();
         } catch (err) {
           out.className = "note";
-          out.textContent = err && err.code === "rate_limited" ? "混み合っている。少し待ってから話しかけよう。" : err && err.code === "not_granted" ? "AIとの会話は、許可していないので使えない。" : "うまく聞き取れなかったようだ。";
+          out.textContent = err && err.code === "rate_limited" ? "混み合っている。少し待ってから話しかけよう。" : err && err.code === "not_granted" ? "いまは、話せないようだ。" : "うまく聞き取れなかったようだ。";
         }
         btn.disabled = false;
         input.focus();
