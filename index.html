@@ -1063,6 +1063,10 @@ button:active:not(:disabled),summary:active{scale:.96;filter:brightness(.88)}
 .cs-house.dark{background:#1b1622}.cs-house.dark .w{background:#0f0c18;border-color:#4a3f57}.cs-house.dark b{visibility:hidden}.cs-house.dark .g{visibility:visible}
 .cs-merry{position:relative;width:236px;height:236px;margin:14px auto 4px;border-radius:50%;background:radial-gradient(circle,#f7e9c6 0 34%,#e8b7a0 35% 60%,#f3d9a4 61%);border:3px solid #a9793f}.cs-merry .h{position:absolute;left:calc(50% - 17px);top:calc(50% - 17px);width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fffdf6;border:2px solid #7d5a86;font-size:19px;font-weight:700;color:#22262e;transition:transform .7s}
 .cs-merry .flag{position:absolute;left:calc(50% - 8px);top:-20px;font-size:21px;line-height:1;z-index:1}.cs-merry .cs-btn{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:6px 10px;white-space:nowrap;font-size:14px}
+.cs-merry[data-nm="人形"]{margin-top:38px}.cs-merry[data-nm="人形"] .flag{top:-36px;left:calc(50% + 8px)}.cs-merry[data-nm="人形"] .h{border-radius:42% 42% 30% 30%;background:#f7d9cf}.cs-merry[data-nm="人形"] .h::before{content:"";position:absolute;left:50%;top:-14px;width:17px;height:17px;margin-left:-10px;border-radius:50%;border:2px solid #7d5a86;background:radial-gradient(circle at 34% 62%,#22262e 0 1.2px,transparent 1.6px),radial-gradient(circle at 66% 62%,#22262e 0 1.2px,transparent 1.6px),linear-gradient(#3a2a26 0 38%,#ffe7cf 38%)}
+.cs-house.paper{border-radius:3px;background:#e6d6b4}.cs-house.paper .cs-wins{gap:0}.cs-house.paper .w{border-radius:0;border:1px solid #b79f74;background:#fffdf4}.cs-house.sea{background:#35657f}.cs-house.sea .w{border-radius:50%;width:58px;height:58px;justify-self:center;background:#d3edf5;border:3px solid #20445a}.cs-house.sky{border-radius:10px;background:#7d8896}.cs-house.sky .w{border-radius:9px;background:#e4ecf4;border-color:#48525f}.cs-house.dark{background:#1b1622}.cs-house.dark .w{background:#0f0c18;border-color:#4a3f57}
+:is(.paper,.sea,.sky)>.cs-wins .g:has(em){flex-direction:column;gap:3px;font-size:19px}:is(.paper,.sea,.sky)>.cs-wins em{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;width:34px}:is(.paper,.sea,.sky)>.cs-wins u{width:6px;height:6px;margin:0;border-radius:50%;background:#ffe08a;box-shadow:0 0 4px #ffcf4a}:is(.paper,.sea,.sky)>.cs-wins u::before{content:none}
+.cs-hax{display:grid;grid-template-columns:auto auto;width:max-content;margin:0 auto;gap:2px 5px;align-items:center;justify-items:center}.cs-hax>svg:first-child{grid-column:2}.cs-big .cs-hax>svg{padding:2px;border-radius:5px;background:#eef2f4}.cs-note b{font-size:1.16em;font-weight:900}.cs-len i.on{background:var(--sub)}
 .cs-lamps{display:flex;justify-content:center;gap:6px}.cs-lamps b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px dashed var(--line);font-size:18px}.cs-lamps b.on{border:2px solid #b8861b;background:#ffe08a;color:#22262e}
 .cs-rcps{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.cs-rcp{padding:6px 9px 8px;background:#fffdf6;color:#22262e;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.3);clip-path:polygon(0 0,100% 0,100% calc(100% - 5px),92% 100%,84% calc(100% - 5px),76% 100%,68% calc(100% - 5px),60% 100%,52% calc(100% - 5px),44% 100%,36% calc(100% - 5px),28% 100%,20% calc(100% - 5px),12% 100%,0 calc(100% - 5px))}
 .cs-rcp small{display:block;text-align:center;font-size:13px;color:#6b5d4b;border-bottom:1px dashed #b9a58c}.cs-rcp p{display:flex;justify-content:space-between;gap:4px;margin:5px 0;font-size:14.5px;line-height:1.35}.cs-rcp p b{white-space:nowrap}.cs-rcp .nm{border-top:1px dashed #b9a58c;padding-top:5px;font-size:15px}.cs-rcp mark{background:#ffe08a;color:inherit;font-weight:700}
@@ -62542,7 +62546,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     box.querySelectorAll(`.cs-lgrid [data-c="${el.dataset.c}"]`).forEach((x) => x.classList.toggle("gone", on2));
   };
   var PIC2 = Object.entries({ "りんご": "🍎", "ねこ": "🐱", "いぬ": "🐶", "さかな": "🐟", "さくら": "🌸", "いちご": "🍓", "らいおん": "🦁", "うさぎ": "🐰", "くるま": "🚗", "かめ": "🐢", "たこ": "🐙", "かに": "🦀", "すいか": "🍉", "ばなな": "🍌", "かえる": "🐸", "さる": "🐵", "うし": "🐮", "にわとり": "🐔", "きりん": "🦒", "めがね": "👓", "つき": "🌙", "ほし": "⭐", "ゆきだるま": "⛄", "はさみ": "✂️", "くつ": "👟", "ひこうき": "✈️", "きのこ": "🍄", "おにぎり": "🍙", "とまと": "🍅", "にんじん": "🥕", "なす": "🍆", "ふくろう": "🦉", "はち": "🐝", "かたつむり": "🐌", "れもん": "🍋", "みみ": "👂", "くつした": "🧦", "たいよう": "☀️", "ひまわり": "🌻", "みかん": "🍊", "もも": "🍑", "いす": "🪑", "はしご": "🪜", "しか": "🦌", "おおかみ": "🐺", "うま": "🐴", "ひつじ": "🐑", "とら": "🐯", "ねずみ": "🐭", "きつね": "🦊", "いのしし": "🐗", "くり": "🌰", "えび": "🦐", "いか": "🦑", "くじら": "🐳", "いるか": "🐬", "おうかん": "👑", "ふね": "🚢", "ろけっと": "🚀", "ろぼっと": "🤖", "てがみ": "✉️", "やま": "⛰️", "あり": "🐜", "ほん": "📕", "むし": "🐛", "せっけん": "🧼", "そり": "🛷", "へび": "🐍", "めだま": "👀", "よっと": "⛵", "えんぴつ": "✏️", "けーき": "🍰", "ちょう": "🦋", "まめ": "🫘", "なみ": "🌊", "こおり": "🧊", "てぶくろ": "🧤", "はーと": "❤️", "ひよこ": "🐤", "こあら": "🐨", "わに": "🐊", "ろうそく": "🕯️", "くま": "🐻", "かさ": "☂️", "ゆびわ": "💍", "さぼてん": "🌵", "ふうせん": "🎈", "でんわ": "☎️", "とうもろこし": "🌽", "へりこぷたー": "🚁", "めろん": "🍈", "ぶどう": "🍇", "らくだ": "🐪", "ぴあの": "🎹", "ちーず": "🧀", "りす": "🐿️", "ぺんぎん": "🐧" }).filter(([k]) => !["まめ", "ほし", "ひまわり", "たいよう", "つき", "はさみ", "みかん", "めだま", "くり", "なみ", "こおり", "ほん", "むし", "せっけん", "へび", "めがね", "くるま", "うま", "おおかみ", "おうかん", "てがみ", "よっと", "くつ", "はち", "ちょう", "はしご", "さくら", "えんぴつ", "にんじん", "ひこうき", "ろけっと", "めろん", "ちーず", "あり", "れもん", "しか", "にわとり"].includes(k));
-  var picLen = (w) => `<small class="cs-len" aria-hidden="true">${"<i></i>".repeat([...w].length)}</small>`;
+  var picLen = (w, at3 = -1) => `<small class="cs-len" aria-hidden="true">${[...w].map((_, i) => `<i${i === at3 ? ' class="on"' : ""}></i>`).join("")}</small>`;
   var picCh = (w, up) => up ? [...w][0] : [...w].pop();
   var FLAT = /* @__PURE__ */ new Set(["さかな", "たいよう", "ひまわり", "みかん", "ほし", "さくら", "てがみ", "せっけん", "はしご", "えんぴつ", "つき", "れもん", "ほん", "めだま", "めがね", "もも", "とまと", "ほね", "こおり", "はさみ", "ひこうき", "なす", "ばなな", "にんじん", "えび", "へび", "むし", "とうもろこし"]);
   var frames = {
@@ -62569,7 +62573,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     solve: (d) => [d.pics.map((p2) => picCh(p2.w, p2.up)).join("")],
     hints: (d, ans) => ["上の見本は、同じ絵なのに字がちがう。ちがうのは、絵のかけ方だけ。", "絵の名前を思い浮かべる（丸の数が、名前の字数）。まっすぐな絵は名前の最初の字、さかさの絵は最後の字。", head(ans)],
     view(d, h, th) {
-      const fr2 = (e2, up, t, w) => `<div class="cs-frame"><span class="pic${up ? "" : " flip"}"${w ? ` role="img" aria-label="額の絵"` : ""}>${e2}</span>${picLen(w)}<b>${t}</b></div>`;
+      const fr2 = (e2, up, t, w) => `<div class="cs-frame"><span class="pic${up ? "" : " flip"}"${w ? ` role="img" aria-label="額の絵"` : ""}>${e2}</span>${picLen(w, t === "？" ? -1 : up ? 0 : [...w].length - 1)}<b>${t}</b></div>`;
       return say(th.ask || "題名の落ちた絵が、並んでいる。") + `<div class="cs-frames ex">${fr2(d.ex.e, 1, h.esc(picCh(d.ex.w, 1)), d.ex.w)}${fr2(d.ex.e, 0, h.esc(picCh(d.ex.w, 0)), d.ex.w)}</div><div class="cs-frames">${d.pics.map((p2) => fr2(p2.e, p2.up, "？", p2.w)).join("")}</div>`;
     }
   };
@@ -62642,6 +62646,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var uniq3 = (a) => [...new Set(a)];
   var len3 = (a, b) => (w, { K: K2 }) => K2.ok(w) && [...w].length >= a && [...w].length <= b;
   var fill3 = (R, K2, ban, n) => R.shuffle(K2.G.slice(0, 45).filter((c2) => !ban.includes(c2))).slice(0, n);
+  var EYE = '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M30 8V3" stroke="#5a3a1c" stroke-width="2.4"/><circle cx="30" cy="3.5" r="2.8" fill="#c99a3f" stroke="#5a3a1c"/><rect x="3" y="24" width="8" height="14" rx="4" fill="#b98046" stroke="#5a3a1c" stroke-width="1.6"/><rect x="49" y="24" width="8" height="14" rx="4" fill="#b98046" stroke="#5a3a1c" stroke-width="1.6"/><path d="M9 30Q9 8 30 8Q51 8 51 30V36Q51 54 30 54Q9 54 9 36z" fill="#e9c48e" stroke="#5a3a1c" stroke-width="2"/><path d="M9.5 24Q12 8 30 8Q48 8 50.5 24z" fill="#a8703a" stroke="#5a3a1c" stroke-width="1.6"/><circle cx="40" cy="32" r="5.5" fill="#fff" stroke="#5a3a1c" stroke-width="1.6"/><circle cx="40" cy="32" r="3" fill="#3f86c4"/><path d="M15 32Q20 36.5 25 32" fill="none" stroke="#5a3a1c" stroke-width="2.2" stroke-linecap="round"/><path d="M24 45Q30 48.5 36 45" fill="none" stroke="#5a3a1c" stroke-width="2" stroke-linecap="round"/></svg>';
   var say2 = (d, th, t) => `<p class="cs-say">${d.lv === 1 && th.easy || th.ask || t}</p>`;
   var G502 = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん";
   var arrows = (h, size = 60, one = false) => {
@@ -62688,6 +62693,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     hints: (d, ans) => [`${d.fall ? "起こして見れば、" : ""}どの道しるべも、長い矢印は真上を向いている。長い矢印と、短い矢印の2本組。花時計から無くなった物も、2本。`, `${d.fall ? "倒れた道しるべは、頭の中で起こす。" : ""}道しるべ1つが、1つの時刻。2本の矢印は、時計の針で、短いほうが時の針。花時計のいちばん上を12時として、針のさす字を左から読む。${d.sg.some((s) => s.one) ? "観覧車の絵がついた板は、ただの道案内。" : ""}`, head(ans)],
     view: (d, h, th) => say2(d, d.fall ? { ask: "花時計の、針が2本ともない。そばの道しるべは、風で倒れたものもある。" } : th, "針のない花時計と、おかしな道しるべ。") + ring12(d.face, h, { size: 200, label: "字の書かれた、針のない花時計" }) + `<div class="cs-signs">${d.sg.map((s) => sign(s)).join("")}</div>`
   };
+  var SIDE = ["かたつむり", "いるか", "いのしし", "らくだ"];
   var fr = MECH.frames;
   var picCh2 = (w, up) => up ? [...w][0] : [...w].pop();
   var mirror = {
@@ -62695,12 +62701,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     ok: (w, c2) => fr.ok(w, c2),
     gen(ans, R, ctx, lv) {
       const d = fr.gen(ans, R, ctx, lv);
-      return d && { ...d, lv };
+      if (!d) return d;
+      const s = SIDE.includes(d.ex.w) ? null : PIC2.find(([k]) => SIDE.includes(k) && k !== ans && ctx.K.ok(k) && !d.pics.some((p2) => p2.w === k));
+      return { ...d, ex: s ? { w: s[0], e: s[1] } : d.ex, lv };
     },
     solve: (d) => fr.solve(d),
     hints: (d, ans, th = {}) => [`上の見本は、同じ絵なのに字がちがう。ちがうのは、${th.nm || "鏡"}に映っているかどうかだけ。`, `${th.nm || "鏡"}の中では、前とうしろが入れかわる。${th.nm || "鏡"}に映った絵は、名前もうしろから読む。そのうえで、それぞれの絵の名前の、先頭の1字だけを読む。丸の数が、名前の字数。`, head(ans)],
     view(d, h, th) {
-      const f = (p2, up, t) => `<div class="cs-mir${up ? "" : " in"}"><span class="pic" role="img" aria-label="額の絵"><i>${p2.e}</i></span>${picLen(p2.w)}<b>${t}</b></div>`;
+      const f = (p2, up, t) => `<div class="cs-mir${up ? "" : " in"}"><span class="pic" role="img" aria-label="額の絵"><i>${p2.e}</i></span>${picLen(p2.w, t === "？" ? -1 : up ? 0 : [...p2.w].length - 1)}<b>${t}</b></div>`;
       return say2(d, th, "鏡の間に、絵が並んでいる。") + `<div class="cs-frames ex">${f(d.ex, 1, h.esc(picCh2(d.ex.w, 1)))}${f(d.ex, 0, h.esc(picCh2(d.ex.w, 0)))}</div><div class="cs-frames">${d.pics.map((p2) => f(p2, p2.up, "？")).join("")}</div>`;
     }
   };
@@ -62730,7 +62738,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return [(d.lv === 1 ? g : g.slice().sort((x, y) => x.g - y.g)).map((x) => x.ch).join("")];
     },
     hints: (d, ans, th = {}) => ["明るいときと、暗いとき。見える物が、まるでちがう。どちらか片方だけでは、足りない。", `暗くして、${th.nm || "おばけのいる窓"}を覚える。明かりをつけて、同じ${th.w || "窓"}の字を読む。${d.lv === 1 ? "順番は、上の段の左から。" : `順番は、${th.cnt || "おばけが持つろうそく"}の数。`}`, head(ans)],
-    view: (d, h, th) => say2(d, th, "洋館の窓。明かりのひもが下がっている。") + `<div class="cs-house"><div class="cs-wins">${d.cells.map((x, i) => `<span class="w"><b>${h.esc(x.ch)}</b>${x.g ? `<i class="g" role="img" aria-label="窓のしるし">${th.em || "👻"}${d.lv === 1 ? "" : `<em>${"<u></u>".repeat(x.g)}</em>`}</i>` : ""}</span>`).join("")}</div></div><p class="cs-c"><button type="button" class="cs-btn" data-toy="cs_cord" aria-pressed="false">${th.cord || "明かりのひもを引く"}</button></p>`
+    view: (d, h, th) => say2(d, th, "洋館の窓。明かりのひもが下がっている。") + `<div class="cs-house ${th.sk || ""}"><div class="cs-wins">${d.cells.map((x, i) => `<span class="w"><b>${h.esc(x.ch)}</b>${x.g ? `<i class="g" role="img" aria-label="窓のしるし">${th.em || "👻"}${d.lv === 1 ? "" : `<em>${"<u></u>".repeat(x.g)}</em>`}</i>` : ""}</span>`).join("")}</div></div><p class="cs-c"><button type="button" class="cs-btn" data-toy="cs_cord" aria-pressed="false">${th.cord || "明かりのひもを引く"}</button></p>`
   };
   TOYS.cs_cord = (el) => {
     const on2 = el.closest(".cs").querySelector(".cs-house").classList.toggle("dark");
@@ -62910,7 +62918,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     solve: (d) => uniq3(Object.values(RULE).filter((r2) => d.sm.every(([a, b]) => r2.f(a) === b)).map((r2) => r2.b(d.out)).filter(Boolean)),
     hints: (d, ans, th = {}) => [`3つの言葉を、${th.nm || "人形"}に話しかけてみる。返事は、もとの言葉とどこがちがうだろう。`, ((r2) => `${th.nm || "人形"}は、${r2.t}。${r2.u}`)(Object.values(RULE).find((r2) => d.sm.every(([a, b]) => r2.f(a) === b))), head(ans)],
-    view: (d, h, th) => say2(d, th, "まねっこ人形が、だれかの言葉をまねしている。") + `<div class="cs-doll"><span class="dl" role="img" aria-label="${th.nm || "人形"}">${th.em || "🤡"}</span><p class="bub" aria-live="polite">「${h.esc(d.out)}」</p></div><p class="cs-lab">${th.nm || "人形"}に話しかける</p><div class="cs-lbtn">${d.sm.map(([a, b]) => `<button type="button" class="cs-btn" data-toy="cs_doll" data-b="${h.esc(b)}">${h.esc(a)}</button>`).join("")}</div><ul class="cs-said"></ul><p class="cs-lab">さいごに${th.nm || "人形"}が聞いた、もとの言葉は？</p>`
+    view: (d, h, th) => say2(d, th, "まねっこ人形が、だれかの言葉をまねしている。") + `<div class="cs-doll"><span class="dl" role="img" aria-label="${th.nm || "人形"}">${th.pic === "eye" ? EYE : th.em || "🤡"}</span><p class="bub" aria-live="polite">「${h.esc(d.out)}」</p></div><p class="cs-lab">${th.nm || "人形"}に話しかける</p><div class="cs-lbtn">${d.sm.map(([a, b]) => `<button type="button" class="cs-btn" data-toy="cs_doll" data-b="${h.esc(b)}">${h.esc(a)}</button>`).join("")}</div><ul class="cs-said"></ul><p class="cs-lab">さいごに${th.nm || "人形"}が聞いた、もとの言葉は？</p>`
   };
   TOYS.cs_doll = (el) => {
     const cs2 = el.closest(".cs"), ul = cs2.querySelector(".cs-said"), a = el.textContent;
@@ -63156,7 +63164,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     solve: (d) => [d.ls.slice().sort((x, y) => x.t - y.t).map((l) => l.s[0]).join("")],
     hints: (d, ans) => ["書いてあることは、どれも何でもない一日の話。ただ、いつのことかは、左の見出しに書いてある。", d.lv === 1 ? "それぞれの文の、いちばん初めの字だけを、上から読む。" : "一日の始まりの夜明けから、夜ふけまで、時刻の順に並べなおす。それから、それぞれの文のいちばん初めの字だけを読む。", head(ans)],
-    view: (d, h, th) => say3(d, th, "だれかの書き置き。") + `<ul class="cs-note">${d.ls.map((l) => `<li><small>${TM[l.t]}</small><span>${h.esc(l.s)}</span></li>`).join("")}</ul>`
+    view: (d, h, th) => say3(d, th, "だれかの書き置き。") + `<ul class="cs-note">${d.ls.map((l) => `<li><small>${TM[l.t]}</small><span>${d.lv === 1 ? h.esc(l.s) : `<b>${h.esc([...l.s][0])}</b>${h.esc([...l.s].slice(1).join(""))}`}</span></li>`).join("")}</ul>`
   };
   var RT = [0, 90, 180, 270];
   var step = (i, q, n) => {
@@ -63341,10 +63349,20 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const body = d.it.map((p2, i) => {
         const r2 = z(p2.k), cx = x + r2, cy = 158 - (27 - r2) * 5.2;
         x += r2 * 2 + gap;
-        return `<path d="M${cx.toFixed(1)} 0V${(cy - r2).toFixed(1)}" stroke="#7d6a4a" stroke-width="${(r2 / 14).toFixed(1)}"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r2.toFixed(1)}" fill="${p2.off ? "#5b6072" : "#ffdf8a"}" stroke="${p2.off ? "#8d93a5" : "#b5782a"}" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy + Math.max(14, r2 * 0.85) * 0.36).toFixed(1)}" font-size="${Math.max(14, r2 * 0.95).toFixed(1)}" font-weight="700" fill="${p2.off ? "#fff" : "#22262e"}" text-anchor="middle">${h.esc(p2.c)}</text>`;
+        return `<path d="M${cx.toFixed(1)} ${th.sk === "hill" ? `${(cy + r2).toFixed(1)}v${(r2 * 2.4).toFixed(1)}` : `0V${(cy - r2).toFixed(1)}`}" stroke="${th.sk === "hill" ? "#c9b48a" : "#7d6a4a"}" stroke-width="${(r2 / (th.sk === "hill" ? 6 : 14)).toFixed(1)}"/>${th.sk === "lantern" ? `<rect x="${(cx - r2 * 0.42).toFixed(1)}" y="${(cy - r2 * 1.14).toFixed(1)}" width="${(r2 * 0.84).toFixed(1)}" height="${(r2 * 2.28).toFixed(1)}" rx="1.5" fill="#a8693a"/>` : ""}<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r2.toFixed(1)}" fill="${p2.off ? "#5b6072" : "#ffdf8a"}" stroke="${p2.off ? "#8d93a5" : "#b5782a"}" stroke-width="2"/><text x="${cx.toFixed(1)}" y="${(cy + Math.max(14, r2 * 0.85) * 0.36).toFixed(1)}" font-size="${Math.max(14, r2 * 0.95).toFixed(1)}" font-weight="700" fill="${p2.off ? "#fff" : "#22262e"}" text-anchor="middle">${h.esc(p2.c)}</text>`;
       }).join("");
-      return say3(d, th, "奥へ続く、丸い灯り。") + `<svg class="cs-svg cs-depth" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="奥へ続く灯りが${d.it.length}つ"><rect width="320" height="200" rx="10" fill="#26304a"/><path d="M0 200L130 86H190L320 200z" fill="#3b4663"/><path d="M130 86H190V60H130z" fill="#1b2338"/>${body}</svg>`;
+      return say3(d, th, "奥へ続く、丸い灯り。") + `<svg class="cs-svg cs-depth" viewBox="0 0 320 200" width="320" height="200" role="img" aria-label="奥へ続く灯りが${d.it.length}つ">${DEP[th.sk] || DEP.hall}${body}</svg>`;
     }
+  };
+  var FL2 = '<path d="M0 200L130 86H190L320 200z" fill="#3b4663"/>';
+  var DR = '<path d="M130 86H190V60H130z" fill="#1b2338"/>';
+  var BG = (c2) => `<rect width="320" height="200" rx="10" fill="${c2}"/>`;
+  var DEP = {
+    hall: BG("#26304a") + FL2 + DR,
+    lantern: BG("#3a2a24") + '<path d="M0 200L130 86H190L320 200z" fill="#6b4a33"/><path d="M130 86H190V52H130z" fill="#e8dcc0"/><path d="M150 52V86M170 52V86M130 69H190" stroke="#5a3a24" stroke-width="2"/>',
+    hill: BG("#2f3d63") + '<path d="M0 104Q70 70 140 92T320 78V190Q320 200 310 200H10Q0 200 0 190z" fill="#2f4a40"/><path d="M0 134Q110 96 190 108T320 106V190Q320 200 310 200H10Q0 200 0 190z" fill="#3b5c4a"/><path d="M60 200Q190 160 150 128T170 90L176 90Q186 112 196 132T250 200z" fill="#8f8466"/><circle cx="286" cy="26" r="9" fill="#f3e9c6"/>',
+    platform: BG("#26304a") + '<path d="M0 200L130 86H168L205 200z" fill="#5a6274"/><path d="M168 86L205 200" stroke="#f1d77a" stroke-width="3"/><path d="M176 86H206L320 186V190Q320 200 310 200H218z" fill="#3a3530"/><path d="M182 86L244 200M196 86L304 200" stroke="#9aa3b2" stroke-width="2.500"/><path d="M184 98H209M190 116H229M200 142H256M214 176H288" stroke="#6b5a44" stroke-width="3"/>'.replace(".500", ".5"),
+    sea: BG("#173f5e") + '<path d="M0 200L130 86H190L320 200z" fill="#4b6675"/><path d="M130 86V72Q160 38 190 72V86z" fill="#0d2a40"/><path d="M84 126V74Q160 -6 236 74V126M34 170V60Q160 -70 286 60V170" fill="none" stroke="#5f93ad" stroke-width="3"/><path d="M22 40q9 -8 18 0q-9 8 -18 0l-7 -5v10zM262 28q8 -7 16 0q-8 7 -16 0l-6 -4v8z" fill="#7fb6cc"/>'
   };
   var HEADS2 = {};
   PIC2.forEach(([w, e2]) => {
@@ -63366,8 +63384,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const r2 = d.af.filter(Boolean).map((x) => x[0]);
       return [d.bf.filter((x) => !r2.includes(x[0])).map((x) => [...x[0]][0]).join("")];
     },
-    hints: (d, ans) => [`上の絵にあって、下の絵に無い物がある。${d.lv === 1 ? "" : "残った物は、置き場所も変わっている。"}`, "無くなった物の名前の、いちばん初めの字を、上の絵の並びの順（上の段の左から）に読む。丸の数が、名前の字数。", head(ans)],
-    view: (d, h, th) => say3(d, th, "同じ棚の、前とあと。") + ["前", "あと"].map((t, q) => `<div class="cs-gone"><small>${t}</small><div>${(q ? d.af : d.bf).map((x) => x ? `<span><i role="img" aria-label="棚の物">${x[1]}</i>${picLen(x[0])}</span>` : "<span></span>").join("")}</div></div>`).join("")
+    hints: (d, ans) => [`上の絵にあって、下の絵に無い物がある。${d.lv === 1 ? "" : "残った物は、置き場所も変わっている。"}`, "丸の数は、名前の字数。塗ってある丸の字を読む。無くなった物の名前を、上の絵の並びの順（上の段の左から）に見ていく。", head(ans)],
+    view: (d, h, th) => say3(d, th, "同じ棚の、前とあと。") + ["前", "あと"].map((t, q) => `<div class="cs-gone"><small>${t}</small><div>${(q ? d.af : d.bf).map((x) => x ? `<span><i role="img" aria-label="棚の物">${x[1]}</i>${picLen(x[0], 0)}</span>` : "<span></span>").join("")}</div></div>`).join("")
   };
   Object.assign(MECH, { overlay, bulbs, scale: scale2, note: note5, winds, gojuon, torn, depth, gone });
 
@@ -63477,6 +63495,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return f.map((c2) => c2 || ex[k++]);
   };
   var base = (n) => ({ n, make: (R, lv, set, ex) => ({ lv, face: put(R, n, set, ex) }), enc: (R, st, i) => ({ i }), dec: (st, m) => m.i });
+  var HD = (x, n, f) => {
+    const X = (q) => f ? x + 27 - q : x + q;
+    let o = "";
+    for (let i = 0; i < 4; i++) {
+      const up = i < n;
+      o += `<rect x="${X(f ? 7.4 + i * 5 : 3 + i * 5) - 0}" y="${up ? 12 : 29}" width="4.4" height="${up ? 24 : 8}" rx="2.2"${up ? "" : ' fill="#dda593"'}/>`;
+    }
+    return `<g fill="#b5523b">${o}<rect x="${x + 3}" y="33" width="20" height="19" rx="6"/><rect x="${f ? x - 2 : x + 20}" y="36" width="8" height="5" rx="2.5" transform="rotate(${f ? 35 : -35} ${f ? x + 2 : x + 24} 38)"/></g>`;
+  };
   var cells2 = (st, h, cls, ord) => `<div class="cs-kb ${cls}">${(ord || st.face.map((_, i) => i)).map((i) => `<b>${h.esc(st.face[i])}</b>`).join("")}</div>`;
   var gearPath = (cx, cy, r2, n, t) => {
     let p2 = "";
@@ -63496,20 +63523,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       enc: (R, st, i) => ({ l: Math.floor(i / 4) + 1, r: i % 4 + 1 }),
       dec: (st, m) => (m.l - 1) * 4 + m.r - 1,
       okEx: (m) => m.l !== m.r && m.r !== 4,
-      draw: (m, z) => {
-        const hd = (x, n, f) => {
-          const X = (q) => f ? x + 27 - q : x + q;
-          let o = "";
-          for (let i = 0; i < 4; i++) {
-            const up = i < n;
-            o += `<rect x="${X(f ? 7.4 + i * 5 : 3 + i * 5) - 0}" y="${up ? 12 : 29}" width="4.4" height="${up ? 24 : 8}" rx="2.2"${up ? "" : ' fill="#dda593"'}/>`;
-          }
-          return `<g fill="#b5523b">${o}<rect x="${x + 3}" y="33" width="20" height="19" rx="6"/><rect x="${f ? x - 2 : x + 20}" y="36" width="8" height="5" rx="2.5" transform="rotate(${f ? 35 : -35} ${f ? x + 2 : x + 24} 38)"/></g>`;
-        };
-        return S18("0 6 62 50", z, "手のあとの絵", hd(2, m.l, 0) + hd(35, m.r, 1));
-      },
-      board: (st, h, box) => cells2(st, h, box ? "k43 shelf" : "k43 draw"),
-      hints: ["見本の手のあとと、見本の字がある場所を見くらべる。左の手と右の手で、立てた指の数がちがう。", "左の手の指は、上から何段目か。右の手の指は、左から何番目か。手のあとの順に、その場所の字を読む。"]
+      draw: (m, z) => S18("0 6 62 50", z, "手のあとの絵", HD(2, m.l, 0) + HD(35, m.r, 1)),
+      board: (st, h, box) => `<div class="cs-hax">${S18("34 6 28 50", 30, "上のふちの、右の手", HD(35, 4, 1))}${S18("1 6 28 50", 30, "左の横の、左の手", HD(2, 4, 0))}${cells2(st, h, box ? "k43 shelf" : "k43 draw")}</div>`,
+      hints: ["戸棚の左の横に、左の手。上のふちに、右の手。それぞれの指の数は、何を数えているのだろう。", "左の手の指は、上から何段目か。右の手の指は、左から何番目か。手のあとの順に、その場所の字を読む。"]
     },
     // 学校：座席の図（太い線が黒板の側。図の向きはばらばら）
     seat: {
@@ -63549,7 +63565,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           o += `<path d="M${X(d, k)} ${y[d]}L${X(d + 1, k * 2 + q)} ${y[d + 1]}" stroke="#7a5a3a" stroke-width="5"/><path d="M${X(d, k)} ${y[d]}L${X(d + 1, k * 2 + q)} ${y[d + 1]}" stroke="#f1e3c6" stroke-width="2" stroke-dasharray="3 4"/>`;
         });
         const e2 = y[3], s = y[0];
-        return B(328, 186, "線路が3回ずつ二またに分かれ、8つの駅に着く図", o + `<circle cx="164" cy="${s}" r="17" fill="#fffdf6" stroke="#7a5a3a" stroke-width="2.5"/><text x="164" y="${s + 7}" font-size="19" text-anchor="middle">🚃</text><path d="M${190} ${st.dn ? s - 10 : s + 10}v${st.dn ? 16 : -16}m-5 ${st.dn ? -6 : 6}l5 ${st.dn ? 6 : -6}l5 ${st.dn ? -6 : 6}" fill="none" stroke="#c4513a" stroke-width="3"/>` + st.face.map((c2, i) => `<rect x="${X(3, i) - 17}" y="${e2 - 16}" width="34" height="32" rx="6" fill="#fffdf6" stroke="#7a5a3a" stroke-width="2"/>${T2(X(3, i), e2 + 7, h.esc(c2))}`).join(""));
+        return B(328, 186, "線路が3回ずつ二またに分かれ、8つの駅に着く図", o + `<circle cx="164" cy="${s}" r="17" fill="#fffdf6" stroke="#7a5a3a" stroke-width="2.5"/><g transform="translate(164 ${s})${st.dn ? " rotate(180)" : ""}"><path d="M-7.5 12.5V-4Q-7.5 -13 0 -13Q7.5 -13 7.5 -4V12.5z" fill="#c4513a" stroke="#4a2018" stroke-width="1.6"/><path d="M-4.5 -3.5Q0 -9.5 4.5 -3.5L4 0H-4z" fill="#d6ecf7" stroke="#4a2018"/><path d="M-4 4.5H4M-4 8.5H4" stroke="#f3d9a4" stroke-width="2"/></g><path d="M${190} ${st.dn ? s - 10 : s + 10}v${st.dn ? 16 : -16}m-5 ${st.dn ? -6 : 6}l5 ${st.dn ? 6 : -6}l5 ${st.dn ? -6 : 6}" fill="none" stroke="#c4513a" stroke-width="3"/>` + st.face.map((c2, i) => `<rect x="${X(3, i) - 17}" y="${e2 - 16}" width="34" height="32" rx="6" fill="#fffdf6" stroke="#7a5a3a" stroke-width="2"/>${T2(X(3, i), e2 + 7, h.esc(c2))}`).join(""));
       },
       hints: ["信号の腕が3本、分かれ道も3回。見本の信号どおりに進むと、どの駅に着くだろう。", "左の信号から順に、腕の向きへ曲がる。左右は、紙の上ではなく、走っている列車の運転士から見た左右。"]
     },
@@ -63653,15 +63669,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       enc: (R, st, i) => ({ r: Math.floor(i / 3), d: i % 3 + 1 }),
       dec: (st, m) => m.r * 3 + m.d - 1,
       okEx: (m) => m.d === 2,
-      draw: (m, z) => S18("0 0 60 56", z, "引き出しを引いたたんすの絵", `<rect x="2" y="3" width="24" height="50" rx="2" fill="#a5764a" stroke="#4a2f1a" stroke-width="2"/>${[0, 1, 2, 3].map((r2) => {
-        const y = 6 + r2 * 11.5, w = r2 === m.r ? m.d * 9 : 0;
-        return `<rect x="5" y="${y}" width="20" height="9" rx="1.5" fill="#c99a66" stroke="#4a2f1a" stroke-width="1.3"/>${w ? `<rect x="25" y="${y}" width="${w}" height="9" fill="#fff3d2" stroke="#4a2f1a" stroke-width="1.3"/>` : ""}${[...Array(w ? m.d : 0).keys()].map((q) => `<path d="M${25 + q * 9} ${y}v9" stroke="#4a2f1a" stroke-width="1.3"/>`).join("")}<circle cx="${27.5 + w}" cy="${y + 4.5}" r="2.3" fill="#4a2f1a"/>`;
+      draw: (m, z, st) => S18("0 0 80 56", z, "引き出しを引いたたんすの絵", `<rect x="28" y="3" width="24" height="50" rx="2" fill="#a5764a" stroke="#4a2f1a" stroke-width="2"/>${[0, 1, 2, 3].map((r2) => {
+        const y = 6 + r2 * 11.5, n = r2 === m.r ? m.d : 0, g = st && !st.rv[r2] ? -1 : 1, x02 = g > 0 ? 51 : 29;
+        return `<rect x="30" y="${y}" width="20" height="9" rx="1.5" fill="#c99a66" stroke="#4a2f1a" stroke-width="1.3"/>${[...Array(n).keys()].map((q) => `<rect x="${g > 0 ? x02 + q * 8 : x02 - (q + 1) * 8}" y="${y}" width="8" height="9" fill="#fff3d2" stroke="#4a2f1a" stroke-width="1.3"/>`).join("")}<circle cx="${x02 + g * (2 + n * 8)}" cy="${y + 4.5}" r="2.3" fill="#4a2f1a"/>`;
       }).join("")}`),
       board: (st, h) => `<div class="cs-trays">${[0, 1, 2, 3].map((r2) => {
         const o = [0, 1, 2].map((d) => `<b>${h.esc(st.face[r2 * 3 + d])}</b>`), k = '<i class="kn" role="img" aria-label="取っ手（手前）"></i>';
         return `<p><small>${r2 + 1}段目</small><span>${st.rv[r2] ? o.reverse().join("") + k : k + o.join("")}</span></p>`;
       }).join("")}</div>`,
-      hints: ["引き出しは、引いたぶんだけ中が見える。少し引けば手前だけ、大きく引けば奥のほうまで。", "たんすから出ている明るいマスの数が、取っ手から数えて何番目の字か。左の絵から順に、その段の字を読む。取っ手は、右にある段と、左にある段がある。かならず取っ手のほうから数える。"]
+      hints: ["引き出しは、引いたぶんだけ中が見える。少し引けば手前だけ、大きく引けば奥のほうまで。", "たんすから出ている明るいマスの数が、取っ手から数えて何番目の字か。取っ手の側が、手前。左の絵から順に、その段の字を読む。"]
     },
     // アトリエ：絵の具（2つを混ぜた色のところの字）
     mix: {
@@ -63694,19 +63710,19 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       dec: (st, m) => m.j.reduce((a, x) => a + { s: 1, B: 3, u: -1 }[x], 0) - 1,
       exs: [3, 1],
       draw: (m, z) => {
-        let x = 4, o = "";
+        let x = 3, o = "";
         m.j.forEach((q) => {
-          const w = q === "B" ? 17 : 11, t = q === "B" ? -34 : q === "s" ? -13 : 13;
-          o += `<path d="M${x} 38q${w / 2} ${t * 1.6} ${w} 0" fill="none" stroke="${q === "u" ? "#2f62b5" : "#c4513a"}" stroke-width="3.4" stroke-linecap="round"/>`;
+          const w = q === "B" ? 21 : q === "s" ? 7 : -7, t = q === "B" ? -54 : q === "s" ? -24 : 26;
+          o += `<path d="M${x} 36q${w / 2} ${t} ${w} 0" fill="none" stroke="${q === "u" ? "#2f62b5" : "#c4513a"}" stroke-width="3" stroke-linecap="round"/>`;
           x += w;
         });
-        return S18("-2 0 72 54", z, "ジャンプの線の絵", `<path d="M0 38h66" stroke="#7fb4d6" stroke-width="2" stroke-dasharray="4 3"/>${o}`);
+        return S18("-2 0 72 54", z, "ジャンプの線の絵", `<path d="M0 36h69" stroke="#7fb4d6" stroke-width="2"/>${[...Array(10).keys()].map((k) => `<circle cx="${3 + k * 7}" cy="36" r="${k ? 1.9 : 2.6}" fill="${k ? "#fff" : "#22262e"}" stroke="#22262e" stroke-width=".9"/>`).join("")}${o}<circle cx="${x}" cy="36" r="2.9" fill="#ffcf4a" stroke="#22262e" stroke-width="1.2"/>`);
       },
       board: (st, h) => {
         const c2 = st.face.map((x) => `<b>${h.esc(x)}</b>`), f = '<i role="img" aria-label="スタート台">🐬</i>';
         return `<div class="cs-pool">${st.rt ? c2.reverse().join("") + f : f + c2.join("")}</div>`;
       },
-      hints: ["見本は2つ。山の大きさがちがうと、進む数がちがう。水の線より下へもぐると、どうなっただろう。", "大きい山は3つ先へ、小さい山は1つ先へ進む。もぐったときは、1つ戻る。どれも、スタート台から数えなおす。"]
+      hints: ["水の線には、浮きが並んでいる。ひと山で、浮きをいくつ越えているだろう。もぐった線は、どちらへ流されただろう。", "黒い点がスタート台で、黄色い点が着いた所。大きい山は3つ先へ、小さい山は1つ先へ進み、もぐると1つ戻る。着いた所が何番目の浮きかを数え、その字を、左の絵から順に読む。"]
     },
     // 灯台：影（灯台の反対がわへ伸びる。遠いほど長い）
     shadow: {
@@ -64905,7 +64921,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "hand",
         name: "壁の手のあと",
         thing: "壁の手のあと",
-        th: { ask: "絵を掛けた壁に、赤い手のあとがいくつも残っている。となりには、小さな戸棚がある。", easy: "左の手の、立てた指の数が上から何段目。右の手の、立てた指の数が左から何番目。手のあとの順に、戸棚の字を読む。" },
+        th: { ask: "壁に、赤い手のあとがいくつも残っている。となりの戸棚の、横と上のふちにも、ひとつずつ。", easy: "左の手の、立てた指の数が上から何段目。右の手の、立てた指の数が左から何番目。手のあとの順に、戸棚の字を読む。" },
         who: "画家の卵",
         talk: "口で言うかわりに、手で教えてくれる人だったんだ。左の手と、右の手でね。",
         after: "額縁の裏にね、掛けた人の手のあとが残っているんだ。ほら、ここにも。",
@@ -64917,7 +64933,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "ghosts",
         name: "丸い天井の星",
         thing: "天井の窓",
-        th: { ask: "丸い天井に、12の窓。照明のひもが下がっている。", easy: "暗くすると、星のある窓が分かる。明るくして、その窓の字を、上の段の左から読む。", em: "⭐", nm: "星のある窓", cnt: "星のそばの小さな灯り", cord: "照明のひもを引く" },
+        th: { ask: "丸い天井に、12の窓。照明のひもが下がっている。", easy: "暗くすると、星のある窓が分かる。明るくして、その窓の字を、上の段の左から読む。", sk: "sky", em: "⭐", nm: "星のある窓", cnt: "星のそばの小さな灯り", cord: "照明のひもを引く" },
         who: "天文ガイド",
         talk: "昼間はね、星が無くなるんじゃないんだ。明るくて、見えないだけなんだよ。",
         after: "天井の星は、ひとつずつ手で付けたんだって。いくつあるか、誰も数えていないけれど。",
@@ -65133,7 +65149,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "depth",
         name: "ホームの灯り",
         thing: "ホームの灯り",
-        th: { ask: "ホームの灯りが、奥のほうまで続いている。", easy: "近い灯りは大きく、遠い灯りは小さく見える。手前（大きいほう）から順に読む。" },
+        th: { sk: "platform", ask: "ホームの灯りが、奥のほうまで続いている。", easy: "近い灯りは大きく、遠い灯りは小さく見える。手前（大きいほう）から順に読む。" },
         who: "ホームの番人",
         talk: "ここの灯りはね、どれも同じ大きさなんだよ。そうは見えないだろうけど。",
         after: "行きの切符はよく売れたけど、帰りの切符はあんまり売れない駅だったよ。",
@@ -65218,7 +65234,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         art: "stumps",
         short: "切り株",
         mech: "overlay",
-        name: "虫食いの葉",
+        name: "虫食いの紙",
         thing: "虫食いの紙",
         th: { ask: "切り株の上に、字の書かれた紙と、穴のあいた紙。", easy: "穴の紙を、角の切れこみが合う向きに回して重ねる。穴から見える字を、上の段の左から読む。" },
         who: "森のこびと",
@@ -65434,7 +65450,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "ghosts",
         name: "光るインク",
         thing: "机の上の紙",
-        th: { ask: "机の上に、12のますのある紙。ランプのひもが下がっている。", easy: "ランプを消すと、光るインクのついたますが分かる。明るくして、そのますの字を、上の段の左から読む。", em: "✨", nm: "光るインクのあるます", w: "ます", cnt: "光るインクのそばの小さな灯り", cord: "ランプのひもを引く" },
+        th: { ask: "机の上に、12のますのある紙。ランプのひもが下がっている。", easy: "ランプを消すと、光るインクのついたますが分かる。明るくして、そのますの字を、上の段の左から読む。", sk: "paper", em: "✨", nm: "光るインクのあるます", w: "ます", cnt: "光るインクのそばの小さな灯り", cord: "ランプのひもを引く" },
         who: "机のランプ",
         talk: "わたしを消すとね、見えるものがあるの。わたし自身には、見えないのだけれど。",
         after: "うさぎの本を読んだ子は、かならず次に、くまの本を借りていくの。",
@@ -65713,7 +65729,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         art: "plant",
         short: "温室",
         mech: "overlay",
-        name: "虫食いの葉の紙",
+        name: "虫食いの紙",
         thing: "虫食いの紙",
         th: { ask: "鉢のあいだに、字の書かれた紙と、穴のあいた紙。", easy: "穴の紙を、角の切れこみが合う向きに回して重ねる。穴から見える字を、上の段の左から読む。" },
         who: "庭師",
@@ -65741,7 +65757,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "gear",
         name: "かみ合う歯車",
         thing: "大きな歯車",
-        th: { ask: "字のついた大きな歯車と、小さい歯車の絵。絵の矢印は、いちばん上の歯車を回した向きらしい。", easy: "小さい歯車を矢印のほうへ回すと、大きい歯車は逆へ回る。赤い点の数だけ回して、▼の下に来た字を読む。" },
+        th: { ask: "字のついた大きな歯車と、小さい歯車の絵。矢印は、いちばん上の歯車を回した向き。すみに走り書き。「点は、送る歯の数。1枚すんだら、元の位置へ」", easy: "小さい歯車を矢印のほうへ回すと、大きい歯車は逆へ回る。赤い点の数だけ回して、▼の下に来た字を読む。" },
         who: "弟子",
         talk: "先生はいつも言ってました。となりの歯車が、自分と同じほうへ回ると思うなって。",
         after: "約束の飛行機は、羽を外したまま棚にあるんだ。プロペラが回れば、丘の上まで飛べるのに。",
@@ -65790,7 +65806,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "doll",
         name: "片目の人形",
         thing: "片目の人形",
-        th: { ask: "片目の人形が、だれかの言葉をまねしている。", easy: "人形に話しかけると、言葉を変えて返す。どう変わるかを見つけて、もとの言葉に戻す。", em: "🎎" },
+        th: { ask: "片目の人形が、だれかの言葉をまねしている。", easy: "人形に話しかけると、言葉を変えて返す。どう変わるかを見つけて、もとの言葉に戻す。", pic: "eye" },
         who: "片目の人形",
         talk: "わたし、聞いたとおりに言うのは苦手なの。いつも、すこし変えてしまうのよ。",
         after: "わたしの青い目はね、飛行機の灯りに使ってもらったの。ちっとも惜しくないわ。",
@@ -66017,7 +66033,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "depth",
         name: "天窓から見える灯り",
         thing: "丘の道の灯り",
-        th: { ask: "天窓から、丘の道の灯りが見える。奥のほうまで続いている。", easy: "近い灯りは大きく、遠い灯りは小さく見える。手前（大きいほう）から順に読む。" },
+        th: { sk: "hill", ask: "天窓から、丘の道の灯りが見える。奥のほうまで続いている。", easy: "近い灯りは大きく、遠い灯りは小さく見える。手前（大きいほう）から順に読む。" },
         who: "光のすじ",
         talk: "遠くの物を小さく描く。絵を習うと、まずそれを教わるんですよ。",
         after: "旅から帰ると、あの人はまず、ここに座る。それから、自分あての絵はがきを読むんです。",
@@ -66201,7 +66217,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "ghosts",
         name: "暗い海の魚",
         thing: "深海の水槽の窓",
-        th: { ask: "深海の水槽に、窓が12。明かりのスイッチがある。", easy: "暗くすると、光る魚のいる窓が分かる。明るくして、その窓の字を、上の段の左から読む。", em: "🐟", nm: "光る魚のいる窓", cnt: "魚のそばの小さな灯り", cord: "明かりのスイッチを押す" },
+        th: { ask: "深海の水槽に、窓が12。明かりのスイッチがある。", easy: "暗くすると、光る魚のいる窓が分かる。明るくして、その窓の字を、上の段の左から読む。", sk: "sea", em: "🐟", nm: "光る魚のいる窓", cnt: "魚のそばの小さな灯り", cord: "明かりのスイッチを押す" },
         who: "深海の研究員",
         talk: "深い海の魚は、明るくすると見えなくなるんだ。暗くしてみると、いるのが分かるよ。",
         after: "深海の生き物は、光って仲間に知らせるんだ。「ここにいるよ」ってね。",
@@ -66226,7 +66242,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "depth",
         name: "トンネルの灯り",
         thing: "トンネルの灯り",
-        th: { ask: "水中トンネルの灯りが、奥のほうまで続いている。", easy: "近い灯りは大きく、遠い灯りは小さく見える。手前（大きいほう）から順に読む。" },
+        th: { sk: "sea", ask: "水中トンネルの灯りが、奥のほうまで続いている。", easy: "近い灯りは大きく、遠い灯りは小さく見える。手前（大きいほう）から順に読む。" },
         who: "見回りの警備員",
         talk: "灯りはどれも、同じ大きさのものを使っている。見回りは、手前から順番にな。",
         after: "ゲートが閉まる前に、アシカが客席をじっと見ていたな。帰る人を数えるみたいに。",
@@ -66438,7 +66454,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "depth",
         name: "廊下のちょうちん",
         thing: "廊下のちょうちん",
-        th: { ask: "長い廊下に、ちょうちんが奥まで続いている。", easy: "近い灯りは大きく、遠い灯りは小さく見える。手前（大きいほう）から順に読む。" },
+        th: { sk: "lantern", ask: "長い廊下に、ちょうちんが奥まで続いている。", easy: "近い灯りは大きく、遠い灯りは小さく見える。手前（大きいほう）から順に読む。" },
         who: "廊下の掃除係",
         talk: "ちょうちんは、どれも同じ大きさなんですよ。長い廊下でしょう。",
         after: "お見送りの朝は、このちょうちんを奥から順に消していきます。最後に着いた方が、いちばん奥のお部屋なので。",
@@ -66748,7 +66764,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "ghosts",
         name: "窓の星",
         thing: "展望窓",
-        th: { ask: "展望窓が、12に仕切られている。明かりのスイッチがある。", easy: "暗くすると、星の見える窓が分かる。明るくして、その窓の字を、上の段の左から読む。", em: "⭐", nm: "星の見える窓", cnt: "星のそばの小さな灯り", cord: "明かりのスイッチを押す" },
+        th: { ask: "展望窓が、12に仕切られている。明かりのスイッチがある。", easy: "暗くすると、星の見える窓が分かる。明るくして、その窓の字を、上の段の左から読む。", sk: "sky", em: "⭐", nm: "星の見える窓", cnt: "星のそばの小さな灯り", cord: "明かりのスイッチを押す" },
         who: "窓ぎわの宇宙飛行士",
         talk: "部屋が明るいと、外の星は見えないんです。消してみると、びっくりしますよ。",
         after: "窓から見える景色はきれいです。でも、だれかと見るほうが、もっときれいなんです。",
@@ -70661,6 +70677,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         const sg = A3.G.puzzles.map((p2) => p2.id + p2.typeId + (p2.lock || []).join(".") + p2.answer).join("|");
         let h = 5381;
         for (const c2 of sg) h = (h * 33 ^ c2.charCodeAt(0)) >>> 0;
+        A3.renew = !!(S19.sig && S19.sig !== h && Object.keys(S19.solved || {}).length);
         if (S19.sig && S19.sig !== h) Object.assign(S19, { solved: {}, nos: {}, nosOk: false, hint: {}, tries: {}, wrong: 0, fails: 0, finalHint: 0, pins: [], used: {}, taken: {}, look: {}, talk: {}, seen: null, pos: null, sel: null, first: null, lens: {}, stuck: 0, read: {}, result: null, end: 0, view: "page", late: false, start: Date.now() });
         S19.sig = h;
       }
@@ -70677,7 +70694,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       A3.ST = withForeshadow(A3.ST, foreshadowOf(A3.G));
       if (A3.G.case) A3.ST = caseStory(A3.ST, A3.G);
       if (S19.plan && S19.plan.title) A3.ST.title = S19.plan.title;
-      A3.ST.prologue = (S19.plan && S19.plan.intro ? S19.plan.intro : []).concat(A3.ST.prologue).map((t) => fill(t, A3.G));
+      A3.ST.prologue = (A3.renew ? ["この回の謎は、新しく書き直されました。はじめのページから、もう一度どうぞ。"] : []).concat(S19.plan && S19.plan.intro ? S19.plan.intro : []).concat(A3.ST.prologue).map((t) => fill(t, A3.G));
       document.body.dataset.theme = A3.ST.id;
       if (ex) initExplore(S19);
       SND.scene(A3.ST);
