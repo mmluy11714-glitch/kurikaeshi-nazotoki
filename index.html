@@ -423,14 +423,14 @@ body[data-theme] .game{background:radial-gradient(120% 70% at 50% 0%,color-mix(i
 .hbtn.quiet{margin:0}
 .fit{flex:1 1 0;min-height:0;min-width:0;overflow:hidden;position:relative}
 .fit.scroll{overflow:auto;overscroll-behavior:contain}
-.fit.scroll.more::after{content:'▼ つづき';position:sticky;bottom:2px;display:block;width:max-content;height:24px;margin:-24px auto 0;padding:0 12px;border-radius:12px;background:#3a2c1c;color:#fff6dc;font-size:12px;line-height:24px;box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none;z-index:3}
+.fit.scroll.more::after{content:'▼ つづき';position:sticky;bottom:2px;display:block;width:max-content;height:24px;margin:-24px 0 0 auto;padding:0 10px;border-radius:12px;background:#3a2c1c;color:#fff6dc;font-size:12px;line-height:24px;box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none;z-index:3}
 .fitin{min-width:0}
 .fitin>:first-child{margin-top:0}
 ol.hint{margin:10px 0 0;padding:8px 10px 8px 12px;list-style:none;background:var(--soft);border-radius:8px;font-size:14.5px}
 ol.hint li{margin:2px 0}ol.hint b{font-size:12px;color:var(--acc2);margin-right:6px}
 .pane .card .ans{flex:none;margin-top:6px;flex-wrap:nowrap}
 .pane .card .ans input{flex:1 1 auto;min-width:0}
-.pane .card .fb{flex:none;min-height:1.3em;margin:2px 0 0;font-size:13px;line-height:1.3}
+.pane .card .fb{flex:none;min-height:1.3em;margin:5px 0 0;font-size:13px;line-height:1.3}
 .pane .card .got{flex:none}
 .card.final .scene{font-family:"Zen Old Mincho",serif;line-height:1.85;margin:0 0 6px}
 .card.final .seedline{margin-top:14px}
@@ -715,6 +715,8 @@ button.wide{width:100%;flex:none;margin-top:6px}
 /* 帯の数字：重ならないように縮めない。幅の狭い画面では、下の窓と同じ数（どうぐ・解いた数）は帯から外す */
 .bar .st{gap:8px;overflow:hidden;align-items:center}.bar .st>span{flex:none}
 @media (max-width:520px){.bar .stc.dup{display:none}}
+.bar .qk{white-space:pre}
+@media (max-width:380px){.bar .qk{display:none}.bar .st{gap:5px}}
 
 /* ---- 舞台ごとの色（絵の雰囲気に合わせる） ---- */
 body[data-theme=park]{--bg:#2a2040;--win-bg1:#41325f;--win-bg2:#281d3d;--win-edge:#120b20;--win-line:#eadff2;--gold:#ffd98a}
@@ -984,7 +986,9 @@ button[data-toy]{min-width:44px;min-height:44px}
 .cs-lgrid span{display:flex;align-items:center;justify-content:center;gap:3px;height:52px;border-radius:8px;border:2px solid var(--c);background:#fffdf6;color:var(--c);font-size:21px;font-weight:700;transition:opacity .25s}.cs-lgrid i,.cs-lbtn i{font-style:normal;font-size:13px;color:var(--c)}.cs-lgrid .gone{opacity:.04}
 .cs-lbtn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.cs-lbtn .cs-btn{padding:6px 10px;display:flex;gap:5px;align-items:center}.cs-lbtn [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.cs-lbtn [aria-pressed=true] i{color:#fff}
 .cs-frames{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.cs-frames.ex{padding-bottom:10px;border-bottom:1px dashed var(--line)}
-.cs-frame{display:grid;gap:4px;justify-items:center}.cs-frame .pic{display:grid;place-items:center;width:74px;height:68px;font-size:42px;line-height:1;border:5px solid #a9793f;border-radius:4px;background:#fffdf6}.cs-frame .pic.flip{transform:rotate(180deg)}.cs-frame b{font-size:19px;line-height:1.2}
+.cs-frame{display:grid;gap:4px;justify-items:center}.cs-frame .pic{display:grid;place-items:center;width:74px;height:68px;font-size:42px;line-height:1;border:5px solid #a9793f;border-radius:4px;background:#fffdf6}.cs-frame .pic.flip{transform:rotate(180deg)}
+/* 額の掛け金具。顔だけの丸い絵でも、さかさに掛けてあると分かる */
+.cs-frame .pic{position:relative;margin-top:8px}.cs-frame .pic.flip{margin:0 0 8px}.cs-frame:has(.flip){align-self:end}.cs-frame .pic::before{content:"";position:absolute;left:50%;top:-13px;width:16px;height:9px;margin-left:-8px;box-sizing:border-box;border:3px solid #8a6231;border-bottom:0;border-radius:8px 8px 0 0}.cs-frame b{font-size:19px;line-height:1.2}
 .cs-side{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}.cs-card{background:#fbf3dc;border:1px solid #b99b66;border-radius:8px;transition:transform .25s}.cs-card .cs-svg{margin:0}
 .cs-star{cursor:pointer}.cs-star.lit .s{fill:#d9772b;stroke:#fff}
 .cs-log{margin:0 0 10px;padding:8px 10px 8px 26px;text-align:left;background:var(--soft);border-radius:8px;font-size:15px}.cs-log li{margin:3px 0}
@@ -1200,10 +1204,10 @@ button:active:not(:disabled),summary:active{scale:.96;filter:brightness(.88)}
 @media (max-height:480px) and (orientation:landscape){.fitin:has(>.cs-tw),.fitin:has(>.cs-seal){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start}.fitin>.cs-tw{flex-direction:column;margin:2px 0;padding:6px 8px;gap:4px}.fitin>.cs-tw small{flex-basis:auto}.fitin>.cs-seal{max-width:96px}.fitin:has(>.cs-tw)>:not(.cs,.cs-tw),.fitin:has(>.cs-seal)>:not(.cs,.cs-seal){grid-column:1/-1}}
 /* 最後の扉の飾り彫り（いちばん上の段。ただの模様に見せる） */
 .doorrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;justify-content:center;max-width:470px;margin:0 auto}.doorrow .cs-tl{margin:0}
-.carve{border-radius:12px;background:#cdbf9f;box-shadow:inset 0 0 0 2px #8a7657}.carve svg{display:block;width:132px;height:auto}
-@media (min-width:900px){.carve svg{width:170px}}
-button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:inherit;min-height:0}.carve small{display:block;padding:0 0 4px;font-size:11px;line-height:1.2;text-align:center}.doorrow.big{grid-template-columns:1fr;justify-items:center}.doorrow.big .carve{order:-1}.doorrow.big .cs-tl{width:100%;max-width:320px}.doorrow.big .carve svg{width:min(72vw,250px)}.doorrow.big .carve svg.wide{width:min(88vw,400px)}
-@media (max-height:480px) and (orientation:landscape){.final .seedline{display:none}.doorrow.big .carve svg{width:210px}.doorrow.big .carve svg.wide{width:330px}}
+.carve{border-radius:12px;background:#cdbf9f;box-shadow:inset 0 0 0 2px #8a7657}.carve svg{display:block;width:132px;height:auto}.carve svg.tall{width:102px}
+@media (min-width:900px){.carve svg{width:170px}.carve svg.tall{width:112px}}
+button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:inherit;min-height:0}.carve small{display:block;padding:0 0 4px;font-size:11px;line-height:1.2;text-align:center}.doorrow.big{grid-template-columns:1fr;justify-items:center}.doorrow.big .carve{order:-1}.doorrow.big .cs-tl{width:100%;max-width:320px}.doorrow.big .carve svg{width:min(72vw,250px)}.doorrow.big .carve svg.wide{width:min(88vw,400px)}.doorrow.big .carve svg.tall{width:165px}
+@media (max-height:480px) and (orientation:landscape){.final .seedline{display:none}.doorrow.big .carve svg{width:210px}.doorrow.big .carve svg.wide{width:330px}.doorrow.big .carve svg.tall{width:140px}}
 /* はじめる前に（むずかしさ・ヒントの数） */
 .startwin{height:auto;max-height:calc(100dvh - 20px)}.startwin h3{margin:4px 0 6px;font-size:15px}.startwin h3 small{font-weight:400;font-size:12.5px}
 .pickd{display:grid;gap:6px;margin-bottom:12px}
@@ -1239,7 +1243,7 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .back.scn{container-type:size;overflow:hidden}.back.scn>.fr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(max(100cqw,166.67cqh) * 1.01);aspect-ratio:5/3;overflow:hidden;display:block}.back.scn .bgs{position:absolute;left:0;width:100%;max-width:none;display:block}
 /* 上の段だけのしかけ（mech5.js） */
 .cs-fold{position:relative;width:max-content;margin:4px auto;padding:10px 52px 10px 14px;background:#fbf3dc;border:1px solid #b99b66;box-shadow:0 2px 6px #0003}.cs-fold .hf{display:flex;gap:4px;height:19px;overflow:hidden;transition:height .3s,padding .3s}.cs-fold .hf i{display:block;width:36px;height:38px;font:700 34px/38px "Zen Old Mincho",serif;text-align:center;color:#33291c}.cs-fold .hf i::before{content:attr(data-c)}.cs-fold .hf.lo i{margin-top:-19px}.cs-fold .hf.lo{padding-bottom:5px;box-sizing:content-box}.cs-fold .hf.up{padding-top:5px;box-sizing:content-box}
-.cs-fold .hf.hid{height:0;padding:0}.cs-fold .cr{position:relative;display:block;width:100%;height:0;min-height:0;margin:0;padding:0;border:0;background:none}.cs-fold .cr::before{content:"";position:absolute;left:-14px;right:-52px;top:0;border-top:1px dashed #b99b66}.cs-fold .cr::after{content:"折";position:absolute;right:-46px;top:-19px;width:40px;height:38px;border-radius:8px;border:1px solid #b99b66;background:#fffaf0;font:700 15px/36px "Zen Old Mincho",serif;color:#6b4c28}.cs-fold .cr.on::after{background:#b4552d;color:#fff}.cs-fold .cr.in{display:none}.cs-fold.done .cr.on::before{border-top-style:solid;opacity:.35}.cs-fold .cr.on{background:none}.cs-fold.done .cr.on~.cr.on::after{display:none}
+.cs-fold .hf.hid{height:0;padding:0}.cs-fold .cr{position:relative;display:block;width:100%;height:0;min-height:0;margin:0;padding:0;border:0;background:none}.cs-fold .cr::before{content:"";position:absolute;left:-14px;right:-52px;top:0;border-top:1px dashed #b99b66}.cs-fold .cr::after{content:"折";position:absolute;right:-46px;top:-19px;width:40px;height:38px;border-radius:8px;border:1px solid #b99b66;background:#fffaf0;font:700 15px/36px "Zen Old Mincho",serif;color:#6b4c28}.cs-fold .cr.on::after{background:#b4552d;color:#fff}.cs-fold .cr.in{display:none}.cs-fold.done .cr.on::before{border-top-style:solid;opacity:.35}.cs-fold .cr.on{background:none;outline:none}.cs-fold.done .cr.on~.cr.on::after{display:none}
 .cs-sky .dl{cursor:pointer}.cs-sky .ln{fill:transparent}.cs-sky .dl.on .ln{fill:#b4552d33;stroke:#b4552d}.cs-sm{margin:0;font-size:13px;color:var(--sub)}
 .cs-jars{display:flex;justify-content:center;gap:5px;margin:4px 0 8px}.cs-jars b{width:38px;height:46px;display:grid;place-items:center;font-size:20px;background:#eaf2ee;border:2px solid #7f9c8f;border-radius:6px 6px 12px 12px}.cs-says{display:grid;gap:6px}.cs-says button{display:flex;gap:8px;align-items:center;text-align:left;padding:6px 10px;min-height:44px;font-size:14px;line-height:1.5}.cs-says i{flex:0 0 26px;height:26px;border-radius:50% 50% 46% 46%;background:var(--q)}.cs-says .q0{--q:#b4552d}.cs-says .q1{--q:#3f6a8a}.cs-says .q2{--q:#8a7a2f}.cs-says .on span{text-decoration:line-through;text-decoration-color:#b4552d88}.cs-says .on{background:#f4e3d8}
 .cs-ovl.one{display:block;width:max-content;margin:6px auto}.cs-cuts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}.cs-cuts svg{max-width:31%;height:auto;border-radius:50%;border:3px solid #fffaf0;box-shadow:0 1px 5px #0006;background:#ddd}.cs-scn{position:relative;aspect-ratio:5/3;border-radius:8px;overflow:hidden}.cs-scn>.back{position:absolute;inset:0}
@@ -1266,6 +1270,21 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 /* 折り方は phrase.js が決める。w2・w3 は、切れ目だけでは枠に入らない時に使う控えの切れ目（w3 は単語の継ぎ目） */
 .jw{white-space:nowrap!important}.jw wbr{white-space:normal!important}.jw wbr.w2,.jw wbr.w3{display:none}.jw2 wbr.w2,.jw3 wbr.w3{display:inline}
 .sharecard pre{word-break:keep-all;overflow-wrap:anywhere}.sharecard pre.jw{white-space:pre-wrap!important;text-wrap-mode:wrap!important}
+/* 札の番号を書き入れる所（日誌で出した数字を、自分で入れる） */
+.nob{display:block;width:100%;min-height:34px;padding:2px 5px;border:1.5px dashed #a8432f;border-radius:6px;background:#fff;color:#22262e;font:inherit;line-height:1.2;text-align:left;box-shadow:none;cursor:pointer}
+.nob .nov{display:block;font-size:14px;letter-spacing:0;color:#a8432f;white-space:nowrap}
+.cs-tag .no .nob span{display:block;font-size:12.5px;color:#6b5d4b;white-space:nowrap}
+.cs-tag .no .nob .nov{font-size:14px;letter-spacing:0;text-align:left}
+.cs-tag .no .nob{min-height:0;margin:0 0 0 -5px;padding:0 4px;border-width:1px;line-height:1.2}
+.nob input,.dig{box-sizing:border-box;width:1.45em;height:1.45em;min-height:0;margin:0 1px;padding:0;border:1px solid #a8432f;border-radius:4px;background:#fff;color:#a8432f;caret-color:transparent;font:700 16px/1 "Zen Kaku Gothic New",sans-serif;text-align:center}
+.nob input::placeholder,.dig::placeholder{color:#c98a7b;opacity:1}
+.nob input:focus,.dig:focus{outline:none;border-color:#d9792a;box-shadow:inset 0 0 0 1.5px #d9792a;background:#fff1c9}.nob input::selection,.dig::selection{background:transparent;color:#a8432f}
+.nob.dup input,.cs-no.dup .dig{border-color:#c43d2f;background:#f9d3cb}
+.nob.tix{display:grid;justify-items:center;align-content:start;text-align:center;line-height:1.3}
+.cs-big .cs-tix small{max-width:100%;font-size:11.5px;letter-spacing:-.04em}
+.cs-big.lid .cs-tix>.nob.tix{position:relative;min-width:0;flex:0 1 62px;padding:2px 1px;background:#fff;border:1.5px dashed #a8432f;border-radius:10px 10px 4px 4px}
+.cs-big.lid .cs-tix>.nob.tix::before{content:"";position:absolute;left:50%;top:-11px;width:2px;height:11px;background:#d9b36a}
+.cs-no{cursor:text}.dig{flex:none;width:30px;height:30px;font-size:19px}@media (max-width:480px){.cs-night .cs-no{gap:3px;padding:4px}.cs-night .dig{width:26px;height:28px;margin:0;font-size:18px}}
 </style>
 </head>
 <body>
@@ -49763,21 +49782,21 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     ok: (w, { K: K2 }) => K2.chars(w).length >= 3 && K2.chars(w).length <= 5,
     gen(ans, R, { K: K2 }) {
       const A3 = K2.chars(ans), N12 = A3.length + R.int(2, 3);
-      let pos2, left;
+      let pos2, left2;
       for (let t = 0; t < 40; t++) {
         pos2 = R.shuffle([...Array(N12).keys()]).slice(0, A3.length).sort((a, b) => a - b);
-        left = Array(N12).fill(null).map(() => R.pick(K2.G));
+        left2 = Array(N12).fill(null).map(() => R.pick(K2.G));
         pos2.forEach((p2, i) => {
-          left[p2] = A3[i];
+          left2[p2] = A3[i];
         });
-        if (!left.join("").includes(ans)) break;
+        if (!left2.join("").includes(ans)) break;
         if (t === 39) return null;
       }
       const right = Array(N12).fill(false);
       pos2.forEach((p2) => {
         right[N12 - 1 - p2] = true;
       });
-      return { left, right };
+      return { left: left2, right };
     },
     solve: (d) => [d.left.filter((c2, i) => d.right[d.left.length - 1 - i]).join("")],
     hints: () => ["帯のまん中に折り目がある。", "まん中の線で、右半分を左半分の上に折り重ねる（「折る」を押しても折れる）。", "●が重なった字を、左から順に読む。"],
@@ -52515,15 +52534,15 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   var sentence = (L2, words2, R) => {
     for (let t = 0; t < 60; t++) {
       const parts2 = [];
-      let left = L2;
-      while (left > 0) {
-        const c2 = words2.filter((w2) => w2.n <= left && left - w2.n !== 1);
+      let left2 = L2;
+      while (left2 > 0) {
+        const c2 = words2.filter((w2) => w2.n <= left2 && left2 - w2.n !== 1);
         if (!c2.length) break;
         const w = R.pick(c2);
         parts2.push(w.w);
-        left -= w.n;
+        left2 -= w.n;
       }
-      if (left === 0) return parts2;
+      if (left2 === 0) return parts2;
     }
     return null;
   };
@@ -52784,8 +52803,8 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         sol.forEach((c2, r2) => {
           reg[r2 * n + c2] = r2;
         });
-        let left = n * n - n;
-        while (left > 0) {
+        let left2 = n * n - n;
+        while (left2 > 0) {
           const cand2 = [];
           for (let i2 = 0; i2 < n * n; i2++) if (reg[i2] < 0) {
             const r2 = Math.floor(i2 / n), c2 = i2 % n;
@@ -52796,7 +52815,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           }
           const [i, g] = R.pick(cand2);
           reg[i] = g;
-          left--;
+          left2--;
         }
         if (solutions(reg, n).length !== 1) continue;
         const letters = [...Array(n * n)].map(() => R.pick(K2.G));
@@ -52955,10 +52974,10 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   }
   var crosses = (e2, f) => e2.cells.some((c2) => f.cells.includes(c2));
   function solveAll(isl, num2, E2) {
-    const n = isl.length, cnt = Array(E2.length).fill(0), rem = num2.slice(), left = Array(n).fill(0);
+    const n = isl.length, cnt = Array(E2.length).fill(0), rem = num2.slice(), left2 = Array(n).fill(0);
     E2.forEach((e2) => {
-      left[e2.a]++;
-      left[e2.b]++;
+      left2[e2.a]++;
+      left2[e2.b]++;
     });
     const found2 = [];
     const conn = () => {
@@ -52976,13 +52995,13 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         return;
       }
       const e2 = E2[i];
-      left[e2.a]--;
-      left[e2.b]--;
+      left2[e2.a]--;
+      left2[e2.b]--;
       for (let k = 0; k <= 2; k++) {
         if (k > rem[e2.a] || k > rem[e2.b]) break;
         if (k && E2.some((f, j) => j < i && cnt[j] && crosses(e2, f))) break;
         const ra = rem[e2.a] - k, rb = rem[e2.b] - k;
-        if (ra > 2 * left[e2.a] || rb > 2 * left[e2.b]) continue;
+        if (ra > 2 * left2[e2.a] || rb > 2 * left2[e2.b]) continue;
         cnt[i] = k;
         rem[e2.a] = ra;
         rem[e2.b] = rb;
@@ -52991,8 +53010,8 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         rem[e2.b] += k;
         cnt[i] = 0;
       }
-      left[e2.a]++;
-      left[e2.b]++;
+      left2[e2.a]++;
+      left2[e2.b]++;
     };
     rec(0);
     return found2;
@@ -53665,17 +53684,17 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       const A3 = K2.chars(ans), rest = N2 - A3.length;
       for (let t = 0; t < 120; t++) {
         const sizes = [A3.length];
-        let left = rest;
+        let left2 = rest;
         const parts2 = [];
-        while (left > 0) {
-          const opts = [3, 4, 5].filter((s3) => s3 <= left && (left - s3 === 0 || left - s3 >= 3));
+        while (left2 > 0) {
+          const opts = [3, 4, 5].filter((s3) => s3 <= left2 && (left2 - s3 === 0 || left2 - s3 >= 3));
           if (!opts.length) {
             parts2.length = 0;
             break;
           }
           const s2 = R.pick(opts);
           parts2.push(s2);
-          left -= s2;
+          left2 -= s2;
         }
         if (!parts2.length || parts2.length > 4) continue;
         const sz = sizes.concat(parts2);
@@ -56558,17 +56577,17 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
 
   // src/puzzles/extra_d_try_log.js
   var fb = (guess, ans) => {
-    const g = [...guess], a = [...ans], r2 = Array(g.length).fill("x"), left = [];
+    const g = [...guess], a = [...ans], r2 = Array(g.length).fill("x"), left2 = [];
     g.forEach((c2, i) => {
       if (a[i] === c2) r2[i] = "g";
-      else left.push(a[i]);
+      else left2.push(a[i]);
     });
     g.forEach((c2, i) => {
       if (r2[i] === "x") {
-        const k = left.indexOf(c2);
+        const k = left2.indexOf(c2);
         if (k >= 0) {
           r2[i] = "y";
-          left.splice(k, 1);
+          left2.splice(k, 1);
         }
       }
     });
@@ -59186,11 +59205,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return set.size === n ? [...set] : null;
   }
   function partition2(cells3, R) {
-    const left = new Set(cells3), pieces = [];
-    for (let guard = 0; guard < 200 && left.size; guard++) {
-      const seed = R.pick([...left]), size = R.int(2, 4);
+    const left2 = new Set(cells3), pieces = [];
+    for (let guard = 0; guard < 200 && left2.size; guard++) {
+      const seed = R.pick([...left2]), size = R.int(2, 4);
       const pc = [seed];
-      left.delete(seed);
+      left2.delete(seed);
       while (pc.length < size) {
         const cand2 = [];
         for (const i of pc) {
@@ -59199,19 +59218,19 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
             const nr = r2 + dr, nc = c2 + dc;
             if (nr >= 0 && nc >= 0 && nr < H5 && nc < W8) {
               const j2 = nr * W8 + nc;
-              if (left.has(j2) && !cand2.includes(j2)) cand2.push(j2);
+              if (left2.has(j2) && !cand2.includes(j2)) cand2.push(j2);
             }
           }
         }
         if (!cand2.length) break;
         const j = R.pick(cand2);
         pc.push(j);
-        left.delete(j);
+        left2.delete(j);
       }
       if (pc.length < 2) return null;
       pieces.push(pc);
     }
-    return left.size ? null : pieces;
+    return left2.size ? null : pieces;
   }
   var parseBase = (s) => s.split(";").map((p2) => p2.split(",").map(Number));
   var shapeHtml = (cells3) => {
@@ -59834,12 +59853,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         const h = R.pick([3, 4]);
         if (h * 3 < m) continue;
         const lo = Array(h).fill(0);
-        let left = m, bad = false;
-        while (left > 0) {
+        let left2 = m, bad = false;
+        while (left2 > 0) {
           const i = R.int(0, h - 1);
           if (lo[i] < 3) {
             lo[i]++;
-            left--;
+            left2--;
           }
         }
         const used = /* @__PURE__ */ new Set(), rows = [], pics = [];
@@ -62117,13 +62136,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       if (!reachAll(g, at3)) continue;
       ps.forEach((p2, i) => {
         p2.tw.seal = seals[i];
-        p2.hints[1] = `盤の言葉は、そのままでは通らない。盤と同じ印の紙切れが、人のいる場所か入口に落ちている。その紙切れの書き直しは、2つとも「${TWIST[p2.tw.key].t}」直してある。`;
+        p2.hints[1] = `出てきた言葉は、そのままでは通らない。盤と同じ印の紙切れが、人のいる場所か入口に落ちている。その紙切れの書き直しは、2つとも「${TWIST[p2.tw.key].t}」直してある。`;
       });
       return ps.map((p2, i) => ({ id: p2.id, c: at3[p2.id], seal: seals[i] }));
     }
     return null;
   }
-  var twistHints = (hs, tw) => [hs[1], `盤の言葉は、そのままでは通らない。書き直しのあとは、2つとも「${TWIST[tw.key].t}」直してある。`, hs[2]];
+  var twistHints = (hs, tw) => [hs[1], `出てきた言葉は、そのままでは通らない。書き直しのあとは、2つとも「${TWIST[tw.key].t}」直してある。`, hs[2]];
   var INNER = {
     pip: { how: "道が立ち寄る部屋の札を、点の数だけ数えた字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。彫られた道は、場所から場所へ。小さな点は……その場所の札の字を、いくつめまで数えるか。読む順は、もう番号ではない。道のとおりだ。" },
     ring: { how: "道が立ち寄る部屋の札を、黒い点は頭から、白い点はうしろから、その数だけ数えた字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。小さな点は、その場所の札の字を、いくつめまで数えるか。けれど、点には黒と白がある。……白いほうは、反対の端から数えたら、どうなるだろう。読む順は、もう番号ではない。道のとおりだ。" },
@@ -62178,11 +62197,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return null;
   }
   function innerSvg(g) {
-    const { map, inner } = g, S19 = 46, G3 = 20, P6 = 12, q = inner.q || 0, [nc, nr] = q % 2 ? [map.H, map.W] : [map.W, map.H], W10 = nc * S19 + (nc - 1) * G3 + P6 * 2, H6 = nr * S19 + (nr - 1) * G3 + P6 * 2;
+    const { map, inner } = g, S19 = 46, G3 = 20, P6 = 12, q = inner.q || 0;
     const at3 = (c2) => {
       const x = map.cells[c2], [r2, k] = q === 1 ? [x.c, map.H - 1 - x.r] : q === 2 ? [map.H - 1 - x.r, map.W - 1 - x.c] : q === 3 ? [map.W - 1 - x.c, x.r] : [x.r, x.c];
       return [P6 + k * (S19 + G3) + S19 / 2, P6 + r2 * (S19 + G3) + S19 / 2];
     };
+    const bb = [0, 1].map((k) => {
+      const v = map.cells.map((x) => at3(x.i)[k]);
+      return [Math.min(...v) - S19 / 2 - P6, Math.max(...v) + S19 / 2 + P6];
+    }), [bx, by] = bb.map((v) => v[0]), [bw, bh] = bb.map((v) => v[1] - v[0]);
     const o = map.cells.map((x) => {
       const [cx, cy] = at3(x.i);
       return `<rect x="${cx - S19 / 2}" y="${cy - S19 / 2}" width="${S19}" height="${S19}" rx="9" fill="#e9dfc8" stroke="#8a7657" stroke-width="2"/>`;
@@ -62194,16 +62217,16 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const f12 = (v) => v.toFixed(1), stops2 = inner.st.map((s) => at3(s.c)), used = [];
     inner.st.forEach((s, i) => {
       if (!i) return;
-      const [ax, ay] = stops2[i - 1], [bx, by] = stops2[i], dx = bx - ax, dy = by - ay, l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l;
+      const [ax, ay] = stops2[i - 1], [zx, zy] = stops2[i], dx = zx - ax, dy = zy - ay, l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l;
       const best = [0, 26, -26, 46, -46, 66, -66].map((bend) => {
-        const mx2 = (ax + bx) / 2 + nx * bend, my2 = (ay + by) / 2 + ny * bend, la = Math.hypot(mx2 - ax, my2 - ay), lb = Math.hypot(bx - mx2, by - my2), vx2 = (bx - mx2) / lb, vy2 = (by - my2) / lb;
-        const sx2 = ax + (mx2 - ax) / la * 20, sy2 = ay + (my2 - ay) / la * 20, ex2 = bx - vx2 * 20, ey2 = by - vy2 * 20, pts = Array.from({ length: 21 }, (_, k) => {
+        const mx2 = (ax + zx) / 2 + nx * bend, my2 = (ay + zy) / 2 + ny * bend, la = Math.hypot(mx2 - ax, my2 - ay), lb = Math.hypot(zx - mx2, zy - my2), vx2 = (zx - mx2) / lb, vy2 = (zy - my2) / lb;
+        const sx2 = ax + (mx2 - ax) / la * 20, sy2 = ay + (my2 - ay) / la * 20, ex2 = zx - vx2 * 20, ey2 = zy - vy2 * 20, pts = Array.from({ length: 21 }, (_, k) => {
           const t = k / 20, u2 = 1 - t;
           return [u2 * u2 * sx2 + 2 * u2 * t * mx2 + t * t * ex2, u2 * u2 * sy2 + 2 * u2 * t * my2 + t * t * ey2];
         });
         let bad = Math.abs(bend) * 0.05;
         pts.forEach(([x, y], k) => {
-          if (x < 5 || y < 5 || x > W10 - 5 || y > H6 - 5) bad += 50;
+          if (x < bx + 5 || y < by + 5 || x > bx + bw - 5 || y > by + bh - 5) bad += 50;
           stops2.forEach(([cx, cy], n) => {
             if (n !== i && n !== i - 1 && Math.hypot(x - cx, y - cy) < 19) bad += 20;
           });
@@ -62225,7 +62248,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       if (s.n) for (let j = 0; j < s.n; j++) o.push(`<rect x="${(cx + (j - s.n / 2) * 6.6 + 0.6).toFixed(1)}" y="${cy - 3.6}" width="5.4" height="7.2" fill="${j === s.k - 1 ? "#2b1d12" : "#fffaf0"}" stroke="#2b1d12" stroke-width="1.1"/>`);
       else PIP[s.k].forEach(([x, y]) => o.push(`<circle cx="${cx + x}" cy="${cy + y}" r="${s.b ? 3.7 : 4.4}" fill="${s.b ? "#fffaf0" : "#2b1d12"}" stroke="#2b1d12" stroke-width="${s.b ? 1.7 : 0}"/>`));
     });
-    return `<svg class="cs-svg inner${W10 > H6 ? " wide" : ""}" viewBox="0 0 ${W10} ${H6}" width="${W10}" height="${H6}" role="img" aria-label="四角のならびの上に、矢印の道と、${inner.kind === "slot" ? "小さなマスの列" : inner.kind === "ring" ? "黒い点と白い点" : "点"}が彫ってある${q ? "。門の印がひとつ" : ""}">${o.join("")}</svg>`;
+    return `<svg class="cs-svg inner${bw > bh ? " wide" : bh > bw * 2 ? " tall" : ""}" viewBox="${bx} ${by} ${bw} ${bh}" width="${bw}" height="${bh}" role="img" aria-label="四角のならびの上に、矢印の道と、${inner.kind === "slot" ? "小さなマスの列" : inner.kind === "ring" ? "黒い点と白い点" : "点"}が彫ってある${q ? "。門の印がひとつ" : ""}">${o.join("")}</svg>`;
   }
 
   // src/cases/when.js
@@ -62662,7 +62685,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return { lv, face, sg, fall };
     },
     solve: (d) => [d.sg.filter((s) => !s.one).map((s) => d.face[s.h]).join("")],
-    hints: (d, ans) => [`${d.fall ? "起こして見れば、" : ""}どの道しるべも、長い矢印は真上を向いている。長い矢印と、短い矢印の2本組。花時計から無くなった物も、2本。`, `${d.fall ? "倒れた道しるべは、頭の中で起こす。" : ""}2本の矢印は、時計の針。短いほうが、時の針。花時計のいちばん上を12時として、針のさす字を左から読む。${d.sg.some((s) => s.one) ? "観覧車の絵がついた板は、ただの道案内。" : ""}`, head(ans)],
+    hints: (d, ans) => [`${d.fall ? "起こして見れば、" : ""}どの道しるべも、長い矢印は真上を向いている。長い矢印と、短い矢印の2本組。花時計から無くなった物も、2本。`, `${d.fall ? "倒れた道しるべは、頭の中で起こす。" : ""}道しるべ1つが、1つの時刻。2本の矢印は、時計の針で、短いほうが時の針。花時計のいちばん上を12時として、針のさす字を左から読む。${d.sg.some((s) => s.one) ? "観覧車の絵がついた板は、ただの道案内。" : ""}`, head(ans)],
     view: (d, h, th) => say2(d, d.fall ? { ask: "花時計の、針が2本ともない。そばの道しるべは、風で倒れたものもある。" } : th, "針のない花時計と、おかしな道しるべ。") + ring12(d.face, h, { size: 200, label: "字の書かれた、針のない花時計" }) + `<div class="cs-signs">${d.sg.map((s) => sign(s)).join("")}</div>`
   };
   var fr = MECH.frames;
@@ -62844,7 +62867,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return d;
     },
     solve: (d) => [d.before.filter((p2) => p2.off).map((p2) => p2.ch).join("")],
-    hints: (d, ans) => ["2枚の写真を、同じ服・同じ髪の人どうしで見くらべる。出発のときにあって、到着のときに無い物はないだろうか。", `空の上で、帽子を飛ばされた人がいる。その人が出発のときに座っていた席の字を、上の段の左から読む。${d.flip ? "到着の写真は前から撮ったので、席の並びが逆になっている。" : ""}`, head(ans)],
+    hints: (d, ans) => ["2枚の写真を、同じ服・同じ髪の人どうしで見くらべる。出発のときにあって、到着のときに無い物はないだろうか。", `空の上で、帽子を飛ばされた人が、何人かいる。その人たちが出発のときに座っていた席の字を、上の段の左から順に読む。${d.flip ? "到着の写真は前から撮ったので、席の並びが逆になっている。" : ""}`, head(ans)],
     view(d, h, th) {
       const seat = (i) => d.flip ? 11 - i : i;
       return say2(d, th, "コースターの記念写真が2枚。") + `<div class="cs-photos"><figure><div>${d.before.map((p2) => `<span>${person(p2, 1, d.flip)}<b>${h.esc(p2.ch)}</b></span>`).join("")}</div><figcaption>出発${d.flip ? "（うしろから）" : ""}</figcaption></figure><figure><div>${d.before.map((_, i) => `<span>${person(d.before[seat(i)], !d.before[seat(i)].off, 0)}<b>&nbsp;</b></span>`).join("")}</div><figcaption>到着${d.flip ? "（前から）" : ""}</figcaption></figure></div>`;
@@ -63076,7 +63099,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const all = x === ALL8;
     b.classList.toggle("all", all);
     const p2 = at3(el), rg = p2.length > 1 ? `${p2[0] + 1}〜${p2[p2.length - 1] + 1}` : p2[0] + 1;
-    lab2.textContent = all ? `灯りが、残らずついた。${ks.length > 1 ? "" : ""}` : `「${el.textContent}」を${on2 ? "押した" : "もとに戻した"}。左から${rg}番目の灯りが変わった。`;
+    lab2.textContent = all ? "灯りが、残らずついた。左の灯りから順に、つけたのはどの字だろう。" : `「${el.textContent}」を${on2 ? "押した" : "もとに戻した"}。左から${rg}番目の灯りが変わった。`;
   };
   var scale2 = {
     id: "scale",
@@ -63096,7 +63119,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     solve: (d) => [d.o.slice().sort((x, y) => x.w - y.w).map((x) => x.c).join("")],
     hints: (d, ans) => [`おもりを2つえらぶと、天びんにのる。下がったほうが重い。${d.lv > 1 ? "見た目の大きさは、当てにならない。" : ""}`, "いちばん軽いものから、重いものへ順に並べる。1つを決めて、ほかの全部とくらべると早い。", head(ans)],
-    view: (d, h, th) => say3(d, th, "字の書かれたおもりと、天びん。") + `<div class="cs-scale" data-t="0"><div class="bm"><span class="pan l"></span><span class="pan r"></span></div><i class="po"></i><p class="pl">軽 → 重</p></div><div class="cs-wts">${d.o.map((x) => `<button type="button" class="z${x.z}" data-toy="cs_wt" data-w="${x.w}">${h.esc(x.c)}</button>`).join("")}</div><p class="cs-lab" aria-live="polite">おもりを2つえらぶ。</p>`
+    view: (d, h, th) => say3(d, th, "字の書かれたおもりと、天びん。") + `<div class="cs-scale" data-t="0"><div class="bm"><span class="pan l"></span><span class="pan r"></span></div><i class="po"></i><p class="pl">軽 → 重</p></div><div class="cs-wts">${d.o.map((x) => `<button type="button" class="z${x.z}" data-toy="cs_wt" data-w="${x.w}">${h.esc(x.c)}</button>`).join("")}</div><p class="cs-lab" aria-live="polite">おもりを2つ、皿にのせる。</p>`
   };
   TOYS.cs_wt = (el) => {
     const cs2 = el.closest(".cs"), s = cs2.querySelector(".cs-scale"), pn = [...s.querySelectorAll(".pan")], bs = [...cs2.querySelectorAll(".cs-wts button")];
@@ -63110,7 +63133,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     });
     const w = on2.map((k) => +bs[k].dataset.w), t = w.length < 2 ? w.length ? -1 : 0 : w[0] > w[1] ? -1 : 1;
     s.dataset.t = t;
-    cs2.querySelector(".cs-lab").textContent = w.length < 2 ? w.length ? "もう1つえらぶ。" : "おもりを2つえらぶ。" : `「${pn[t < 0 ? 0 : 1].textContent}」のほうが、「${pn[t < 0 ? 1 : 0].textContent}」より重い。`;
+    cs2.querySelector(".cs-lab").textContent = w.length < 2 ? w.length ? "もう1つ、のせる。" : "おもりを2つ、皿にのせる。" : `「${pn[t < 0 ? 0 : 1].textContent}」のほうが、「${pn[t < 0 ? 1 : 0].textContent}」より重い。`;
   };
   var TM = ["夜明け", "朝", "昼", "夕方", "夜", "夜ふけ"];
   var note5 = {
@@ -63269,17 +63292,24 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     }).join("")}</div><p class="cs-lab"></p>`
   };
   TOYS.cs_torn = (el) => {
-    const box = el.closest(".cs-torn"), a = box.querySelector(".now");
+    const box = el.closest(".cs-torn"), a = box.querySelector(".now"), lab2 = box.parentNode.querySelector(".cs-lab"), c2 = (x) => x.querySelector("text").textContent, say5 = (t) => {
+      if (lab2) lab2.textContent = t;
+    };
     if (!a) {
       el.classList.add("now");
+      say5(`「${c2(el)}」を持ち上げた。どれと入れかえよう。`);
       return;
     }
     a.classList.remove("now");
-    if (a === el) return;
+    if (a === el) {
+      say5("");
+      return;
+    }
     const m = document.createElement("i");
     a.before(m);
     el.before(a);
     m.replaceWith(el);
+    say5(`「${c2(a)}」と「${c2(el)}」を入れかえた。`);
   };
   var depth = {
     id: "depth",
@@ -63329,8 +63359,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const at3 = R.shuffle([...Array(10).keys()]).slice(0, a.length).sort((x, y) => x - y);
       let k = 0;
       const bf = [...Array(10).keys()].map((i) => at3.includes(i) ? g[at3.indexOf(i)] : dc[k++]);
-      const left = bf.map((x, i) => at3.includes(i) ? null : x);
-      return { lv, bf, af: lv === 1 ? left : R.shuffle(left.filter(Boolean)) };
+      const left2 = bf.map((x, i) => at3.includes(i) ? null : x);
+      return { lv, bf, af: lv === 1 ? left2 : R.shuffle(left2.filter(Boolean)) };
     },
     solve: (d) => {
       const r2 = d.af.filter(Boolean).map((x) => x[0]);
@@ -63614,7 +63644,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         return S18("0 0 60 60", z, "小さい歯車と矢印の絵", `<path d="${gearPath(37, 82, 34, 22, 4)}" fill="#e6d3a0" stroke="#4a3a1a" stroke-width="1.4"/>${m.c === 2 ? g(48, 36.5, 8.6, 0) : ""}${g(x, y, 10, 1)}<path d="M${A3.join(" ")}A17.5 17.5 0 0 ${a > 0 ? 1 : 0} ${Z.join(" ")}M${h(0.6)}L${Z.join(" ")}L${h(-0.6)}" fill="none" stroke="#c4312a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${[...Array(m.n).keys()].map((i) => `<circle cx="6" cy="${8 + i * 10}" r="3.6" fill="#c4312a"/>`).join("")}`);
       },
       board: (st, h) => `<div class="cs-gear" data-r="0"><i class="pt" aria-hidden="true">▼</i><svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><path d="${gearPath(100, 100, 88, 24, 8)}" fill="#e6d3a0" stroke="#4a3a1a" stroke-width="2"/><circle cx="100" cy="100" r="42" fill="#f6ecd0" stroke="#4a3a1a" stroke-width="2"/></svg>${st.face.map((c2, i) => `<b style="transform:rotate(${i * 30}deg) translateY(-66px) rotate(${-i * 30}deg)">${h.esc(c2)}</b>`).join("")}<span><button type="button" class="cs-btn" data-toy="cs_gear" data-s="-1" aria-label="大きい歯車を左へ歯1つ回す">↺</button><button type="button" class="cs-btn" data-toy="cs_gear" data-s="1" aria-label="大きい歯車を右へ歯1つ回す">↻</button></span></div>`,
-      hints: ["赤い点は、動かす歯の数。かみ合った歯車は、となりどうし、逆に回る。見本のとおりに、大きい歯車を回してみる。", "小さい歯車が1つなら、大きい歯車は矢印と逆へ。2つなら、矢印と同じほうへ回る。点の数だけ回して、▼の下に来た字を読む。1枚ごとに、はじめの位置へ戻す。"]
+      hints: ["赤い点は、動かす歯の数。かみ合った歯車は、となりどうし、逆に回る。見本のとおりに、大きい歯車を回してみる。", "矢印の歯車が、大きい歯車にじかにかみ合っていたら、大きい歯車は矢印と逆へ。あいだに灰色の歯車がはさまっていたら、矢印と同じほうへ回る。点の数だけ回して、▼の下に来た字を読む。1枚ごとに、はじめの位置へ戻す。"]
     },
     // 書斎：引き出しの引きぐあい（引いた長さのぶんだけ、奥まで見える）
     drawer: {
@@ -64334,7 +64364,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       const a = [...ans], L2 = a.length, m = L2 + 2, ws = perm(m, L2), per = L2 === 3 ? 2 : 3;
       for (let t = 0; t < 12; t++) {
         const p2 = R.shuffle([...Array(m).keys()]).slice(0, L2), z = R.int(0, 2), s = [[], [], []], dc = fill5(R, K2, a, 2);
-        let left = [0, 1, 2].flatMap((q) => ws.map((w) => [w, q])), k = 0;
+        let left2 = [0, 1, 2].flatMap((q) => ws.map((w) => [w, q])), k = 0;
         const row2 = [...Array(m).keys()].map((i) => p2.includes(i) ? a[p2.indexOf(i)] : dc[k++]);
         for (let n = 0; n < per * 3; n++) {
           const i = n % 3;
@@ -64344,14 +64374,14 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
             if (f.k === "at") f.q = R.int(0, m - 1);
             if (["end", "at", "half"].includes(f.k)) delete f.b;
             if (TRUE[f.k](p2, f, m) !== (i !== z) || s.flat().some((o) => o.k === f.k && o.a === f.a && (o.b === f.b || f.k === "at")) || f.k === "at" && s.flat().filter((o) => o.k === "at").length > 1) continue;
-            const nx = left.filter(([w, zz]) => TRUE[f.k](w, f, m) === (i !== zz));
+            const nx = left2.filter(([w, zz]) => TRUE[f.k](w, f, m) === (i !== zz));
             if (!best || nx.length < best.nx.length) best = { f, nx };
           }
           if (!best) break;
           s[i].push(best.f);
-          left = best.nx;
+          left2 = best.nx;
         }
-        if (s.some((x) => x.length < per) || left.length !== 1) continue;
+        if (s.some((x) => x.length < per) || left2.length !== 1) continue;
         return { row: row2, s: s.map((x) => R.shuffle(x)), L: L2 };
       }
       return null;
@@ -65206,7 +65236,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     bigAsk: "「行き先を告げよ。駅から数えて、杭の順に」　道しるべの下に、線路の図が彫ってある。",
     bigEasy: "「行き先を告げよ」　信号の腕の向きへ、3回曲がる。番号の順に、着いた駅の字を読む。",
     bigHints: ["この3本の信号には、見おぼえがある。踏切でも、同じものを見た。", "信号の腕の向きへ、列車の運転士から見て左右に曲がる。札の番号の順に、着いた駅の字を読む。"],
-    open: { guide: ["ぎい、と音がして、「{B}」で道しるべが止まった。", "けれど、腕が指しているのは、森のもっと奥。駅とは反対の方角だ。", "柱の裏に、続きが彫ってある。「それは、行くときの名。帰る人は、遠い杭から順に、札もうしろから見なさい」"], hard: ["ぎい、と音がして、「{B}」で道しるべが止まった。", "けれど、腕が指しているのは、駅とは反対の方角だ。柱の裏にも、字が彫ってある。", "「{rule}」"] },
+    open: { guide: ["ぎい、と音がして、「{B}」で道しるべが止まった。", "けれど、腕が指しているのは、森のもっと奥。駅とは反対の方角だ。", "柱の裏に、続きが彫ってある。「それは、行くときの名。帰る人は、いちばん遠い杭から順に、札のおしまいの字を見なさい」"], hard: ["ぎい、と音がして、「{B}」で道しるべが止まった。", "けれど、腕が指しているのは、駅とは反対の方角だ。柱の裏にも、字が彫ってある。", "「{rule}」"] },
     rule: { home: "行きと帰りでは、見えるものが逆になる" },
     // 読み方の追加（部品は read.js。say は箱の中の一言、hint はヒント1）
     more: {
@@ -65536,7 +65566,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         must: true,
         name: "花時計",
         thing: "針のない花時計",
-        th: { ask: "花時計の、針が2本ともない。そばに、おかしな道しるべが並んでいる。", easy: "道しるべの2本の矢印は、花時計から外れた針（短いほうが時の針）。いちばん上を12時として、針のさす字を左から読む。" },
+        th: { ask: "花時計の、針が2本ともない。そばに、おかしな道しるべが並んでいる。", easy: "どの道しるべの矢印も、花時計の2本の針（短いほうが時の針）。いちばん上を12時として、針のさす字を左から読む。" },
         who: "時計職人",
         talk: "花時計の針が、2本とも無くなってしまってね。長いのと、短いのと。",
         after: "閉園の鐘が鳴ると、みんな手をふって帰るんだ。さよなら、とは言わずにね。",
@@ -65601,7 +65631,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "photo",
         name: "2枚の記念写真",
         thing: "2枚の記念写真",
-        th: { ask: "コースターの記念写真。出発のときと、到着のとき。", easy: "出発と到着の写真を見くらべて、帽子が無くなった人をさがす。その人の席の字を、上の段の左から読む。" },
+        th: { ask: "コースターの記念写真。出発のときと、到着のとき。", easy: "出発と到着の写真を見くらべて、帽子が無くなった人を、残らずさがす。その人たちの席の字を、上の段の左から順に読む。" },
         who: "整備士",
         talk: "空の上は風が強くてね。落とし物が、今日もずいぶん出てね。",
         after: "片道の切符は、行き先の欄が空いたままなんだ。書き忘れじゃないと思うよ。",
@@ -67271,7 +67301,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       B: "はむかつ とりはむ ひれかつ|はむやさい つなやさい ちきんかつ",
       T: "さかみち まちなか やまのて|さかのうえ ふるいいえ しろいいえ おかのうえ あおいやね",
       box: "中には、届け先の控え。「行き方は、詰めた順に聞いてくれ」と書いてある。",
-      rd: ["swap", "first", "行き道は、まっすぐではない。となりどうしの札を、入れかえながら進め。見えるのは、どれも玄関の側だけ", "1番と2番、3番と4番。となりどうしで、先とあとが逆になる。"],
+      rd: ["swap", "first", "行き道は、まっすぐではない。となりどうしの札を、入れかえながら進め。どの言葉も、玄関の側の一字だけが見える", "1番と2番、3番と4番。となりどうしで、先とあとが逆になる。"],
       near: "バスケットの中身は合っている。けれど、それを、どこへ運べばいいのだろう。",
       fs: "横に「行き先を告げてから、お出かけください」と書いてある。",
       end: ["白いカードに、字が浮かんだ。「{T}　写真館のおじいさんへ」", "そこへマスターが戻ってきて、バスケットを持ち上げた。中の「{B}」は、まだあたたかい。", "「雨も小降りだ。いっしょに行くかい」"]
@@ -69428,15 +69458,15 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         });
         for (const U2 of uR.shuffle(LAST)) {
           if (U2 === T4 || U2 === B2) continue;
-          const left = [...U2], pick = [], put2 = (k) => {
+          const left2 = [...U2], pick = [], put2 = (k) => {
             if (k === n) return true;
-            for (const c2 of uR.shuffle([...new Set(left)])) for (const w of alt[k].get(c2) || []) {
+            for (const c2 of uR.shuffle([...new Set(left2)])) for (const w of alt[k].get(c2) || []) {
               if (pick.includes(w) || srt && k && head50(w) <= head50(pick[k - 1])) continue;
               pick.push(w);
-              left.splice(left.indexOf(c2), 1);
+              left2.splice(left2.indexOf(c2), 1);
               if (put2(k + 1)) return true;
               pick.pop();
-              left.push(c2);
+              left2.push(c2);
             }
             return false;
           };
@@ -69505,7 +69535,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       if (!clues) continue;
       const code2 = puzzles.map((p2) => p2.tag.no).join("");
       puzzles.push({ id: "m1", typeId: "case_ledger", tier: "mid", data: seqd ? { ids, clues: [], seq: order2 } : { ids, clues: P6.shuffle(clues) }, answer: code2, page: n + 1, title: C7.mid.name, room: C7.mid, digits: n, hints: C7.midHints ? C7.midHints.concat([`いちばん小さい番号は、${puzzles.find((p2) => p2.tag.no === 1).room.short}。`]) : ["「すぐ次」や「続けて回った」のように、となり合う組が分かる行から考える。", "決まらない所は、仮に番号を置いてみて、日誌と食い違わないか確かめる。", `最初に回ったのは、${puzzles.find((p2) => p2.tag.no === 1).room.short}。`], related: ids });
-      puzzles.push({ id: "b1", typeId: "case_box", tier: "big", data: { marks: [], variant: "case", k: 0, ...wheel ? { wheel } : {}, ...kb ? { st: kb.st } : {} }, answer: B2, page: n + 2, title: C7.big.name, room: C7.big, hints: (lv === 1 && C7.bigHints1 || C7.bigHints).concat([head(B2)]), related: ids.concat(["m1"]), ...lv >= 4 ? { noans: true } : {} });
+      puzzles.push({ id: "b1", typeId: "case_box", tier: "big", data: { marks: [], variant: "case", k: 0, ...wheel ? { wheel } : {}, ...kb ? { st: kb.st } : {} }, answer: B2, page: n + 2, title: C7.big.name, room: C7.big, hints: (lv === 1 && C7.bigHints1 || C7.bigHints).map((t2, i) => i ? t2 : `「${C7.mid.name}」で出した数字は、${C7.tagName}の「？」に入る。${t2}`).concat([head(B2)]), related: ids.concat(["m1"]), ...lv >= 4 ? { noans: true } : {} });
       const sm = puzzles.filter((p2) => p2.tier === "small"), open0 = lv === 1 ? 3 : 2;
       sm.forEach((p2, i) => {
         p2.lock = i >= open0 ? [sm[i - open0].id] : null;
@@ -69531,7 +69561,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         g.inner = makeInner(g, C7, createRng(`${seed}:${C7.id}:inner:${t}`), K2, n, U0);
         if (!g.inner) continue;
         if (!(g.slips = placeSlips(g, createRng(`${seed}:${C7.id}:slips`), (p2) => !!mechOf(p2).far))) continue;
-        g.how = g.how.replace(/本当の答えになる。$/, "ひとつの言葉になる。") + `けれど、「${T4}」もまだ途中。扉に彫られていたのは、歩いてきた地図。${INNER[g.inner.kind].how}`;
+        g.how = (/本当の答えになる。$/.test(g.how) ? g.how.replace(/本当の答えになる。$/, `「${T4}」になる。けれど、それも、まだ途中。`) : `${g.how}けれど、その言葉「${T4}」も、まだ途中。`) + `扉に彫られていたのは、歩いてきた地図。${INNER[g.inner.kind].how}`;
       }
       if (verifyCase(g, cx).length) continue;
       return g;
@@ -69591,13 +69621,35 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     const nm = g.C.wheel ? "2本の矢印" : g.C.stampName, m = (q) => JSON.stringify(g.C.wheel ? q.tag.h : q.tag.m), o = S19 ? g.puzzles.filter((q) => q.tier === "small" && q.id !== p2.id && S19.solved[q.id]) : [];
     return !o.length ? `すみに、${nm}。` : o.some((q) => m(q) === m(p2)) ? `すみの${nm}は、前にも見た形だ。` : `すみの${nm}は、${o.length > 1 ? "ほかの" : "さっきの"}${g.C.tagWord || "札"}とちがう。`;
   };
-  var afterLines = (g, p2, S19) => p2.tier === "small" ? [...g.C.lights ? [{ t: `${p2.room.short}に、灯りが戻った。` }] : [], { t: g.C.wheel ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」。${markLine(g, p2, S19)}` : g.C.key ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」。${markLine(g, p2, S19)}` : `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」。${g.C.stampName}は「${p2.tag.stamp}」。` }, { who: p2.room.who, t: afterOf(g, p2.room) }] : p2.tier === "mid" ? [{ t: `${g.C.tagName}の番号が、そろった。` }] : openLines(g).map((t) => ({ t }));
+  var afterLines = (g, p2, S19) => p2.tier === "small" ? [...g.C.lights ? [{ t: `${p2.room.short}に、灯りが戻った。` }] : [], { t: g.C.wheel ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」。${markLine(g, p2, S19)}` : g.C.key ? `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」。${markLine(g, p2, S19)}` : `${g.C.tagName}を手帳にはさんだ。「${p2.answer}」。${g.C.stampName}は「${p2.tag.stamp}」。` }, { who: p2.room.who, t: afterOf(g, p2.room) }] : p2.tier === "mid" ? [{ t: g.lv <= 2 ? `${g.C.tagName}の番号が分かった。かすれた所に、書き入れておこう。` : `「${[...p2.answer].join("・")}」。この数字、覚えておこう。` }] : openLines(g).map((t) => ({ t }));
+  var nosKnown = (S19) => !!(S19.nosOk || S19.solved.b1);
+  var nosReady = (S19) => !!S19.solved.m1 && !nosKnown(S19);
+  var noText = (g, v) => g.C.noName.replace("{n}", v || "？");
+  var noBtn = (A3, p2, inner = "", tag = "") => {
+    const v = (A3.S.nos || {})[p2.id] || "", [a, z] = A3.G.C.noName.split("{n}");
+    return `<label class="nob${tag}${noDup(A3.S, p2.id) ? " dup" : ""}"><b class="nov">${A3.esc(a)}<input data-no="${p2.id}" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="？" value="${v}" aria-label="${A3.esc(p2.room.short)}の${A3.esc(A3.G.C.tagWord || "札")}の番号">${A3.esc(z)}</b>${inner}</label>`;
+  };
+  var noDup = (S19, id2) => {
+    const N12 = S19.nos || {};
+    return !!N12[id2] && Object.keys(N12).some((k) => k !== id2 && N12[k] === N12[id2]);
+  };
+  function putNo(A3, id2, v) {
+    const { G: G3, S: S19 } = A3, sm = G3.puzzles.filter((p2) => p2.tier === "small");
+    if (!nosReady(S19)) return "";
+    S19.nos = { ...S19.nos || {}, [id2]: v >= 1 && v <= sm.length ? v : 0 };
+    if (sm.every((p2) => S19.nos[p2.id] === p2.tag.no)) {
+      S19.nosOk = true;
+      return "ok";
+    }
+    return sm.every((p2) => S19.nos[p2.id]) ? "ng" : "put";
+  }
+  var noState = (A3, id2) => ({ v: (A3.S.nos || {})[id2] || "", dup: noDup(A3.S, id2) });
   function tagsHtml(A3, big2) {
-    const { G: G3, S: S19, esc: esc10 } = A3, knowNo = !!S19.solved.m1, sm = G3.puzzles.filter((p2) => p2.tier === "small");
+    const { G: G3, S: S19, esc: esc10 } = A3, knowNo = nosKnown(S19), ask = nosReady(S19), sm = G3.puzzles.filter((p2) => p2.tier === "small");
     const list = knowNo && G3.lv === 1 ? sm.slice().sort((a, b) => a.tag.no - b.tag.no) : sm;
     return `<div class="cs-tl${big2 ? " big" : ""}">${list.map((p2) => {
       const got = S19.solved[p2.id];
-      return `<div class="cs-tag${got ? "" : " none"} l${[...p2.answer].length}"><span class="no">${got && knowNo ? esc10(G3.C.noName.replace("{n}", p2.tag.no)) + "<br>" : ""}${esc10(p2.room.short)}</span><b>${got ? [...p2.answer].map((c2) => `<i>${esc10(c2)}</i>`).join("") : "まだ無い"}</b><span class="st">${got ? G3.C.wheel ? arrows(p2.tag.h, 36) : G3.C.key ? markHtml(G3.C.key, p2.tag.m, 38, G3.puzzles.find((q) => q.id === "b1").data.st) : esc10(p2.tag.stamp) : ""}</span></div>`;
+      return `<div class="cs-tag${got ? "" : " none"} l${[...p2.answer].length}"><span class="no">${got && ask ? noBtn(A3, p2, `<span>${esc10(p2.room.short)}</span>`) : (got && knowNo ? esc10(noText(G3, p2.tag.no)) + "<br>" : "") + esc10(p2.room.short)}</span><b>${got ? [...p2.answer].map((c2) => `<i>${esc10(c2)}</i>`).join("") : "まだ無い"}</b><span class="st">${got ? G3.C.wheel ? arrows(p2.tag.h, 36) : G3.C.key ? markHtml(G3.C.key, p2.tag.m, 38, G3.puzzles.find((q) => q.id === "b1").data.st) : esc10(p2.tag.stamp) : ""}</span></div>`;
     }).join("")}</div>`;
   }
   var farAt = (G3, c2, m) => (G3.farAll || []).filter((p2) => p2.far === c2 && mechOf(p2).far === m);
@@ -69615,6 +69667,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     return s ? spotMarks(p2.data, s.pt) : "";
   };
   var teethOf = (G3, id2) => G3.teeth && G3.teeth[id2] ? keySvg(G3.teeth[id2], 126) : "";
+  var digBox = (A3, q) => A3.S.solved.m1 ? `<b>${q.tag.no}</b>` : `<input class="dig" data-dig="${q.id}" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="？" aria-label="${A3.esc(q.room.short)}の番号">`;
   function caseBody(A3, p2) {
     const { G: G3, S: S19, esc: esc10 } = A3, C7 = G3.C, h = { esc: esc10 };
     if (p2.tier === "small" && p2.far) {
@@ -69625,35 +69678,29 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     if (p2.tier === "mid" && p2.data.seq) return `<div class="cs"><p class="cs-say">${esc10(G3.lv === 1 && C7.midEasy || C7.midAsk)}</p>${G3.lv > 1 && C7.midIntro ? `<p class="cs-pre">${esc10(C7.midIntro)}</p>` : ""}
       <div class="cs-nos cs-night${C7.trace ? " day" : ""}" data-n="${p2.digits}">${p2.data.ids.map((id2) => {
       const q = G3.puzzles.find((x) => x.id === id2);
-      return `<button type="button" class="cs-no" data-toy="cs_no" data-v="0">${C7.trace ? TRACE[C7.trace](q.tag.no, p2.digits) : blink(q.tag.no)}<span>${esc10(q.room.short).replace(/(の|観測|職員室)(?=.)/, "$1<wbr>")}</span><b>？</b></button>`;
+      return `<label class="cs-no">${C7.trace ? TRACE[C7.trace](q.tag.no, p2.digits) : blink(q.tag.no)}<span>${esc10(q.room.short).replace(/(の|観測|職員室)(?=.)/, "$1<wbr>")}</span>${digBox(A3, q)}</label>`;
     }).join("")}</div></div>`;
     if (p2.tier === "mid") {
       const nm = (id2) => G3.puzzles.find((q) => q.id === id2).room.short;
       return `<div class="cs"><p class="cs-say">${esc10(C7.midAsk)}</p><ul class="cs-log">${p2.data.clues.map((c2) => `<li>${esc10(clueText(c2, nm))}</li>`).join("")}</ul>
-      <div class="cs-nos" data-n="${p2.digits}">${p2.data.ids.map((id2) => `<button type="button" class="cs-no" data-toy="cs_no" data-v="0"><span>${esc10(G3.puzzles.find((q) => q.id === id2).room.short)}</span><b>？</b></button>`).join("")}</div></div>`;
+      <div class="cs-nos" data-n="${p2.digits}">${p2.data.ids.map((id2) => {
+        const q = G3.puzzles.find((q2) => q2.id === id2);
+        return `<label class="cs-no"><span>${esc10(q.room.short)}</span>${digBox(A3, q)}</label>`;
+      }).join("")}</div></div>`;
     }
     if (p2.data.st) {
-      const ls = G3.puzzles.filter((q) => q.tier === "small"), l2 = G3.lv === 1 ? ls.slice().sort((a, b) => a.tag.no - b.tag.no) : ls, k = KEY3[C7.key];
-      return `<div class="cs cs-big lid k-${C7.key || "wheel"}"><p class="cs-letter">${esc10(G3.lv === 1 && C7.bigEasy || C7.bigAsk)}</p><div class="cs-lf">${k.board(p2.data.st, h, true)}</div><div class="cs-rt"><div class="cs-tix">${l2.map((q) => `<span><small>${esc10(C7.noName.replace("{n}", q.tag.no))}</small>${k.draw(q.tag.m, 50, p2.data.st)}</span>`).join("")}</div></div></div>`;
+      const ls = G3.puzzles.filter((q) => q.tier === "small"), l2 = G3.lv === 1 && nosKnown(S19) ? ls.slice().sort((a, b) => a.tag.no - b.tag.no) : ls, k = KEY3[C7.key];
+      return `<div class="cs cs-big lid k-${C7.key || "wheel"}"><p class="cs-letter">${esc10(G3.lv === 1 && C7.bigEasy || C7.bigAsk)}</p><div class="cs-lf">${k.board(p2.data.st, h, true)}</div><div class="cs-rt"><div class="cs-tix">${l2.map((q) => nosReady(S19) ? noBtn(A3, q, `<small>${esc10(q.room.short)}</small>${k.draw(q.tag.m, 50, p2.data.st)}`, " tix") : `<span><small>${esc10(noText(G3, q.tag.no))}</small><small class="rm">${esc10(q.room.short)}</small>${k.draw(q.tag.m, 50, p2.data.st)}</span>`).join("")}</div></div></div>`;
     }
     if (p2.data.wheel) {
-      const ls = G3.puzzles.filter((q) => q.tier === "small"), l2 = G3.lv === 1 ? ls.slice().sort((a, b) => a.tag.no - b.tag.no) : ls;
-      return `<div class="cs cs-big lid k-${C7.key || "wheel"}"><p class="cs-letter">${esc10(G3.lv === 1 && C7.bigEasy || C7.bigAsk)}</p>${ring12(p2.data.wheel, h, { wheel: true, size: 200, label: "字のついた12のゴンドラがある大観覧車" })}<div class="cs-tix">${l2.map((q) => `<span><small>${q.tag.no}番</small>${arrows(q.tag.h, 54)}<small>${esc10(q.answer)}</small></span>`).join("")}</div></div>`;
+      const ls = G3.puzzles.filter((q) => q.tier === "small"), l2 = G3.lv === 1 && nosKnown(S19) ? ls.slice().sort((a, b) => a.tag.no - b.tag.no) : ls;
+      return `<div class="cs cs-big lid k-${C7.key || "wheel"}"><p class="cs-letter">${esc10(G3.lv === 1 && C7.bigEasy || C7.bigAsk)}</p>${ring12(p2.data.wheel, h, { wheel: true, size: 200, label: "字のついた12のゴンドラがある大観覧車" })}<div class="cs-tix">${l2.map((q) => nosReady(S19) ? noBtn(A3, q, `<small>${esc10(q.room.short)}</small>${arrows(q.tag.h, 54)}`, " tix") : `<span><small>${esc10(noText(G3, q.tag.no))}</small><small class="rm">${esc10(q.room.short)}</small>${arrows(q.tag.h, 54)}</span>`).join("")}</div></div>`;
     }
     return `<div class="cs"><p class="cs-letter">${esc10(C7.bigAsk)}</p><p class="cs-lab">手帳にはさんだ${esc10(C7.tagName)}</p>${tagsHtml(A3, true)}</div>`;
   }
   TOYS.cs_flip = (el) => {
     const up = el.classList.toggle("up");
     el.dataset.v = up ? 1 : 0;
-  };
-  TOYS.cs_no = (el) => {
-    const box = el.closest(".cs-nos"), n = +box.dataset.n, v = ((+el.dataset.v || 0) + 1) % (n + 1);
-    el.dataset.v = v;
-    el.querySelector("b").textContent = v || "？";
-    const all = [...box.querySelectorAll(".cs-no")], vs = all.map((b) => +b.dataset.v);
-    all.forEach((b) => b.classList.toggle("dup", +b.dataset.v > 0 && vs.filter((x) => x === +b.dataset.v).length > 1));
-    const inp = box.closest(".card") && box.closest(".card").querySelector("form.ans input");
-    if (inp) inp.value = vs.every(Boolean) ? vs.join("") : "";
   };
   var openedHtml = (A3) => `<section class="card cscard2"><header><h3>${A3.esc(A3.G.C.big.openName || "ふたの裏")}</h3></header><div class="fit"><div class="fitin"><div class="cs"><p class="cs-letter">${openLines(A3.G).slice(1).map(A3.esc).join("<br>")}</p></div></div></div><button class="pri wide" data-pane="final">${A3.esc(A3.G.C.toFinal || "正面の扉へ")}</button></section>`;
 
@@ -69684,7 +69731,8 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
   var bgOf = (ST, ar) => ar && ar.bg || ST.art && ST.art.bg || "";
   var ready = (S19, p2) => isOpen(S19, p2) || p2.lock.every((id2) => haveItem(S19, id2));
   var done2 = (S19, p2) => !!S19.solved[p2.id] || !!(p2.noans && S19.read && S19.read[p2.id]);
-  var markOf = (S19, p2) => !p2 || p2.noans && done2(S19, p2) ? "" : done2(S19, p2) ? '<i class="mk ok" aria-hidden="true">✓</i>' : !ready(S19, p2) ? '<i class="mk lk" aria-hidden="true">🔒</i>' : '<i class="mk q" aria-hidden="true">!</i>';
+  var left = (S19, p2, W10) => !!(p2 && S19.solved[p2.id] && W10.items[p2.id] && !haveItem(S19, p2.id));
+  var markOf = (S19, p2, W10) => !p2 || p2.noans && done2(S19, p2) ? "" : left(S19, p2, W10) ? '<i class="mk get" aria-hidden="true">✦</i>' : done2(S19, p2) ? '<i class="mk ok" aria-hidden="true">✓</i>' : !ready(S19, p2) ? '<i class="mk lk" aria-hidden="true">🔒</i>' : '<i class="mk q" aria-hidden="true">!</i>';
   var stepsOf = (ST) => {
     const sh3 = ST && ST.shift;
     return !sh3 ? [] : Array.isArray(sh3) ? sh3 : [sh3];
@@ -69873,12 +69921,12 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       const state = (x.i === S19.pos ? " here" : "") + (p3 && done2(S19, p3) ? " done" : p3 && !ready(S19, p3) ? " lock" : p3 ? " quest" : "") + (A3.arrive && A3.arrive.i === x.i ? " dest" : "");
       const kind = x.kind === "npc" ? " npcM" : x.kind === "start" ? " startM" : "";
       const glyph = nt[x.i] ? `<span class="nightch" aria-hidden="false">${esc10(nt[x.i])}</span>` : "";
-      const st = p3 ? done2(S19, p3) ? p3.noans ? "" : "・解いた" : !ready(S19, p3) ? "・鍵がかかっている" : isOpen(S19, p3) ? "・謎がある" : "・鍵を開けられる" : "";
-      map += `<button class="tileM${G3.case && G3.C.lights && p3 && S19.solved[p3.id] ? " lit" : ""}${state}${kind}${known ? "" : " fog"}" data-go="${x.i}" aria-label="${esc10(ar2.name)}${known ? "" : "（まだ行っていない）"}${st}${x.i === S19.pos ? "（いまここ）" : ""}"${x.i === S19.pos ? ' aria-current="location"' : ""}><span class="ic">${artHtml(ST, ar2.art, ar2.icon)}</span><span class="nm">${esc10(ar2.name).replace(/(?<=レコード)プレーヤー/, "<wbr>プレーヤー")}</span>${noQ && !known && !p3 ? '<i class="mk go" aria-hidden="true">？</i>' : markOf(S19, p3)}${x.i === S19.pos ? '<span class="me" aria-hidden="true">いまここ</span>' : ""}${glyph}</button>`;
+      const st = p3 ? left(S19, p3, W10) ? "・道具が残っている" : done2(S19, p3) ? p3.noans ? "" : "・解いた" : !ready(S19, p3) ? "・鍵がかかっている" : isOpen(S19, p3) ? "・謎がある" : "・鍵を開けられる" : "";
+      map += `<button class="tileM${G3.case && G3.C.lights && p3 && S19.solved[p3.id] ? " lit" : ""}${state}${kind}${known ? "" : " fog"}" data-go="${x.i}" aria-label="${esc10(ar2.name)}${known ? "" : "（まだ行っていない）"}${st}${x.i === S19.pos ? "（いまここ）" : ""}"${x.i === S19.pos ? ' aria-current="location"' : ""}><span class="ic">${artHtml(ST, ar2.art, ar2.icon)}</span><span class="nm">${esc10(ar2.name).replace(/(?<=レコード)プレーヤー/, "<wbr>プレーヤー")}</span>${noQ && !known && !p3 ? '<i class="mk go" aria-hidden="true">？</i>' : markOf(S19, p3, W10)}${x.i === S19.pos ? '<span class="me" aria-hidden="true">いまここ</span>' : ""}${glyph}</button>`;
     }
     map += "</div></div></div></div>";
     const here = cells3[S19.pos], ar = W10.area[S19.pos], p2 = W10.at[S19.pos];
-    let hereH = `<div class="place"><span class="ic">${artHtml(ST, ar.art, ar.icon)}</span><h3>${esc10(ar.name)}</h3>${markOf(S19, p2)}</div>`;
+    let hereH = `<div class="place"><span class="ic">${artHtml(ST, ar.art, ar.icon)}</span><h3>${esc10(ar.name)}</h3>${markOf(S19, p2, W10)}</div>`;
     let canTalk = false;
     if (here.kind !== "puzzle") {
       canTalk = true;
@@ -70572,6 +70620,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       const S19 = A3.S;
       A3.P = { plan: S19.plan || null, seed: S19.seed, mode: S19.mode, n: S19.n, p: S19.p, d: S19.d, k: !!S19.k, f: S19.f || "", st: S19.st || "", env: S19.env || {}, debug: !!(typeof location !== "undefined" && /[?&]debug=1/.test(location.search)) };
       A3.pane = null;
+      A3.back = null;
       A3.msg = null;
       A3.ev = {};
       A3.closedMsg = /* @__PURE__ */ new Set();
@@ -70612,7 +70661,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         const sg = A3.G.puzzles.map((p2) => p2.id + p2.typeId + (p2.lock || []).join(".") + p2.answer).join("|");
         let h = 5381;
         for (const c2 of sg) h = (h * 33 ^ c2.charCodeAt(0)) >>> 0;
-        if (S19.sig && S19.sig !== h) Object.assign(S19, { solved: {}, hint: {}, tries: {}, wrong: 0, fails: 0, finalHint: 0, pins: [], used: {}, taken: {}, look: {}, talk: {}, seen: null, pos: null, sel: null, first: null, lens: {}, stuck: 0, read: {}, result: null, end: 0, view: "page", late: false, start: Date.now() });
+        if (S19.sig && S19.sig !== h) Object.assign(S19, { solved: {}, nos: {}, nosOk: false, hint: {}, tries: {}, wrong: 0, fails: 0, finalHint: 0, pins: [], used: {}, taken: {}, look: {}, talk: {}, seen: null, pos: null, sel: null, first: null, lens: {}, stuck: 0, read: {}, result: null, end: 0, view: "page", late: false, start: Date.now() });
         S19.sig = h;
       }
       if (!A3.G) {
@@ -70915,11 +70964,11 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       A3.V = V2;
       setMsg(V2.msg);
       const scene2 = S19.view + ":" + (S19.pos ?? "");
-      const left = G3.puzzles.filter((p2) => !S19.solved[p2.id] && !(p2.noans && S19.read && S19.read[p2.id])).length;
+      const left2 = G3.puzzles.filter((p2) => !S19.solved[p2.id] && !(p2.noans && S19.read && S19.read[p2.id])).length;
       const arr2 = A3.arrive && G3.flow === "explore" && S19.view !== "book" ? arriveHtml(A3, A3.arrive.i) : "";
       keepDrafts();
       root2.innerHTML = `<div class="game ${G3.flow === "explore" ? "ex" : "pg"}${S19.view === "book" ? " bk" : ""}${A3.scene !== scene2 && !arr2 ? " fadein" : ""}">
-      <header class="bar"><div class="tt"><b><span class="ti">${esc9(ST.title)}</span>${V2.place ? `<span class="where">　${esc9(V2.place)}</span>` : ""}</b><span class="st"><span id="st"></span><button type="button" class="stc pausebtn" id="bPause" aria-label="一時停止"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>${left ? `<span class="stc quest" title="残りの謎" aria-label="残りの謎 ${left}"><i class="mk q" aria-hidden="true">!</i>謎 あと${left}</span>` : G3.case ? `<span class="stc quest" title="残りは最後の扉" aria-label="残りは最後の扉"><i class="mk q" aria-hidden="true">!</i>扉</span>` : ""}${V2.inv != null ? `<span class="stc dup" title="どうぐ">🎒${V2.inv}</span>` : ""}<span class="stc dup" title="解いた謎">📕${solvedN}</span></span></div>
+      <header class="bar"><div class="tt"><b><span class="ti">${esc9(ST.title)}</span>${V2.place ? `<span class="where">　${esc9(V2.place)}</span>` : ""}</b><span class="st"><span id="st"></span><button type="button" class="stc pausebtn" id="bPause" aria-label="一時停止"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>${left2 ? `<span class="stc quest" title="残りの謎" aria-label="残りの謎 ${left2}"><i class="mk q" aria-hidden="true">!</i><span class="qk">謎 </span>あと${left2}</span>` : G3.case ? `<span class="stc quest" title="残りは最後の扉" aria-label="残りは最後の扉"><i class="mk q" aria-hidden="true">!</i>扉</span>` : ""}${V2.inv != null ? `<span class="stc dup" title="どうぐ">🎒${V2.inv}</span>` : ""}<span class="stc dup" title="解いた謎">📕${solvedN}</span></span></div>
       ${A3.badge ? `<button class="badge" id="bBadge" title="${esc9(A3.badge)}">${S19.mode === "coop" ? S19.p + "番" : "対戦"}</button>` : ""}<button id="bRef" aria-label="文字表（五十音・キーボード・ABC・数字）">文字表</button>${sndHtml()}<button id="bMenu">表紙</button></header>
       <main class="stage" id="stage">${V2.html}${arr2}</main>
       <footer class="dock">${msgHtml()}${V2.cmds}</footer></div>`;
@@ -71092,7 +71141,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       A3.pane = id2;
       applyPanes();
       const p2 = root2.querySelector(`.pane[data-pane="${id2}"]`);
-      const f = p2 && p2.querySelector("input:not([type=checkbox]),button:not([disabled])");
+      const f = p2 && p2.querySelector("input:not([type=checkbox]):not([data-no]):not([data-dig]),button:not([disabled])");
       if (f && !("ontouchstart" in window)) f.focus({ preventScroll: true });
     }
     function fitBox(box) {
@@ -71134,8 +71183,15 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       fitQ = requestAnimationFrame(() => {
         if (A3.V && root2.querySelector(".game")) applyPanes();
         else fitAll();
+        seeNo();
       });
     };
+    function seeNo() {
+      const f = document.activeElement, b = f && f.dataset && (f.dataset.no || f.dataset.dig) && f.closest(".fit");
+      if (!b) return;
+      const r2 = f.getBoundingClientRect(), q = b.getBoundingClientRect();
+      b.scrollTop += (r2.top + r2.bottom - q.top - q.bottom) / 2;
+    }
     root2.addEventListener("toggle", (e2) => {
       if (e2.target.classList && e2.target.classList.contains("tblmore")) refit();
     }, true);
@@ -71271,16 +71327,18 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       root2.querySelectorAll('input[id^="in-"]').forEach((i) => {
         A3.draft[i.id] = i.value;
       });
+      root2.querySelectorAll("[data-dig]").forEach((e2) => {
+        A3.draft["dig-" + e2.dataset.dig] = e2.value;
+      });
     }
     function putDrafts() {
       root2.querySelectorAll('input[id^="in-"]').forEach((i) => {
         const v = A3.draft[i.id];
         if (!v || i.value) return;
-        const nos = i.id === "in-final" ? [] : [...(i.closest(".card") || root2).querySelectorAll(".cs-no")];
-        nos.forEach((b, k) => {
-          for (let q = 0; q < (+v[k] || 0); q++) b.click();
-        });
         if (i.value !== v) i.value = v;
+      });
+      root2.querySelectorAll("[data-dig]").forEach((e2) => {
+        e2.value = A3.draft["dig-" + e2.dataset.dig] || "";
       });
     }
     function doTalk() {
@@ -71298,19 +71356,6 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       if ($("bBadge")) $("bBadge").onclick = () => say5([{ who: "案内", t: A3.badge }]);
       if ($("bRef")) $("bRef").onclick = openRef;
       installToys(root2);
-      root2.querySelectorAll(".cs-nos").forEach((x) => {
-        const i = x.closest(".card") && x.closest(".card").querySelector("form.ans input"), B2 = [...x.querySelectorAll(".cs-no")];
-        if (i) i.addEventListener("input", () => {
-          const v = normalize(i.value);
-          B2.forEach((b, k) => {
-            const n = +v[k] || 0;
-            b.dataset.v = n <= B2.length ? n : 0;
-            b.querySelector("b").textContent = +b.dataset.v || "？";
-          });
-          const s = B2.map((b) => +b.dataset.v);
-          B2.forEach((b, k) => b.classList.toggle("dup", s[k] > 0 && s.filter((y) => y === s[k]).length > 1));
-        });
-      });
       root2.querySelectorAll("textarea[data-memo]").forEach((t) => t.addEventListener("input", () => {
         (S19.memo || (S19.memo = {}))[t.dataset.memo] = t.value;
         save();
@@ -71370,19 +71415,24 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
           tick();
         }
       };
-      $("bBook").onclick = () => {
-        endTalk();
-        S19.view = S19.view === "book" ? "page" : "book";
-        A3.glow = [];
-        save();
-        render();
-      };
-      if ($("bBack")) $("bBack").onclick = () => {
+      const fromBook = () => {
         S19.view = "page";
         A3.glow = [];
+        if (A3.back) A3.pane = A3.back;
+        A3.back = null;
         save();
         render();
       };
+      $("bBook").onclick = () => {
+        endTalk();
+        if (S19.view === "book") return fromBook();
+        A3.back = A3.pane;
+        S19.view = "book";
+        A3.glow = [];
+        save();
+        render();
+      };
+      if ($("bBack")) $("bBack").onclick = fromBook;
       root2.querySelectorAll("[data-pane]").forEach((b) => {
         if (b.tagName === "BUTTON") b.onclick = () => showPane(b.dataset.pane);
       });
@@ -71391,6 +71441,10 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         e2.preventDefault();
         answer(f.dataset.id);
       });
+      root2.querySelectorAll("form.ans input").forEach((i) => i.addEventListener("input", () => {
+        const f = $("fb-" + i.id.slice(3));
+        if (f && i.id.startsWith("in-") && i.id !== "in-final" && f.textContent.trim()) f.textContent = " ";
+      }));
       const openGuide = (id2) => {
         A3.glow = id2 === "final" ? A3.G.hiddenRelated : A3.G.puzzles.find((p2) => p2.id === id2).related || [];
         const kq = id2 === "b1" && A3.G.case && A3.G.C.key && A3.G.puzzles.find((p2) => p2.typeId === "case_" + A3.G.C.key);
@@ -71489,6 +71543,79 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         ev("look", { t: f ? f.role === "flavor" && mine ? f.text : `${f.name}を調べた。` : "", rest });
         save();
         render();
+      });
+      const digits = (grp, put2) => grp.forEach((b, at3) => {
+        b.onfocus = () => {
+          b.select();
+          seeNo();
+        };
+        b.onkeydown = (e2) => {
+          if (e2.key === "Backspace" && !b.value && grp[at3 - 1]) {
+            e2.preventDefault();
+            grp[at3 - 1].focus();
+          } else if (e2.key === "Enter" && !e2.isComposing) {
+            e2.preventDefault();
+            (grp[at3 + 1] || b).focus();
+          }
+        };
+        const go = () => {
+          const ds = b.value.normalize("NFKC").replace(/[^0-9]/g, "").slice(0, grp.length - at3), nx = grp[at3 + ds.length];
+          if (put2(at3, ds) && ds && b.value && nx) nx.focus();
+        };
+        b.oninput = (e2) => {
+          if (!e2.isComposing) go();
+        };
+        b.addEventListener("compositionend", go);
+      });
+      root2.querySelectorAll(".cs-nos").forEach((box) => {
+        const grp = [...box.querySelectorAll("[data-dig]")], inp = box.closest(".card") && box.closest(".card").querySelector("form.ans input");
+        if (!grp.length) return;
+        const mark2 = () => {
+          const vs = grp.map((e2) => e2.value);
+          grp.forEach((e2) => e2.closest(".cs-no").classList.toggle("dup", !!e2.value && vs.filter((v) => v === e2.value).length > 1));
+          return vs;
+        };
+        digits(grp, (at3, ds) => {
+          [...ds || " "].forEach((c2, k) => {
+            grp[at3 + k].value = +c2 >= 1 && +c2 <= grp.length ? c2 : "";
+          });
+          const vs = mark2();
+          if (inp) inp.value = vs.every(Boolean) ? vs.join("") : "";
+          return true;
+        });
+        if (inp) inp.addEventListener("input", () => {
+          const v = inp.value.normalize("NFKC");
+          if (/^[0-9]*$/.test(v)) {
+            grp.forEach((e2, k) => {
+              e2.value = +v[k] >= 1 && +v[k] <= grp.length ? v[k] : "";
+            });
+            mark2();
+          }
+        });
+      });
+      const nob = [...root2.querySelectorAll("[data-no]")];
+      root2.querySelectorAll(".cs-tix,.cs-tl").forEach((box) => {
+        const grp = [...box.querySelectorAll("[data-no]")];
+        digits(grp, (at3, ds) => {
+          let x = ds ? "" : putNo(A3, grp[at3].dataset.no, 0);
+          [...ds].forEach((c2, k) => {
+            if (x !== "ok") x = putNo(A3, grp[at3 + k].dataset.no, +c2);
+          });
+          nob.forEach((e2) => {
+            const q = noState(A3, e2.dataset.no);
+            e2.value = q.v;
+            e2.closest(".nob").classList.toggle("dup", q.dup || x === "ng");
+          });
+          save();
+          if (x === "ok") {
+            SND.play("item");
+            A3.msg = null;
+            render();
+            return false;
+          }
+          if (x === "ng") SND.play("ng");
+          return true;
+        });
       });
       root2.querySelectorAll("[data-take]").forEach((b) => b.onclick = () => {
         if (!exploreAct(A3, "take", b.dataset.take)) return;
