@@ -511,7 +511,7 @@ button.wide{width:100%;flex:none;margin-top:6px}
 .end .story{padding:0;margin:0 0 8px;background:none;font-size:16px;line-height:1.9}
 .end .story p{margin:0 0 8px}
 .endv .dock .cmds{grid-auto-columns:minmax(0,1fr)}
-.epat{position:absolute;left:8px;top:8px;z-index:2;padding:2px 10px;font-size:14px;font-weight:700;color:#2c241c;background:#fffaf0e6;border-radius:12px}.epic>.back{position:absolute;inset:0}.epic{position:relative;flex:none;height:clamp(96px,20vh,220px);margin:0 0 6px;border-radius:12px;overflow:hidden}.back.scn>.fr.sq{width:calc(max(100cqw,100cqh)*1.01);aspect-ratio:1}.fr.sq>img{display:block;width:100%;height:100%}@media (max-height:640px){.epic{display:none}}@media (min-width:900px) and (min-height:641px){.endv .pane.on{flex-direction:row}.epic{width:36%;height:auto;margin:0 10px 0 0}.epic>.back.scn>.fr:not(.sq){transform:translate(-36%,-50%)}}
+.epit{position:absolute;right:8px;bottom:8px;z-index:2;width:54px;height:54px;display:grid;place-items:center;font-size:36px;line-height:1;font-style:normal;background:#fffaf0e6;border:2px solid #c9b68f;border-radius:50%;box-shadow:0 1px 4px #0005}.epit>svg{width:44px;height:44px}.epat{position:absolute;left:8px;top:8px;z-index:2;padding:2px 10px;font-size:14px;font-weight:700;color:#2c241c;background:#fffaf0e6;border-radius:12px}.epic>.back{position:absolute;inset:0}.epic{position:relative;flex:none;height:clamp(96px,20vh,220px);margin:0 0 6px;border-radius:12px;overflow:hidden}.back.scn>.fr.sq{width:calc(max(100cqw,100cqh)*1.01);aspect-ratio:1}.fr.sq>img{display:block;width:100%;height:100%}@media (max-height:640px){.epic{display:none}}@media (min-width:900px) and (min-height:641px){.endv .pane.on{flex-direction:row}.epic{width:36%;height:auto;margin:0 10px 0 0}.epic>.back.scn>.fr:not(.sq){transform:translate(-36%,-50%)}}
 
 /* ---- 表紙（タイトル画面）と重ねる窓 ---- */
 .cover{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.2dvh,18px);padding:12px 14px}
@@ -1358,7 +1358,7 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .s-glow .cs-g7,.s-glow b,.s-eyes .cs-g7,.s-eyes b{transition:background .5s,color .5s}.s-glow.on .cs-g7,.s-eyes.on .cs-g7{background:#0c1016}.s-glow.on b{background:#151b24;color:#2b3542}.s-glow.on .lm{color:#8dffb0;text-shadow:0 0 10px #4dff8a}
 .s-eyes .cs-g7{background:#4f7a45 url(assets/art/puzzle/v_wood.webp) center/cover}.s-eyes b{background:#eef5e0c9;height:58px;align-content:start;padding-top:4px;box-sizing:border-box}.s-eyes.on b{background:#17221a;color:#d5e2cf}.ey{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:center;opacity:0;width:52px}.s-eyes.on .ey{opacity:1}.ey u{width:14px;height:6px;background:radial-gradient(circle at 3px 3px,#ffe25a 2.5px,transparent 3px),radial-gradient(circle at 11px 3px,#ffe25a 2.5px,transparent 3px)}
 .s-sky .bg{fill:#16233f;opacity:0;transition:opacity .5s}.s-sky text{font-size:18px;font-weight:700;fill:#2c4a5c;transition:fill .5s}.s-sky .st{opacity:0;transition:opacity .5s}.s-sky .st path{fill:none;stroke:#ffe9a0;stroke-width:2}.s-sky .st circle{fill:#16233f;stroke:#ffe9a0;stroke-width:2}.s-sky.on .bg{opacity:.93}.s-sky.on text{fill:#dfe8ff}.s-sky.on .st{opacity:1}
-.gm{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.gm span{text-align:center}.gm b{width:62px;height:62px;display:grid;place-items:center;background:linear-gradient(var(--c),var(--c)),url(assets/art/puzzle/o_gem.webp) center/100% 100%;background-blend-mode:hard-light;filter:brightness(.72);clip-path:polygon(19% 1%,77% 1%,99% 34%,51% 99%,1% 34%);color:#fff;font-size:25px;padding-bottom:12px;box-sizing:border-box;text-shadow:0 0 3px #000,0 0 3px #000;transition:filter .4s}.gm .on b{filter:none}.gm small{display:block;height:16px;line-height:14px;font-size:15px;letter-spacing:1px}.pal{display:inline-flex;gap:8px;vertical-align:middle}.pal button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff8}
+.gm{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.gm.rw7{flex-wrap:nowrap;gap:5px}.gm.rw7 b{width:min(62px,calc((300px - (var(--n) - 1)*5px)/var(--n)));height:min(62px,calc((300px - (var(--n) - 1)*5px)/var(--n)))}.gm.rw7 small{display:none}.ar7{display:block;margin:4px auto 0}.gm span{text-align:center}.gm b{width:62px;height:62px;display:grid;place-items:center;background:linear-gradient(var(--c),var(--c)),url(assets/art/puzzle/o_gem.webp) center/100% 100%;background-blend-mode:hard-light;filter:brightness(.72);clip-path:polygon(19% 1%,77% 1%,99% 34%,51% 99%,1% 34%);color:#fff;font-size:25px;padding-bottom:12px;box-sizing:border-box;text-shadow:0 0 3px #000,0 0 3px #000;transition:filter .4s}.gm .on b{filter:none}.gm small{display:block;height:16px;line-height:14px;font-size:15px;letter-spacing:1px}.pal{display:inline-flex;gap:8px;vertical-align:middle}.pal button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff8}
 .mm7{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.mm7 b{padding:4px 9px;background:#fbf3dc;border-radius:3px;box-shadow:0 1px 3px #0005;font-size:15px;color:#33291c}.pv{width:300px;height:112px;margin:0 auto;overflow:hidden;border:6px solid #6d4a2c;border-radius:6px;box-sizing:content-box;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative;max-width:100%}.pn7{display:flex;width:2400px;height:100%;transform:translateX(-700px);background:url(assets/art/puzzle/v_mead.webp) 0 74%/800px 210px}.pn7 span{position:relative;width:100px;display:grid;place-items:center;border-left:1px dashed #0002;box-sizing:border-box}.pn7 b{width:50px;height:50px;display:grid;place-items:center;background:#fbf3dc;border-radius:4px;font-size:25px;color:#33291c}.pn7 i{position:absolute;top:4px;font-style:normal;font-weight:700;color:#b3261e;font-size:16px}.pv::after{content:"";position:absolute;left:100px;width:100px;bottom:0;height:5px;background:#c8452f}
 .ln7{--x:50%;--y:50%;position:relative;width:288px;height:210px;margin:0 auto;border-radius:6px;overflow:hidden;background:#fbf8ea;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}.ln7 svg{position:absolute;inset:0;width:288px;height:210px}.ln7 text{font-size:21px;font-weight:700;fill:#33291c}.ln7 .cl text{filter:blur(6px);opacity:.6}.ln7 .cl{-webkit-mask:radial-gradient(circle 23px at var(--x) var(--y),transparent 96%,#000);mask:radial-gradient(circle 23px at var(--x) var(--y),transparent 96%,#000)}.ln7 .wy{-webkit-mask:radial-gradient(circle 23px at var(--x) var(--y),transparent 96%,#000);mask:radial-gradient(circle 23px at var(--x) var(--y),transparent 96%,#000)}.ln7 .wy path{fill:none;stroke:#c8452f;stroke-width:2;opacity:.55}.ln7 .wy circle{fill:#c8452f;opacity:.55}.bb{position:absolute;left:var(--x);top:var(--y);width:46px;height:46px;margin:-23px;box-sizing:border-box;border-radius:50%;border:2px solid #6fae9a;box-shadow:inset 3px 4px 6px #fff}
 .vn{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;width:290px;margin:0 auto;background:#8a6138;padding:8px;border-radius:6px;box-sizing:border-box}.vn span{height:66px;text-align:center;font-size:34px;line-height:46px;border-bottom:5px solid #5d3d22;background:#c79a63}.vn small{display:flex;gap:3px;justify-content:center}.vn small i{width:9px;height:9px;border:1px solid #33220e;border-radius:2px;background:#f6e8c4;box-sizing:border-box}.vn small .on{background:#c8452f}.s-vanish.on .gn{font-size:0}.s-vanish.on .gn small{visibility:hidden}.cs-sens::after{content:"";position:absolute;inset:-10px;background:#0a0a0c;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:3}.cs-sens.shut::after{opacity:1}
@@ -1373,7 +1373,7 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .ly7{width:264px;height:264px;margin:0 auto}.ly7 .cs-g7{height:264px;grid-auto-rows:1fr;transition:transform .6s}.ly7 b{height:auto}.ly7 span{display:block;line-height:1}.s-lying.on .cs-g7{transform:rotate(-90deg)}
 .s-ink .pp7{fill:#f8f1dd;transition:fill .5s}.s-ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}.k7{stroke:#17171c;stroke-width:3}.w7{stroke:#f8f1dd}.s-ink.on .pp7{fill:#17171c}
 .cs-hours{width:220px;margin:8px auto;padding:10px;box-sizing:border-box;text-align:center;background:#bfe0ee url(assets/art/puzzle/v_sky.webp) center/cover;border:6px solid #6d4a2c;border-radius:8px;transition:background .3s;color:#33291c}.cs-hours.nt{background:#26345a url(assets/art/puzzle/v_night.webp) 50% 0/150% auto;color:#f3efe6}.cs-hours i{display:block;font-style:normal;font-size:18px}.cs-hours b{display:grid;place-items:center;width:74px;height:74px;margin:6px auto;background:#fbf3dc;color:#33291c;border-radius:50%;font-size:34px}.cs-hours input{width:100%;height:40px;margin:0}.mm7 .ck7{display:flex;align-items:center;gap:3px;padding:3px 5px;font-size:17px}.mm7 .dt7{display:block;width:22px;height:22px;border-radius:50%;margin:2px 0}
-.bb7{position:relative;width:280px;height:150px;margin:0 auto;box-sizing:border-box;background:#2f5a48;border:8px solid #8a6138;border-radius:4px;display:grid;place-items:center;color:#f4f6ee}.bb7 b{font-size:64px;line-height:1}.bb7 i{position:absolute;right:8px;top:6px;font-style:normal;font-size:16px;background:#fbf3dc;color:#33291c;padding:1px 8px;border-radius:10px}
+.bb7{position:relative;width:280px;height:150px;margin:0 auto;box-sizing:border-box;background:#2f5a48;border:8px solid #8a6138;border-radius:4px;display:grid;place-items:center;color:#f4f6ee}.bb7 b{font-size:64px;line-height:1}.bb7 svg{position:absolute;left:8px;top:6px}.hh7{transform:rotate(calc(var(--h)*30deg))}.bb7 i{position:absolute;right:8px;top:6px;font-style:normal;font-size:16px;background:#fbf3dc;color:#33291c;padding:1px 8px;border-radius:10px}
 .tb7{display:flex;gap:8px;align-items:center;width:210px;height:34px;margin:0 auto 8px;padding:0 12px;box-sizing:border-box;background:#d9dce2;border-radius:10px 10px 0 0;color:#33291c}.s-tabtalk .cs-g7{width:300px;gap:4px;padding:8px}.s-tabtalk .cs-g7 b{height:40px}.s7{position:absolute;left:1px;top:-3px;font-style:normal;font-size:13px;color:#c8452f}
 .s-shade .cs-g7 b{height:74px;align-content:end;font-size:17px;padding-bottom:3px;box-sizing:border-box}.o7,.h7{position:absolute;top:4px;left:0;right:0;text-align:center;font-style:normal;font-size:32px;line-height:1.25}.h7{opacity:0;filter:brightness(0)}.s-shade .cs-g7 b,.s-shade .cs-g7{transition:background .3s}.s-shade.on .cs-g7 b{background:#8f96a8}.s-shade.on .o7{opacity:0}.s-shade.on .h7{opacity:.85}
 .fd7{position:relative;width:264px;margin:0 auto;transform-style:preserve-3d;transition:transform .7s}.s-flipdeck{perspective:900px}.fd7 .cs-g7{backface-visibility:hidden;-webkit-backface-visibility:hidden}.fd7 .b7{position:absolute;inset:0;transform:rotateY(180deg)}.b7 b{font-size:12px;letter-spacing:-1px;color:#8a2f1d;background:#dcc695}.s-flipdeck.on .fd7{transform:rotateY(180deg)}.fd7 .cs-g7::before{content:"";position:absolute;top:0;left:0;border:9px solid;border-color:#d0402b transparent transparent #d0402b}.fd7 .b7::before{left:auto;right:0;border-color:#d0402b #d0402b transparent transparent}
@@ -1449,7 +1449,7 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 @media (prefers-reduced-motion:reduce){.s-tie8.on .mv8{animation:none}.s-tie8.on .v0{transform:translateX(-10px)}.s-tie8.on .v1{transform:translateY(-11px)}.s-tie8.on .v2{transform:rotate(-32deg)}.s-tie8.on .v3{transform:rotate(180deg)}.s-tie8.on .v4{transform:scale(.5)}.s-tie8.on .v5{transform:scaleX(.3)}.s-pend8.on .sw8,.s-pend8.on .sx8,.s-kaza8.on .rt8{animation:none}.s-pend8.on .tk8,.s-bug8.on .dt8{display:block}}
 /* 体の向き・傾きのしかけ（mech10.js） */
 .sljj{width:180px;height:44px;margin:0;vertical-align:middle;accent-color:#a8321f}.rwjj{display:inline-flex;align-items:center;gap:6px;font-size:20px;vertical-align:middle}.s-wirejj [data-drjj],.s-waterjj [data-drjj],.s-depthjj [data-drjj]{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.injj [data-drjj]{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.s-echojj .pv,.s-mapjj .pv{border-width:4px}.ecjj .pn7{background:linear-gradient(#dfe5e8 60%,#c3cfd4 60%)}.ecjj .pn7 b{opacity:.85;margin-top:22px;border-radius:50% 50% 4px 4px}.ecjj .pn7 i{top:3px;color:#33291c;font-size:18px;white-space:nowrap}.ecjj .pn7 .ok{color:#b3261e}
+.s-echojj .pv,.s-mapjj .pv{border-width:4px}.ecjj .pn7{background:linear-gradient(#dfe5e8 60%,#c3cfd4 60%)}.ecjj .iljj{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);opacity:.6;filter:blur(.6px)}.ecjj .pn7 span{position:relative}.ecjj .pn7 b{position:relative;opacity:.85;margin-top:22px;border-radius:50% 50% 4px 4px}.ecjj .pn7 i{top:3px;color:#33291c;font-size:18px;white-space:nowrap}.ecjj .pn7 .ok{color:#b3261e}
 .wijj{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:300px;margin:0 auto}.wijj .cs-svg{margin:0}.brjj{fill:none;stroke:#2f3b44;stroke-width:1.15;stroke-linecap:round}
 .mpjj{margin:2px auto 6px}.mvjj{height:128px}.mvjj .pn7{background-position:0 96%}.mvjj .pn7 b{position:absolute;left:50%}.mvjj .pn7 .fr{top:12px;width:32px;height:32px;margin-left:-16px;font-size:18px}.mvjj .pn7 .nr{bottom:12px;width:56px;height:56px;margin-left:-28px;font-size:29px}.mvjj .pn7 i{left:1px;top:-2px;font-size:32px}
 .wtjj text{font-size:22px;font-weight:700;fill:#33291c}.wsjj{fill:#5fb0cc;opacity:.55}.wljj{stroke:#1d6f93;stroke-width:2.5}
@@ -1476,7 +1476,7 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .bl_b12{display:flex;align-items:center;justify-content:center;gap:2px;width:fit-content;margin:4px auto;padding:5px 8px;background:#fffdf4;box-shadow:0 1px 4px #0005}.bl_b12 i{font-style:normal;font-size:10px;color:#8a7a5c}.bo_b12{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 0;width:290px;margin:0 auto;padding:6px 0;background:#8a6138;border-radius:4px}.bo_b12 span{display:grid;justify-items:center}.bo_b12 b{min-width:34px;font-size:20px;line-height:30px;text-align:center;background:#fbf3dc;color:#33220e;border-radius:3px}.mx_b12,.dr_b12{opacity:0}.s-mix12.on .bo_b12 svg{animation:cs_shk_b12 .8s}.s-mix12.on .pa_b12 .mx_b12{opacity:1;transition:opacity .7s}.s-mix12.on .dr_b12{opacity:1}.s-mix12.on .pa_b12 .dr_b12{opacity:0;transition:opacity .7s}.s-mix12.dn_b12 .oi_b12 .dr_b12{opacity:0;transition:opacity .9s}@keyframes cs_shk_b12{0%,to{transform:none}20%,60%{transform:translateY(-7px) rotate(7deg)}40%,80%{transform:translateY(5px) rotate(-7deg)}}
 .s-depth12 .sk_b12{fill:#bfe0ee;transition:fill .5s}.s-depth12 .gr_b12{fill:#cdbb93;transition:fill .5s}.gl_b12{fill:none;stroke:#a8946a;stroke-width:1.3}.po_b12{fill:#ffd75a;opacity:0;transition:opacity .5s}.lt_b12 ellipse,.of_b12 ellipse{fill:#fff0;transition:fill .5s}.s-depth12 image{transition:opacity .5s}.s-depth12.on .of_b12 image{opacity:.3}.s-depth12 text{font-size:18px;font-weight:700;fill:#33220e;transition:fill .5s}.s-depth12.on .sk_b12{fill:#10162b}.s-depth12.on .gr_b12{fill:#262b3c}.s-depth12.on .gl_b12{stroke:#3a4157}.s-depth12.on .po_b12{opacity:.92}.s-depth12.on .lt_b12 ellipse{fill:#ffd75ab8}.s-depth12.on .of_b12 text{fill:#aab1c6}
 .nm_b12{font-size:23px;font-weight:700;fill:#22262e}.bx_b12{transition:transform .35s ease-in}.bx_b12.fl_b12{transform:translate(var(--x),var(--y))}.tp_b12{width:286px;min-height:30px;box-sizing:border-box;margin:4px auto;padding:3px 8px;background:#fffdf4;color:#22262e;font-size:17px;line-height:24px;box-shadow:0 1px 3px #0005;text-align:left}.tp_b12 i{font-style:normal;font-size:16px;color:#6b5a40;margin-right:8px}.tp_b12 span{font-weight:700}.tg_b12{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:290px;margin:6px auto 0}.tg_b12 span{display:grid;justify-items:center;width:42px;padding:1px 0;background:#fbf3dc;border:1.5px solid #8a6138;border-radius:4px;color:#33220e;line-height:1.25}.tg_b12 small{font-size:16px;font-weight:700;color:#8a2f1d}.tg_b12 b{font-size:20px}
-.rc_b12{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:308px;margin:0 -2px;--p:#fffdf6}.rc_b12>div{padding:4px 6px 8px;background:var(--p);color:#22262e;box-shadow:0 1px 4px #0006;transition:background .3s}.rc_b12 small{display:block;text-align:center;font-size:16px;border-bottom:1px dashed #0006}.rc_b12 p{display:flex;align-items:baseline;justify-content:space-between;margin:5px 0;line-height:1.3;white-space:nowrap}.rc_b12 b{font-size:18px}.rc_b12 u{font-size:16px;font-weight:700;text-decoration:none}.rc_b12 i{font-style:normal;font-size:16px}.rc_b12 .r_b12{color:#d8301c}.rc_b12 .b_b12{color:#2058c8}.rc_b12 .no_b12{border-top:1px dashed #0006;padding-top:5px}.rc_b12 .no_b12 u{font-size:18px}.rc_b12[data-k='赤']{--p:#ee7a69}.rc_b12[data-k='青']{--p:#7ba6ea}.rc_b12[data-k='黄']{--p:#f5d567}.rc_b12[data-k='緑']{--p:#83c78e}.rc_b12[data-k='赤'] .r_b12,.rc_b12[data-k='青'] .b_b12{color:transparent}.rc_b12[data-k='赤'] .b_b12,.rc_b12[data-k='緑'] .r_b12{color:#3a1f2c}.rc_b12[data-k='青'] .r_b12{color:#5a1c30}
+.rc_b12{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:308px;margin:0 -2px;--p:#fffdf6;filter:drop-shadow(0 1px 2px #0008)}.rc_b12>div{padding:4px 6px 8px;background:var(--p);color:#22262e;box-shadow:0 1px 4px #0006;transition:background .3s}.rc_b12>div:last-of-type .no_b12{min-height:26px}.rc_b12>div:last-of-type{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),93% calc(100% - 36px),86% calc(100% - 43px),78% calc(100% - 33px),70% calc(100% - 40px),62% calc(100% - 26px),55% calc(100% - 32px),48% calc(100% - 14px),42% calc(100% - 18px),36% 100%,0 100%)}.rc_b12 small{display:block;text-align:center;font-size:16px;border-bottom:1px dashed #0006}.rc_b12 p{display:flex;align-items:baseline;justify-content:space-between;margin:5px 0;line-height:1.3;white-space:nowrap}.rc_b12 b{font-size:18px}.rc_b12 u{font-size:16px;font-weight:700;text-decoration:none}.rc_b12 i{font-style:normal;font-size:16px}.rc_b12 .r_b12{color:#d8301c}.rc_b12 .b_b12{color:#2058c8}.rc_b12 .no_b12{border-top:1px dashed #0006;padding-top:5px}.rc_b12 .no_b12 u{font-size:18px}.rc_b12[data-k='赤']{--p:#ee7a69}.rc_b12[data-k='青']{--p:#7ba6ea}.rc_b12[data-k='黄']{--p:#f5d567}.rc_b12[data-k='緑']{--p:#83c78e}.rc_b12[data-k='赤'] .r_b12,.rc_b12[data-k='青'] .b_b12{color:transparent}.rc_b12[data-k='赤'] .b_b12,.rc_b12[data-k='緑'] .r_b12{color:#3a1f2c}.rc_b12[data-k='青'] .r_b12{color:#5a1c30}
 .s-sora12 .sk_b12{fill:#cfeaf6;transition:fill .5s}.gp_b12{fill:none;stroke:#cfeaf6;stroke-width:8.6;stroke-linejoin:miter;transition:stroke .5s}.bd_b12{fill:#454a5e;transition:fill .5s}.wi_b12 rect{fill:#5d6379;transition:fill .5s}.s-sora12.on .sk_b12{fill:#141a2c}.s-sora12.on .gp_b12{stroke:#141a2c}.s-sora12.on .bd_b12{fill:#1b2134}.s-sora12.on .wi_b12 rect{fill:#262d43}.s-sora12.on .wi_b12 .w_b12{fill:#ffd75a}
 .ph_b12{display:flex;justify-content:center;gap:4px;margin:4px 0}.ph_b12 svg{border:2px solid #fbf3dc;box-shadow:0 1px 3px #0006;box-sizing:border-box}.ph_b12 image{opacity:.26}.l0_b12{fill:#8794a0;stroke:#4f5a66}.ln_b12{fill:#8794a0;stroke:#4f5a66}.ph_b12 .l0_b12{fill:none;stroke:none}.ph_b12 .ln_b12,.s-spots12.on .ln_b12{fill:#ffdc62;stroke:#fff3c0}.s-spots12 .sk_b12{fill:#c4e4f0;transition:fill .5s}.s-spots12 .gd_b12{fill:#d9c79c;transition:fill .5s}.pl_b12 image,.qy_b12{transition:opacity .5s}.s-spots12.on .sk_b12{fill:#10152a}.s-spots12.on .gd_b12{fill:#1a2036}.s-spots12.on .pl_b12 image{opacity:.26}.s-spots12.on .qy_b12{opacity:.14}.s-spots12.on .l0_b12{fill:none;stroke:none}
 .s-skyline12 .gd_b12{fill:#a9bf8b;transition:fill .5s}.la_b12{fill:#ffd75a;stroke:#fff1b8;stroke-width:2;opacity:0;transition:opacity .4s}.tw_b12,.hi_b12{transition:opacity .4s}.s-skyline12.on .gd_b12{fill:#0f1422}.s-skyline12.on .tw_b12{opacity:.1}.s-skyline12.on .hi_b12{opacity:0}.s-skyline12.on .la_b12{opacity:1}
@@ -1543,7 +1543,7 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .mg18{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:6px 0}.mg18>span{display:flex;align-items:center;gap:3px}.mg18>span>small{font-size:17px;color:#2c241c}.mr18{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:10px 0}.mr18>span{display:flex;align-items:center;padding:5px 7px;background:#fffaf0;border:1px solid #c9b68f;border-radius:6px}.mr18 b{display:flex;align-items:center;gap:1px;padding:2px 6px;background:#b9b4aa;border:1.5px solid #4b463f;font-size:19px;color:#2c241c}.mr18 small{font-size:13px;font-weight:400}.mr18 i{font-style:normal;min-width:30px;text-align:center;font-size:19px;color:#b3301f}.mr18 .st18 i{display:none}.mt18{display:flex;justify-content:center;align-items:center;gap:0;margin:6px 0}.mt18 span{transition:transform .35s,margin .35s;display:block}.mt18 svg{display:block}.mt18.fl18 span{transform:rotate(180deg);margin-left:34px}
 .mi18{touch-action:manipulation}.mi18 [data-toy]:focus{outline:none}.mi18 [data-toy]:focus-visible rect{stroke:#ffd84a;stroke-width:2}
 /* 立体のしかけ2種（mech19.js） */
-.hb19{perspective:900px;margin:10px auto;width:264px}.hr19{position:relative;width:264px;height:264px;transform-style:preserve-3d;transition:transform .7s}.on19 .hr19{transform:rotateY(180deg)}.hf19{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);padding:6px;box-sizing:border-box;background:#b98850;border:2px solid #6d4a2c;border-radius:5px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.ft19{transform:translateZ(13px)}.bk19{transform:rotateY(180deg) translateZ(13px);background:#a87a48}.hf19 span{display:grid;justify-items:center;align-content:center;gap:1px}.hf19 i{width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#1c130c 55%,#5d3f24)}.hf19 b{font-size:20px;line-height:1.1;color:#1f1610}.hr19 u{position:absolute;top:2px;bottom:2px;width:26px;background:#8f6538;left:calc(50% - 13px)}.hr19 u:nth-of-type(1){transform:rotateY(90deg) translateZ(130px)}.hr19 u:nth-of-type(2){transform:rotateY(-90deg) translateZ(130px)}@media (prefers-reduced-motion:reduce){.hr19{transition:none}}
+.hb19{perspective:900px;margin:10px auto;width:264px}.hr19{position:relative;width:264px;height:264px;transform-style:preserve-3d;transition:transform .7s}.on19 .hr19{transform:rotateY(180deg)}.hf19{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);padding:6px;box-sizing:border-box;background:#b98850;border:2px solid #6d4a2c;border-radius:5px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.ft19{transform:translateZ(13px)}.bk19{transform:rotateY(180deg) translateZ(13px);background:#a87a48}.hf19::before{content:"";position:absolute;top:0;width:20px;height:20px;background:#c23b2c}.ft19::before{left:0;clip-path:polygon(0 0,100% 0,0 100%)}.bk19::before{right:0;clip-path:polygon(0 0,100% 0,100% 100%)}.hf19 span{display:grid;justify-items:center;align-content:center;gap:1px}.hf19 i{width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#1c130c 55%,#5d3f24)}.hf19 b{font-size:20px;line-height:1.1;color:#1f1610}.hr19 u{position:absolute;top:2px;bottom:2px;width:26px;background:#8f6538;left:calc(50% - 13px)}.hr19 u:nth-of-type(1){transform:rotateY(90deg) translateZ(130px)}.hr19 u:nth-of-type(2){transform:rotateY(-90deg) translateZ(130px)}@media (prefers-reduced-motion:reduce){.hr19{transition:none}}
 .kp19{display:flex;justify-content:center;gap:16px;margin:4px 0 8px}.kp19 svg{max-width:46%;height:auto}
 </style>
 </head>
@@ -62245,6 +62245,29 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const [k, v] = x.split("=");
     ENDS[k].gen = v;
   });
+  var I = {
+    cafe: "base=pudding basket=🧺 sign=🐰 order=✉ heart=❤ heir=📦",
+    museum: "base=📖 tail=🦴 butterfly=🦋 loupe=🔍",
+    school: "piano=🎹 drawer=✉ chime=🔔 desk=✉ return=📕",
+    station: "letter=✉",
+    ship: "coin=🐱 plates=👧 book=📚 ticket=🎫 anchor=⚓",
+    library: "fox=🦊 nibble=🐛 moving=📕 card=📕",
+    park: "base=🎫 clown=🤡 clock=🕰 ghost=👻 bottle=✉ horse=🐴 gate=⭐ lantern=🏮",
+    mansion: "flower=🌷 eye=👁 cake=🍰 gift=🎁",
+    study: "base=✉ draft=✉ cushion=🎁 vase=🌼 stamp=✉ skylight=⭐",
+    atelier: "barrel=🐭 vane=❄",
+    aquarium: "chart=🐱 band=🐧",
+    lighthouse: "bells=🔔 apple=🐴 letter=✉ labels=🐟",
+    onsen: "base=📖 cup=🍵 stone=🐸 tags=🐵 yuzu=🍊",
+    shotengai: "base=🏮 milk=🥛 fish=🐟 gap=📕 bicycle=🚲 cafe=☕",
+    space: "parcel=📦 tomato=🍅 meal=🍽 snow=❄"
+  };
+  var PUD = '<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse cx="30" cy="49" rx="25" ry="6.5" fill="#fffdf6" stroke="#b7a37c" stroke-width="1.6"/><path d="M13 47L19 21H41L47 47Q30 54 13 47Z" fill="#f0c45c" stroke="#a8762a" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 21L17 29Q20 34 23 29Q26 37 30 30Q34 35 37 29Q41 34 43 29L41 21Q30 15 19 21Z" fill="#8a4a1c"/><ellipse cx="30" cy="20.5" rx="11" ry="3.6" fill="#a55f27"/><path d="M20 38Q21 43 24 45" stroke="#fbe3a0" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+  var ITEMS = Object.fromEntries(Object.entries(I).map(([k, v]) => [k, Object.fromEntries(v.split(" ").map((x) => x.split("=")))]));
+  var endItem = (stage, tale) => {
+    const x = (ITEMS[stage] || {})[tale || "base"] || "";
+    return x === "pudding" ? PUD : x;
+  };
   var endOf = (stage, tale) => (ENDS[stage] || {})[tale || "base"] || "";
 
   // src/ui/scenes.js
@@ -62292,6 +62315,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var endPlace = (G3, ST2) => {
     const id2 = ST2.art && (ST2.art.share || ST2.id), e2 = !id2 ? "" : endOf(G3.case ? id2 : ST2.id, G3.case ? G3.C.tale : "gen"), a = e2 && !e2.startsWith("out") && [ST2.start, ...ST2.areas].find((x) => x && x.art === e2);
     return a ? a.name : "";
+  };
+  var endItemHtml = (G3, ST2) => {
+    const x = G3.case ? endItem(ST2.art && ST2.art.share || ST2.id, G3.C.tale) : "";
+    return x ? `<i class="epit" aria-hidden="true">${x}</i>` : "";
   };
   var sceneHtml = (sc) => `<span class="back scn hasimg${sc.tint ? " t-" + sc.tint : ""}"><span class="fr"><img class="bgs" style="height:${sc.n * 100}%;top:${-sc.k * 100}%" src="${sc.src}" data-k="${sc.src}" data-ext="" alt="" decoding="sync"></span></span>`;
   var SUNNY = { bg: /* @__PURE__ */ new Set(["onsen", "study"]), map: /* @__PURE__ */ new Set(["onsen", "study", "shotengai", "school"]) };
@@ -63735,13 +63762,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return out2;
     },
     hints: (d, ans) => [`紙の左右のふちは、まっすぐな所と、破れた所がある。まっすぐなふちは、もとの紙の端だったのだろう。${d.ex ? "切れはしは、1枚の紙のものだけとはかぎらない。" : ""}`, `左がまっすぐな切れはしから始めて、でっぱりとへこみが、高さも形も（丸いか、とがっているか）合うものを、右へつないでいく。${d.ex ? "べつの紙の切れはしが2枚まざっていて、それは、どれともつながらない。" : ""}`, head(ans)],
-    view: (d, h, th) => say3(d, th, "破れた紙の切れはし。") + `<div class="cs-torn" style="width:${(d.ps.length > 6 ? 4 : d.ps.length > 5 ? 3 : d.ps.length) * 76 + 2}px">${d.ps.map((p2) => {
+    view: (d, h, th) => say3(d, d.ex ? { ...th, ask: `${th.ask || "破れた紙の切れはし。"}べつの紙も、まざっている。` } : th, "破れた紙の切れはし。") + `<div class="cs-torn" style="width:${(d.ps.length > 6 ? 4 : d.ps.length > 5 ? 3 : d.ps.length) * 76 + 2}px">${d.ps.map((p2) => {
       const e2 = (code2, x, dir) => {
         if (code2 < 0) return "";
-        const y = ED[code2 >> 1], o = x + (code2 & 1 ? 1 : -1) * 8.5, q = 8.5 * dir;
+        const y = ED[code2 >> 1], o = x + (code2 & 1 ? 1 : -1) * 10.5, q = 10 * dir;
         return code2 >> 2 ? `L${x} ${y - q}L${o} ${y}L${x} ${y + q}` : `L${x} ${y - q}C${x + (o - x) * 1.33} ${y - q} ${x + (o - x) * 1.33} ${y + q} ${x} ${y + q}`;
       };
-      return `<button type="button" data-toy="cs_torn" aria-label="${p2.c}の切れはし"><svg viewBox="-4 0 60 60" width="76" height="76" aria-hidden="true"><path d="M6 2H46${e2(p2.r, 46, 1)}L46 58H6${e2(p2.l, 6, -1)}Z" fill="#f8efd9" stroke="#8a6d43" stroke-width="1.8"/><text x="26" y="38" font-size="21" font-weight="700" fill="#22262e" text-anchor="middle">${h.esc(p2.c)}</text></svg></button>`;
+      return `<button type="button" data-toy="cs_torn" aria-label="${p2.c}の切れはし"><svg viewBox="-6 -1 64 62" width="76" height="76" aria-hidden="true"><path d="M6 2H46${e2(p2.r, 46, 1)}L46 58H6${e2(p2.l, 6, -1)}Z" fill="#f8efd9" stroke="#8a6d43" stroke-width="1.8"/><text x="26" y="38" font-size="21" font-weight="700" fill="#22262e" text-anchor="middle">${h.esc(p2.c)}</text></svg></button>`;
     }).join("")}</div><p class="cs-lab"></p>`
   };
   TOYS.cs_torn = (el) => {
@@ -64016,7 +64043,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     view: (d, h, th) => {
       const W10 = 300, LH = 27, H6 = d.ls.length * LH + 20;
       const ls = d.ls.map((q, i) => {
-        const t = LET[q], y = 26 + i * LH, x = 20 + [...t].length * 15 + 5, k = d.at.indexOf(i), dot = k < 0 ? `<circle cx="${x}" cy="${y - 2}" r="2.6" fill="none" stroke="#33291c" stroke-width="1"/>` : `<circle cx="${x}" cy="${y - 2}" r="3" fill="#33291c"/><path transform="translate(${x - 1.75} ${y - 4.1}) scale(.35)" d="${path(ST[SK2[d.g[k]]].replace("/", "|"))}" fill="none" stroke="#fff3d2" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const t = LET[q], y = 26 + i * LH, x = 20 + [...t].length * 15 + 5, k = d.at.indexOf(i), dot = k < 0 ? `<circle cx="${x}" cy="${y - 2}" r="3.1" fill="none" stroke="#33291c" stroke-width="1.2"/>` : `<circle cx="${x}" cy="${y - 2}" r="3.6" fill="#33291c"/><path transform="translate(${x - 1.8} ${y - 4.2}) scale(.36)" d="${path(ST[SK2[d.g[k]]].replace("/", "|"))}" fill="none" stroke="#fff3d2" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>`;
         return `<path d="M14 ${y + 7}H${W10 - 14}" stroke="#d3bf95" stroke-width=".7"/><text x="20" y="${y}" font-size="15" textLength="${[...t].length * 15}" fill="#33291c">${h.esc(t)}</text>${dot}`;
       }).join("");
       return say4(th, "机に置かれた、短い手紙。") + `<svg class="cs-svg cs-up cs-micro" data-toy="cs_micro" data-w="${W10}" data-h="${H6}" viewBox="0 0 ${W10} ${H6}" width="${W10}" height="${H6}" role="img" aria-label="短い手紙"><rect width="${W10}" height="${H6}" fill="#fbf3dc"/>${ls}</svg>`;
@@ -64549,13 +64576,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return { it, o };
     },
     solve: (d) => [d.it.map((x) => x.c).join("")],
-    hints: (d, a) => mixed ? ["石の色は、絵の具と同じ。混ぜてできる色もある。", "赤・青・黄の物を、カメラに映す。同じ色の石が開く。紫は赤と青、緑は黄と青、だいだいは赤と黄を、続けて映すと開く。皿に残るのは、あとの2色だけ。左から読む。", head(a)] : ["石は、眠っている。石と同じ色の物なら、身の回りにもありそうだ。", `石と同じ色の物を、カメラに映すと、字が出る。${d.o.some((x, i) => x !== i) ? "石の下の点が、読む順番。" : "左から順に読む。"}`, head(a)],
+    hints: (d, a) => mixed ? ["石の色は、絵の具と同じ。混ぜてできる色もある。", "赤・青・黄の物を、カメラに映す。同じ色の石が開く。紫は赤と青、緑は黄と青、だいだいは赤と黄を、続けて映すと開く。皿に残るのは、あとの2色だけ。1色だけにするには、同じ色を2回。左から読む。", head(a)] : ["石は、眠っている。石と同じ色の物なら、身の回りにもありそうだ。", `石と同じ色の物を、カメラに映すと、字が出る。${d.o.some((x, i) => x !== i) ? "石の下の点が、読む順番。" : "左から順に読む。"}`, head(a)],
     view: (d, h, th) => {
       const MX2 = { 赤青: "#7d4aa8", 黄青: "#3f9c50", 赤黄: "#e8832a" };
-      return say5(th, mixed ? "色のついた、眠る石。色は、混ざっている。" : "色のついた、眠る石。") + wrap5(id2, `<div class="gm">${d.o.map((i) => {
+      return say5(th, mixed ? "色のついた、眠る石。色は、混ざっている。" : "色のついた、眠る石。") + wrap5(id2, `<div class="gm${d.o.some((v, k) => v !== k) ? "" : " rw7"}" style="--n:${d.o.length}">${d.o.map((i) => {
         const x = d.it[i];
         return `<span data-c="${h.esc(x.c)}" data-n="${x.n}" style="--c:${COL6[x.n] || MX2[x.n]}"><b></b><small>${d.o.some((v, k) => v !== k) ? "•".repeat(i + 1) : ""}</small></span>`;
-      }).join("")}</div>${mixed ? '<p class="dish7" aria-hidden="true"><u></u></p>' : ""}<video class="cam" muted playsinline hidden></video>`, PAL2);
+      }).join("")}</div>${d.o.some((v, k) => v !== k) ? "" : '<svg class="ar7" viewBox="0 0 200 14" width="200" height="14" aria-hidden="true"><path d="M4 7H192m-9 -5l10 5l-10 5" fill="none" stroke="#b08a3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}${mixed ? '<p class="dish7" aria-hidden="true"><u></u></p>' : ""}<video class="cam" muted playsinline hidden></video>`, PAL2);
     }
   });
   gems("gems", false);
@@ -64564,14 +64591,17 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var okey = (a) => [...a].sort((x, y) => "赤青黄緑".indexOf(x) - "赤青黄緑".indexOf(y)).join("");
   ON.mixgem = (b, v) => {
     if (!v) return;
-    const o = b.dataset.got || "", l = [...o].pop(), g = l === v ? o : (l || "") + v;
+    const o = b.dataset.got || "", l = [...o].pop(), t = Date.now(), same2 = l === v, quick = t - (b._mt || 0) < 400;
+    b._mt = t;
+    if (same2 && quick) return;
+    const g = same2 ? v : (l || "") + v;
     b.dataset.got = g;
-    const k = okey(g), p2 = b.querySelector(".dish7");
+    const k = g === "緑" ? "青黄" : okey(g), p2 = b.querySelector(".dish7");
     p2.style.setProperty("--m", g.length < 2 ? COL6[g] : MIX2[k] || "#7a6a55");
     p2.innerHTML = [...g].map((c2) => `<i style="background:${COL6[c2]}"></i>`).join("") + "<u></u>";
     if (p2.animate) p2.animate([{ transform: "scale(1.18)" }, { transform: "none" }], 260);
     b.querySelectorAll(".gm span").forEach((e2) => {
-      if ([k, v].includes(okey(e2.dataset.n))) {
+      if (okey(e2.dataset.n) === k) {
         e2.classList.add("on");
         e2.querySelector("b").textContent = e2.dataset.c;
       }
@@ -64819,7 +64849,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   def("past", "back", {
     gen(a, R) {
       const c2 = [...a], t = [R.int(8, 10)];
-      while (t.length <= c2.length) t.push(t[t.length - 1] + R.int(1, 2));
+      while (t.length <= c2.length) t.push(t[t.length - 1] + 1);
       return { c: c2, t };
     },
     solve: (d) => [d.c.join("")],
@@ -64830,13 +64860,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     hints: (d, a) => ["黒板は、1字書いては消して、使われていた。消す前に、戻れたら。", "「戻る」を押すたびに、1つ前の時刻の黒板になる。見えた字を、時刻の早いほうから読む。", head(a)],
     view: (d, h, th) => {
       const s = [...d.c].map((c2, i) => `${d.t[i]}|${c2}`).concat(`${d.t[d.c.length]}|`).reverse();
-      return say5(th, "消された黒板と、時計。") + wrap5("past", `<div class="bb7" data-s="${h.esc(s.join(","))}" data-i="0"><i>${s[0].split("|")[0]}時</i><b></b><u>${s.map((_, i) => `<s class="${i ? "" : "on"}"></s>`).reverse().join("")}</u></div>`);
+      return say5(th, "消された黒板と、時計。") + wrap5("past", `<div class="bb7" style="--h:${s[0].split("|")[0]}" data-s="${h.esc(s.join(","))}" data-i="0"><svg viewBox="-20 -20 40 40" width="40" height="40" aria-hidden="true"><circle r="18" fill="#fbf3dc" stroke="#8a6138" stroke-width="3"/>${seq(12).map((i) => `<path d="M0 -15V-12" transform="rotate(${i * 30})" stroke="#33291c" stroke-width="1.4"/>`).join("")}<path d="M0 0V-12" stroke="#33291c" stroke-width="1.6"/><path class="hh7" d="M0 0V-8" stroke="#a8321f" stroke-width="3" stroke-linecap="round"/></svg><i>${s[0].split("|")[0]}時</i><b></b><u>${s.map((_, i) => `<s class="${i ? "" : "on"}"></s>`).reverse().join("")}</u></div>`);
     }
   });
   ON.past = (b) => {
     const e2 = b.querySelector(".bb7"), s = e2.dataset.s.split(","), i = (+e2.dataset.i + 1) % s.length, [t, c2] = s[i].split("|");
     e2.dataset.i = i;
     e2.querySelector("i").textContent = `${t}時`;
+    e2.style.setProperty("--h", t);
     e2.querySelector("b").textContent = c2;
     const q = [...e2.querySelectorAll("s")].reverse();
     q.forEach((x, k) => x.classList.toggle("on", k === i));
@@ -64950,7 +64981,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return [d.s.map((s) => d.g[p2 = (p2 + s + 8) % 8]).join("")];
     },
     hints: (d, a) => ["メモは、「どこを向くか」ではなく「どれだけ回るか」。", "★から始めて、矢印のほうへ、角度のぶんだけ回る。止まった所の字を読み、つぎはそこから続けて回る。", head(a)],
-    view: (d, h, th) => say5(th, "回る角度のメモと、まわりを見わたす窓。") + `<p class="mm7">${d.s.map((s) => `<b>${s > 0 ? "右" : "左"}へ${Math.abs(s) * 45}°</b>`).join("")}</p>` + wrap5("spin", `<div class="pv"><div class="pn7">${[...seq(8), ...seq(8), ...seq(8)].map((i) => `<span><b>${h.esc(d.g[i])}</b>${i ? "" : "<i>★</i>"}</span>`).join("")}</div></div>`, '<button type="button" class="cs-btn" data-toy="cs_look7" data-k="-1" aria-label="左を向く">◀</button> <button type="button" class="cs-btn" data-toy="cs_look7" data-k="1" aria-label="右を向く">▶</button>')
+    view: (d, h, th) => say5(th, "回る角度のメモと、まわりを見わたす窓。") + `<p class="mm7">${d.s.map((s) => `<b>${s > 0 ? "右" : "左"}へ${Math.abs(s) * 45}°</b>`).join("")}</p>` + wrap5("spin", `<div class="pv"><div class="pn7">${[...seq(8), ...seq(8), ...seq(8)].map((i) => `<span><b>${h.esc(d.g[i])}</b>${i ? "" : "<i>★</i>"}</span>`).join("")}</div></div>`, '<button type="button" class="cs-btn" data-toy="cs_look7" data-k="-1" aria-label="左を向く">◀ 45°</button> <button type="button" class="cs-btn" data-toy="cs_look7" data-k="1" aria-label="右を向く">45° ▶</button>')
   });
   ON.spin = ON.dirs;
   def("forks", "sway", {
@@ -66238,7 +66269,7 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
       const s = seq(8).filter((i) => d.e[i]).sort((x, y) => d.e[x] - d.e[y])[0];
       return ["霧で、島までの遠さは見えない。けれど、声なら届く。", `島へ向かってさけぶと、声が返る。返るまでの時間（⏱）が短い島ほど、近い。いちばん早く返るのは「${d.g[s]}」。そこから近い順に、紙の島の数だけ、札の字を読む。`, head(a)];
     },
-    view: (d, h, th) => say5(th, "霧の立ちこめた窓。船は、近い島から順にまわる。") + `<p class="mm7"><b>⛵ ${"🏝️".repeat(d.n)}</b></p>` + wrap5("echojj", `<div class="pv ecjj" data-e="${d.e.join()}">${pane8((i) => `<span><b>${h.esc(d.g[i])}</b><i data-i="${i}"></i></span>`)}</div>`, LOOKB + btn("cs_echojj", "", "📣 さけぶ") + LOOKC)
+    view: (d, h, th) => say5(th, "霧の立ちこめた窓。船は、近い島から順にまわる。") + `<p class="mm7"><b>⛵ ${"🏝️".repeat(d.n)}</b></p>` + wrap5("echojj", `<div class="pv ecjj" data-e="${d.e.join()}">${pane8((i) => `<span><svg class="iljj" viewBox="0 0 80 40" width="80" height="40" aria-hidden="true"><path d="M4 36Q18 16 40 18Q64 16 76 36Z" fill="#b9b08c"/><path d="M${i % 2 ? 66 : 14} 26V8m0 0q-8 -3 -11 3m11 -3q8 -3 11 3m-11 -3q-5 -7 -10 -4m10 4q5 -7 10 -4" fill="none" stroke="#6f8a72" stroke-width="2.4" stroke-linecap="round"/></svg><b>${h.esc(d.g[i])}</b><i data-i="${i}"></i></span>`)}</div>`, LOOKB + btn("cs_echojj", "", "📣 さけぶ") + LOOKC)
   });
   ON.echojj = ON.dirs;
   TOYS.cs_echojj = (el) => {
@@ -66798,7 +66829,36 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
     }
     b.querySelectorAll(".pnkk i").forEach((x, i) => x.classList.toggle("on", i < +b.dataset.k));
   };
-  TOYS.cs_safekk = (el) => turnkk(box2(el, ".sfkk"), +el.dataset.k);
+  TOYS.cs_safekk = (el) => {
+    if (el._held) {
+      el._held = false;
+      return;
+    }
+    turnkk(box2(el, ".sfkk"), +el.dataset.k);
+  };
+  if (typeof document !== "undefined" && document.addEventListener) {
+    let tm = 0;
+    const stop = () => {
+      clearInterval(tm);
+      clearTimeout(tm);
+      tm = 0;
+    };
+    document.addEventListener("pointerdown", (e2) => {
+      const el = e2.target.closest && e2.target.closest('[data-toy="cs_safekk"]');
+      if (!el || !+el.dataset.k) return;
+      stop();
+      el._held = false;
+      tm = setTimeout(() => {
+        tm = setInterval(() => {
+          const b = box2(el, ".sfkk"), k = b.dataset.k;
+          el._held = true;
+          turnkk(b, +el.dataset.k);
+          if (b.dataset.k !== k) stop();
+        }, 240);
+      }, 380);
+    });
+    ["pointerup", "pointercancel", "blur"].forEach((k) => window.addEventListener(k, stop));
+  }
   var homes = (c2) => {
     const p2 = 290 / c2.length, k = Math.min(6.4, p2 * 0.078);
     return { k, it: c2.flatMap((x, i) => strokes(x).map((s) => ({ s, x: 5 + i * p2 + (p2 - k * 10) / 2, y: 125 - k * 6 }))) };
@@ -66838,7 +66898,7 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
       return say5(th, "はじけ飛んだ、黒いかけら。") + `<div class="pikk" style="--v:0"><svg class="cs-svg" viewBox="0 0 300 250" width="300" height="250" role="img" aria-label="散らばった、黒いかけら"><rect width="300" height="250" rx="6" fill="#efe6d0"/><path d="${seq(12).map((i) => {
         const a = i * Math.PI / 6 + 0.2, q = (r2) => `${f12(150 + Math.cos(a) * r2)} ${f12(125 + Math.sin(a) * r2)}`;
         return `M${q(10)}L${q(i % 2 ? 26 : 40)}`;
-      }).join("")}" stroke="#cbb88e" stroke-width="3" stroke-linecap="round"/>${it.map((q, i) => `<g style="transform:translate(calc(${d.o[i][0]}px*(1 - var(--v))),calc(${d.o[i][1]}px*(1 - var(--v))))"><path d="${line2(q.s, k, k, q.x, q.y)}" fill="none" stroke="#2a2622" stroke-width="${f12(Math.max(5, k * 1.05))}" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("")}</svg><p class="szkk"><span>↔</span><input type="range" data-toyin="cs_pinchkk" min="0" max="100" value="0" aria-label="縮める"><span>⇥⇤</span></p></div>`;
+      }).join("")}" stroke="#cbb88e" stroke-width="3" stroke-linecap="round" style="opacity:calc(1 - var(--v))"/>${it.map((q, i) => `<g style="transform:translate(calc(${d.o[i][0]}px*(1 - var(--v))),calc(${d.o[i][1]}px*(1 - var(--v))))"><path d="${line2(q.s, k, k, q.x, q.y)}" fill="none" stroke="#2a2622" stroke-width="${f12(Math.max(5, k * 1.05))}" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("")}</svg><p class="szkk"><span>↔</span><input type="range" data-toyin="cs_pinchkk" min="0" max="100" value="0" aria-label="縮める"><span>⇥⇤</span></p></div>`;
     }
   });
   var pinSet = (b, v) => {
@@ -67946,7 +68006,7 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
       },
       view(d, h, th) {
         const rc = (l, nm, t) => `<div><small>${t}</small>${l.map((x) => `<p><span>${[...x.g].map((c2, i) => `<b class="${["", "r_b12", "b_b12"][x.k[i]]}">${h.esc(c2)}</b>`).join("")}</span><u>${x.n}つ</u></p>`).join("")}<p class="no_b12"><i>名前</i><u>${nm}</u></p></div>`;
-        return say5(th, "3色のインクで打ったレシートが2枚。片方は、名前が破れている。") + wrap5("receipt12", `<div class="rc_b12">${rc(d.ex, h.esc(d.nm), "見本")}${rc(d.it, "？".repeat(d.it.length), "破れたほう")}</div><video class="cam" muted playsinline hidden></video>`, `<span class="pal">${Object.entries(COL6).map(([n, c2]) => `<button type="button" data-toy="cs_col" data-c="${n}" style="background:${c2}" aria-label="${n}"></button>`).join("")}</span>`);
+        return say5(th, "3色のインクで打ったレシートが2枚。片方は、名前が破れている。") + wrap5("receipt12", `<div class="rc_b12">${rc(d.ex, h.esc(d.nm), "見本")}${rc(d.it, "", "破れたほう")}</div><video class="cam" muted playsinline hidden></video>`, `<span class="pal">${Object.entries(COL6).map(([n, c2]) => `<button type="button" data-toy="cs_col" data-c="${n}" style="background:${c2}" aria-label="${n}"></button>`).join("")}</span>`);
       }
     });
     ON.receipt12 = (b, v) => {
@@ -70158,9 +70218,9 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
     near: (d) => [seq(d.e.length).sort((x, y) => EV2[d.e[x]][1] - EV2[d.e[y]][1]).map((i) => d.g[i]).join(""), "お正月から始まるのは、カレンダー。学校の一年は、どこから始まるだろう。"],
     hints: (d, a) => {
       const s = seq(d.e.length).sort((x, y) => sch(EV2[d.e[x]][1]) - sch(EV2[d.e[y]][1])), f2 = EV2[d.e[s[0]]], z = EV2[d.e[s[s.length - 1]]];
-      return ["アルバムは、入学してからの一年分。はじめのページは、何月だろう。", `写真を裏返すと、日付がある。学校の一年は、4月に始まって、次の年の3月に終わる。いちばん前は${f2[1]}月の${f2[2]}で「${d.g[s[0]]}」、いちばん後ろは${z[1]}月の${z[2]}。`, head(a)];
+      return ["アルバムは、入学してからの一年分。はじめのページは、何月だろう。", `写真の裏に、行事の名前がある。学校の一年は、4月に始まって、次の年の3月に終わる。いちばん前は${f2[1]}月の${f2[2]}で「${d.g[s[0]]}」、いちばん後ろは${z[1]}月の${z[2]}。`, head(a)];
     },
-    view: (d, h, th) => say5(th, "アルバムからはがれた、行事の写真。") + wrap5("year15", `<div class="al15"><b>一年一組の　一年</b></div><div class="ph15">${d.e.map((e2, i) => `<button type="button" data-toy="year15" aria-label="写真"><span class="fr15">${pic("ev_" + EV2[e2][0], 70)}</span><span class="bk15"><small>${EV2[e2][1]}月</small>${EV2[e2][2]}</span><b>${h.esc(d.g[i])}</b></button>`).join("")}</div>`, tog("year15a", "🔄 裏返す"))
+    view: (d, h, th) => say5(th, "アルバムからはがれた、行事の写真。") + wrap5("year15", `<div class="al15"><b>一年一組の　一年</b></div><div class="ph15">${d.e.map((e2, i) => `<button type="button" data-toy="year15" aria-label="写真"><span class="fr15">${pic("ev_" + EV2[e2][0], 70)}</span><span class="bk15">${EV2[e2][2]}</span><b>${h.esc(d.g[i])}</b></button>`).join("")}</div>`, tog("year15a", "🔄 裏返す"))
   });
   TOYS.year15 = (el) => el.classList.toggle("on");
   TOYS.year15a = (el) => {
@@ -70171,6 +70231,11 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
   var coin = (n) => {
     const [f2, s, r2] = CN[n], hole = n === 5 || n === 50;
     return `<svg viewBox="-25 -25 50 50" width="50" height="50" role="img" aria-label="${n}円"><path fill-rule="evenodd" d="M${-r2} 0a${r2} ${r2} 0 1 0 ${2 * r2} 0a${r2} ${r2} 0 1 0 ${-2 * r2} 0${hole ? "M-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0" : ""}" fill="${f2}" stroke="${s}" stroke-width="1.6"/><circle r="${r2 - 3.2}" fill="none" stroke="${s}" stroke-width=".8" opacity=".6"/><text y="${hole ? -6 : 5}" text-anchor="middle" font-size="${hole ? 10 : n > 99 ? 12 : 14}" font-weight="700" fill="${s}">${n}</text></svg>`;
+  };
+  var FC = { 1: '<path d="M0 11V-3M0 3Q-8 3 -9 -4Q-1 -4 0 3M0 -1Q8 -1 9 -8Q1 -8 0 -1"/>', 5: '<path d="M-13 9Q-9 -9 3 -14M-11 2l-4 -3M-8 -4l-4 -4M-4 -9l-3 -5M-10 5l5 -1M-7 -1l0 0"/><path d="M6 12H14M4 9H15"/>', 10: '<path d="M-13 6H13M-10 6V0H10V6M-13 0Q-8 -2 -6 -5H6Q8 -2 13 0ZM-4 6V1M4 6V1M-3 -5V-8H3V-5"/>', 50: '<path d="M-13 2q-3 -6 3 -7q0 -6 6 -5M13 2q3 -6 -3 -7q0 -6 -6 -5M-12 7q5 6 11 5M12 7q-5 6 -11 5"/>', 100: [[-6, -4], [6, -5], [0, 6]].map(([x, y]) => [0, 72, 144, 216, 288].map((r2) => `<ellipse cx="${x}" cy="${y - 3.4}" rx="2" ry="2.9" transform="rotate(${r2} ${x} ${y})"/>`).join("")).join(""), 500: '<path d="M0 12V-2M0 5Q-12 8 -13 -2Q-5 -3 0 5Q12 8 13 -2Q5 -3 0 5M0 -2V-13M-6 -3V-10M6 -3V-10M-6 -4L0 -1L6 -4"/><g fill="currentColor"><circle cx="0" cy="-12" r="1.8"/><circle cx="-6" cy="-10" r="1.6"/><circle cx="6" cy="-10" r="1.6"/><circle cx="0" cy="-7" r="1.6"/></g>' };
+  var coinF = (n) => {
+    const [f2, s, r2] = CN[n], hole = n === 5 || n === 50;
+    return `<svg viewBox="-25 -25 50 50" width="50" height="50" role="img" aria-label="硬貨"><path fill-rule="evenodd" d="M${-r2} 0a${r2} ${r2} 0 1 0 ${2 * r2} 0a${r2} ${r2} 0 1 0 ${-2 * r2} 0${hole ? "M-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0" : ""}" fill="${f2}" stroke="${s}" stroke-width="1.6"/><g transform="scale(${(r2 / 20).toFixed(2)})" fill="none" stroke="${s}" color="${s}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${FC[n]}</g></svg>`;
   };
   def7("vend15", {
     ok: len6(3, 6),
@@ -70187,7 +70252,7 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
     hints: (d, a) => ["返却口のへこみの数だけ、硬貨が戻ってきた。機械は、どれでも受け取るわけではない。", `自動販売機で使えるのは、10円玉、50円玉、100円玉、500円玉。1円玉と5円玉は、使えずに戻ってくる。はじめに戻るのは${d.n.find((x) => x < 10)}円玉の「${d.g[d.n.findIndex((x) => x < 10)]}」。戻った硬貨の字を、入れた順に読む。`, head(a)],
     view: (d, h, th) => {
       const k = d.n.filter((x) => x < 10).length;
-      return say5(th, "入れた順の硬貨と、自動販売機。") + wrap5("vend15", `<div class="cn15">${d.n.map((n, i) => `<span>${coin(n)}<b>${h.esc(d.g[i])}</b></span>`).join("<i>›</i>")}</div><div class="vm15">${pic("vend", 104, 150)}<div class="rt15"><em>返却口</em><span>${"<u></u>".repeat(k)}</span></div><div class="ok15" aria-label="投入口の札">${[10, 50, 100, 500].map((n) => coin(n)).join("")}</div></div>`, tog("vend15", "🔍 投入口"));
+      return say5(th, "入れた順の硬貨と、自動販売機。") + wrap5("vend15", `<div class="cn15">${d.n.map((n, i) => `<span>${coinF(n)}<b>${h.esc(d.g[i])}</b></span>`).join("<i>›</i>")}</div><div class="vm15">${pic("vend", 104, 150)}<div class="rt15"><em>返却口</em><span>${"<u></u>".repeat(k)}</span></div><div class="ok15" aria-label="投入口の札">${[10, 50, 100, 500].map((n) => coin(n)).join("")}</div></div>`, tog("vend15", "🔍 投入口"));
     }
   });
   TOYS.vend15 = (el) => {
@@ -70216,7 +70281,7 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
   };
   var RB = ["赤", "だいだい", "黄", "緑", "青", "あい", "紫"];
   var RC = ["#d8432f", "#e8842b", "#efc02f", "#3f9c50", "#3a8fd0", "#2b4a9b", "#7d4a9e"];
-  var arc = (r2, up) => `M${150 - r2} ${up ? 134 : 0}A${r2} ${r2} 0 0 ${up ? 1 : 0} ${150 + r2} ${up ? 134 : 0}`;
+  var arc = (r2, up) => `M${150 - r2} ${up ? 160 : 0}A${r2} ${r2} 0 0 ${up ? 1 : 0} ${150 + r2} ${up ? 160 : 0}`;
   def7("rain15", {
     ok: len6(3, 6),
     // g：帯の字（外側から）　o：色の順（外側から何本目か）
@@ -70229,8 +70294,8 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
     near: (d) => [d.o.map((i) => d.g[6 - i]).join(""), "虹は、水たまりに映っている。上下は、そのままだろうか。"],
     hints: (d, a) => ["これは、空の虹ではない。水たまりに、映っている。", `空の虹は、いちばん外側が赤、いちばん内側が紫。水に映ると上下が返るので、赤はいちばん下に来る。はじめの${RB[d.o[0]]}は「${d.g[d.o[0]]}」。色の順に読む。`, head(a)],
     view: (d, h, th) => {
-      const r2 = (i) => 122 - i * 14.5, ang3 = (i) => (36 + d.z[i] * 18) * Math.PI / 180, tx3 = (i) => [150 + r2(i) * Math.cos(ang3(i)), r2(i) * Math.sin(ang3(i))];
-      return say5(th, "雨上がり。水たまりに、虹。") + `<p class="sw15">${d.o.map((i) => `<i style="background:${RC[i]}"></i>`).join("")}</p>` + wrap5("rain15", `<svg class="cs-svg sk15" viewBox="0 0 300 140" width="300" height="140" role="img" aria-label="空の虹"><image href="assets/art/puzzle/v_sky.webp" width="300" height="140" preserveAspectRatio="xMidYMid slice"/>${seq(7).map((i) => `<path d="${arc(r2(i), 1)}" fill="none" stroke="${RC[i]}" stroke-width="14.5" opacity=".72"/>`).join("")}</svg><svg class="cs-svg pd15" viewBox="0 0 300 150" width="300" height="150" role="img" aria-label="水たまり"><image href="${P6}puddle.webp" x="-14" y="-22" width="328" height="194" preserveAspectRatio="none"/>${seq(7).map((i) => `<path d="${arc(r2(i), 0)}" fill="none" stroke="${i % 2 ? "#fbfcfb" : "#93a6ae"}" stroke-width="14.5" opacity=".7"/>`).join("")}${seq(8).map((i) => `<path d="${arc(r2(i) + 7.25, 0)}" fill="none" stroke="#5d7079" stroke-width="1.1"/>`).join("")}${d.g.map((c2, i) => `<text x="${tx3(i)[0].toFixed(1)}" y="${(tx3(i)[1] + 5.2).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="#22303a" stroke="#f7faf9" stroke-width="3" paint-order="stroke">${h.esc(c2)}</text>`).join("")}</svg>`, tog("rain15", "👀 空を見る"));
+      const r2 = (i) => 138 - i * 17.5, ang3 = (i) => (36 + d.z[i] * 18) * Math.PI / 180, tx3 = (i) => [150 + r2(i) * Math.cos(ang3(i)), r2(i) * Math.sin(ang3(i))];
+      return say5(th, "雨上がり。水たまりに、虹。") + `<p class="sw15">${d.o.map((i) => `<i style="background:${RC[i]}"></i>`).join("")}</p>` + wrap5("rain15", `<svg class="cs-svg sk15" viewBox="0 0 300 172" width="300" height="172" role="img" aria-label="空の虹"><image href="assets/art/puzzle/v_sky.webp" width="300" height="172" preserveAspectRatio="xMidYMid slice"/>${seq(7).map((i) => `<path d="${arc(r2(i), 1)}" fill="none" stroke="${RC[i]}" stroke-width="17.5" opacity=".72"/>`).join("")}</svg><svg class="cs-svg pd15" viewBox="0 0 300 172" width="300" height="172" role="img" aria-label="水たまり"><image href="${P6}puddle.webp" x="-14" y="-22" width="328" height="222" preserveAspectRatio="none"/>${seq(7).map((i) => `<path d="${arc(r2(i), 0)}" fill="none" stroke="${i % 2 ? "#fbfcfb" : "#93a6ae"}" stroke-width="17.5" opacity=".7"/>`).join("")}${seq(8).map((i) => `<path d="${arc(r2(i) + 8.75, 0)}" fill="none" stroke="#5d7079" stroke-width="1.1"/>`).join("")}${d.g.map((c2, i) => `<text x="${tx3(i)[0].toFixed(1)}" y="${(tx3(i)[1] + 6).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="700" fill="#22303a" stroke="#f7faf9" stroke-width="3" paint-order="stroke">${h.esc(c2)}</text>`).join("")}</svg>`, tog("rain15", "👀 空を見る"));
     }
   });
   TOYS.rain15 = (el) => {
@@ -70264,7 +70329,7 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
       }), x = d.r[i], v = x.t.filter((q) => q !== 9), k = lost(x)[0];
       return ["消えた手は、勝ち負けから分かる。王冠は、勝った人。「あいこ」には、2通りある。", `三人とも同じ手なら、あいこ。グー、チョキ、パーがそろったときも、あいこ。${i + 1}回目は、${HW[v[0]]}と${HW[v[1]]}が出ているのに、あいこ。だから消えた手は${HW[k]}で、字は「${x.g[k]}」。上の回から順に読む。`, head(a)];
     },
-    view: (d, h, th) => say5(th, "じゃんけんの記録。手が1つずつ、消えている。") + wrap5("jan15", `<div class="jn15"><span class="hd15"><i></i>${["👦", "👧", "🧑"].map((x) => `<em>${x}</em>`).join("")}<s></s>${HN.map((n) => `<u>${pic("h_" + n, 24)}</u>`).join("")}</span>${d.r.map((x, i) => `<span><i>${i + 1}</i>${x.t.map((q, k) => `<em${x.w === k ? ' class="wn15"' : ""}>${q === 9 ? "<q>？</q>" : pic("h_" + HN[q], 40)}${x.w === k ? "<small>👑</small>" : ""}</em>`).join("")}<s>${x.w < 0 ? "あいこ" : ""}</s>${x.g.map((c2) => `<b>${h.esc(c2)}</b>`).join("")}</span>`).join("")}</div><div class="ru15" role="img" aria-label="手の強さ"><i>${pic("h_gu", 40)}</i><i>${pic("h_ch", 40)}</i><i>${pic("h_pa", 40)}</i><svg viewBox="0 0 160 120" width="160" height="120" aria-hidden="true"><g fill="none" stroke="#fff4d8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M104 38l18 24m1 -11l-1 11l-11 -2M106 92h-50m9 -7l-9 7l9 7M38 62l18 -24m-11 2l11 -2l1 11"/></g></svg></div>`, tog("jan15", "📋 黒板"))
+    view: (d, h, th) => say5(th, "じゃんけんの記録。手が1つずつ、消えている。") + wrap5("jan15", `<div class="jn15"><span class="hd15"><i></i>${["👦", "👧", "🧑"].map((x) => `<em>${x}</em>`).join("")}<s></s>${HN.map((n) => `<u>${pic("h_" + n, 28)}</u>`).join("")}</span>${d.r.map((x, i) => `<span><i>${i + 1}</i>${x.t.map((q, k) => `<em${x.w === k ? ' class="wn15"' : ""}>${q === 9 ? "<q>？</q>" : pic("h_" + HN[q], 40)}${x.w === k ? "<small>👑</small>" : ""}</em>`).join("")}<s>${x.w < 0 ? "あいこ" : ""}</s>${x.g.map((c2) => `<b>${h.esc(c2)}</b>`).join("")}</span>`).join("")}</div><div class="ru15" role="img" aria-label="手の強さ"><i>${pic("h_gu", 40)}</i><i>${pic("h_ch", 40)}</i><i>${pic("h_pa", 40)}</i><svg viewBox="0 0 160 120" width="160" height="120" aria-hidden="true"><g fill="none" stroke="#fff4d8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M104 38l18 24m1 -11l-1 11l-11 -2M106 92h-50m9 -7l-9 7l9 7M38 62l18 -24m-11 2l11 -2l1 11"/></g></svg></div>`, tog("jan15", "📋 黒板"))
   });
   TOYS.jan15 = (el) => {
     flip3(el, "on15");
@@ -70495,7 +70560,7 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
   };
   var glass = (k, w, h, bg, st = 8.4, c2 = "#2b3d4bb0") => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${w}" height="${h}" fill="${bg}"/>${lines2(k, w, h, st, c2)}</svg>`;
   def8("pola16", {
-    ok: len6(3, 6),
+    ok: len6(4, 6),
     // k：ますごとのガラスのしま（v たて・h よこ・a b ななめ・n ガラスなし）
     gen(a, R, { K: K2 }) {
       const c2 = [...a], L2 = c2.length, at3 = R.shuffle(seq(16)).slice(0, L2).sort((x, y) => x - y), rest = R.shuffle(seq(16 - L2).map((i) => "vhn"[i % 3])), dg2 = R.shuffle(seq(L2).map((i) => "ab"[i % 2])), dc = fill6(R, K2, c2, 16 - L2);
@@ -70610,7 +70675,7 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
   var shw = (o, e2 = (x) => x) => o.map((x) => x[0] === "-" ? x === "-n" ? "ん" : `<small>${TAIL[x[1]]}</small>` : e2(x)).join("");
   var SAY = [["いぬ", "🐶"], ["ねこ", "🐱"], ["さくら", "🌸"]];
   def8("rev16", {
-    ok: (w, c2) => len6(3, 5)(w, c2) && [...w].every((x) => SND[x]) && !SAY.some((s) => s[0] === w),
+    ok: (w, c2) => len6(3, 5)(w, c2) && !/[しちつふ]/.test(w) && [...w].every((x) => SND[x]) && !SAY.some((s) => s[0] === w),
     gen(a) {
       const t = back(a);
       return t.join("") === [...a].reverse().join("") || t.join("") === a ? null : { t };
@@ -71026,8 +71091,10 @@ hanji17|江戸の判じ絵|判じ絵の紙|江戸の絵とき遊び。絵は、�
     // p：1〜8ページの字（絵のページは絵）　o：紙の並び　n：番号の読めるほう（0 左／1 右）
     gen(a, R) {
       const c2 = [...a], L2 = c2.length, at3 = R.shuffle(seq(8)).slice(0, L2).sort((x, y) => x - y), pic2 = R.shuffle(LEAF.slice()), p2 = seq(8).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : pic2.pop()), o = R.shuffle(seq(4)), n = o.map((k) => SPR[k][0] > 4 ? 0 : 1);
-      return o.every((x, i) => x === i) ? null : { p: p2, o, n };
+      const seen2 = o.flatMap((k) => SPR[k].map((q) => p2[q - 1])).filter((x) => /[ぁ-んー]/.test(x)).join("");
+      return o.every((x, i) => x === i) || (a + a).includes(seen2) ? null : { p: p2, o, n };
     },
+    // 並びのまま読んで、はじめを替えるだけで答えになる物は出さない
     solve: (d) => [d.p.filter((x) => /[ぁ-んー]/.test(x)).join("")],
     near: (d) => {
       const v = (i) => SPR[d.o[i]][d.n[i]];
@@ -71109,7 +71176,12 @@ hanji17|江戸の判じ絵|判じ絵の紙|江戸の絵とき遊び。絵は、�
         gone2.forEach((i, j) => {
           g[i] = dc[j];
         });
-        return { b: g.map((y, i) => [y, kd[i]]), s };
+        const used = /* @__PURE__ */ new Set(), ss = s.map((q) => q.map((k) => {
+          const i = kd.findIndex((x2, j) => x2 === k && !used.has(j));
+          used.add(i);
+          return [i, k];
+        }).sort((x2, y) => x2[0] - y[0]).map((x2) => x2[1]));
+        return { b: g.map((y, i) => [y, kd[i]]), s: ss };
       }
       return null;
     },
@@ -71153,7 +71225,7 @@ hanji17|江戸の判じ絵|判じ絵の紙|江戸の絵とき遊び。絵は、�
   var field = (d, m, esc11 = (x) => x) => {
     const S19 = 46, r2 = beam(m, d.s), P7 = (k) => [(k % GW4 + 0.5) * S19 + 24, ((k / GW4 | 0) + 0.5) * S19 + 24], [ex, ey] = d.e.split(",").map(Number), E3 = [(Math.max(-0.5, Math.min(GW4 - 0.5, ex)) + 0.5) * S19 + 24, (Math.max(-0.5, Math.min(GH4 - 0.5, ey)) + 0.5) * S19 + 24], star = [ex < 0 ? 12 : ex >= GW4 ? GW4 * S19 + 37 : E3[0], ey < 0 ? 12 : ey >= GH4 ? GH4 * S19 + 37 : E3[1]], out2 = r2.end ? r2.end.split(",").map(Number) : null, hit4 = r2.end === d.e;
     const pts = [[4, (d.s + 0.5) * S19 + 24], ...r2.path.map(P7), ...out2 ? [[Math.max(2, Math.min(GW4 * S19 + 46, (out2[0] + 0.5) * S19 + 24 - Math.sign(out2[0]) * (out2[0] < 0 || out2[0] >= GW4 ? 10 : 0))), Math.max(2, Math.min(GH4 * S19 + 46, (out2[1] + 0.5) * S19 + 24 - (out2[1] >= GH4 ? 10 : 0)))]] : []];
-    return `<rect x="24" y="24" width="${GW4 * S19}" height="${GH4 * S19}" fill="#2b3140"/>${seq(GW4 + 1).map((i) => `<path d="M${24 + i * S19} 24V${24 + GH4 * S19}M24 ${24 + i * S19}H${24 + GW4 * S19}" stroke="#444c60" stroke-width="1"/>`).join("")}<polyline points="${pts.map((p2) => p2.join()).join(" ")}" fill="none" stroke="#ffd84a" stroke-width="5" stroke-linejoin="round" opacity=".9"/><text x="13" y="${(d.s + 0.5) * S19 + 32}" text-anchor="middle" font-size="22">🔦</text><text x="${star[0]}" y="${star[1] + 8}" text-anchor="middle" font-size="24" fill="${hit4 ? "#e0a000" : "#b9b3a4"}" stroke="#5b4a22" stroke-width=".8">★</text>${d.g.map((c2, k) => {
+    return `<rect x="24" y="24" width="${GW4 * S19}" height="${GH4 * S19}" fill="#2b3140"/>${seq(GW4 + 1).map((i) => `<path d="M${24 + i * S19} 24V${24 + GH4 * S19}M24 ${24 + i * S19}H${24 + GW4 * S19}" stroke="#444c60" stroke-width="1"/>`).join("")}<polyline points="${pts.map((p2) => p2.join()).join(" ")}" fill="none" stroke="#ffd84a" stroke-width="5" stroke-linejoin="round" opacity=".9"/><text x="13" y="${(d.s + 0.5) * S19 + 32}" text-anchor="middle" font-size="22">🔦</text>${hit4 ? `<circle cx="${star[0]}" cy="${star[1]}" r="17" fill="#ffe27a"/><circle cx="${star[0]}" cy="${star[1]}" r="21" fill="none" stroke="#ffd84a" stroke-width="2" stroke-dasharray="3 5"/>` : ""}<text x="${star[0]}" y="${star[1] + 8}" text-anchor="middle" font-size="24" fill="${hit4 ? "#e0a000" : "#b9b3a4"}" stroke="#5b4a22" stroke-width=".8">★</text>${d.g.map((c2, k) => {
       if (!c2) return "";
       const [x, y] = P7(k);
       return `<circle cx="${x}" cy="${y}" r="14.5" fill="#fffaf0"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="#2c241c">${esc11(c2)}</text>`;
@@ -71163,7 +71235,8 @@ hanji17|江戸の判じ絵|判じ絵の紙|江戸の絵とき遊び。絵は、�
     }).join("")}`;
   };
   def8("mirr18", {
-    ok: len6(3, 6),
+    ok: (w, c2) => len6(3, 6)(w, c2) && !/まえ|うしろ|みぎ|ひたり|うえ|した$|つき$|め$/.test(w),
+    // 「二つ前」のような、指図に見える言葉は使わない
     gen(a, R, { K: K2 }) {
       const c2 = [...a], L2 = c2.length;
       for (let t = 0; t < 1500; t++) {
@@ -71246,7 +71319,7 @@ hanji17|江戸の判じ絵|判じ絵の紙|江戸の絵とき遊び。絵は、�
     solve: (d) => [d.g.filter((x, i) => d.l[i]).join("")],
     near: (d) => [d.g.filter((x, i) => i < 5 ? !d.l[i] : d.l[i]).join(""), "上の段の人は、どちらを向いて、すわっているだろう。"],
     hints: (d, a) => ["さじの向きと、湯のみの場所が、人によってちがう。食べる手のほうに、柄がある。", `さじは、柄のほうを手で持つ。すわった人から見て、柄と湯のみが左にあれば、左きき。上の段の人は、こちらを向いているので、左右が、下の段の人とは反対になる。旗から右まわりに読む。はじめは「${a[0]}」。`, head(a)],
-    view: (d, h, th) => say5(th, "10人の夕食の席。左ききの人の字を、旗から右まわりに読む。") + `<svg class="cs-svg" viewBox="0 0 340 226" width="340" height="226" role="img" aria-label="上から見た食卓"><rect x="6" y="34" width="328" height="158" rx="12" fill="#c89a62" stroke="#7a5230" stroke-width="3"/><path d="M12 74H328M12 152H328" stroke="#b3854f" stroke-width="1"/><text x="170" y="121" text-anchor="middle" font-size="24">🍲</text><text x="26" y="120" text-anchor="middle" font-size="20">🚩</text><path d="M42 112h40m-8 -6l9 6l-9 6" fill="none" stroke="#7a2f22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${d.g.map((c2, i) => `<g transform="translate(${i < 5 ? 38 + i * 66 : 302 - (i - 5) * 66} ${i < 5 ? 58 : 168})">${seatPic(d.l[i], i < 5, h.esc(c2))}</g>`).join("")}</svg>`
+    view: (d, h, th) => say5(th, "10人の夕食の席。左ききの人の字を、旗から右まわりに読む。") + `<svg class="cs-svg" viewBox="0 0 340 226" width="340" height="226" role="img" aria-label="上から見た食卓"><rect x="6" y="34" width="328" height="158" rx="12" fill="#c89a62" stroke="#7a5230" stroke-width="3"/><path d="M12 74H328M12 152H328" stroke="#b3854f" stroke-width="1"/><text x="170" y="121" text-anchor="middle" font-size="24">🍲</text><text x="26" y="120" text-anchor="middle" font-size="20">🚩</text><path d="M26 98V82m-6 7l6 -8l6 8M314 96V126m-6 -7l6 8l6 -8" fill="none" stroke="#7a2f22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${d.g.map((c2, i) => `<g transform="translate(${i < 5 ? 38 + i * 66 : 302 - (i - 5) * 66} ${i < 5 ? 58 : 168})">${seatPic(d.l[i], i < 5, h.esc(c2))}</g>`).join("")}</svg>`
   });
   addAny(`book18|とじ目の外れた本|ばらばらの紙|とじ目の外れた、8ページの本。はじめから、字のページだけを読む。|とじ糸の切れた、うすい本がある。紙は2枚で、表と裏がばらばらに広げてある。|4
 mag18|色の消えた磁石|磁石と記録の紙|色の消えた磁石。近づけたときの記録から、赤いほうの字を、番号の順に読む。|色のはげた棒磁石が並んでいる。横に、2本ずつ近づけたときの記録。|4
@@ -71288,9 +71361,10 @@ left18|夕食の席|上から見た食卓|10人の夕食の席。左ききの人
   var CB = "#2f6fa8";
   var WOOD = ["#d9a866", "#c98f4c", "#e0b878", "#cf9a58", "#d6a05c"];
   var cam2 = (x, y, r2, c2) => `<g transform="translate(${x} ${y}) rotate(${r2})"><rect x="-13" y="-7" width="26" height="17" rx="3" fill="${c2}"/><path d="M-6 -7L-3 -12H3L6 -7z" fill="${c2}"/><circle cy="1" r="5" fill="#fff"/><circle cy="1" r="2.6" fill="${c2}"/><path d="M0 -16V-23m-4 4l4 -5l4 5" fill="none" stroke="${c2}" stroke-width="2.4"/></g>`;
-  var shot = (hs, c2) => {
-    const n = hs.length, S19 = 22, W10 = n * S19 + 16, H6 = n * S19 + 14;
-    return `<svg viewBox="0 0 ${W10} ${H6}" width="${W10}" height="${H6}" aria-hidden="true"><rect x="1.5" y="1.5" width="${W10 - 3}" height="${H6 - 3}" fill="#eef3ee" stroke="${c2}" stroke-width="3"/><path d="M3 ${H6 - 8}H${W10 - 3}" stroke="#9a8a70" stroke-width="2"/>${hs.map((k, i) => seq(k).map((j) => `<rect x="${8 + i * S19 + 1.5}" y="${H6 - 9 - (j + 1) * (S19 - 1)}" width="${S19 - 3}" height="${S19 - 1}" fill="${WOOD[(k + j) % 5]}" stroke="#7a5230" stroke-width="1.3"/>`).join("")).join("")}</svg>`;
+  var flag = (x, y, q) => `<path d="M${x} ${y}V${y - 22}" stroke="#4a3a28" stroke-width="2"/><path d="M${x} ${y - 22}L${x + 11 * q} ${y - 17.5}L${x} ${y - 13}z" fill="#3c8a4e"/>`;
+  var shot = (hs, c2, q) => {
+    const n = hs.length, S19 = 22, W10 = n * S19 + 36, H6 = n * S19 + 14;
+    return `<svg viewBox="0 0 ${W10} ${H6}" width="${W10}" height="${H6}" aria-hidden="true"><rect x="1.5" y="1.5" width="${W10 - 3}" height="${H6 - 3}" fill="#eef3ee" stroke="${c2}" stroke-width="3"/><path d="M3 ${H6 - 8}H${W10 - 3}" stroke="#9a8a70" stroke-width="2"/>${hs.map((k, i) => seq(k).map((j) => `<rect x="${18 + i * S19 + 1.5}" y="${H6 - 9 - (j + 1) * (S19 - 1)}" width="${S19 - 3}" height="${S19 - 1}" fill="${WOOD[(k + j) % 5]}" stroke="#7a5230" stroke-width="1.3"/>`).join("")).join("")}${flag(q > 0 ? W10 - 14 : 14, H6 - 8, q > 0 ? 1 : -1)}</svg>`;
   };
   def8("kage19", {
     ok: len6(4, 5),
@@ -71322,11 +71396,11 @@ left18|夕食の席|上から見た食卓|10人の夕食の席。左ききの人
     },
     hints: (d, a) => {
       const n = d.h.length, i = d.h.indexOf(n);
-      return ["1枚の写真では、塔が、手前にあるのか奥にあるのか分からない。同じ塔が、もう1枚にも写っている。", `赤い写真では、塔が左から何列めにあるかが分かる。青い写真は、右の横から写したので、写真の左が床の手前、右が奥。いちばん高い塔は、左から${i + 1}列めで、奥から${d.r[i] + 1}段めの「${a[n - 1]}」。低い塔から順に読む。`, head(a)];
+      return ["1枚の写真では、塔が、手前にあるのか奥にあるのか分からない。同じ塔が、もう1枚にも写っている。床のすみの旗も、両方に写っている。", `赤い写真では、塔が左から何列めにあるかが分かる。青い写真は、右の横から写したので、写真の左が床の手前、右が奥。いちばん高い塔は、左から${i + 1}列めで、奥から${d.r[i] + 1}段めの「${a[n - 1]}」。低い塔から順に読む。`, head(a)];
     },
     view: (d, h, th) => {
       const n = d.h.length, S19 = n > 4 ? 40 : 46, W10 = n * S19 + 58, H6 = n * S19 + 50;
-      return say5(th, "高さのちがう塔が、たて・よこのどの列にも、1つずつ建っていた。2枚の写真を合わせて、低い塔から順に、建っていた所の字を。") + `<div class="kg19"><svg class="cs-svg" viewBox="0 0 ${W10 + 34} ${H6}" width="${W10 + 34}" height="${H6}" role="img" aria-label="上から見た床"><rect x="44" y="4" width="${n * S19}" height="${n * S19}" fill="#fffdf6" stroke="#7a5230" stroke-width="2.5"/>${seq(n - 1).map((i) => `<path d="M${44 + (i + 1) * S19} 4V${4 + n * S19}M44 ${4 + (i + 1) * S19}H${44 + n * S19}" stroke="#cdb98f" stroke-width="1.2"/>`).join("")}${d.g.map((c2, i) => `<text x="${44 + (i % n + 0.5) * S19}" y="${4 + (Math.floor(i / n) + 0.5) * S19 + 7.5}" text-anchor="middle" font-size="21" font-weight="700" fill="#2c241c">${h.esc(c2)}</text>`).join("")}${cam2(44 + n * S19 / 2, n * S19 + 34, 0, CA)}${cam2(44 + n * S19 + 30, 4 + n * S19 / 2, -90, CB)}</svg><div class="kp19">${shot(d.h, CA)}${shot(seq(n).map((i) => d.h[d.r.indexOf(n - 1 - i)]), CB)}</div></div>`;
+      return say5(th, "高さのちがう塔が、たて・よこのどの列にも、1つずつ建っていた。2枚の写真を合わせて、低い塔から順に、建っていた所の字を。") + `<div class="kg19"><svg class="cs-svg" viewBox="0 0 ${W10 + 34} ${H6}" width="${W10 + 34}" height="${H6}" role="img" aria-label="上から見た床"><rect x="44" y="4" width="${n * S19}" height="${n * S19}" fill="#fffdf6" stroke="#7a5230" stroke-width="2.5"/>${seq(n - 1).map((i) => `<path d="M${44 + (i + 1) * S19} 4V${4 + n * S19}M44 ${4 + (i + 1) * S19}H${44 + n * S19}" stroke="#cdb98f" stroke-width="1.2"/>`).join("")}${d.g.map((c2, i) => `<text x="${44 + (i % n + 0.5) * S19}" y="${4 + (Math.floor(i / n) + 0.5) * S19 + 7.5}" text-anchor="middle" font-size="21" font-weight="700" fill="#2c241c">${h.esc(c2)}</text>`).join("")}${flag(44 + n * S19 + 5, 4 + n * S19 + 9, 1)}${cam2(44 + n * S19 / 2, n * S19 + 34, 0, CA)}${cam2(44 + n * S19 + 30, 4 + n * S19 / 2, -90, CB)}</svg><div class="kp19">${shot(d.h, CA, 1)}${shot(seq(n).map((i) => d.h[d.r.indexOf(n - 1 - i)]), CB, -1)}</div></div>`;
     }
   });
   addAny(`hole19|穴だらけの板|穴だらけの厚い板|穴だらけの厚い板。灯りに向けると、光の抜ける穴がある。その字を読む。|穴のたくさんあいた、厚い板が立てかけてある。のぞくと、向こうの見える穴と、見えない穴がある。|3
@@ -72370,7 +72444,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "ghosts",
         name: "丸い天井の星",
         thing: "天井の窓",
-        th: { ask: "丸い天井に、12の窓。照明のひもが下がっている。", easy: "暗くすると、星のある窓が分かる。明るくして、その窓の字を、上の段の左から読む。", sk: "sky", em: "⭐", nm: "星のある窓", cnt: "星のそばの小さな灯り", cord: "照明のひもを引く" },
+        th: { ask: "天井に、12の窓。照明のひもが下がっている。", easy: "暗くすると、星のある窓が分かる。明るくして、その窓の字を、上の段の左から読む。", sk: "sky", em: "⭐", nm: "星のある窓", cnt: "星のそばの小さな灯り", cord: "照明のひもを引く" },
         who: "天文ガイド",
         talk: "昼間はね、星が無くなるんじゃないんだ。明るくて、見えないだけなんだよ。",
         after: "天井の星は、ひとつずつ手で付けたんだって。いくつあるか、誰も数えていないけれど。",
@@ -72823,7 +72897,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         words: "ふかいうみ うみのそこ すなのうえ しろいすな くらいそこ さめのは いわのうえ さかなのほね かいのから ひかり こうら あなのなか はなのかい まるいかい ふるいかい あついすな ひらめ かいのうた かなた おおきいさめ いそのかい なみのあと ぬまのみち みなそこ かたいいわ かたいから わかめ いわな いりえ おくのいわ いわのなか"
       }
     ],
-    prologue: ["船を動かす大きな歯車が、ぴたりと動かなくなったのだ。", "歯車の箱には、「{len}文字の、船の宝の名を告げよ」という札。鍵がかかっている。", "船のあちこちに、番号のかすれた真鍮の札が下がっている。集めて、手帳にはさんでいこう。"],
+    prologue: ["しろがね丸を動かす大きな歯車が、ぴたりと止まってしまった。", "歯車の箱には、「{len}文字の、船の宝の名を告げよ」という札。鍵がかかっている。", "船のあちこちに、番号のかすれた真鍮の札が下がっている。集めて、手帳にはさんでいこう。"],
     midIntro: "船長の撮った、船べりの札の写真がある。札は、番号の順に、1年に1枚ずつ船べりへ打ちつけたらしい。はがしたのは、写真を撮ったあとだ。",
     bigIntro: "大きな歯車が、途中で止まっている。",
     midAsk: "真鍮の札の番号は、どれもかすれて読めない。写真の札には、貝がついている。",
@@ -72845,7 +72919,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     finalHints: { heart: ["羅針盤の絵は、もう使い終わった。機関士の紙は、札の言葉のどこを見ろと言っているだろう。", "札を番号の小さい順に並べて、それぞれの言葉の、ちょうど真ん中の字を読む。"] },
     how: { heart: "船の心臓は真ん中にある。札を番号の順に並べ、言葉の真ん中の字を読むと、船を動かしているものの名になる。" },
     taleGood: "甲板の扉のダイヤルを「{T}」に合わせた。かちりと揃い、扉が開いた。扉の裏に掛かっていたハンドルを回すと、足の下で、止まっていた歯車がゆっくり動きだした。",
-    good: ["甲板の扉のダイヤルを「{T}」に合わせた。かちりと揃い、扉が開いた。", "扉の裏に、歯車を回すための、すり減ったハンドルが掛かっていた。{people}が、つぎつぎに機関室へ下りてきた。", "みんなでハンドルを押すと、歯車がゆっくりと回りはじめた。機関士の顔が、煤だらけのまま笑っている。", "船長が帽子を取った。「『{B}』なら、港へ着けば下ろしてしまう。下ろせない宝が、この船にはある」"]
+    good: ["甲板の扉のダイヤルを「{T}」に合わせた。かちりと揃い、扉が開いた。", "扉の裏に、歯車を回すための、すり減ったハンドルが掛かっていた。それを持って、機関室へ引き返す。{people}が、つぎつぎに機関室へ下りてきた。", "みんなでハンドルを押すと、歯車がゆっくりと回りはじめた。機関士の顔が、煤だらけのまま笑っている。", "船長が帽子を取った。「『{B}』なら、港へ着けば下ろしてしまう。下ろせない宝が、この船にはある」"]
   };
 
   // src/cases/library.js
@@ -73268,7 +73342,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     },
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
     near: "輪は半分だけ回って、また戻った。どこか遠くで、巻き残したねじが、きりりと鳴った。",
-    finalScene: "玄関のダイヤル錠に、合言葉を合わせる輪が{{windows}}つ。錠の下に「表の仕掛けだけでは、外には出られない」と彫ってある。",
+    finalScene: "玄関のダイヤル錠に、合言葉を合わせる輪が{{windows}}つ。錠の下に「設計図の題は、ほんとうの名ではない」と彫ってある。",
     finalHints: { winding: ["玄関の錠は、表の仕掛けだけでは開かない。ねじは、右と左を交互に巻いてきた。巻いた向きで、札の読む場所が変わる。", "札を番号の小さい順に並べて、奇数番目（1、3、5…）は言葉の最初の字、偶数番目（2、4…）は言葉の最後の字を読む。"] },
     how: { winding: "ねじは、右、左とかわりばんこに巻く。札を番号の順に並べ、奇数番目は言葉の最初の字、偶数番目は最後の字を読むと、主がずっと思っていたことになる。" },
     good: ["玄関のダイヤル錠を「{T}」に合わせた。かちりと輪がそろい、扉が開いた。", "扉の外に、布をかけた飛行機があった。席は、ふたつ。片方の席には、もう白髪の幼なじみが座って待っていた。", "{people}が、飛行機を丘の上まで押していく。館じゅうのからくりが、いっせいに鳴りはじめた。", "館の主が、照れくさそうに言った。「設計図の題は『{B}』。でも、あれを作りながら、ずっと思っていたのは、『{T}』だったんだ」"]
@@ -74136,7 +74210,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     finalScene: "先代の店のシャッターに、合言葉を入れる窓が{{windows}}つ並んでいる。三十年、下りたままの店だ。横に小さく「表の答えでは、灯りはともりません」と書いてある。",
     finalHints: { zig: ["ちょうちんの灯りは、両端から順に、真ん中へ向かう。", "札を、1番目→いちばん大きい番号→2番目→その次に大きい番号…と、両端から交互に取り、言葉の最後の字を読む。"] },
     how: { zig: "ちょうちんをともすように、札を両端から交互に、真ん中へ向かって取る。言葉の最後の字を読むと、先代が伝えたかったひとことになる。" },
-    good: ["先代の店のシャッターに「{T}」と入れた。窓がそろって灯り、三十年ぶりに、シャッターが開いた。", "店の奥から灯りがこぼれ、通りのちょうちんが、両端から順にともっていく。最後のふたつの灯りが、広場の真ん中で出会った。", "{people}が、店先に出て灯りを見上げている。", "提灯屋のお兄さんが、絵を灯りにかざした。「絵柄は『{B}』。でも、先代が届けたかったのは、『{T}』のひとことだったんですね」"]
+    good: ["先代の店のシャッターに「{T}」と入れた。窓がそろって灯り、三十年ぶりに、シャッターが開いた。", "この店が開くのを、灯りはずっと待っていたのだ。店の奥から光がこぼれ、通りのちょうちんが、両端から順にともっていく。最後のふたつの灯りが、広場の真ん中で出会った。", "{people}が、店先に出て灯りを見上げている。", "封筒の絵を灯りにかざすと、裏に先代の字が透けた。「絵柄は『{B}』。ほんとうに届けたかったのは、『{T}』のひとこと」"]
   };
 
   // src/cases/space.js
@@ -74585,7 +74659,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     ray: { トンネル: "願いごとか？　……いや、わたしのは、口に出すほどのものでは。", 大水槽: "あのエイ、掃除のあいだも、人の話を聞いてるみたいに寄ってくるんだ。", 水辺: "この冬は、お客さんが少なかったの。みんな、口には出さないけどね。", 海の売店: "来年のカレンダー、仕入れていいのか、まだ返事がもらえないの。" },
     band: { ペンギン: "黄色の子ね、このごろ、えさのときも、うしろのほうで遠慮してたんだ。", イルカ: "ペンギンのくちばしって、器用なんだよ。ぼくの靴ひもも、よくほどかれる。", 水辺: "夜中にね、ペンギンの所から、ぺたぺた歩く音がしたの。一羽だけ。", 海の売店: "赤い子は、よくばりって言われてるけど、わたしは、そうは思わないのよ。" },
     moon: { クラゲ: "椅子は、ちゃんと人数ぶん並べたの。でも、みんな、いそがしいって。", 大水槽: "去年の満月はね、掃除の手を止めて、ぼくも見に行ったんだ。よかったよ、あれは。", イルカ: "水の中って、音がよく届くんだよ。歌なんか、とくにね。", トンネル: "去年は、見回りの途中で、つい口ずさんでしまってな。……忘れてくれ。" },
-    chart: { ペンギン: "えさの表のあの行？　さあ、ぼくは何も。……雨の日は、多めにしてあるけど。", 海の売店: "ごみ箱がね、一度も荒らされたことがないの。裏に住んでる子は、お行儀がいいのよ。", トンネル: "見回りで、裏口の戸だけは、少し開けておけと言われている。わけは聞いていない。", イルカ: "イルカがね、ときどき水の外の、低い所をじっと見るんだ。床のあたりを。" },
+    chart: { ペンギン: "えさの表のあの行？　さあ、ぼくは何も。……えさ係さん、雨の日は、多めにしてるみたいだけど。", 海の売店: "ごみ箱がね、一度も荒らされたことがないの。裏に住んでる子は、お行儀がいいのよ。", トンネル: "見回りで、裏口の戸だけは、少し開けておけと言われている。わけは聞いていない。", イルカ: "イルカがね、ときどき水の外の、低い所をじっと見るんだ。床のあたりを。" },
     starfish: { 水辺: "あの子、わたしが声をかけたら、走って行っちゃったの。こわがらせちゃったかしら。", 大水槽: "ヒトデはね、半日見てると、動いてるのが分かるよ。掃除のほうが、ひまだとね。", 深海: "海の生き物に、急ぐ理由はない。ひと晩あれば、ずいぶん遠くまで行けるものだ。", 海の売店: "男の子なら、ここで貝の図鑑をずっと見ていたわ。盗むような目じゃ、なかったけど。" },
     mark: { 大水槽: "外からは、つるつるなんだ。さわっても、何もない。どういうことだろうね。", トンネル: "この館ができた年の職人は、最後の日、なかなか帰らなかったそうだ。", 深海: "魚は、人が思うより、こちらをよく見ているよ。", イルカ: "朝いちばんに扉が開くと、魚たちがさっと寄ってくるんだ。お客さんが、好きなのかな。" },
     tide: { トンネル: "見回りの決まりでな。最後のひとりが帰るまで、鐘は鳴らさんのだ。", 水辺: "さっき、小さい子が、水槽の前にすわりこんでいたの。おうちの人、まだかしら。", 海の売店: "店を閉めようとしたらね、まだ閉めなくていいって、だれかに言われた気がしたの。", 大水槽: "ぼくの先輩も、そのまた先輩も、あの針が止まる夜があるって言ってたよ。" },
@@ -74660,6 +74734,13 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     const [a, b] = s.split("|").map((x) => x.split(" "));
     return { 4: a, 5: b };
   };
+  var GO = ["その足で、{p}へ急いだ。", "扉はそのままに、{p}へ引き返した。", "合言葉を胸に、{p}へ向かった。"];
+  var AT3 = { 竪琴: "竪琴の前", 時計: "時計の前", はしご: "はしごの下", 辞書: "辞書台", おはなし: "おはなしの部屋", 本棚: "本棚の前", 長いす: "長いすの前", 帽子かけ: "帽子かけの前", 石こう像: "石こう像の前", 画架: "画架の前", メニュー: "メニューの前", 天窓: "天窓の下", 展望窓: "展望窓の前" };
+  var NOGO = ["lighthouse:flag"];
+  var goLine = (C7, t) => {
+    const e2 = endOf(C7.id, t.id), r2 = C7.rooms.find((x) => x.art === e2), n = r2 && r2.short, p2 = n && (AT3[n] || n);
+    return !p2 || NOGO.includes(C7.id + ":" + t.id) || t.end.join("").includes(n) || /もど|戻|引き返/.test(t.end[0]) ? [] : [GO[[...t.id].reduce((s, x) => s + x.charCodeAt(0), 0) % 3].replace("{p}", p2)];
+  };
   function makeTale(C7, t) {
     const [ord, ch, say0, hint] = t.rd, ask = t.ask.replace(/は」$/, "は？」"), tw = C7.tagWord || "札", say7 = ord === "zig" ? `${tw}を番号の順に、一列に並べて。${say0}` : ord === "swap" ? `${say0.replace(/。$/, "")}。余った一枚は、そのまま` : say0, cut2 = C7.bigAsk.indexOf("　"), rest = cut2 < 0 ? "" : C7.bigAsk.slice(cut2), quote = (s) => s && s.replace(/^「[^」]*」/, () => ask);
     const b0 = t.bn || C7.taleBn, bn2 = b0 && (Array.isArray(b0[0]) ? b0 : [b0]), ren = (s) => bn2 && typeof s === "string" ? bn2.reduce((x, [a, b]) => x.split(a).join(b), s) : s, big2 = Object.fromEntries(Object.entries(C7.big).map(([k, v]) => [k, ren(v)]));
@@ -74688,7 +74769,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       near: t.near,
       bad: t.bad || t.near,
       finalScene: C7.finalScene.replace(/。.*$/, "。") + (t.fs || ""),
-      good: [C7.taleGood || C7.good[0]].concat(t.end),
+      good: [C7.taleGood || C7.good[0]].concat(goLine(C7, t), t.end),
       hintLine: t.line || null,
       announce: null,
       ...t.over || {}
@@ -74753,7 +74834,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       ask: "「いつもの中身は」",
       B: "はむかつ とりはむ ひれかつ|はむやさい つなやさい ちきんかつ",
       T: "さかみち まちなか やまのて|さかのうえ ふるいいえ しろいいえ おかのうえ あおいやね",
-      box: "中には、届け先の控え。「行き方は、詰めた順に聞いてくれ」と書いてある。",
+      box: "中には、届け先の控え。「行き先は、レシピの札をたどれば分かる」と書いてある。",
       rd: ["swap", "first", "行き道は、まっすぐではない。となりどうしの札を、入れかえながら進め。どの言葉も、玄関の側の一字だけが見える", "1番と2番、3番と4番。となりどうしで、先とあとが逆になる。"],
       near: "バスケットの中身は合っている。けれど、それを、どこへ運べばいいのだろう。",
       fs: "横に「行き先を告げてから、お出かけください」と書いてある。",
@@ -74835,7 +74916,8 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["down", "nth", "店は、長くやるほど味が出る。新しい札からさかのぼれ。五年目には五つ目の、一年目には一つ目の味がある", "大きい番号の札から取る。見る字は、その札の番号が知っている。"],
       near: "まちがいではない、とマスターが言った。でも、手紙はまだ、半分しか読めていない。",
       fs: "横に「大事なものは、渡すときに分かる」と書いてある。",
-      end: ["レシピの束が、木箱にぴたりと収まった。いちばん上の一枚に、マスターは「{T}」と書いた。", "「開店のころは、『{B}』なのが自慢だった。五十年かけて、答えが変わったよ」", "孫が箱を受け取って、エプロンのひもを結んだ。"]
+      end: ["レシピの束が、木箱にぴたりと収まった。いちばん上の一枚に、マスターは「{T}」と書いた。", "「開店のころは、『{B}』なのが自慢だった。五十年かけて、答えが変わったよ」", "孫が箱を受け取って、エプロンのひもを結んだ。"],
+      over: { bigIntro: "カウンターの奥に、開かない木箱がひとつ置いてある。" }
     },
     {
       id: "order",
@@ -74956,7 +75038,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["spin", "last", "一番の入れ物は、いちばん最後にたたく。二番から順に、鳴らして。聞くのは、ひびきの終わり", "1番の札は、最後にまわす。"],
       near: "疑われた子は、首をふって、うつむいてしまった。まだ、だれの話も最後まで聞いていない。",
       fs: "下に、「こぼしていません。借りました」と書いてある。",
-      end: ["「{T}」。音楽室のピアノの上に、色水のコップが並んでいた。合唱部の子が、水の量で音が変わるのを試していたのだ。", "先生が、コップのふちをそっとたたく。澄んだ音がした。", "「『{B}』だと決めつけて、悪かったな。あした、いっしょに理科室でやろう」"]
+      end: ["「{T}」。音楽室のピアノの上に、色水のコップが並んでいた。合唱部の子が、水の量で音が変わるのを試していたのだ。", "先生が、コップのふちをそっとたたく。澄んだ音がした。", "先生が、頭をかいた。「『{B}』だと決めつけて、悪かったな」。それから、合唱部の子に言った。「つづきは、あした理科室でやろう」"]
     },
     {
       id: "board",
@@ -74995,7 +75077,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["zig", "second", "輪は、内からも外からも数えられる。内、外、内、外。どの輪も、一つ目の字は固い。二つ目の字が、柔らかい", "いちばん小さい番号、いちばん大きい番号と、両はしから、かわるがわる。皮（はじめの字）は、よけて読む。"],
       near: "机は、たしかにうれしかったらしい。けれど、だれが手紙を書いたのかは、まだ分からない。",
       fs: "下に、「机になる前のことも、聞いてください」と書いてある。",
-      end: ["「{T}」。手紙を書いたのは、この机を作った大工さんだった。切った木が、どこから来たのかまで、書いてある。", "手紙の終わりは、こうだった。「子どもたちの『{B}』が、いちばんの仕上げでした」", "校長先生は、手紙をたたんで、三年二組の机の中に、そっとしまった。"]
+      end: ["「{T}」。手紙を書いたのは、この机を作った大工さんだった。切った木が、どこから来たのかまで、書いてある。", "手紙の終わりには、こうあった。「仕上げをしてくれたのは、子どもたちです。『{B}』が、机をいい色にしました」", "校長先生は、手紙をたたんで、三年二組の机の中に、そっとしまった。"]
     }
   ];
 
@@ -75237,7 +75319,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["down", "nthBack", "矢印は、うしろ向きに読む。新しい札から古い札へ。言葉も、うしろから、札の番号の数だけもどれ", "大きい番号から。言葉の中も、うしろから数える。"],
       near: "そこには、何もなかった。矢印の影だけが、足もとに長く伸びている。",
       fs: "下に、「もっと近く」と書いてある。",
-      end: ["「{T}」。動いていたのは板ではなく、月の光が落とす影のほうだった。影の先を掘ると、古いブリキの缶が出てきた。中には、駅の昔の写真の束。", "写真の中で、先代の踏切番が、矢印の板を立てている。", "駅長が写真をめくった。「『{B}』ばかり見て、足の下は見なかったな」"]
+      end: ["「{T}」。動いていたのは板ではなく、月の光が落とす影のほうだった。板の根もとを掘ると、古いブリキの缶が出てきた。中には、駅の昔の写真の束。", "写真の中で、先代の踏切番が、矢印の板を立てている。", "駅長が写真をめくった。「『{B}』ばかり見て、足の下は見なかったな」"]
     },
     {
       id: "lever",
@@ -75275,7 +75357,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       pro: ["最後の航海の夜。食堂には、皿が並べかけのままだった。料理長は言う。「ひと皿だけ、まだ出していないんだ」。銀のふたの皿が一枚、厨房の奥で待っている。", "船を止めたのは、動かなくなった大歯車だ。歯車の箱には「待っている皿の中身を、{len}文字で告げよ」という札。"],
       ask: "「皿の中身を告げよ」",
       B: "やきいも やきくり にくまん|あまいもの まるいもち",
-      T: "なかまへ ふねのこ|ふねのひと ふねのみな なかまたち",
+      T: "ふなのり ふねのこ|ふねのひと ふねのみな なかまたち",
       box: "中には、献立の紙が一枚。いちばん下の一行だけ、字がかすれている。",
       rd: ["down", "first", "出す順は、軽い皿から。最後の皿から、さかのぼって見ておくれ。名札は、いつも皿の手前についている", "大きい番号の札から取る。"],
       near: "料理長は「中身は、そうだ」とうなずいた。けれど、銀のふたは取らない。まだ、席が決まっていないという。",
@@ -75337,7 +75419,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     {
       id: "coin",
       title: "銀貨の言い伝え",
-      pro: ["この船には言い伝えがある。最初の航海で拾った銀貨を、最後の航海で海に返すと、無事に港へ帰れるという。ところが、船長室の引き出しは空っぽだった。", "船を止めたのは、動かなくなった大歯車だ。歯車の箱の札は「銀貨のかくし場所を、{len}文字で告げよ」。"],
+      pro: ["この船には言い伝えがある。最初の航海で拾った銀貨を、最後の航海で海に返すと、無事に港へ帰れるという。この船は、今日が最後の航海だ。ところが、船長室の引き出しは空っぽだった。", "船を止めたのは、動かなくなった大歯車だ。歯車の箱の札は「銀貨のかくし場所を、{len}文字で告げよ」。"],
       ask: "「かくし場所を告げよ」",
       B: "ゆかした たなうえ|ほんのなか はこのなか くつのなか",
       T: "ねこのて くろねこ|ねこにきけ ねこのもの",
@@ -75345,7 +75427,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["up", "nth", "猫の足あと。一つめの部屋では一歩、二つめの部屋では二歩。進むほど、奥へ入っていく", "札の番号と同じだけ、言葉の中を進む。"],
       near: "そこには、銀貨のあとだけが、丸く残っていた。だれかが、先に持ち出したらしい。",
       fs: "下に、「なあ」と、ひっかいたような字がある。",
-      end: ["「{T}」。留守番の猫の首輪に、古い銀貨が結ばれていた。", "船長が甲板から投げると、銀貨は霧の海で一度だけ光った。まもなく、風が変わった。", "「『{B}』では、不用心だと思ったんだろうよ」猫は、もう眠っている。"]
+      end: ["「{T}」。留守番の猫が、寝床で古い銀貨を抱えこんでいた。", "船長が甲板から投げると、銀貨は霧の海で一度だけ光った。まもなく、風が変わった。", "「『{B}』では、不用心だと思ったんだろうよ」猫は、もう眠っている。"]
     },
     {
       id: "bottle",
@@ -75639,7 +75721,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "last", "並んだ星は、となりどうしで手をつなぐ。入れかわって、数えて。灯は、いつも線の終わりにともる", "となりの札と、順番を入れかえる。見るのは、言葉の終わり。"],
       near: "電球は切れていない。暗い星だけが、だれかの手を待っている。",
       fs: "下に、「数え忘れている人が、います」と書いてある。",
-      end: ["「{T}」。名簿の空いた一行は、毎年ほかの人の灯ばかり数えていた、案内係の分だった。", "案内係が手をのばすと、最後の星が灯り、門の飾りが、ひとつの大きな星座になった。", "「『{B}』なんて、毎日見ていたのにね」"]
+      end: ["「{T}」。名簿の空いた一行は、毎年ほかの人の灯ばかり数えていた、案内係の分だった。", "案内係が手をのばすと、最後の星が灯り、門の飾りが、ひとつの大きな星座になった。", "案内係が笑った。「『{B}』の灯なんて、毎日見ていたのにね。わたしの分だとは、思わなかった」"]
     },
     {
       id: "bear",
@@ -75708,7 +75790,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "first", "右手と左手は、となりどうしで場所をゆずる。入れかわって弾くこと。音は、押したはじめだけ聞けばよい", "となりの札と、順番を入れかえる。"],
       near: "景色は目に浮かんだ。でも、最後の小節は、どうしても指が足りない。",
       fs: "下に、「ひとりで弾けるようには、書いていない」とある。",
-      end: ["「{T}」。最後の小節は、二人で弾くように書いてあった。", "となりに座って、手を貸す。館じゅうに和音が長く響いた。", "楽譜の裏に、主の字。「『{B}』の曲を、だれかと弾きたくなったら、ここまで来なさい」"]
+      end: ["「{T}」。最後の小節は、二人で弾くように書いてあった。", "となりに座って、手を貸す。館じゅうに和音が長く響いた。", "楽譜の裏に、主の字。「『{B}』の曲を、だれかと弾きたくなったら、この小節まで来なさい」"]
     },
     {
       id: "plan",
@@ -75747,7 +75829,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["spin", "first", "生地は、一番に入れた粉が最後に効く。二番から混ぜて、一番は最後に数えること。味見は、いつもひとさじ目", "1番の札は、最後にまわす。"],
       near: "「おいしい。でも、去年と違う」料理番が、空いた椅子を見た。",
       fs: "下に、「味は、皿の外にある」と書いてある。",
-      end: ["「{T}」。弟子も、庭師も、人形も、ピアノも呼んで、台所の灯りをぜんぶつけた。", "てっぺんの歯車が、くるりと回る。ひと口食べて、料理番が笑った。「これだ」", "ケーキの箱に、主のカードが入っていた。「『{B}』は、毎年入れ忘れていたよ。だれも気づかなかったね」"]
+      end: ["「{T}」。弟子も、庭師も、人形も、ピアノも呼んで、台所の灯りをぜんぶつけた。", "てっぺんの歯車が、くるりと回る。ひと口食べて、料理番が笑った。「これだ」", "ケーキの箱に、主のカードがはさんであった。「『{B}』なら、わたしも毎年、入れ忘れに気づいていたよ。来年も、みんなで食べよう」"]
     },
     {
       id: "comet",
@@ -75855,7 +75937,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "nthBack", "吸い取り紙の字は、裏返し。となりどうしが入れかわり、言葉も、うしろから数える。番号の数だけ、もどりなさい", "となりの札と、順番を入れかえる。言葉の中は、うしろから番号の数だけ数える。"],
       near: "どの手紙も、その話から始まっている。言いにくいことがあるとき、人は天気や庭の話をするものだ。",
       fs: "下に、「続きは、書けなかったのではない」とある。",
-      end: ["吸い取り紙に「{T}」の字が浮かびあがった。何枚も、何枚も、同じ言葉を書いては、捨てていたのだ。", "宛名も残っていた。この書斎にいる、わたしの名前だった。", "返事を書くことにした。書き出しは、もちろん「{B}」の話だ。"]
+      end: ["吸い取り紙に「{T}」の字が浮かびあがった。何枚も、何枚も、同じ言葉を書いては、捨てていたのだ。", "吸い取り紙には、宛名も写っていた。この書斎にいる、わたしの名前だった。", "返事を書くことにした。書き出しは、もちろん「{B}」の話だ。"]
     },
     {
       id: "carving",
@@ -75933,7 +76015,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["up", "alt", "月は、満ちて、欠ける。奇数の番号は、はじめの字。偶数の番号は、おわりの字。かわるがわる見なさい", "順番は、番号のまま。1番ははじめの字、2番はおわりの字。"],
       near: "そんな夜だったら、星は見えない。だから祖父は、ガラスに自分で描いたのだ。だれの、ために。",
       fs: "下に、「あの夜、おまえに言いたかったこと」とある。",
-      end: ["ガラスのすみに、祖父の字で「{T}」。流れ星が見えないと言って泣いた、小さいころのわたしに向けた言葉だった。", "月明かりが差すと、ガラスの星が、床にくっきりと影を落とした。", "「『{B}』でも、星はあるさ」。ガラスのすみは、切り取って、額に入れることにした。"]
+      end: ["黒い紙をうしろにあてると、ガラスのすみに、祖父の字が浮かんだ。「{T}」。流れ星が見えないと言って泣いた、小さいころのわたしに向けた言葉だった。", "月明かりが差すと、ガラスの星が、床にくっきりと影を落とした。", "祖父なら、きっとこう言う。「『{B}』でも、星はあるさ」。ガラスのすみは、切り取って、額に入れることにした。"]
     }
   ];
 
@@ -75957,7 +76039,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       title: "彫りかけの小鳥",
       pro: ["作業台に、彫りかけの木の小鳥がある。画家は近所の子と「羽まで彫れたら、窓辺に飾ろう」と約束していた。けれど、片方の羽が、まだ無い。", "トランクの錠の札には「小鳥の名を、{len}文字で答えよ」とある。"],
       ask: "「小鳥の名を答えよ」",
-      B: "やまから しろとり|やまのとり あおいとり",
+      B: "かわせみ せきれい|やまのとり あおいとり",
       T: "きみのて きみへと|きみのはね きみのため",
       box: "中には、使いこんだ彫刻刀と、短い手紙。",
       rd: ["down", "first", "荒い刃から、細い刃へ。大きい番号から順に使う。どの線も、刃を入れるはじめで決まる", "大きい番号から。見るのは、言葉のはじめ。"],
@@ -75996,7 +76078,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       title: "鳴らないたる",
       pro: ["物置のたる三つは、たたくとド・ミ・ソと鳴る。訪ねてきた人を、和音で迎える仕掛けだ。ところが今は、まんなかのたるだけが、ぼこっと鈍い音しか出さない。", "トランクの錠の札には「たるの中身を、{len}文字で答えよ」。"],
       ask: "「たるの中身を答えよ」",
-      B: "わらくす ふるぬの|ふるいぬの わらのやま",
+      B: "ふるわた ふるぬの|ふるいぬの わらのやま",
       T: "ねむるこ ふゆのま|ねむるいえ ふゆのいえ",
       box: "中には、音合わせの笛。それから、たるの作り方。",
       rd: ["swap", "last", "たるの板は、となりどうしが、かわるがわるに重なる。入れかえて組むこと。鳴るのは、板の端、いちばん終わりの所", "となりの札と、順番を入れかえる。見るのは、言葉の終わり。"],
@@ -76040,7 +76122,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       box: "中には、糸巻きと、消えかけた下絵の写し。",
       rd: ["down", "nthBack", "糸は、外から内へ張る。大きい番号から順に。言葉も、うしろの端から、番号の数だけたぐり寄せること", "大きい番号から。言葉の中は、うしろから番号の数だけ数える。"],
       near: "巣の形は、たしかにそう見える。ほうきを持った人が、少しだけ手を下ろした。",
-      fs: "下に、「取る前に、朝まで待って」と書いてある。",
+      fs: "下に、「くもは、線をどうしたのでしょう」と書いてある。",
       end: ["「{T}」。朝の光が差すと、巣の露が光って、消えてしまった下絵の線が、すっかり浮かび上がった。", "くもは、消えていく線を、ひと晩かけて残してくれていたのだ。", "「『{B}』の絵、助かったよ」家の人が、ほうきを片づけた。"]
     },
     {
@@ -76149,7 +76231,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "last", "バケツは二つずつ運ぶ。となりどうしを、持ちかえて。えさが残るのは、いつもバケツの底", "となりの札と、順番を入れかえる。見るのは、言葉の終わり。"],
       near: "量は、ごくわずかだ。どの水槽の魚にも足りない。いったい、だれが食べているのだろう。",
       fs: "下に、「水の中とは、かぎらない」と書いてある。",
-      end: ["「{T}」。裏口の戸のすき間から、小さな顔がのぞいた。雨の夜に迷いこんで、それきり居ついたのだという。", "えさ係が、耳まで赤くなった。「魚をねらわない約束で、置いてもらってるんだ」", "次の日、表のいちばん下に名前が入った。えさは「{B}」、おかわり自由。"]
+      end: ["「{T}」。裏口の戸のすき間から、小さな顔がのぞいた。雨の夜に迷いこんで、それきり居ついたのだという。", "えさ係が、耳まで赤くなった。「魚をねらわない約束で、置いてやってるんだ」", "次の日、表のいちばん下に名前が入った。えさは「{B}」、おかわり自由。"]
     },
     {
       id: "starfish",
@@ -76218,7 +76300,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["up", "last", "船は、番号の順に帰ってくる。手をふるなら、船のおしりが港に入りきるまで", "順番は、番号のまま。見るのは、言葉の終わり。"],
       near: "スカーフは見つかった。それでも、おばあさんは沖を見ている。さがしていたのは、布ではないらしい。",
       fs: "下に、「沖ばかり、見ていませんか」と書いてある。",
-      end: ["「{T}」。写真の裏の字を読んで、おばあさんがふり返った。", "船を降りて四十年、いつも一歩うしろで荷物を持っているおじいさんが、手をふっている。", "「あんた、沖やら『{B}』やら、遠くばっかり見とるから」スカーフは、二人の首に半分ずつ巻かれた。"]
+      end: ["「{T}」。写真の裏の字を読んで、おばあさんがふり返った。", "四十年前に船を降りたおじいさんが、いつものように一歩うしろで荷物を持って、手をふっている。", "「あんた、沖やら『{B}』やら、遠くばっかり見とるから」スカーフは、二人の首に半分ずつ巻かれた。"]
     },
     {
       id: "bread",
@@ -76360,7 +76442,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       pro: ["卓球場の台の下に、手ぬぐいが一枚落ちていた。洗いざらしで、柄も分からない。すみの名前の刺しゅうも、糸がほつれて読めない。", "売店のおみやげの箱に、「手ぬぐいの柄を、{len}文字で当ててください」という紙。"],
       ask: "「手ぬぐいの柄を」",
       B: "なみのえ まつのは|うめのはな まつとなみ",
-      T: "なかまの みんなの|みんなのな なかまのな",
+      T: "みなのな|みんなのな なかまたち",
       box: "中には、針と糸。それから、古い帳面。",
       rd: ["down", "second", "糸は、ほどけたほうから、さかのぼって縫い直す。一針目は返し針。二針目から、字になる", "大きい番号から取り、二文字目を見る。"],
       near: "柄は合っている。けれど、同じ柄の手ぬぐいは、宿に百枚もあった。",
@@ -76443,7 +76525,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "second", "席は、となりどうしで替わっていく。はじめに座った人は、すぐ立つ。二番目に座った人を見ること", "となりの札と、順番を入れかえる。二文字目を見る。"],
       near: "名前を出された者が、顔を真っ赤にして怒った。どうやら、ぬれぎぬらしい。",
       fs: "下に、「足りないと、言わないわけ」と書いてある。",
-      end: ["「{T}」。のぞいてみると、おばあさんとおじいさんが、一枚の座ぶとんに、肩をくっつけて座っていた。", "「足りないほうが、都合がいいのよ」とおばあさん。仲居さんは、五枚目をそっと戸棚にしまった。", "仲居さんは、縁側に干し柿を置いた。「『{B}』のせいにして、悪かったね」"]
+      end: ["「{T}」。のぞいてみると、おばあさんとおじいさんが、一枚の座ぶとんに、肩をくっつけて座っていた。", "「足りないほうが、都合がいいのよ」とおばあさん。仲居さんは、持ってきた五枚目を、そっと戸棚に戻した。", "仲居さんは、縁側に干し柿を置いた。「『{B}』のせいにして、悪かったね」"]
     },
     {
       id: "tanuki",
@@ -76590,7 +76672,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["zig", "second", "客は、入口の席と奥の席から、かわるがわる埋まる。一杯目は冷める。話がはずむのは、二杯目からだ", "いちばん小さい番号、いちばん大きい番号と、両はしから、かわるがわる。二文字目を見る。"],
       near: "「毎日、同じのを頼む人でしてね。昔の話ですが」マスターが窓の外を見た。カップからは、まだ湯気が立っている。",
       fs: "下に、「冷めないのは、何のため」と書いてある。",
-      end: ["「{T}」。先代が待ち合わせに遅れたきり、来られなくなった席だった。マスターは毎日、冷めるたびに、いれ直していたのだ。", "扉の鈴が鳴った。封筒の差出人が、杖をついて立っていた。「すまん。遅くなった」", "「いつものだね」マスターが「{B}」を、もう一杯いれた。店じまいは、来週に延びた。"]
+      end: ["「{T}」。マスターが、先代を待っている席だった。待ち合わせに遅れたあの日から、先代は一度も来られなかったのだ。マスターは毎日、冷めるたびに、いれ直していたのだ。", "扉の鈴が鳴った。封筒の差出人が、杖をついて立っていた。「すまん。遅くなった」", "「いつものだね」マスターが「{B}」を、もう一杯いれた。店じまいは、来週に延びた。"]
     },
     {
       id: "scale",
@@ -76622,7 +76704,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["up", "last", "風は、番号の順に部屋を抜ける。たまるのは、いつも部屋のいちばん奥、流れの終わり", "順番は、番号のまま。見るのは、言葉の終わり。"],
       near: "そこには、ペンや靴下がたくさん漂っていた。ホイッスルだけが、ない。ロボが、そっと胸を押さえた。",
       fs: "下に、「なくしたのでは、ありません」と書いてある。",
-      end: ["「{T}」。ロボは、自分で隠していたのだ。吹かれなくても戻ってこられると、見せたかったから。", "「それなら、もう笛はいらないな」と船長が言うと、ロボはあわてて首をふった。", "ホイッスルは「{B}」ではなく、ロボの胸に戻った。いまも、ときどき、用もなく吹いてもらっている。"]
+      end: ["「{T}」。ロボは、自分で隠していたのだ。吹かれなくても戻ってこられると、見せたかったから。", "「それなら、もう笛はいらないな」と船長が言うと、ロボはあわてて首をふった。", "ホイッスルは「{B}」ではなく、ロボの首に戻った。いまも、ときどき、用もなく吹いてもらっている。"]
     },
     {
       id: "parcel",
@@ -76706,7 +76788,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["up", "second", "回りはじめの音は、低くて聞こえない。番号の順に、二つ目の音を拾っていくこと", "順番は、番号のまま。二文字目を見る。"],
       near: "題は合っている。動力技師が、スイッチの前に立った。「知ってるなら、なおさら切れないな」",
       fs: "下に、「聞かせている相手が、いる」と書いてある。",
-      end: ["「{T}」。歌っていたのは、古い動力炉だった。切らないスイッチは、炉にオルゴールを聞かせるためのもの。聞くと、ふるえが止まって、よく眠るのだという。", "乗組員は、それから夜になると、動力室の前を忍び足で歩くようになった。", "「『{B}』がないと、ぐずるんだよ。二十年選手のくせにな」技師が、ねじを巻いた。"]
+      end: ["「{T}」。歌に聞こえたのは、オルゴールに合わせてうなる、古い動力炉の音だった。切らないスイッチは、炉にオルゴールを聞かせるためのもの。聞くと、ふるえが止まって、よく眠るのだという。", "乗組員は、それから夜になると、動力室の前を忍び足で歩くようになった。", "「『{B}』がないと、ぐずるんだよ。二十年選手のくせにな」技師が、ねじを巻いた。"]
     },
     {
       id: "laststar",
@@ -76748,7 +76830,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "first", "雪は、折った紙を開くと、となりどうしが入れかわって並ぶ。読むのは、はさみを入れたはじめの所", "となりの札と、順番を入れかえる。見るのは、言葉のはじめ。"],
       near: "書き出しは読めた。大人の字だ。けれど、雪の形は、機械で送ったものには見えない。",
       fs: "下に、「ノイズでは、ないのかも」と書いてある。",
-      end: ["「{T}」。画面を紙に写して、雪の形どおりに折ると、線がつながって絵になった。お父さんを待つ子が、受話器のそばで鳴らした、はさみの音だったのだ。", "通信士は、だまって画面を見ていた。それから、同じ形をひとつ切って、窓に貼った。", "「『{B}』の続きより、こっちのほうが、よく分かるよ」"]
+      end: ["「{T}」。画面を紙に写して、雪の形どおりに折ると、線がつながって、その字になった。ノイズは、お父さんを待つ子が、通信機のそばで鳴らした、はさみの音だったのだ。", "通信士は、だまって画面を見ていた。それから、同じ形をひとつ切って、窓に貼った。", "「『{B}』の続きより、こっちのほうが、よく分かるよ」。待たれているお父さんは、通信士だった。"]
     }
   ];
 
@@ -77462,7 +77544,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       return `<button class="item${S19.sel === q.id ? " on" : ""}${spent ? " spent" : ""}" data-sel="${q.id}" aria-pressed="${S19.sel === q.id}">${G3.teeth ? "" : `<span class="mk">${esc11(it.mark)}</span>`}${teethOf(G3, q.id)}<span>${esc11(keyName(S19, it, q.id))}${spent ? `<small>${heldBy(A3.G, S19, q.id) ? "差したまま" : "使用ずみ"}</small>` : ""}</span>${spent && A3.G.H === "HQ" && q.engr ? `<small class="engr">裏に、小さく「${esc11(q.engr)}」と彫ってある。</small>` : ""}</button>`;
     }).join("")}</div><p class="small soft">${G3.case ? "どの鍵にも、場所の名前がついている。" : "どの鍵にも、部屋の名前がついている。"}</p>` : '<p class="small soft">まだ、何も持っていない。</p>'}</section>`;
     const html2 = `<section class="pane" data-pane="map">${map}</section><section class="pane" data-pane="here">${hereH}</section><section class="pane" data-pane="items">${invH}</section><section class="pane" data-pane="final">${finalHtml(A3)}</section>`;
-    return { html: html2, cmds: cmdHtml(A3, canTalk, inv.length, solvedN, ST2.mapCmd), msg: exploreMsg(A3, W10, solvedN), panes: ["map", "here", "items", "final"], labels: { map: ST2.mapName || "地図", here: ar.name, items: "どうぐ", final: ST2.finalTitle }, def: "map", wide: ["map", "final"], place: ar.name, inv: inv.length };
+    return { html: html2, cmds: cmdHtml(A3, canTalk, inv.filter((q) => !Object.values(S19.used || {}).some((u2) => u2.includes(q.id))).length, solvedN, ST2.mapCmd), msg: exploreMsg(A3, W10, solvedN), panes: ["map", "here", "items", "final"], labels: { map: ST2.mapName || "地図", here: ar.name, items: "どうぐ", final: ST2.finalTitle }, def: "map", wide: ["map", "final"], place: ar.name, inv: inv.length };
   }
   var YOMI = Object.entries({ 竪琴: "たてごと", 収蔵庫: "しゅうぞうこ", 羅針盤: "らしんばん", 厨房: "ちゅうぼう", 遮断機: "しゃだんき", 鐘楼: "しょうろう", 甲板: "かんぱん", 桟橋: "さんばし", 真鍮: "しんちゅう", 剥製: "はくせい", 灯台守: "とうだいもり", 蓄音機: "ちくおんき", 回廊: "かいろう", 書架: "しょか", 錨: "いかり", 帆柱: "ほばしら", 暖炉: "だんろ", 外套: "がいとう", 番頭: "ばんとう", 帳場: "ちょうば", 仲居: "なかい", 潜水艇: "せんすいてい", 踏切: "ふみきり", 信号旗: "しんごうき" });
   function exploreMsg(A3, W10, solvedN) {
@@ -79497,7 +79579,7 @@ ${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}�
       const txt3 = shareText(good);
       A3.V = null;
       root2.innerHTML = `<div class="game endv fadein"><header class="bar"><div class="tt"><b>${esc10(ST2.title)}</b><span class="st">${good ? "真の結末" : "偽りの結末"}</span></div><button id="bMenu">表紙</button></header>
-    <main class="stage" id="stage"><section class="pane on" data-pane="end">${good && endView(G3, ST2).html ? `<div class="epic">${endView(G3, ST2).html}${((at3) => at3 ? `<b class="epat">📍 ${esc10(at3)}</b>` : "")(endPlace(G3, ST2))}${castHtml(ST2, worldOf(G3, ST2).area, ST2.good.map((t) => fill(t, G3, S19.submitted)).join(""))}</div>` : ""}<div class="end win ${good ? "good" : "bad"}"><div class="fit" data-min="0.75"><div class="fitin">
+    <main class="stage" id="stage"><section class="pane on" data-pane="end">${good && endView(G3, ST2).html ? `<div class="epic">${endView(G3, ST2).html}${((at3) => at3 ? `<b class="epat">📍 ${esc10(at3)}</b>` : "")(endPlace(G3, ST2))}${endItemHtml(G3, ST2)}${castHtml(ST2, worldOf(G3, ST2).area, ST2.good.map((t) => fill(t, G3, S19.submitted)).join(""))}</div>` : ""}<div class="end win ${good ? "good" : "bad"}"><div class="fit" data-min="0.75"><div class="fitin">
     <h2>${good ? "真の結末" : "偽りの結末"}</h2><p class="tag">${good ? "クリア" : "扉の向こうは、まだ暗い"}</p>
     <div class="story">${(good ? ST2.good.filter((t) => G3.hidden || !t.includes("{{false}}")) : G3.case ? falseLines(G3, S19.submitted) : ST2.bad).map((t) => `<p>${esc10(fill(t, G3, S19.submitted))}</p>`).join("")}${good && S19.ai && S19.ai.outro ? S19.ai.outro.map((t) => `<p>${esc10(t)}</p>`).join("") : ""}${good && memoLine(memo2()) ? `<p>${esc10(memoLine(memo2()))}</p>` : ""}</div>
     ${good && S19.metaGot ? `<p class="small">物語を1つ解くたびに、文字が1つ残る。今回は「${esc10(S19.metaGot)}」。そろうと、表紙で「周回の謎」になる。</p>` : ""}
