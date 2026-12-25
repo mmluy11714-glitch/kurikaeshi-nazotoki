@@ -510,6 +510,7 @@ button.wide{width:100%;flex:none;margin-top:6px}
 .end .story{padding:0;margin:0 0 8px;background:none;font-size:16px;line-height:1.9}
 .end .story p{margin:0 0 8px}
 .endv .dock .cmds{grid-auto-columns:minmax(0,1fr)}
+.epic>.back{position:absolute;inset:0}.epic{position:relative;flex:none;height:clamp(96px,20vh,220px);margin:0 0 6px;border-radius:12px;overflow:hidden}.back.scn>.fr.sq{width:calc(max(100cqw,100cqh)*1.01);aspect-ratio:1}.fr.sq>img{display:block;width:100%;height:100%}@media (max-height:640px){.epic{display:none}}@media (min-width:900px) and (min-height:641px){.endv .pane.on{flex-direction:row}.epic{width:36%;height:auto;margin:0 10px 0 0}.epic>.back.scn>.fr:not(.sq){transform:translate(-36%,-50%)}}
 
 /* ---- 表紙（タイトル画面）と重ねる窓 ---- */
 .cover{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.2dvh,18px);padding:12px 14px}
@@ -1306,7 +1307,7 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 /* ---- 既存の謎の別版（mech13.js） ---- */
 .cd_c13{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 4px}.cd_c13>span:last-child{display:grid;gap:6px}.tu_c13{display:block;width:112px;height:112px;transition:transform .25s}.tu_c13 svg{display:block}.tu_c13 .bk_c13,.s-stars13.on .tu_c13 .fr_c13{display:none}.s-stars13.on .tu_c13 .bk_c13{display:block}.s-stars13 .cs-svg{margin:0 auto}.s-stars13 .cs-sb{margin-top:4px}
 .wt_c13{display:flex;justify-content:center;gap:6px;margin:0 0 4px}.wt_c13 i{font-style:normal;font-size:46px;line-height:50px;width:54px;text-align:center}.wt_c13.n6{gap:2px}.wt_c13.n6 i{font-size:42px;width:49px}.fc_c13 .cs-svg{margin:0 auto}.hd_c13{transform-origin:120px 120px;transition:transform .3s}.bl_c13{display:flex;justify-content:center;align-items:center;gap:3px;height:26px;margin:4px 0 0}.bl_c13 svg{flex:none}.rg_c13{animation:rg_c13 .16s both}@keyframes rg_c13{from{opacity:0;transform:translateY(-6px)}}
-.rc_c13{display:flex;justify-content:center;gap:10px;margin:0 0 2px}.mp_c13{display:flex;justify-content:center;align-items:center;gap:20px}.mp_c13 .cs-svg{margin:0}.nd_c13{transform-origin:30px 33px;transition:transform .2s}.s-compass13 .wn_c13{height:84px;margin-top:4px;border-width:5px}.wn_c13 .pn7{background:linear-gradient(#141c3c,#33406e 66%,#24485c 66%)}.wn_c13 .pn7 span{border-left-color:#fff3}.wn_c13 .pn7 b{position:absolute;top:0;left:27px;width:46px;height:46px;background:none;font-size:36px;line-height:46px}.wn_c13 .pn7 u{position:absolute;bottom:14px;left:33px;font-size:28px;line-height:32px;text-decoration:none}.s-compass13 .cs-sb{margin-top:6px}
+.rc_c13{display:flex;justify-content:center;gap:10px;margin:0 0 2px}.mp_c13{display:flex;justify-content:center;align-items:center;gap:20px}.mp_c13 .cs-svg{margin:0}.nd_c13{transform-origin:30px 33px;transition:transform .2s}.s-compass13 .wn_c13{height:84px;margin-top:4px;border-width:5px}.wn_c13 .pn7{background:url(assets/art/puzzle/v_sea.webp) 0 40%/800px 150px}.wn_c13 .pn7 span{border-left-color:#fff3}.wn_c13 .pn7 b{position:absolute;top:0;left:27px;width:46px;height:46px;background:none;font-size:36px;line-height:46px}.wn_c13 .pn7 u{position:absolute;bottom:14px;left:33px;font-size:28px;line-height:32px;text-decoration:none}.s-compass13 .cs-sb{margin-top:6px}
 .sq_c13{display:flex;justify-content:center;gap:5px;margin:0 0 6px}.rm_c13{width:212px;margin:0 auto;padding:6px 8px 8px;background:#e9dcbc;border:3px solid #8a6138;border-radius:6px;box-sizing:content-box}.rm_c13 p{margin:0 14px 7px;background:#2f5d4a;color:#eef6ea;border-radius:3px;font-size:13px;line-height:20px;text-align:center;letter-spacing:.4em}.rm_c13 div{position:relative;width:208px;height:184px;margin:0 auto}.rm_c13 div>*{position:absolute;box-sizing:border-box;width:46px;height:40px;margin:3px;border-radius:5px}.rm_c13 i{border:1.5px dashed #c9b78c}.rm_c13 b{left:0;top:0;display:grid;place-items:center;font-size:21px;color:#33220e;background:#d9ae74;border:2px solid #7a5330;box-shadow:0 2px 0 #7a5330;transition:transform .35s ease-in}.ky_c13{margin-top:6px;display:flex;justify-content:center;gap:5px}.ky_c13 .cs-btn{min-width:44px;padding:6px 9px}
 .tk_c13{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0 0 6px}.rl_c13{position:relative}.rl_c13>.cs-svg{margin:0 auto}.cb_c13{display:block;margin:4px auto 0}.sp_c13{transition:transform .35s}.tr_c13{transition:transform .4s}.s-rail13 .cs-sb{margin-top:4px}
 .mv_c13{list-style:none;display:grid;grid-template-columns:repeat(2,142px);gap:5px 8px;justify-content:center;margin:0 0 4px;padding:0}.mv_c13 li{display:flex;align-items:center;gap:3px;height:32px;padding:0 5px;background:#fbf3dc;border-radius:3px;box-shadow:0 1px 3px #0005;color:#33291c}.mv_c13 small{width:12px;font-size:13px;color:#a3321f;font-weight:700}.mv_c13 b{flex:1;text-align:center;font-size:17px;white-space:nowrap}.mv_c13 .l{color:#2f62b5}.ge_c13{--g:0deg;--h:0deg}.ge_c13 .cs-svg{margin:0 auto}.wg_c13{transform:rotate(var(--g));transition:transform .2s}.ch_c13{transform:rotate(calc(var(--g)*-1));transition:transform .2s}.hn_c13{transform:rotate(var(--h));transition:transform .2s}.pw_c13{transform-origin:24px -112px}
@@ -1325,10 +1326,12 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .fxch .lid{top:0;height:96px;transform-origin:50% 0;animation:fxlid .55s cubic-bezier(.45,0,.35,1) .75s forwards}.fxch .in{position:absolute;left:0;top:0;width:100%;height:96px;transform:scaleY(0);transform-origin:50% 100%;animation:fxinn .55s cubic-bezier(.45,0,.35,1) .75s forwards,fxsettle .3s ease-out 1.3s}@keyframes fxinn{to{transform:none}}@keyframes fxsettle{0%{transform:none}45%{transform:scaleY(.93)}100%{transform:none}}.fxch .body{top:96px;height:102px;background-position:0 -96px}.fxch .glow{position:absolute;left:2%;right:2%;top:34px;height:124px;border-radius:50%;background:radial-gradient(#fffbe0,#ffd45ecc 38%,#ffc23e55 58%,transparent 72%);opacity:0;animation:fxglow .5s ease-out .85s forwards}
 @keyframes fxlid{to{transform:scaleY(0)}}@keyframes fxglow{to{opacity:.95;transform:scale(1.1)}}
 .rays{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax;background:repeating-conic-gradient(rgba(255,214,110,.24) 0 9deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(#000,transparent 60%);mask:radial-gradient(#000,transparent 60%);opacity:0;animation:fxin .5s ease-out .85s forwards,fxspin 24s linear infinite}@keyframes fxspin{to{rotate:360deg}}
-.fxlk{position:relative;width:132px;height:200px}.fxlk .p{width:132px;animation:fxdrop .42s ease-in .55s forwards}.fxlk .k{position:absolute;z-index:1;left:50%;top:58%;height:110px;margin-left:-20px;transform-origin:50% 12%;animation:fxturn .5s ease-in-out both,fxout .1s linear .55s forwards}@keyframes fxturn{0%{opacity:0;transform:translateY(60px)}45%{opacity:1;transform:none}100%{transform:rotate(90deg)}}@keyframes fxdrop{30%{transform:rotate(-8deg) translateY(-10px)}100%{opacity:0;transform:rotate(24deg) translateY(190px)}}
+.lkp{display:block;position:relative;aspect-ratio:132/200}.lkp img{position:absolute;inset:0;width:100%;height:100%}@keyframes fxsh{60%{transform:translateY(-19%)}to{transform:translateY(-16%)}}
+.fxlk{position:relative;width:132px;height:250px}.fxlk .lkp{animation:fxdrop .38s ease-in .85s forwards}.fxlk .sh{animation:fxsh .16s ease-out .62s forwards}.fxlk .kh{position:absolute;z-index:1;left:50%;top:138px;width:60px;height:210px;margin-left:-30px;overflow:hidden;animation:fxout .1s linear .74s forwards}.fxlk .k{position:absolute;left:0;right:0;margin:auto;top:0;height:112px;animation:fxkin .3s ease-out .04s both,fxkturn .2s ease-in-out .4s forwards}@keyframes fxkin{from{transform:translateY(120px) rotate(180deg)}to{transform:translateY(-24px) rotate(180deg)}}@keyframes fxkturn{from{transform:translateY(-24px) rotate(180deg)}to{transform:translateY(-24px) rotate(180deg) scaleX(.28)}}@keyframes fxdrop{30%{transform:rotate(-6deg) translateY(-8px)}100%{opacity:0;transform:rotate(20deg) translateY(190px)}}
 .fx-fly{position:fixed;left:0;top:0;height:76px;z-index:61;pointer-events:none;filter:drop-shadow(0 0 8px #ffd766)}
-.fx-gate{background:#120f1c;animation:none;overflow:hidden}.fx-gate>.wal{position:absolute;inset:-14px;background:center/cover;filter:brightness(.34) blur(5px)}.fx-gate>.dpic{--s:min(128vw,88vh);grid-area:1/1;place-self:center;position:relative;flex:none;width:var(--s);height:var(--s);background:center/100% 100%;filter:drop-shadow(0 18px 26px #000b);animation:fxgo .85s cubic-bezier(.6,0,.9,.5) calc(var(--g,.85s) + .35s) both}@keyframes fxgo{to{transform:scale(4.4)}}.dpic>.ho{position:absolute;overflow:hidden;perspective:900px;animation:fxgap .7s ease-in calc(var(--g,.85s) - .5s) both}@keyframes fxgap{from{box-shadow:none}to{box-shadow:0 0 34px 8px #ffd98a}}.ho>.in{position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,#fffbe6 0 9%,#ffe39a 22%,transparent 48%),linear-gradient(#6f8fca,#f3b98a 55%,#ffd07a)}
-.ho>.lf{position:absolute;top:0;bottom:0;background-repeat:no-repeat;animation:fxtl .85s cubic-bezier(.5,0,.3,1) var(--g,.85s) both}.ho>.tl{transform-origin:0 50%}.ho>.tr{transform-origin:100% 50%;animation-name:fxtr}.ho>.sl{animation-name:fxsl}.ho>.sr{animation-name:fxsr}.ho>.tu{animation-name:fxtu}@keyframes fxtl{to{transform:rotateY(-94deg)}}@keyframes fxtr{to{transform:rotateY(94deg)}}@keyframes fxsl{to{transform:translateX(-94%)}}@keyframes fxsr{to{transform:translateX(94%)}}@keyframes fxtu{to{transform:translateY(-96%)}}
+.fx-gate{background:#120f1c;animation:none;overflow:hidden}.fx-gate>.wal{position:absolute;inset:-14px;background:center/cover;filter:brightness(.34) blur(5px)}.fx-gate>.dpic{--s:min(128vw,88vh);grid-area:1/1;place-self:center;position:relative;flex:none;width:var(--s);height:var(--s);background:center/100% 100%;filter:drop-shadow(0 18px 26px #000b);animation:fxgo .85s cubic-bezier(.6,0,.9,.5) calc(var(--g,.85s) + .35s) both}@keyframes fxgo{to{transform:scale(4.4)}}.dpic>.ho{position:absolute;perspective:620px;animation:fxgap .7s ease-in calc(var(--g,.85s) - .5s) both}@keyframes fxgap{from{box-shadow:none}to{box-shadow:0 0 12px 1px #ffd98a40}}.dpic>.ho.cut{overflow:hidden}.dpic>.ho.np{animation:none}.ho.np>.in{box-shadow:none}.ho>.in{position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fffaf0,#ffe6b8 75%)}
+.ho>.dlf{position:absolute;top:0;bottom:0;background-repeat:no-repeat;animation:fxtl .85s cubic-bezier(.5,0,.3,1) var(--g,.85s) both}.ho>.tl{transform-origin:0 50%}.ho>.tr{transform-origin:100% 50%;animation-name:fxtr}.ho>.sl{animation-name:fxsl}.ho>.sr{animation-name:fxsr}.ho>.tu{animation-name:fxtu}
+.dpic>.plk{position:absolute;z-index:2;transform-origin:50% 8%;filter:var(--f,none);animation:fxplk var(--k,.8s) linear var(--w,.05s) both}.plk .sh{animation:fxsh .1s ease-out calc(var(--w,.05s) + var(--k,.8s)*.28) both}.fx-gate.quick .plk{--k:.3s;--w:0s}@keyframes fxplk{0%{transform:none}14%{transform:rotate(13deg)}28%{transform:rotate(-11deg)}40%{transform:rotate(6deg)}48%{transform:translateY(6%) rotate(0);opacity:1;animation-timing-function:cubic-bezier(.5,0,.9,.6)}92%{opacity:1}100%{transform:translateY(480%) rotate(38deg);opacity:0}}@keyframes fxtl{to{transform:rotateY(-104deg)}}@keyframes fxtr{to{transform:rotateY(104deg)}}.ho>.tl,.ho>.tr{transform-style:preserve-3d}.dlf>.fr,.dlf>.bk{position:absolute;inset:0;background-repeat:no-repeat}.dlf>.bk{filter:brightness(.42)}.dlf>.fr{animation:fxshade .85s cubic-bezier(.5,0,.3,1) var(--g,.85s) both}.fx-gate.quick .fr{animation-duration:.5s}@keyframes fxshade{to{filter:brightness(.72)}}.dlf>s{position:absolute;transform-origin:0 0;background:linear-gradient(#0000,#0003),var(--e);box-shadow:inset 0 1.5px #2a1a0c99,inset 0 -1.5px #2a1a0c99}.ho>.sl{box-shadow:5px 0 9px #0007}.ho>.sr{box-shadow:-5px 0 9px #0007}.ho>.tu{box-shadow:0 5px 9px #0007}.ho>.in{box-shadow:inset 0 0 12px 3px #2a1a0c88}@keyframes fxsl{to{transform:translateX(-94%)}}@keyframes fxsr{to{transform:translateX(94%)}}@keyframes fxtu{to{transform:translateY(-96%)}}
 .fx-gate.dim>.dpic{filter:saturate(.45) brightness(.72) drop-shadow(0 18px 26px #000b)}.fx-gate.dim .in{background:radial-gradient(circle at 50% 60%,#232a44,#0b0d18 70%)}.fx-gate.dim .ho{animation:none}
 .fx-gate .fxw{animation:fxout .25s ease-in calc(var(--g,.85s) + .05s) forwards}
 
@@ -1336,17 +1339,17 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .cs-sens{position:relative;max-width:330px;margin:6px auto;color:#33291c}.cs-sb{margin:10px 0 0}.cs-sb [aria-pressed=true]{background:#ffd98a;font-weight:700}.cs-sb :disabled{display:none}.cs-sens .cam{display:block;width:84px;height:84px;object-fit:cover;border-radius:50%;margin:8px auto 0;border:3px solid #8a6138}.cs-sens .cam[hidden]{display:none}
 .cs-g7{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;width:264px;margin:0 auto;padding:10px;box-sizing:border-box;background:#8a6138;border-radius:6px}.cs-g7 b{position:relative;display:grid;place-items:center;height:46px;font-size:21px;background:#f6e8c4;border-radius:3px;color:#33220e}
 .s-nails b::before{content:"";position:absolute;top:4px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#666)}.s-nails .ls{transition:transform .7s cubic-bezier(.5,0,1,.6),opacity .2s .55s}.s-nails.on .ls{transform:translateY(240px) rotate(40deg);opacity:0}
-.jr{position:relative;width:120px;height:256px;margin:0 auto;border:4px solid #9fb8bd;border-top-width:10px;border-radius:14px 14px 24px 24px;background:#e4f0f1}.jr b{position:absolute;left:50%;top:var(--p);width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9a24e 75%);font-size:min(20px,calc(var(--s)*.6));color:#33220e;transition:top .9s cubic-bezier(.5,-.3,.4,1.3)}.s-jar.on .jr b{top:var(--q)}
-.gl7{position:relative;width:288px;height:288px;margin:0 auto;border-radius:50%;overflow:hidden;background:#33506b;border:6px solid #9fb8bd;box-sizing:border-box;display:grid;place-items:center}.gl7 .cs-g7{width:196px;background:none;padding:0;gap:4px}.gl7 b{height:42px;background:#24394e;color:#c6d3df}.gl7 .hs{background:#ffd766;color:#33220e;box-shadow:0 0 10px #ffd766}.gl7 .sn{position:absolute;inset:36px 0 0;background:radial-gradient(ellipse at 50% 0,#fff,#dfe9f1);border-radius:46% 54% 0 0/18% 12% 0 0;transition:transform 1.4s ease-in-out}.s-globe.on .sn{transform:translateY(102%);transition-duration:.5s}.gl7 u{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:#fff;opacity:0}.s-globe.on u{animation:snow7 2s linear var(--d) 3}@keyframes snow7{0%{opacity:.9;transform:translateY(-60px)}100%{opacity:0;transform:translate(16px,90px)}}
+.jr{position:relative;width:120px;height:256px;margin:50px auto 12px}.jr::before{content:"";position:absolute;inset:-48px -30px -11px;background:url(assets/art/puzzle/o_jar.webp) center/100% 100% no-repeat}.jr b{position:absolute;left:50%;top:calc(var(--p) + var(--o));width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9a24e 75%);font-size:min(20px,calc(var(--s)*.6));color:#33220e;transition:top .9s cubic-bezier(.5,-.3,.4,1.3)}.s-jar.on .jr b{top:calc(var(--q) + var(--o))}
+.gw7{position:relative;width:288px;margin:0 auto;padding-bottom:46px}.gw7::before{content:"";position:absolute;left:18px;right:18px;bottom:0;height:82px;background:url(assets/art/puzzle/o_globe.webp) center/100% 100% no-repeat}.gw7::after{content:"";position:absolute;left:0;top:0;width:288px;height:288px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse 34px 15px at 27% 17%,#ffffffb0,#fff0 100%),radial-gradient(circle,#fff0 62%,#bcd8e870 70%)}.gl7{position:relative;width:288px;height:288px;margin:0 auto;border-radius:50%;overflow:hidden;background:#33506b;border:6px solid #9fb8bd;box-sizing:border-box;display:grid;place-items:center}.gl7 .cs-g7{width:196px;background:none;padding:0;gap:4px}.gl7 b{height:42px;background:#24394e;color:#c6d3df}.gl7 .hs{background:#ffd766;color:#33220e;box-shadow:0 0 10px #ffd766}.gl7 .sn{position:absolute;inset:36px 0 0;background:radial-gradient(ellipse at 50% 0,#fff,#dfe9f1);border-radius:46% 54% 0 0/18% 12% 0 0;transition:transform 1.4s ease-in-out}.s-globe.on .sn{transform:translateY(102%);transition-duration:.5s}.gl7 u{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:#fff;opacity:0}.s-globe.on u{animation:snow7 2s linear var(--d) 3}@keyframes snow7{0%{opacity:.9;transform:translateY(-60px)}100%{opacity:0;transform:translate(16px,90px)}}
 .rt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.rt span{width:94px;text-align:center;background:#f6e8c4;border-radius:6px;padding:6px 2px;box-sizing:border-box}.rt i{display:block;font-style:normal;font-size:34px;line-height:1.2}.rt b{display:block;font-size:17px}.rt small{display:block;min-height:32px;font-size:12px;line-height:16px;color:#a03a20}
-.sd{position:relative;width:264px;margin:0 auto}.sd .cs-g7{background:#77736b}.sd b{background:#a9a49a}.sd .rg::after{content:"";position:absolute;inset:3px;border:3px solid #a8321f;border-radius:50%}.sc7{position:absolute;inset:0;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);overflow:hidden;border-radius:6px}.sc7 i{background:radial-gradient(circle at 20% 30%,#c9a765 1px,transparent 2px) 0 0/9px 7px,#dfc07f;margin:-1px;transition:transform .7s ease-in,opacity .7s ease-in}.sc7 .go{transform:translate(120px,-40px) scale(1.5);opacity:0;pointer-events:none}
+.sd{position:relative;width:264px;margin:0 auto}.sd .cs-g7{background:#77736b}.sd b{background:#a9a49a}.sd .rg::after{content:"";position:absolute;inset:3px;border:3px solid #a8321f;border-radius:50%}.sc7{position:absolute;inset:0;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);overflow:hidden;border-radius:6px}.sc7 i{background:url(assets/art/puzzle/v_sand.webp) var(--x) var(--y)/400% 400%;margin:-1px;transition:transform .7s ease-in,opacity .7s ease-in}.sc7 .go{transform:translate(120px,-40px) scale(1.5);opacity:0;pointer-events:none}
 .s-fog .fg{opacity:0;transition:opacity 1.6s}.s-fog.on .fg{opacity:1;transition-duration:.5s}
 .cd{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px;width:290px;margin:0 auto;padding:12px 8px;box-sizing:border-box;background:#2d2620;border-radius:6px}.cd span{display:grid;justify-items:center}.cd i{width:12px;height:22px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(circle at 50% 75%,#fff6c8,#ffb52e 60%,#e8611d);box-shadow:0 0 12px #ffb52e;transition:opacity .2s}.cd b{width:34px;height:46px;margin-top:3px;display:grid;place-items:center;background:#f3ead6;border-radius:3px;font-size:20px;color:#33220e}.s-candle.on i{opacity:0}.s-candle.on.bak7 .bk i{opacity:1;transition-duration:.6s}
 .s-glow .cs-g7,.s-glow b,.s-eyes .cs-g7,.s-eyes b{transition:background .5s,color .5s}.s-glow.on .cs-g7,.s-eyes.on .cs-g7{background:#0c1016}.s-glow.on b{background:#151b24;color:#2b3542}.s-glow.on .lm{color:#8dffb0;text-shadow:0 0 10px #4dff8a}
-.s-eyes .cs-g7{background:#4f7a45}.s-eyes b{background:#dcebc7;height:58px;align-content:start;padding-top:4px;box-sizing:border-box}.s-eyes.on b{background:#17221a;color:#d5e2cf}.ey{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:center;opacity:0;width:52px}.s-eyes.on .ey{opacity:1}.ey u{width:14px;height:6px;background:radial-gradient(circle at 3px 3px,#ffe25a 2.5px,transparent 3px),radial-gradient(circle at 11px 3px,#ffe25a 2.5px,transparent 3px)}
-.s-sky .bg{fill:#a9d6ee;transition:fill .5s}.s-sky text{font-size:18px;font-weight:700;fill:#2c4a5c;transition:fill .5s}.s-sky .st{opacity:0;transition:opacity .5s}.s-sky .st path{fill:none;stroke:#ffe9a0;stroke-width:2}.s-sky .st circle{fill:#16233f;stroke:#ffe9a0;stroke-width:2}.s-sky.on .bg{fill:#16233f}.s-sky.on text{fill:#dfe8ff}.s-sky.on .st{opacity:1}
-.gm{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.gm span{text-align:center}.gm b{width:62px;height:62px;display:grid;place-items:center;background:var(--c);filter:brightness(.72);clip-path:polygon(28% 0,72% 0,100% 32%,50% 100%,0 32%);color:#fff;font-size:25px;padding-bottom:12px;box-sizing:border-box;text-shadow:0 0 3px #000,0 0 3px #000;transition:filter .4s}.gm .on b{filter:none}.gm small{display:block;height:16px;line-height:14px;font-size:15px;letter-spacing:1px}.pal{display:inline-flex;gap:8px;vertical-align:middle}.pal button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff8}
-.mm7{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.mm7 b{padding:4px 9px;background:#fbf3dc;border-radius:3px;box-shadow:0 1px 3px #0005;font-size:15px;color:#33291c}.pv{width:300px;height:112px;margin:0 auto;overflow:hidden;border:6px solid #6d4a2c;border-radius:6px;box-sizing:content-box;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative;max-width:100%}.pn7{display:flex;width:2400px;height:100%;transform:translateX(-700px);background:linear-gradient(#a9d6ee 58%,#7fa765 58%)}.pn7 span{position:relative;width:100px;display:grid;place-items:center;border-left:1px dashed #0002;box-sizing:border-box}.pn7 b{width:50px;height:50px;display:grid;place-items:center;background:#fbf3dc;border-radius:4px;font-size:25px;color:#33291c}.pn7 i{position:absolute;top:4px;font-style:normal;font-weight:700;color:#b3261e;font-size:16px}.pv::after{content:"";position:absolute;left:100px;width:100px;bottom:0;height:5px;background:#c8452f}
+.s-eyes .cs-g7{background:#4f7a45 url(assets/art/puzzle/v_wood.webp) center/cover}.s-eyes b{background:#eef5e0c9;height:58px;align-content:start;padding-top:4px;box-sizing:border-box}.s-eyes.on b{background:#17221a;color:#d5e2cf}.ey{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:center;opacity:0;width:52px}.s-eyes.on .ey{opacity:1}.ey u{width:14px;height:6px;background:radial-gradient(circle at 3px 3px,#ffe25a 2.5px,transparent 3px),radial-gradient(circle at 11px 3px,#ffe25a 2.5px,transparent 3px)}
+.s-sky .bg{fill:#16233f;opacity:0;transition:opacity .5s}.s-sky text{font-size:18px;font-weight:700;fill:#2c4a5c;transition:fill .5s}.s-sky .st{opacity:0;transition:opacity .5s}.s-sky .st path{fill:none;stroke:#ffe9a0;stroke-width:2}.s-sky .st circle{fill:#16233f;stroke:#ffe9a0;stroke-width:2}.s-sky.on .bg{opacity:.93}.s-sky.on text{fill:#dfe8ff}.s-sky.on .st{opacity:1}
+.gm{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.gm span{text-align:center}.gm b{width:62px;height:62px;display:grid;place-items:center;background:linear-gradient(var(--c),var(--c)),url(assets/art/puzzle/o_gem.webp) center/100% 100%;background-blend-mode:hard-light;filter:brightness(.72);clip-path:polygon(19% 1%,77% 1%,99% 34%,51% 99%,1% 34%);color:#fff;font-size:25px;padding-bottom:12px;box-sizing:border-box;text-shadow:0 0 3px #000,0 0 3px #000;transition:filter .4s}.gm .on b{filter:none}.gm small{display:block;height:16px;line-height:14px;font-size:15px;letter-spacing:1px}.pal{display:inline-flex;gap:8px;vertical-align:middle}.pal button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:3px solid #fff8}
+.mm7{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0}.mm7 b{padding:4px 9px;background:#fbf3dc;border-radius:3px;box-shadow:0 1px 3px #0005;font-size:15px;color:#33291c}.pv{width:300px;height:112px;margin:0 auto;overflow:hidden;border:6px solid #6d4a2c;border-radius:6px;box-sizing:content-box;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;position:relative;max-width:100%}.pn7{display:flex;width:2400px;height:100%;transform:translateX(-700px);background:url(assets/art/puzzle/v_mead.webp) 0 74%/800px 210px}.pn7 span{position:relative;width:100px;display:grid;place-items:center;border-left:1px dashed #0002;box-sizing:border-box}.pn7 b{width:50px;height:50px;display:grid;place-items:center;background:#fbf3dc;border-radius:4px;font-size:25px;color:#33291c}.pn7 i{position:absolute;top:4px;font-style:normal;font-weight:700;color:#b3261e;font-size:16px}.pv::after{content:"";position:absolute;left:100px;width:100px;bottom:0;height:5px;background:#c8452f}
 .ln7{--x:50%;--y:50%;position:relative;width:288px;height:210px;margin:0 auto;border-radius:6px;overflow:hidden;background:#fbf8ea;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}.ln7 svg{position:absolute;inset:0;width:288px;height:210px}.ln7 text{font-size:21px;font-weight:700;fill:#33291c}.ln7 .cl text{filter:blur(6px);opacity:.6}.ln7 .cl{-webkit-mask:radial-gradient(circle 23px at var(--x) var(--y),transparent 96%,#000);mask:radial-gradient(circle 23px at var(--x) var(--y),transparent 96%,#000)}.ln7 .wy{-webkit-mask:radial-gradient(circle 23px at var(--x) var(--y),transparent 96%,#000);mask:radial-gradient(circle 23px at var(--x) var(--y),transparent 96%,#000)}.ln7 .wy path{fill:none;stroke:#c8452f;stroke-width:2;opacity:.55}.ln7 .wy circle{fill:#c8452f;opacity:.55}.bb{position:absolute;left:var(--x);top:var(--y);width:46px;height:46px;margin:-23px;box-sizing:border-box;border-radius:50%;border:2px solid #6fae9a;box-shadow:inset 3px 4px 6px #fff}
 .vn{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;width:290px;margin:0 auto;background:#8a6138;padding:8px;border-radius:6px;box-sizing:border-box}.vn span{height:66px;text-align:center;font-size:34px;line-height:46px;border-bottom:5px solid #5d3d22;background:#c79a63}.vn small{display:flex;gap:3px;justify-content:center}.vn small i{width:9px;height:9px;border:1px solid #33220e;border-radius:2px;background:#f6e8c4;box-sizing:border-box}.vn small .on{background:#c8452f}.s-vanish.on .gn{font-size:0}.s-vanish.on .gn small{visibility:hidden}.cs-sens::after{content:"";position:absolute;inset:-10px;background:#0a0a0c;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:3}.cs-sens.shut::after{opacity:1}
 .dm{position:relative;width:264px;margin:0 auto;padding-bottom:52px}.dr7,.dl7{position:absolute;font-style:normal;line-height:1}.dr7{left:4px;bottom:0;font-size:44px}.dl7{left:50px;top:calc(100% - 38px);font-size:30px;filter:drop-shadow(0 2px 2px #0008)}.dm b{place-items:center start;padding-left:9px}
@@ -1359,7 +1362,7 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 @media (prefers-reduced-motion:reduce){.s-globe.on u{animation:none}}
 .ly7{width:264px;height:264px;margin:0 auto}.ly7 .cs-g7{height:264px;grid-auto-rows:1fr;transition:transform .6s}.ly7 b{height:auto}.ly7 span{display:block;line-height:1}.s-lying.on .cs-g7{transform:rotate(-90deg)}
 .s-ink .pp7{fill:#f8f1dd;transition:fill .5s}.s-ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}.k7{stroke:#17171c;stroke-width:3}.w7{stroke:#f8f1dd}.s-ink.on .pp7{fill:#17171c}
-.cs-hours{width:220px;margin:8px auto;padding:10px;box-sizing:border-box;text-align:center;background:#bfe0ee;border:6px solid #6d4a2c;border-radius:8px;transition:background .3s;color:#33291c}.cs-hours.nt{background:#26345a;color:#f3efe6}.cs-hours i{display:block;font-style:normal;font-size:18px}.cs-hours b{display:grid;place-items:center;width:74px;height:74px;margin:6px auto;background:#fbf3dc;color:#33291c;border-radius:50%;font-size:34px}.cs-hours input{width:100%;height:40px;margin:0}.mm7 .dt7{display:block;width:22px;height:22px;border-radius:50%;margin:2px 0}
+.cs-hours{width:220px;margin:8px auto;padding:10px;box-sizing:border-box;text-align:center;background:#bfe0ee url(assets/art/puzzle/v_sky.webp) center/cover;border:6px solid #6d4a2c;border-radius:8px;transition:background .3s;color:#33291c}.cs-hours.nt{background:#26345a url(assets/art/puzzle/v_night.webp) 50% 0/150% auto;color:#f3efe6}.cs-hours i{display:block;font-style:normal;font-size:18px}.cs-hours b{display:grid;place-items:center;width:74px;height:74px;margin:6px auto;background:#fbf3dc;color:#33291c;border-radius:50%;font-size:34px}.cs-hours input{width:100%;height:40px;margin:0}.mm7 .dt7{display:block;width:22px;height:22px;border-radius:50%;margin:2px 0}
 .bb7{position:relative;width:280px;height:150px;margin:0 auto;box-sizing:border-box;background:#2f5a48;border:8px solid #8a6138;border-radius:4px;display:grid;place-items:center;color:#f4f6ee}.bb7 b{font-size:64px;line-height:1}.bb7 i{position:absolute;right:8px;top:6px;font-style:normal;font-size:16px;background:#fbf3dc;color:#33291c;padding:1px 8px;border-radius:10px}
 .tb7{display:flex;gap:8px;align-items:center;width:210px;height:34px;margin:0 auto 8px;padding:0 12px;box-sizing:border-box;background:#d9dce2;border-radius:10px 10px 0 0;color:#33291c}.s-tabtalk .cs-g7{width:300px;gap:4px;padding:8px}.s-tabtalk .cs-g7 b{height:40px}.s7{position:absolute;left:1px;top:-3px;font-style:normal;font-size:13px;color:#c8452f}
 .s-shade .cs-g7 b{height:74px;align-content:end;font-size:17px;padding-bottom:3px;box-sizing:border-box}.o7,.h7{position:absolute;top:4px;left:0;right:0;text-align:center;font-style:normal;font-size:32px;line-height:1.25}.h7{opacity:0;filter:brightness(0)}.s-shade .cs-g7 b,.s-shade .cs-g7{transition:background .3s}.s-shade.on .cs-g7 b{background:#8f96a8}.s-shade.on .o7{opacity:0}.s-shade.on .h7{opacity:.85}
@@ -1382,16 +1385,16 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .startwin .plic [aria-checked=true]{color:#ffe2a0}.plic [aria-checked=true] i{color:#2a2010;background:linear-gradient(180deg,#ffe6a6,#e2ac45);border-color:#ffe9b8;box-shadow:0 0 14px #ffce6a66;transform:none}
 @media (prefers-reduced-motion:reduce){.plic i{transition:none}}
 /* 結末：扉の向こうの夜明け（真）と、暗がりで光る札の言葉（偽り） */
-.fx-gate.quick{--g:.3s}.fx-gate>.sky,.fx-gate>.gloom{position:absolute;inset:0}.fx-gate>.sky{background:linear-gradient(#5b7fc0,#f3b98a 52%,#ffe2a0 74%,#ffd07a);animation:fxsky .45s ease-out calc(var(--g,.85s) + .72s) both,fxout .35s ease-in calc(var(--g,.85s) + 1.4s) forwards}@keyframes fxsky{from{opacity:0}to{opacity:1}}
-.fx-gate>.sun{position:absolute;left:50%;top:50%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:#fff6d2;box-shadow:0 0 70px 34px #ffdf8c;animation:fxsun .6s ease-out calc(var(--g,.85s) + .72s) both,fxout .35s ease-in calc(var(--g,.85s) + 1.4s) forwards}@keyframes fxsun{from{transform:translateY(9vh);opacity:0}to{transform:none;opacity:1}}
-.fx-gate.quick .lf{animation-duration:.5s}.fx-gate.quick .ho{animation-duration:.25s;animation-delay:.05s}.fx-gate.quick>.dpic{animation-duration:.5s;animation-delay:.45s}.fx-gate.quick>.sky,.fx-gate.quick>.sun{animation-duration:.3s,.3s;animation-delay:.68s,1.15s}
+.fx-gate.quick{--g:.3s}.fx-gate>.sky,.fx-gate>.gloom{position:absolute;inset:0}.fx-gate>.sky{background:#fff1d6;animation:fxsky .45s ease-out calc(var(--g,.85s) + .72s) both,fxout .35s ease-in calc(var(--g,.85s) + 1.4s) forwards}@keyframes fxsky{from{opacity:0}to{opacity:1}}
+.fx-gate>.sky:not(.o)>.back{animation:fxsky .35s ease-out calc(var(--g,.85s) + .95s) both}
+.fx-gate.quick .dlf{animation-duration:.5s}.fx-gate.quick .ho{animation-duration:.25s;animation-delay:.05s}.fx-gate.quick>.dpic{animation-duration:.5s;animation-delay:.45s}.fx-gate.quick>.sky,.fx-gate.quick>.sun{animation-duration:.3s,.3s;animation-delay:.68s,1.15s}
 .fx-gate>.gloom{background:#0b0d18;animation:fxsky .4s ease-out 1.5s both,fxout .3s ease-in 2.3s forwards}.fx-gate>.lit{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:320px;animation:fxout .3s ease-in 2.3s forwards}.fx-gate>.lit b{font:700 22px/1.5 "Zen Old Mincho",serif;color:#ffe9b0;opacity:.12;animation:fxlit .5s ease-out both}@keyframes fxlit{from{opacity:.12;text-shadow:none}to{opacity:1;text-shadow:0 0 14px #ffc93a}}
 .fx-gate>.fxw{grid-area:1/1;align-self:center}.fx-gate>.lit{grid-area:1/1;place-self:center;align-content:center;animation:fxsky .3s ease-out 1.5s both,fxout .3s ease-in 2.3s forwards}
-.dawned{background:linear-gradient(#7d9bd0,#f1bd92 55%,#ffe0a2)!important}
+@media (orientation:portrait){.fx-gate>.sky>.back.scn>.fr:not(.sq){transform:translate(-36%,-50%)}}.fx-gate .in>.back,.fx-gate>.sky>.back{position:absolute;inset:0}
 /* 夜と色のしかけ（mech9.js） */
 .s-neon9 .bd9{fill:#5b5f6b;stroke:#2c2f38;stroke-width:4;transition:fill .5s}.s-neon9 path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:#d7dbe2;transition:stroke .4s}.s-neon9.on .bd9{fill:#0d0f16}.s-neon9.on .dd9{stroke:#b9c1d0}.s-neon9.on .lt9{stroke:#ff4f9a}
 .nk9{display:flex;gap:6px;justify-content:center;margin:6px 0}.nk9 svg{border:3px solid #fbf3dc;box-shadow:0 1px 3px #0006;border-radius:2px}
-.wd9 .sk9{fill:#a9d6ee;transition:fill .5s}.s-tsuki9.on .sk9,.s-mado9.on .sk9{fill:#141c33}.wd9 .hl9{fill:#7fa765;transition:fill .5s}.s-tsuki9.on .hl9{fill:#0b101d}.wd9 .mo9,.s-tsuki9.on .su9{opacity:0}.s-tsuki9.on .mo9.at9{opacity:1}
+.wd9 .sk9{fill:#a9d6ee;transition:fill .5s}.s-tsuki9.on .sk9,.s-mado9.on .sk9{fill:#141c33}.wd9 .mo9,.wd9 .nt9,.s-tsuki9.on .su9{opacity:0}.wd9 .nt9{transition:opacity .5s}.s-tsuki9.on .nt9{opacity:1}.s-tsuki9.on .mo9.at9{opacity:1}
 .ky9{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:290px;margin:6px auto 0;padding:6px;box-sizing:border-box;background:#8a6138;border-radius:4px}.ky9 span{display:grid;justify-items:center;height:52px;background:#fbf3dc;border-radius:3px;color:#33291c;line-height:1.15;transition:background .4s}.ky9 small{font-size:16px;color:#6b5a40}.ky9 b{font-size:21px}.ky9 .td9{box-shadow:0 0 0 3px #d0402b;background:#fff6cf}.s-tsuki9.on .ky9 span{background:#2a2f3f;color:#2a2f3f;box-shadow:none}.s-tsuki9.on .ky9 small{color:#2a2f3f}
 .ho9{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 12px;width:290px;margin:0 auto;padding:10px 16px 8px;box-sizing:border-box;background:#cfae7d;border-top:10px solid #7c3b2a;border-radius:8px 8px 0 0;transition:background .5s}.ho9 i{display:grid;place-items:center;height:32px;font-style:normal;font-weight:700;font-size:17px;background:#dbe9ee;color:#33291c;border:3px solid #6d4a2c;border-radius:3px;transition:background .5s,color .5s}.s-yado9.on .ho9{background:#2b2a33}.s-yado9.on .ho9 i{background:#10131c;color:#a9b2c6}.s-yado9.on .ho9 .li9{background:#ffd34d;color:#33220e;box-shadow:0 0 10px #ffd34d}
 .kb9{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:290px;margin:0 auto;padding:8px;box-sizing:border-box;background:#8a6138;border-radius:0 0 6px 6px}.kb9 span{position:relative;height:48px;background:#f6e8c4;border-radius:3px;color:#33220e}.kb9 small{position:absolute;left:4px;top:1px;font-size:16px;line-height:1.2;font-weight:700;color:#8a2f1d}.kb9 b{position:absolute;left:7px;bottom:4px;font-size:21px;line-height:1}.kb9 u{position:absolute;right:4px;top:7px;width:28px;height:36px;box-sizing:border-box;text-decoration:none;font-size:20px;line-height:34px;text-align:center;letter-spacing:-3px;border-radius:4px;background:#d9c493}
@@ -1431,14 +1434,14 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .ln8{opacity:0;transition:opacity .5s .9s}.ln8 path{fill:none;stroke:#33291c;stroke-width:1.8}.s-kite8.on .ln8{opacity:1}.kt8{transform:translate(var(--x),var(--y)) rotate(78deg);transition:transform 1.1s cubic-bezier(.3,.1,.3,1)}.s-kite8.on .kt8{transform:translate(var(--u),var(--v))}
 .ca8 b{padding:3px;line-height:0}.ca8.mm7{gap:4px}.kz8{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;width:300px;margin:0 auto}.kz8 span{display:grid;justify-items:center}.kz8 b{margin-top:2px;width:34px;height:34px;display:grid;place-items:center;background:#f6e8c4;border:2px solid #7a5330;border-radius:4px;box-sizing:border-box;font-size:20px;color:#33220e}.ri8{opacity:0;transition:opacity .5s}.pt8{transition:opacity .4s}.s-kaza8.on .ri8{opacity:1}.s-kaza8.on .pt8{opacity:0}.s-kaza8.on .rt8{animation:rt8 .5s linear infinite}@keyframes rt8{to{transform:rotate(360deg)}}
 .bt8{transition:transform .6s ease-out}.s-boat8.on .bt8{transform:translateX(var(--d));transition-duration:1.2s}.s-boat8 .pa8{margin-top:8px}
-.ec8{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 5px;width:280px;margin:0 auto;padding:10px 6px;box-sizing:border-box;background:#a89a84;border-radius:40px 60px 6px 6px}.ec8 span{display:grid;justify-items:center}.ec8 i{position:relative;width:60px;height:46px;border-radius:50% 50% 10px 10px;background:radial-gradient(ellipse at 50% 70%,#0c0b0a 60%,#4a4238)}.ec8 b{margin-top:-6px;z-index:1;width:34px;height:32px;display:grid;place-items:center;background:#f6e8c4;border-radius:4px;font-size:20px;color:#33220e}.ec8 u{position:absolute;left:50%;top:44%;border:4px solid #ffe08a;border-radius:50%;opacity:0;transform:translate(-50%,-50%);box-sizing:border-box}.ec8 u:nth-child(1){width:20px;height:20px}.ec8 u:nth-child(2){width:44px;height:44px}.ec8 .on u{opacity:1}.hit8 .ec8{background:#c9bca4}
+.ec8{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 5px;width:280px;margin:0 auto;padding:10px 6px;box-sizing:border-box;background:#a89a84;border-radius:40px 60px 6px 6px}.ec8 span{display:grid;justify-items:center}.ec8 i{position:relative;width:60px;height:46px;background:url(assets/art/puzzle/o_cave.webp) center/100% 100% no-repeat}.ec8 b{margin-top:-6px;z-index:1;width:34px;height:32px;display:grid;place-items:center;background:#f6e8c4;border-radius:4px;font-size:20px;color:#33220e}.ec8 u{position:absolute;left:50%;top:44%;border:4px solid #ffe08a;border-radius:50%;opacity:0;transform:translate(-50%,-50%);box-sizing:border-box}.ec8 u:nth-child(1){width:20px;height:20px}.ec8 u:nth-child(2){width:44px;height:44px}.ec8 .on u{opacity:1}.hit8 .ec8{background:#c9bca4}
 .cv8{display:grid;grid-template-columns:repeat(6,1fr);width:258px;margin:0 auto 8px;border:7px solid #4a3f33;border-radius:4px;box-sizing:border-box;background:#4a3f33;gap:1px}.cv8 b,.cv8 i{height:36px;display:grid;place-items:center}.cv8 b{background:#efe0bd;font-size:19px;color:#33220e}.nx8 circle{fill:#2b323d;stroke:#d9d2c2;stroke-width:1.5}.nx8 text{fill:#d9d2c2;font-weight:700}.nx8 .on circle{fill:#ffd23e}.nx8 .on text{fill:#33220e}
 @media (prefers-reduced-motion:reduce){.s-tie8.on .mv8{animation:none}.s-tie8.on .v0{transform:translateX(-10px)}.s-tie8.on .v1{transform:translateY(-11px)}.s-tie8.on .v2{transform:rotate(-32deg)}.s-tie8.on .v3{transform:rotate(180deg)}.s-tie8.on .v4{transform:scale(.5)}.s-tie8.on .v5{transform:scaleX(.3)}.s-pend8.on .sw8,.s-pend8.on .sx8,.s-kaza8.on .rt8{animation:none}.s-pend8.on .tk8,.s-bug8.on .dt8{display:block}}
 /* 体の向き・傾きのしかけ（mech10.js） */
 .sljj{width:180px;height:44px;margin:0;vertical-align:middle;accent-color:#a8321f}.rwjj{display:inline-flex;align-items:center;gap:6px;font-size:20px;vertical-align:middle}.s-wirejj [data-drjj],.s-waterjj [data-drjj],.s-depthjj [data-drjj]{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.injj [data-drjj]{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .s-echojj .pv,.s-mapjj .pv{border-width:4px}.ecjj .pn7{background:linear-gradient(#dfe5e8 60%,#c3cfd4 60%)}.ecjj .pn7 b{opacity:.85;margin-top:22px;border-radius:50% 50% 4px 4px}.ecjj .pn7 i{top:3px;color:#33291c;font-size:18px;white-space:nowrap}.ecjj .pn7 .ok{color:#b3261e}
 .wijj{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:300px;margin:0 auto}.wijj .cs-svg{margin:0}.brjj{fill:none;stroke:#2f3b44;stroke-width:1.15;stroke-linecap:round}
-.mpjj{margin:2px auto 6px}.mvjj{height:128px}.mvjj .pn7{background:linear-gradient(#a9d6ee 34%,#a5c48b 34% 52%,#7fa765 52%)}.mvjj .pn7 b{position:absolute;left:50%}.mvjj .pn7 .fr{top:12px;width:32px;height:32px;margin-left:-16px;font-size:18px}.mvjj .pn7 .nr{bottom:12px;width:56px;height:56px;margin-left:-28px;font-size:29px}.mvjj .pn7 i{left:1px;top:-2px;font-size:32px}
+.mpjj{margin:2px auto 6px}.mvjj{height:128px}.mvjj .pn7{background-position:0 96%}.mvjj .pn7 b{position:absolute;left:50%}.mvjj .pn7 .fr{top:12px;width:32px;height:32px;margin-left:-16px;font-size:18px}.mvjj .pn7 .nr{bottom:12px;width:56px;height:56px;margin-left:-28px;font-size:29px}.mvjj .pn7 i{left:1px;top:-2px;font-size:32px}
 .wtjj text{font-size:22px;font-weight:700;fill:#33291c}.wsjj{fill:#5fb0cc;opacity:.55}.wljj{stroke:#1d6f93;stroke-width:2.5}
 .dpjj{position:relative;width:296px;margin:0 auto;overflow:hidden;background:#cfe0d2;border:8px solid #6d4a2c;border-radius:4px;box-sizing:content-box;max-width:calc(100% - 16px)}.wpjj{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#b9d0bd 0 12px,#d6e5d8 12px 24px);background-position:4px 0}.dpjj b{position:absolute;width:34px;height:36px;margin-left:-17px;display:grid;place-items:center;background:#fbf3dc;border:1.5px solid #8a6138;border-radius:3px;box-sizing:border-box;font-size:20px;color:#33291c}
 .injj{display:grid;grid-template:40px auto 40px/36px auto 36px;gap:2px;justify-content:center;place-items:center}.injj .cs-svg{grid-area:2/2;margin:0;max-width:228px}.injj .cs-btn{padding:0;width:64px;min-height:40px}.injj [data-q=u]{grid-area:1/2}.injj [data-q=d]{grid-area:3/2}.injj [data-q=l]{grid-area:2/1;width:36px;height:64px}.injj [data-q=r]{grid-area:2/3;width:36px;height:64px}.injj text{font-size:21px;font-weight:700;fill:#33220e}.s-innerjj .cs-sb{margin-top:4px}
@@ -1454,21 +1457,21 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .tk_a12{width:300px;margin:0 auto;padding:6px 6px 8px;box-sizing:border-box;background:#efe4c8;border-radius:8px}.tk_a12 p{display:grid;place-items:center;margin:0 0 4px}.tk_a12 .su{display:none}.s-doll12.on .tk_a12 .su{display:block}.s-doll12.on .tk_a12 .cm{display:none}.tk_a12 div{display:grid;grid-template-columns:88px 96px 96px;gap:5px 4px;align-items:center}.tk_a12 .cs-btn{padding:4px;font-size:18px}.tk_a12 i{display:grid;height:44px;font-style:normal;border:1.5px dashed #c5b286;border-radius:6px;box-sizing:border-box}.tk_a12 i:has(b){border-color:transparent}.tk_a12 i b{font-size:18px}
 .wp_a12{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:310px;max-width:100%;margin:0 auto 2px}.wp_a12.n6{gap:0 14px;width:250px}.wp_a12 span{position:relative;display:grid}.wp_a12 small{text-align:center;font-size:13px;line-height:14px}.wh_a12{transform:rotate(var(--r,0deg));transition:transform .4s}.ch_a12{transform:rotate(calc(var(--r,0deg)*-1));transition:transform .4s}.s-turn12.on .wh_a12,.s-turn12.on .ch_a12{transition:transform 1.7s cubic-bezier(.2,.75,.35,1.06)}.s-turn12 .cs-sb{margin-top:2px}
 .sn_a12 p{position:relative;width:290px;margin:0 auto;height:auto;border-bottom:6px solid #8f6a44}.sn_a12 p i{display:block;height:8px;border-bottom:1px solid #6b4c2c;box-sizing:border-box;transition:opacity .4s,transform .4s}.sn_a12 p .go{opacity:0;transform:translateX(60px)}.sn_a12 .cs-svg{margin-top:4px}.ly_a12{transition:transform .5s ease-in,opacity .5s}.ly_a12.go{transform:translateX(120px);opacity:0;pointer-events:none}
-.wn_a12 .cs-svg{margin:0 auto 6px}.sk_a12{fill:var(--k,#f3d9bd);transition:fill .5s}.su_a12{transform:translate(var(--x,22px),var(--y,62px));transition:transform .5s;fill:#ffd23e;stroke:#e8912a;stroke-width:2}.dk_a12{fill:#1c2450;opacity:var(--d,0);transition:opacity .5s}.nt_a12{list-style:none;width:296px;margin:0 auto;padding:0;display:grid;gap:4px}.nt_a12 li{background:#fffdf6;border:1px solid #cdb98a;border-radius:3px;padding:2px 8px;text-align:left;font-size:16px;line-height:1.35;color:#33220e}.nt_a12 li b{font-size:19px;color:#a3321f}.nt_a12 span{display:inline-block;margin-left:6px}
+.wn_a12 .cs-svg{margin:0 auto 6px}.sk_a12{fill:var(--k,#ffd3a6);mix-blend-mode:multiply;transition:fill .5s}.su_a12{transform:translate(var(--x,22px),var(--y,42px));transition:transform .5s}.dk_a12{fill:#1c2450;opacity:var(--d,0);transition:opacity .5s}.nt_a12{list-style:none;width:296px;margin:0 auto;padding:0;display:grid;gap:4px}.nt_a12 li{background:#fffdf6;border:1px solid #cdb98a;border-radius:3px;padding:2px 8px;text-align:left;font-size:16px;line-height:1.35;color:#33220e}.nt_a12 li b{font-size:19px;color:#a3321f}.nt_a12 span{display:inline-block;margin-left:6px}
 .jr_a12{display:flex;justify-content:center;gap:5px;margin:2px 0}.jr_a12+.cs-sm{margin-bottom:4px}.jr_a12 b{width:40px;height:40px;display:grid;place-items:center;font-size:21px;background:#f6e8c4;border:2px solid #7a5330;border-radius:4px;box-sizing:border-box;color:#33220e}.ld_a12{display:grid;gap:5px;width:312px;max-width:100%;margin:0 auto}.ld_a12>div{display:flex;gap:4px;align-items:center;background:#fffdf6;border:1px solid #cdb98a;border-radius:6px;padding:3px 4px}.ld_a12 ul{flex:1;list-style:none;margin:0;padding:0}.ld_a12 li{display:flex;align-items:center;justify-content:space-between;height:28px;font-size:16px;letter-spacing:-.04em;white-space:nowrap;color:#33220e}.ld_a12 li:first-child{border-bottom:1px dashed #cdb98a}.ns_a12{fill:none;stroke:#6b7a6b;stroke-width:1.3;transition:opacity .4s}.wv_a12{fill:none;stroke:#b3261e;stroke-width:2.2;opacity:0;transition:opacity .4s}.s-liar12.on .ns_a12{opacity:0}.s-liar12.on .wv_a12{opacity:1}
 @media (prefers-reduced-motion:reduce){.lf_a12,.wh_a12,.ch_a12,.s-turn12.on .wh_a12,.s-turn12.on .ch_a12,.ly_a12,.sn_a12 p i,.su_a12{transition:none}}
 /* 担当B（mech12.js） */
-.gh_b12{width:290px;margin:0 auto}.wn_b12{position:relative;height:58px;border:6px solid #6d4a2c;box-sizing:border-box;background:linear-gradient(#bfe3f5,#e9f6fb);overflow:hidden;transition:background .4s}.wn_b12::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#6d4a2c}.wn_b12 button{position:absolute;top:0;left:0;width:50%;height:100%;min-height:44px;padding:0;border:0;border-radius:0;background:repeating-linear-gradient(90deg,#a8483a 0 10px,#8f3a2e 10px 20px);color:#fff;font-size:16px;font-weight:700;text-shadow:0 0 3px #000;transition:transform .35s}[data-s='1']>.wn_b12 button{transform:translateX(100%)}
+.gh_b12{width:290px;margin:0 auto}.wn_b12{position:relative;height:58px;border:6px solid #6d4a2c;box-sizing:border-box;background:linear-gradient(#bfe3f5,#e9f6fb);overflow:hidden;transition:background .4s}.wn_b12::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#6d4a2c}.wn_b12 button{position:absolute;top:0;left:0;width:50%;height:100%;min-height:44px;padding:0;border:0;border-radius:0;background:url(assets/art/puzzle/o_curt.webp) top/100% 150%;color:#fff;font-size:16px;font-weight:700;text-shadow:0 0 3px #000;transition:transform .35s}[data-s='1']>.wn_b12 button{transform:translateX(100%)}
 .pp_b12{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;background:#8a6138}.pp_b12 span{position:relative;height:58px;background:#fffbe6;transition:background .35s;display:grid;place-items:center;color:#33220e}[data-s='0'] .pp_b12 span:nth-child(4n+1),[data-s='0'] .pp_b12 span:nth-child(4n+2),[data-s='1'] .pp_b12 span:nth-child(4n+3),[data-s='1'] .pp_b12 span:nth-child(4n){background:#a89f8a}.pp_b12 b{font-size:23px;margin-top:20px;line-height:1.2}.pp_b12 i{position:absolute;top:6px;left:0;right:0;display:flex;justify-content:center;gap:3px;opacity:0}.pp_b12 u{width:9px;height:9px;text-decoration:none;border-radius:50%;background:#8dffb0;box-shadow:0 0 7px #4dff8a}
 .s-ghosts12.on .wn_b12{background:#0d1222}.s-ghosts12.on .wn_b12 button{filter:brightness(.4)}.s-ghosts12.on .gh_b12 .pp_b12 span{background:#10151c}.s-ghosts12.on .pp_b12 b{color:#5d6a80}.s-ghosts12.on .gw_b12 i{opacity:1}
 .bl_b12{display:flex;align-items:center;justify-content:center;gap:2px;width:fit-content;margin:4px auto;padding:5px 8px;background:#fffdf4;box-shadow:0 1px 4px #0005}.bl_b12 i{font-style:normal;font-size:10px;color:#8a7a5c}.bo_b12{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 0;width:290px;margin:0 auto;padding:6px 0;background:#8a6138;border-radius:4px}.bo_b12 span{display:grid;justify-items:center}.bo_b12 b{min-width:34px;font-size:20px;line-height:30px;text-align:center;background:#fbf3dc;color:#33220e;border-radius:3px}.mx_b12,.dr_b12{opacity:0}.s-mix12.on .bo_b12 svg{animation:cs_shk_b12 .8s}.s-mix12.on .pa_b12 .mx_b12{opacity:1;transition:opacity .7s}.s-mix12.on .dr_b12{opacity:1}.s-mix12.on .pa_b12 .dr_b12{opacity:0;transition:opacity .7s}.s-mix12.dn_b12 .oi_b12 .dr_b12{opacity:0;transition:opacity .9s}@keyframes cs_shk_b12{0%,to{transform:none}20%,60%{transform:translateY(-7px) rotate(7deg)}40%,80%{transform:translateY(5px) rotate(-7deg)}}
-.s-depth12 .sk_b12{fill:#bfe0ee;transition:fill .5s}.s-depth12 .gr_b12{fill:#cdbb93;transition:fill .5s}.gl_b12{fill:none;stroke:#a8946a;stroke-width:1.3}.po_b12{fill:#ffd75a;opacity:0;transition:opacity .5s}.lt_b12 ellipse,.of_b12 ellipse{fill:#f3e6cf;stroke:#8a5a3a;stroke-width:1.5;transition:fill .5s}.s-depth12 text{font-size:18px;font-weight:700;fill:#33220e;transition:fill .5s}.s-depth12.on .sk_b12{fill:#10162b}.s-depth12.on .gr_b12{fill:#262b3c}.s-depth12.on .gl_b12{stroke:#3a4157}.s-depth12.on .po_b12{opacity:.92}.s-depth12.on .lt_b12 ellipse{fill:#ffd75a}.s-depth12.on .of_b12 ellipse{fill:#3b4053;stroke:#565d74}.s-depth12.on .of_b12 text{fill:#aab1c6}
+.s-depth12 .sk_b12{fill:#bfe0ee;transition:fill .5s}.s-depth12 .gr_b12{fill:#cdbb93;transition:fill .5s}.gl_b12{fill:none;stroke:#a8946a;stroke-width:1.3}.po_b12{fill:#ffd75a;opacity:0;transition:opacity .5s}.lt_b12 ellipse,.of_b12 ellipse{fill:#fff0;transition:fill .5s}.s-depth12 image{transition:opacity .5s}.s-depth12.on .of_b12 image{opacity:.3}.s-depth12 text{font-size:18px;font-weight:700;fill:#33220e;transition:fill .5s}.s-depth12.on .sk_b12{fill:#10162b}.s-depth12.on .gr_b12{fill:#262b3c}.s-depth12.on .gl_b12{stroke:#3a4157}.s-depth12.on .po_b12{opacity:.92}.s-depth12.on .lt_b12 ellipse{fill:#ffd75ab8}.s-depth12.on .of_b12 text{fill:#aab1c6}
 .nm_b12{font-size:23px;font-weight:700;fill:#22262e}.bx_b12{transition:transform .35s ease-in}.bx_b12.fl_b12{transform:translate(var(--x),var(--y))}.tp_b12{width:286px;min-height:30px;box-sizing:border-box;margin:4px auto;padding:3px 8px;background:#fffdf4;color:#22262e;font-size:17px;line-height:24px;box-shadow:0 1px 3px #0005;text-align:left}.tp_b12 i{font-style:normal;font-size:16px;color:#6b5a40;margin-right:8px}.tp_b12 span{font-weight:700}.tg_b12{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:290px;margin:6px auto 0}.tg_b12 span{display:grid;justify-items:center;width:42px;padding:1px 0;background:#fbf3dc;border:1.5px solid #8a6138;border-radius:4px;color:#33220e;line-height:1.25}.tg_b12 small{font-size:16px;font-weight:700;color:#8a2f1d}.tg_b12 b{font-size:20px}
 .rc_b12{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:308px;margin:0 -2px;--p:#fffdf6}.rc_b12>div{padding:4px 6px 8px;background:var(--p);color:#22262e;box-shadow:0 1px 4px #0006;transition:background .3s}.rc_b12 small{display:block;text-align:center;font-size:16px;border-bottom:1px dashed #0006}.rc_b12 p{display:flex;align-items:baseline;justify-content:space-between;margin:5px 0;line-height:1.3;white-space:nowrap}.rc_b12 b{font-size:18px}.rc_b12 u{font-size:16px;font-weight:700;text-decoration:none}.rc_b12 i{font-style:normal;font-size:16px}.rc_b12 .r_b12{color:#d8301c}.rc_b12 .b_b12{color:#2058c8}.rc_b12 .no_b12{border-top:1px dashed #0006;padding-top:5px}.rc_b12 .no_b12 u{font-size:18px}.rc_b12[data-k='赤']{--p:#ee7a69}.rc_b12[data-k='青']{--p:#7ba6ea}.rc_b12[data-k='黄']{--p:#f5d567}.rc_b12[data-k='緑']{--p:#83c78e}.rc_b12[data-k='赤'] .r_b12,.rc_b12[data-k='青'] .b_b12{color:transparent}.rc_b12[data-k='赤'] .b_b12,.rc_b12[data-k='緑'] .r_b12{color:#3a1f2c}.rc_b12[data-k='青'] .r_b12{color:#5a1c30}
 .s-sora12 .sk_b12{fill:#cfeaf6;transition:fill .5s}.gp_b12{fill:none;stroke:#cfeaf6;stroke-width:8.6;stroke-linejoin:miter;transition:stroke .5s}.bd_b12{fill:#454a5e;transition:fill .5s}.wi_b12 rect{fill:#5d6379;transition:fill .5s}.s-sora12.on .sk_b12{fill:#141a2c}.s-sora12.on .gp_b12{stroke:#141a2c}.s-sora12.on .bd_b12{fill:#1b2134}.s-sora12.on .wi_b12 rect{fill:#262d43}.s-sora12.on .wi_b12 .w_b12{fill:#ffd75a}
-.ph_b12{display:flex;justify-content:center;gap:4px;margin:4px 0}.ph_b12 svg{border:2px solid #fbf3dc;box-shadow:0 1px 3px #0006;box-sizing:border-box}.ph_b12 path{fill:#262e4a}.l0_b12{fill:#8794a0;stroke:#4f5a66}.ln_b12{fill:#8794a0;stroke:#4f5a66}.ph_b12 .l0_b12{fill:none;stroke:none}.ph_b12 .ln_b12,.s-spots12.on .ln_b12{fill:#ffdc62;stroke:#fff3c0}.s-spots12 .sk_b12{fill:#c4e4f0;transition:fill .5s}.s-spots12 .gd_b12{fill:#d9c79c;transition:fill .5s}.pl_b12 path{transition:fill .5s}.s-spots12.on .sk_b12{fill:#10152a}.s-spots12.on .gd_b12{fill:#1a2036}.s-spots12.on .pl_b12 path{fill:#262e4a}.s-spots12.on .l0_b12{fill:none;stroke:none}
+.ph_b12{display:flex;justify-content:center;gap:4px;margin:4px 0}.ph_b12 svg{border:2px solid #fbf3dc;box-shadow:0 1px 3px #0006;box-sizing:border-box}.ph_b12 image{opacity:.26}.l0_b12{fill:#8794a0;stroke:#4f5a66}.ln_b12{fill:#8794a0;stroke:#4f5a66}.ph_b12 .l0_b12{fill:none;stroke:none}.ph_b12 .ln_b12,.s-spots12.on .ln_b12{fill:#ffdc62;stroke:#fff3c0}.s-spots12 .sk_b12{fill:#c4e4f0;transition:fill .5s}.s-spots12 .gd_b12{fill:#d9c79c;transition:fill .5s}.pl_b12 image,.qy_b12{transition:opacity .5s}.s-spots12.on .sk_b12{fill:#10152a}.s-spots12.on .gd_b12{fill:#1a2036}.s-spots12.on .pl_b12 image{opacity:.26}.s-spots12.on .qy_b12{opacity:.14}.s-spots12.on .l0_b12{fill:none;stroke:none}
 .s-skyline12 .gd_b12{fill:#a9bf8b;transition:fill .5s}.la_b12{fill:#ffd75a;stroke:#fff1b8;stroke-width:2;opacity:0;transition:opacity .4s}.tw_b12,.hi_b12{transition:opacity .4s}.s-skyline12.on .gd_b12{fill:#0f1422}.s-skyline12.on .tw_b12{opacity:.1}.s-skyline12.on .hi_b12{opacity:0}.s-skyline12.on .la_b12{opacity:1}
-.sn_b12{fill:#ecd9ab;transition:fill .5s}.st_b12{fill:#fbf6e6;stroke:#9a8a68;stroke-width:1.5;transition:fill .5s}.s-shadow12 text{font-size:20px;font-weight:700;fill:#33220e;transition:fill .5s}.dy_b12,.nt_b12{fill:#4a3b20;opacity:0;transition:opacity .4s}.dy_b12{opacity:.45}.s-shadow12.on .dy_b12{opacity:0}.s-shadow12.on .nt_b12.at_b12{opacity:1;fill:#000}.s-shadow12.on .sn_b12{fill:#4d5676}.s-shadow12.on .st_b12{fill:#7681a3;stroke:#2d344c}.s-shadow12.on text{fill:#fff}.ni_b12{display:flex;justify-content:center;gap:5px;margin:4px 0 0}.ni_b12 i{padding:2px 5px;font-style:normal;font-size:16px;color:#6b5a40;border-radius:4px}.ni_b12 .at_b12{background:#ffd98a;color:#33220e;font-weight:700}
+.sn_b12{fill:#ecd9ab;transition:fill .5s}.st_b12{fill:#fbf6e6;stroke:#9a8a68;stroke-width:1.5;transition:fill .5s}.s-shadow12 text{font-size:20px;font-weight:700;fill:#33220e;transition:fill .5s}.dy_b12,.nt_b12{fill:#4a3b20;opacity:0;transition:opacity .4s}.dy_b12{opacity:.45}.s-shadow12.on .dy_b12{opacity:0}.s-shadow12.on .nt_b12.at_b12{opacity:1;fill:#000}.sa_b12{transition:opacity .5s}.s-shadow12.on .sa_b12{opacity:.14}.s-shadow12.on .sn_b12{fill:#4d5676}.s-shadow12.on .st_b12{fill:#7681a3;stroke:#2d344c}.s-shadow12.on text{fill:#fff}.ni_b12{display:flex;justify-content:center;gap:5px;margin:4px 0 0}.ni_b12 i{padding:2px 5px;font-style:normal;font-size:16px;color:#6b5a40;border-radius:4px}.ni_b12 .at_b12{background:#ffd98a;color:#33220e;font-weight:700}
 @media (prefers-reduced-motion:reduce){.s-mix12.on .bo_b12 svg{animation:none}}
 /* 担当D（mech12.js） */
 .tr_d12{display:flex;justify-content:center;gap:6px;margin:14px 0 6px}.s-torn12.on .tr_d12{flex-direction:row-reverse}.tr_d12 button{position:relative;width:37px;min-width:0;height:88px;min-height:0;padding:0;border:0;border-radius:0;background:#f8efd9;box-shadow:0 1px 3px #0006;color:#22262e;flex:none}.tr_d12 b{display:grid;place-items:center;height:88px;font-size:22px}.tr_d12 svg{display:none;position:absolute;left:0;top:0}.s-torn12.on .tr_d12 b{display:none}.s-torn12.on .tr_d12 svg{display:block}.tr_d12 .now{translate:0 -10px;box-shadow:0 8px 6px #0006}
@@ -1478,7 +1481,7 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .pt_d12{display:flex;justify-content:center;gap:4px;margin:0 0 8px}.pt_d12 button{width:58px;height:56px;min-height:0;padding:0;border:0;background:none;display:grid;place-items:center}.pt_d12 svg{transition:transform .35s}.so_d12{display:grid;grid-template-columns:repeat(var(--n),56px);justify-content:center;gap:5px}.so_d12 span{position:relative;display:grid;justify-items:center;background:#e6ebf2;border-radius:7px;padding:2px 0 1px}.so_d12 b{font-size:19px;line-height:1.3;color:#22262e}.so_d12 i{position:absolute;left:5px;bottom:8px;width:10px;height:10px;border-radius:50%;background:#7c8696;border:2px solid #4a5361;box-sizing:border-box}.s-plug12.on .v_d12{background:#fff1b0}.s-plug12.on .v_d12 i{background:#ffc928;border-color:#c07a00;box-shadow:0 0 0 4px #ffd95a88}
 .hs_d12{--p:0deg;--m:0deg;position:relative;width:250px;height:250px;margin:0 auto}.pp_d12,.gl_d12{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;box-sizing:border-box;padding:5px;transition:transform .45s}.pp_d12{background:#fbf3dc;box-shadow:0 1px 5px #0006;transform:rotate(var(--p))}.pp_d12::after{content:"";position:absolute;left:0;top:0;border:9px solid;border-color:#b4552d transparent transparent #b4552d}.pp_d12 b{display:grid;place-items:center;font-size:21px;color:#22262e;transform:rotate(calc(var(--m) - var(--p)));transition:transform .45s}.gl_d12{transform:rotate(var(--m));background:#bfe0ee33;border:2px solid #8fb6c6;pointer-events:none}.gl_d12 span{display:grid;place-items:center}.gl_d12 i{position:relative;width:38px;height:38px;border-radius:50%;border:3px solid #2f6f9a;box-sizing:border-box}.gl_d12 u{position:absolute;left:-8px;top:-8px;width:17px;height:17px;border-radius:50%;background:#2f6f9a;color:#fff;font:700 13px/17px sans-serif;text-align:center;text-decoration:none}.s-hasty12 .cs-sb .cs-btn{min-width:52px}
 .su_d12{width:300px;margin:0 auto;text-align:center;color:#33291c}.no_d12{display:grid;grid-template-columns:repeat(9,30px);justify-content:center;padding:4px 6px 10px;background:#efe3c4;border:1px solid #cdbb90;box-shadow:0 1px 4px #0004;transition:background .3s}.no_d12 b{position:relative;display:grid;place-items:center;height:38px;font:500 19px/1 "Zen Old Mincho",serif}.no_d12 span{position:relative;top:4px}.no_d12 .li_d12::before{content:"";position:absolute;inset:9px 1px 1px;border-radius:4px;background:#fff9c9;box-shadow:0 0 0 2px #f0a81c}.no_d12 .rd_d12::after{content:"";position:absolute;left:11px;top:3px;width:8px;height:8px;border-radius:50%;background:#d0302a}.nt_d12 .no_d12{background:#a9adbd}.ck_d12{display:flex;justify-content:center;align-items:center;gap:8px;margin:8px 0 0}.ck_d12 i,.ck_d12 em{font-style:normal;font-size:22px;font-weight:700}.ck_d12 em{min-width:112px;font-size:18px;text-align:left}.su_d12 input{width:260px;height:44px}
-.od_d12{gap:4px;align-items:center;margin:2px 0 6px}.od_d12 b{font-size:16px}.od_d12 i{font-style:normal;font-size:13px}.me_d12{width:290px;margin:0 auto 8px;padding:4px 8px;box-sizing:border-box;background:#fff7d6;border:1px solid #d9c27a;font-size:14px;line-height:1.5}.ja_d12{display:grid;grid-template-columns:repeat(3,92px);justify-content:center;gap:6px}.ja_d12 span{position:relative;display:grid;justify-items:center;align-content:start;height:78px;box-sizing:border-box;padding-top:2px;background:#b5714a;border:2px solid #6b3a1c;border-radius:10px 10px 22px 22px}.ja_d12 i{font-style:normal;font-size:16px;font-weight:700;background:#fffdf6;border-radius:3px;padding:0 8px;line-height:1.45}.ja_d12 b{font-size:20px;line-height:1.35;color:#fff}.ja_d12 small{visibility:hidden;font-size:15px;font-weight:700;line-height:1.3;color:#3a1d0b;background:#ffe3b0;border-radius:9px;padding:0 6px}.ja_d12 .q1_d12{background:#cfe8f7}.ja_d12 .q2_d12{background:#fff}.s-swap12.on small{visibility:visible}.s-swap12.go_d12 .ja_d12 span{animation:jar_d12 .5s calc(var(--k)*45ms) 2}@keyframes jar_d12{25%{rotate:-6deg}75%{rotate:6deg}}
+.od_d12{gap:4px;align-items:center;margin:2px 0 6px}.od_d12 b{font-size:16px}.od_d12 i{font-style:normal;font-size:13px}.me_d12{width:290px;margin:0 auto 8px;padding:4px 8px;box-sizing:border-box;background:#fff7d6;border:1px solid #d9c27a;font-size:14px;line-height:1.5}.ja_d12{display:grid;grid-template-columns:repeat(3,92px);justify-content:center;gap:6px}.ja_d12 span{position:relative;display:grid;justify-items:center;align-content:start;height:94px;box-sizing:border-box;padding-top:19px;background:url(assets/art/puzzle/o_pot.webp) center/100% 100% no-repeat}.ja_d12 i{font-style:normal;font-size:16px;font-weight:700;background:#fffdf6;border-radius:3px;padding:0 8px;line-height:1.45}.ja_d12 b{font-size:20px;line-height:1.35;color:#fff;text-shadow:0 0 3px #4a1d08,0 0 3px #4a1d08}.ja_d12 small{visibility:hidden;font-size:15px;font-weight:700;line-height:1.3;color:#3a1d0b;background:#ffe3b0;border-radius:9px;padding:0 6px}.ja_d12 .q1_d12{background:#cfe8f7}.ja_d12 .q2_d12{background:#fff}.s-swap12.on small{visibility:visible}.s-swap12.go_d12 .ja_d12 span{animation:jar_d12 .5s calc(var(--k)*45ms) 2}@keyframes jar_d12{25%{rotate:-6deg}75%{rotate:6deg}}
 @media (prefers-reduced-motion:reduce){.s-swap12.go_d12 .ja_d12 span{animation:none}.pp_d12,.gl_d12,.pp_d12 b,.sh_d12,.pt_d12 svg{transition:none}}
 </style>
 </head>
@@ -3025,7 +3028,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "announceLines": [
         "乗客の皆さま、霧が晴れるまで船内でお待ちください。",
         "一部の部屋は、鍵がかかったままになっております。",
-        "救命ボートの鍵箱は、いつでもお使いいただけます。",
+        "甲板への扉は、いつでもお試しいただけます。",
         "日誌は、最初のページから読むのがおすすめです。"
       ],
       "start": {
@@ -3037,19 +3040,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "lines": [
             "地図をどうぞ。となりの部屋へは、廊下を歩いてすぐです。",
             "開かない扉は、道具で開くことがあります。",
-            "鍵箱は乗船口にあります。いつでも試せますよ。"
+            "甲板の扉は、乗船口の横にあります。いつでも試せますよ。"
           ],
           "art": "steward",
           "linesAlt": [
             [
               "地図でとなりの部屋を押せば、そこまで歩いて行けます。",
               "開かない扉は、見つけた道具で開くことがありますよ。",
-              "鍵箱は乗船口にあります。いつでもお試しください。"
+              "甲板の扉は、乗船口の横にあります。いつでもお試しください。"
             ],
             [
               "行きたい部屋は、地図でお確かめください。",
               "扉が開かないときは、手に入れた道具を使ってみてください。",
-              "乗船口の鍵箱は、いつでも使えますよ。"
+              "甲板の扉は、いつでも試せますよ。"
             ]
           ]
         },
@@ -3384,15 +3387,15 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "midIntro": "壁の海図に、これまでの答えを書き込む枠がある。",
       "bigIntro": "船長室の奥の金庫に、また枠が並んでいる。",
       "blank": "船の中で、開かない扉はもう無いようだ。",
-      "finalTitle": "救命ボートの鍵箱",
-      "finalScene": "鍵箱には、文字を合わせるダイヤルが{{windows}}つ。ふたの裏に「日誌の表紙だけを読む者は、海に出られぬ」と刻んである。",
+      "finalTitle": "甲板の扉",
+      "finalScene": "甲板の扉には、文字を合わせるダイヤルが{{windows}}つ。取っ手の横に「日誌の表紙だけを読む者は、海に出られぬ」と刻んである。",
       "bgm": "",
       "vars": {
         "place": "しろがね丸",
         "keeper": "船長",
-        "lock": "鍵箱のダイヤル",
+        "lock": "甲板の扉のダイヤル",
         "slot": "ダイヤル",
-        "opens": "鍵箱のふたが開いた"
+        "opens": "甲板の扉が開いた"
       },
       "intros": [
         {
@@ -3409,7 +3412,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         }
       ],
       "clue": {
-        "text": "救命ボートの鍵箱は、合言葉でしか開かない。残っていた航海日誌には「答えは船の中に散らばっている」とある。",
+        "text": "甲板への扉は、合言葉でしか開かない。残っていた航海日誌には「答えは船の中に散らばっている」とある。",
         "gives": []
       },
       "tags": [],
@@ -3441,7 +3444,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "announceLines": [
         "ようこそ、ねじまき館へ。",
         "からくりは、ねじを巻いた順に動く。",
-        "正門のダイヤル錠は、いつでも回せる。",
+        "玄関のダイヤル錠は、いつでも回せる。",
         "見えるものだけを信じてはいけないよ。"
       ],
       "start": {
@@ -3453,19 +3456,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "lines": [
             "カタカタ。地図のとなりの部屋へ、歩けます。",
             "カタカタ。開かない部屋は、道具が鍵です。",
-            "カタカタ。正門のダイヤルは、いつでも回せます。"
+            "カタカタ。玄関のダイヤルは、いつでも回せます。"
           ],
           "art": "doll",
           "linesAlt": [
             [
               "カタカタ。地図で選んだとなりの部屋へ、歩いて行けます。",
               "カタカタ。開かない部屋は、道具が鍵になります。",
-              "カタカタ。正門のダイヤルは、いつでも回せます。"
+              "カタカタ。玄関のダイヤルは、いつでも回せます。"
             ],
             [
               "カタカタ。地図でとなりの部屋を押せば、歩いて行けるよ。",
               "カタカタ。閉まった部屋は、見つけた道具で開くんだ。",
-              "カタカタ。正門のダイヤルは、好きなときに回していいよ。"
+              "カタカタ。玄関のダイヤルは、好きなときに回していいよ。"
             ]
           ]
         },
@@ -3733,12 +3736,12 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
             "name": "片目の人形",
             "lines": [
               "わたしたちが指す先を、たどってごらん。",
-              "正門を開けても、それが本当の出口とは限らない。"
+              "玄関を開けても、それが本当の出口とは限らない。"
             ],
             "linesAlt": [
               [
                 "わたしたちの指す先を、順にたどってみて。",
-                "正門が開いても、それがほんとうの出口とはかぎらないよ。"
+                "玄関が開いても、それがほんとうの出口とはかぎらないよ。"
               ],
               [
                 "みんなが指している方へ、たどっていってごらん。",
@@ -3797,15 +3800,15 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "midIntro": "工房の黒板に、これまでの答えを書き込む枠がある。",
       "bigIntro": "大きなからくりの扉に、また枠が並んでいる。",
       "blank": "館の中で、開かない部屋はもう無いようだ。",
-      "finalTitle": "正門のダイヤル錠",
-      "finalScene": "正門のダイヤル錠には、文字の輪が{{windows}}つ。錠の下に「表の仕掛けだけでは、外には出られない」と彫ってある。",
+      "finalTitle": "玄関のダイヤル錠",
+      "finalScene": "玄関のダイヤル錠には、文字の輪が{{windows}}つ。錠の下に「表の仕掛けだけでは、外には出られない」と彫ってある。",
       "bgm": "",
       "vars": {
         "place": "ねじまき館",
         "keeper": "館の主の発明家",
-        "lock": "正門のダイヤル錠",
+        "lock": "玄関のダイヤル錠",
         "slot": "文字の輪",
-        "opens": "正門が開いた"
+        "opens": "玄関が開いた"
       },
       "intros": [
         {
@@ -3826,7 +3829,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         }
       ],
       "clue": {
-        "text": "伝声管から、録音された声が聞こえる。「正門のダイヤル錠を開けてごらん。合言葉は館のどこかにある」",
+        "text": "伝声管から、録音された声が聞こえる。「玄関のダイヤル錠を開けてごらん。合言葉は館のどこかにある」",
         "gives": []
       },
       "tags": [
@@ -4342,32 +4345,32 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "start": {
         "name": "はしごの降り口",
         "icon": "🪜",
-        "desc": "屋根裏へのはしご。降り口のふたは、下から閉められてしまった。",
+        "desc": "屋根裏へのはしご。降り口の戸は、下から閉められてしまった。",
         "npc": {
           "name": "絵の具のしみ",
           "lines": [
             "（しみが、矢印の形に見える。ほかの場所も見てごらん、ということだろうか）",
             "（鍵のかかった箱は、拾った道具で開くはず）",
-            "（降り口のふたの錠は、いつでも回せる）"
+            "（降り口の戸の錠は、いつでも回せる）"
           ],
           "art": "splat",
           "linesAlt": [
             [
               "（しみが矢印に見える。まず、ほかの場所を見て回れということか）",
               "（閉まった箱は、見つけた道具で開けられそうだ）",
-              "（降り口のふたの錠は、いつでも回してよさそうだ）"
+              "（降り口の戸の錠は、いつでも回してよさそうだ）"
             ],
             [
               "（矢印のようなしみ。部屋のあちこちを見てみよう）",
               "（鍵のかかった箱には、拾った道具が使えるらしい）",
-              "（ふたの錠は、好きなときに回せるようだ）"
+              "（戸の錠は、好きなときに回せるようだ）"
             ]
           ]
         },
         "art": "ladder",
         "descAlt": [
-          "屋根裏へのはしごの下。降り口のふたは、下から閉じられてしまった。",
-          "はしごを上った先の降り口。ふたは下からぴったり閉まっている。"
+          "屋根裏へのはしごの下。降り口の戸は、下から閉じられてしまった。",
+          "はしごを上った先の降り口。戸は下からぴったり閉まっている。"
         ]
       },
       "areas": [
@@ -4740,22 +4743,22 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "bigIntro": "キャンバスの裏にも、枠が描かれている。",
       "blank": "アトリエの中で、調べていない場所はもう無いようだ。",
       "finalTitle": "降り口の錠",
-      "finalScene": "降り口のふたの錠には、文字の輪が{{windows}}つ。ふたの裏に、絵の具で「表の色だけ見ても、絵は分からない」と書いてある。",
+      "finalScene": "降り口の戸の錠には、文字の輪が{{windows}}つ。戸の横に、絵の具で「表の色だけ見ても、絵は分からない」と書いてある。",
       "bgm": "",
       "vars": {
         "place": "屋根裏のアトリエ",
         "keeper": "画家",
         "lock": "降り口の錠",
         "slot": "文字の輪",
-        "opens": "降り口のふたが開いた"
+        "opens": "降り口の戸が開いた"
       },
       "intros": [
         {
-          "text": "ある画家の家の、屋根裏のアトリエ。はしごを上ったとたん、降り口のふたがばたんと閉まった。",
+          "text": "ある画家の家の、屋根裏のアトリエ。はしごを上ったとたん、降り口の戸がばたんと閉まった。",
           "gives": []
         },
         {
-          "text": "夕方の屋根裏。絵の具のにおいの中で、降り口のふたの錠が、ひとりでにかかった。",
+          "text": "夕方の屋根裏。絵の具のにおいの中で、降り口の戸の錠が、ひとりでにかかった。",
           "gives": []
         },
         {
@@ -7018,7 +7021,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "announceLines": [
         "本日はご宿泊ありがとうございます。お忘れものにご注意ください。",
         "ただいま、一部のお部屋や設備に鍵がかかっております。",
-        "帳場の金庫は、合言葉が分かればいつでも開きます。",
+        "玄関の戸は、合言葉が分かればいつでも開きます。",
         "湯のみを数えるときは、端から順に。"
       ],
       "start": {
@@ -7030,19 +7033,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "lines": [
             "行きたい場所を地図で押せば、廊下を歩いて行けるよ。",
             "鍵のかかった場所は、どこかで手に入れた道具で開くはず。",
-            "帳場の金庫のパネルは、いつでも使えるみたいですよ。"
+            "玄関のパネルは、いつでも使えるみたいですよ。"
           ],
           "art": "person",
           "linesAlt": [
             [
               "地図で行きたい所を押せば、廊下を歩いて連れてってくれるよ。",
               "鍵のかかった所は、見つけた道具があれば開くはずさ。",
-              "帳場の金庫のパネルなら、いつでもさわれるそうですよ。"
+              "玄関のパネルなら、いつでもさわれるそうですよ。"
             ],
             [
               "行きたい場所を地図でぽんと押せば、そこまで歩いて行けるよ。",
               "閉まっている場所は、どこかで拾った道具で開くはず。",
-              "金庫のパネルは、いつさわっても大丈夫みたいですよ。"
+              "玄関のパネルは、いつさわっても大丈夫みたいですよ。"
             ]
           ]
         },
@@ -7224,28 +7227,28 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         {
           "name": "帳場",
           "icon": "🔔",
-          "desc": "宿の帳場。大きな帳面と、鍵のかかった金庫がある。",
+          "desc": "宿の帳場。大きな帳面と、古いそろばんがある。",
           "npc": { "strip": 6,
             "name": "番頭さん",
             "lines": [
               "宿帳には、泊まった順に名前が書いてあります。",
-              "金庫の合言葉は、宿のどこかにありますよ。"
+              "玄関の合言葉は、宿のどこかにありますよ。"
             ],
             "linesAlt": [
               [
                 "宿帳には、お泊まりになった順にお名前が並んでます。",
-                "金庫の合言葉は、この宿のどこかにありますよ。"
+                "玄関の合言葉は、この宿のどこかにありますよ。"
               ],
               [
                 "お客さまのお名前は、到着した順に書いてあります。",
-                "金庫を開ける言葉は、宿の中にちゃんとありますよ。"
+                "玄関を開ける言葉は、宿の中にちゃんとありますよ。"
               ]
             ]
           },
           "art": "desk",
           "descAlt": [
-            "宿の帳場に、分厚い帳面と、鍵のかかった金庫が置かれている。",
-            "木の机の上に宿帳が広げられ、奥には頑丈な金庫が見える。"
+            "宿の帳場に、分厚い帳面と、古いそろばんが置かれている。",
+            "木の机の上に宿帳が広げられ、奥には鍵の棚が見える。"
           ],
           "bg": "tatami"
         },
@@ -7377,19 +7380,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "midIntro": "玄関の掲示板に、これまでの答えを書き込む枠がある。",
       "bigIntro": "ふすまの向こうに、また枠が並んでいる。",
       "blank": "地図の上で、行けない場所はもう無いようだ。",
-      "finalTitle": "帳場の金庫のパネル",
-      "finalScene": "帳場の金庫のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
+      "finalTitle": "玄関のパネル",
+      "finalScene": "玄関のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
       "bgm": "",
       "vars": {
         "place": "山の温泉宿",
         "keeper": "女将",
-        "lock": "帳場の金庫のパネル",
+        "lock": "玄関のパネル",
         "slot": "窓",
-        "opens": "帳場の金庫が開いた"
+        "opens": "玄関の戸が開いた"
       },
       "intros": [
         {
-          "text": "お風呂からあがっても、まだ「山の温泉宿」にいた。玄関の戸は閉まり、帳場の奥で小さなパネルが光っている。",
+          "text": "お風呂からあがっても、まだ「山の温泉宿」にいた。玄関の戸は閉まり、戸の横で小さなパネルが光っている。",
           "gives": []
         },
         {
@@ -7397,12 +7400,12 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "gives": []
         },
         {
-          "text": "山あいの温泉宿「山の温泉宿」の最後の夜。館内放送が流れたあとも、なぜか帳場の金庫だけが開かない。",
+          "text": "山あいの温泉宿「山の温泉宿」の最後の夜。館内放送が流れたあとも、なぜか玄関の戸だけが開かない。",
           "gives": []
         }
       ],
       "clue": {
-        "text": "館内放送が流れた。「宿のどこかに、金庫の合言葉を隠しました」",
+        "text": "館内放送が流れた。「宿のどこかに、玄関の合言葉を隠しました」",
         "gives": []
       },
       "tags": [
@@ -7449,38 +7452,38 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "announceLines": [
         "下校の時刻です。校内に残っている人は、すみやかに帰りましょう。",
         "ただいま、一部の教室に鍵がかかっております。",
-        "校門の鍵は、合言葉が分かればいつでも開きます。",
+        "昇降口の鍵は、合言葉が分かればいつでも開きます。",
         "チャイムの数を、端から順に数えてください。"
       ],
       "start": {
-        "name": "校門の前",
+        "name": "昇降口",
         "icon": "🏫",
-        "desc": "閉じた校門。門の脇で、宿直の先生が見張りをしている。",
+        "desc": "閉じた昇降口。戸の脇で、宿直の先生が見張りをしている。",
         "npc": {
           "name": "宿直の先生",
           "lines": [
             "行きたい場所を地図で押せば、そこへ歩いていけるよ。",
             "鍵のかかった所は、どこかで見つけた物で開くはずだ。",
-            "校門の鍵は、いつでも試していいからね。"
+            "昇降口の鍵は、いつでも試していいからね。"
           ],
           "art": "person",
           "linesAlt": [
             [
               "地図の行きたい所を押せば、そこまで歩いていけるぞ。",
               "鍵のかかった所は、どこかで拾った物で開くはずだよ。",
-              "校門の鍵なら、いつ試してもかまわないからね。"
+              "昇降口の鍵なら、いつ試してもかまわないからね。"
             ],
             [
               "行ってみたい場所は、地図を押せば歩いて行けるよ。",
               "閉まっている所は、見つけた物を使えば開くはずだ。",
-              "最後の校門の鍵は、いつでも使ってみていいぞ。"
+              "最後の昇降口の鍵は、いつでも使ってみていいぞ。"
             ]
           ]
         },
         "art": "schoolgate",
         "descAlt": [
-          "ひっそりした校門。閉まった門の脇で、宿直の先生が立っている。",
-          "しんと静まった校門の前。宿直の先生が、こちらを見ている。"
+          "ひっそりした昇降口。閉まった戸の脇で、宿直の先生が立っている。",
+          "しんと静まった昇降口。宿直の先生が、こちらを見ている。"
         ],
         "bg": "gate"
       },
@@ -7807,27 +7810,27 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "midIntro": "職員室前の掲示板に、これまでの答えを書き込む枠がある。",
       "bigIntro": "校長室の扉の向こうにも、枠が並んでいる。",
       "blank": "校舎の中で、行けない場所はもう無いようだ。",
-      "finalTitle": "校門の錠前",
-      "finalScene": "校門の錠前に、合言葉を合わせるダイヤルが{{windows}}つ並んでいる。横に小さく「表の答えでは、表の門しか開きません」と書いてある。",
+      "finalTitle": "昇降口の錠",
+      "finalScene": "昇降口の錠に、合言葉を合わせるダイヤルが{{windows}}つ並んでいる。横に小さく「表の答えでは、表の戸しか開きません」と書いてある。",
       "bgm": "",
       "vars": {
         "place": "放課後の学校",
         "keeper": "校長先生",
-        "lock": "校門の錠前",
+        "lock": "昇降口の錠",
         "slot": "ダイヤル",
-        "opens": "校門が開いた"
+        "opens": "昇降口の戸が開いた"
       },
       "intros": [
         {
-          "text": "部活が終わって校舎を出ようとしたら、校門に鍵がかかっていた。門の横の錠前に、合言葉を入れるダイヤルがある。",
+          "text": "部活が終わって校舎を出ようとしたら、昇降口に鍵がかかっていた。戸の横の錠に、合言葉を入れるダイヤルがある。",
           "gives": []
         },
         {
-          "text": "夕焼けが消えた放課後の学校。チャイムはもう鳴らない。校門の錠前だけが、ぼんやり光っている。",
+          "text": "夕焼けが消えた放課後の学校。チャイムはもう鳴らない。昇降口の錠だけが、ぼんやり光っている。",
           "gives": []
         },
         {
-          "text": "「校舎の謎を解いた人だけが、帰れる」——そんな七不思議の話を思い出した。校門は、内側から開かない。",
+          "text": "「校舎の謎を解いた人だけが、帰れる」——そんな七不思議の話を思い出した。昇降口は、内側から開かない。",
           "gives": []
         }
       ],
@@ -7867,7 +7870,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "announceLines": [
         "本日の営業は、すべて終了いたしました。",
         "ただいま、一部のシャッターが下りております。",
-        "アーケードの出口は、合言葉が分かればいつでも開きます。",
+        "いちばん奥の店は、合言葉が分かればいつでも開きます。",
         "提灯の数を数えるときは、端から順に。"
       ],
       "start": {
@@ -7879,19 +7882,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "lines": [
             "行きたい店を地図で押せば、となりの店先へ歩けるよ。",
             "シャッターの下りた店は、どこかで手に入れた道具で開くはず。",
-            "出口のパネルは、いつでも使えるみたいだよ。"
+            "奥の店のパネルは、いつでも使えるみたいだよ。"
           ],
           "art": "person",
           "linesAlt": [
             [
               "店の場所は、地図にぜんぶ描いてあるよ。どこも、となりの店先さ。",
               "シャッターが閉まっている店は、見つけた道具があれば開くかもしれないよ。",
-              "出口のパネルなら、いつ触ってもだいじょうぶさ。"
+              "奥の店のパネルなら、いつ触ってもだいじょうぶさ。"
             ],
             [
               "行きたい店が決まったら、地図を見ながら歩いておいで。",
               "閉まったままの店は、どこかで拾った道具で開くことがあるんだ。",
-              "合言葉が分かったら、出口のパネルに入れてごらん。"
+              "合言葉が分かったら、奥の店のパネルに入れてごらん。"
             ]
           ]
         },
@@ -8236,27 +8239,27 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "midIntro": "アーケードの掲示板に、これまでの答えを書き込む枠がある。",
       "bigIntro": "大きなシャッターの向こうに、また枠が並んでいる。",
       "blank": "商店街の中で、行けない店先はもう無いようだ。",
-      "finalTitle": "出口のパネル",
-      "finalScene": "アーケードの出口のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
+      "finalTitle": "奥の店のシャッター",
+      "finalScene": "いちばん奥の店のシャッターに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、灯りはともりません」と書いてある。",
       "bgm": "",
       "vars": {
         "place": "夜の商店街",
         "keeper": "会長",
-        "lock": "出口のパネル",
+        "lock": "奥の店のシャッター",
         "slot": "窓",
-        "opens": "アーケードの出口が開いた"
+        "opens": "奥の店のシャッターが開いた"
       },
       "intros": [
         {
-          "text": "店じまいのあと、夜の商店街に一人だけ残っていた。シャッターは下り、アーケードの出口の横で、小さなパネルが光っている。",
+          "text": "店じまいのあと、夜の商店街に一人だけ残っていた。シャッターは下り、いちばん奥の店の横で、小さなパネルが光っている。",
           "gives": []
         },
         {
-          "text": "夜の商店街。提灯だけがぼんやり灯り、聞こえるのは、遠くの銭湯の水の音だけ。出口の横で、小さなパネルが光っている。",
+          "text": "夜の商店街。提灯だけがぼんやり灯り、聞こえるのは、遠くの銭湯の水の音だけ。いちばん奥の店の横で、小さなパネルが光っている。",
           "gives": []
         },
         {
-          "text": "商店街の最後の営業日。閉店の放送が流れたあとも、なぜか出口のシャッターだけが上がらない。",
+          "text": "商店街の最後の営業日。閉店の放送が流れたあと、長く閉じたままだった奥の店の横で、小さなパネルが光りだした。",
           "gives": []
         }
       ],
@@ -8729,7 +8732,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "announceLines": [
         "次の列車は、森の灯りがそろうまで、しばらくお待ちください。",
         "ただいま、駅のいくつかの場所に鍵がかかっております。",
-        "出発の信号は、合言葉が分かればいつでも青になります。",
+        "帰り道の木戸は、合言葉が分かればいつでも開きます。",
         "木の杭を数えるときは、端から順に。"
       ],
       "start": {
@@ -8741,19 +8744,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "lines": [
             "行きたい場所を地図で押せば、森の中の道を歩いて行けるよ。",
             "鍵のかかった場所は、どこかで手に入れた道具で開くはず。",
-            "出発信号のパネルは、いつでも使えるみたいだ。"
+            "木戸のパネルは、いつでも使えるみたいだ。"
           ],
           "art": "person",
           "linesAlt": [
             [
               "行きたい場所は、地図を押せば、森の道を歩いて行けるよ。",
               "鍵がかかった所は、見つけた道具があれば開くかもしれない。",
-              "出発信号のパネルは、いつでも使っていいんだ。"
+              "木戸のパネルは、いつでも使っていいんだ。"
             ],
             [
               "地図で場所を選ぶと、そこまで森を歩いて行けるよ。",
               "閉まったままの場所は、どこかで拾った道具で開くことがあるよ。",
-              "合言葉が分かったら、出発信号のパネルに入れておくれ。"
+              "合言葉が分かったら、木戸のパネルに入れておくれ。"
             ]
           ]
         },
@@ -9086,19 +9089,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "midIntro": "待合室の黒板に、これまでの答えを書き込む枠がある。",
       "bigIntro": "重い扉の向こうに、また枠が並んでいる。",
       "blank": "地図の上で、行けない場所はもう無いようだ。",
-      "finalTitle": "出発信号のパネル",
-      "finalScene": "出発信号のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
+      "finalTitle": "木戸のパネル",
+      "finalScene": "木戸のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
       "bgm": "",
       "vars": {
         "place": "森の奥の駅",
         "keeper": "駅長",
-        "lock": "出発信号のパネル",
+        "lock": "木戸のパネル",
         "slot": "窓",
-        "opens": "出発信号が青に変わった"
+        "opens": "木戸が開いた"
       },
       "intros": [
         {
-          "text": "日が暮れても、まだ「森の奥の駅」にいた。帰りの汽車は、もう出たあとだ。線路のわきで小さな信号のパネルが光っている。",
+          "text": "日が暮れても、まだ「森の奥の駅」にいた。帰りの汽車は、もう出たあとだ。帰り道の木戸の横で、小さなパネルが光っている。",
           "gives": []
         },
         {
@@ -9106,7 +9109,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "gives": []
         },
         {
-          "text": "山あいの無人駅「森の奥の駅」。最終列車が出たはずなのに、なぜか出発の信号だけが青にならない。",
+          "text": "山あいの無人駅「森の奥の駅」。最終列車が出たはずなのに、なぜか帰り道の木戸だけが開かない。",
           "gives": []
         }
       ],
@@ -10035,7 +10038,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "announceLines": [
         "本日はご宿泊ありがとうございます。お忘れものにご注意ください。",
         "ただいま、雪のため一部のお部屋や設備に鍵がかかっております。",
-        "帳場の金庫は、合言葉が分かればいつでも開きます。",
+        "玄関の戸は、合言葉が分かればいつでも開きます。",
         "湯のみを数えるときは、端から順に。"
       ],
       "start": {
@@ -10047,19 +10050,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "lines": [
             "行きたい場所を地図で押せば、廊下を歩いて行けるよ。",
             "鍵のかかった場所は、どこかで手に入れた道具で開くはず。",
-            "帳場の金庫のパネルは、いつでも使えるみたいですよ。"
+            "玄関のパネルは、いつでも使えるみたいですよ。"
           ],
           "art": "person",
           "linesAlt": [
             [
               "地図で行きたい所を押せば、廊下を歩いて連れてってくれるよ。",
               "鍵のかかった所は、見つけた道具があれば開くはずさ。",
-              "帳場の金庫のパネルなら、いつでもさわれるそうですよ。"
+              "玄関のパネルなら、いつでもさわれるそうですよ。"
             ],
             [
               "行きたい場所を地図でぽんと押せば、そこまで歩いて行けるよ。",
               "閉まっている場所は、どこかで拾った道具で開くはず。",
-              "金庫のパネルは、いつさわっても大丈夫みたいですよ。"
+              "玄関のパネルは、いつさわっても大丈夫みたいですよ。"
             ]
           ]
         },
@@ -10235,28 +10238,28 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         {
           "name": "帳場",
           "icon": "🔔",
-          "desc": "宿の帳場。大きな帳面と、鍵のかかった金庫がある。",
+          "desc": "宿の帳場。大きな帳面と、古いそろばんがある。",
           "npc": { "strip": 6,
             "name": "番頭さん",
             "lines": [
               "宿帳には、泊まった順に名前が書いてあります。",
-              "金庫の合言葉は、宿のどこかにありますよ。"
+              "玄関の合言葉は、宿のどこかにありますよ。"
             ],
             "linesAlt": [
               [
                 "宿帳には、お泊まりになった順にお名前が並んでます。",
-                "金庫の合言葉は、この宿のどこかにありますよ。"
+                "玄関の合言葉は、この宿のどこかにありますよ。"
               ],
               [
                 "お客さまのお名前は、到着した順に書いてあります。",
-                "金庫を開ける言葉は、宿の中にちゃんとありますよ。"
+                "玄関を開ける言葉は、宿の中にちゃんとありますよ。"
               ]
             ]
           },
           "art": "desk",
           "descAlt": [
-            "宿の帳場に、分厚い帳面と、鍵のかかった金庫が置かれている。",
-            "木の机の上に宿帳が広げられ、奥には頑丈な金庫が見える。"
+            "宿の帳場に、分厚い帳面と、古いそろばんが置かれている。",
+            "木の机の上に宿帳が広げられ、奥には鍵の棚が見える。"
           ]
         },
         {
@@ -10384,19 +10387,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "midIntro": "玄関の掲示板に、これまでの答えを書き込む枠がある。",
       "bigIntro": "ふすまの向こうに、また枠が並んでいる。",
       "blank": "地図の上で、行けない場所はもう無いようだ。",
-      "finalTitle": "帳場の金庫のパネル",
-      "finalScene": "帳場の金庫のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
+      "finalTitle": "玄関のパネル",
+      "finalScene": "玄関のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
       "bgm": "",
       "vars": {
         "place": "山の温泉宿",
         "keeper": "女将",
-        "lock": "帳場の金庫のパネル",
+        "lock": "玄関のパネル",
         "slot": "窓",
-        "opens": "帳場の金庫が開いた"
+        "opens": "玄関の戸が開いた"
       },
       "intros": [
         {
-          "text": "雪の日、お風呂からあがっても、まだ宿にいた。玄関の戸は閉まり、帳場の奥で小さなパネルが光っている。",
+          "text": "雪の日、お風呂からあがっても、まだ宿にいた。玄関の戸は閉まり、戸の横で小さなパネルが光っている。",
           "gives": []
         },
         {
@@ -10404,12 +10407,12 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "gives": []
         },
         {
-          "text": "雪の降る山あいの温泉宿。館内放送が流れたあとも、なぜか帳場の金庫だけが開かない。",
+          "text": "雪の降る山あいの温泉宿。館内放送が流れたあとも、なぜか玄関の戸だけが開かない。",
           "gives": []
         }
       ],
       "clue": {
-        "text": "館内放送が流れた。「宿のどこかに、金庫の合言葉を隠しました」",
+        "text": "館内放送が流れた。「宿のどこかに、玄関の合言葉を隠しました」",
         "gives": []
       },
       "tags": [
@@ -10446,7 +10449,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "announceLines": [
         "ただいま、ほとんどのお店が営業中です。",
         "ただいま、一部のシャッターが下りております。",
-        "アーケードの出口は、合言葉が分かればいつでも開きます。",
+        "いちばん奥の店は、合言葉が分かればいつでも開きます。",
         "飾りの数を数えるときは、端から順に。"
       ],
       "start": {
@@ -10458,19 +10461,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "lines": [
             "行きたい店を地図で押せば、となりの店先へ歩けるよ。",
             "シャッターの下りた店は、どこかで手に入れた道具で開くはず。",
-            "出口のパネルは、いつでも使えるみたいだよ。"
+            "奥の店のパネルは、いつでも使えるみたいだよ。"
           ],
           "art": "person",
           "linesAlt": [
             [
               "店の場所は、地図にぜんぶ描いてあるよ。どこも、となりの店先さ。",
               "シャッターが閉まっている店は、見つけた道具があれば開くかもしれないよ。",
-              "出口のパネルなら、いつ触ってもだいじょうぶさ。"
+              "奥の店のパネルなら、いつ触ってもだいじょうぶさ。"
             ],
             [
               "行きたい店が決まったら、地図を見ながら歩いておいで。",
               "閉まったままの店は、どこかで拾った道具で開くことがあるんだ。",
-              "合言葉が分かったら、出口のパネルに入れてごらん。"
+              "合言葉が分かったら、奥の店のパネルに入れてごらん。"
             ]
           ]
         },
@@ -10805,27 +10808,27 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "midIntro": "アーケードの掲示板に、これまでの答えを書き込む枠がある。",
       "bigIntro": "大きなシャッターの向こうに、また枠が並んでいる。",
       "blank": "商店街の中で、行けない店先はもう無いようだ。",
-      "finalTitle": "出口のパネル",
-      "finalScene": "アーケードの出口のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
+      "finalTitle": "奥の店のシャッター",
+      "finalScene": "いちばん奥の店のシャッターに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、灯りはともりません」と書いてある。",
       "bgm": "",
       "vars": {
         "place": "昼の商店街",
         "keeper": "会長",
-        "lock": "出口のパネル",
+        "lock": "奥の店のシャッター",
         "slot": "窓",
-        "opens": "アーケードの出口が開いた"
+        "opens": "奥の店のシャッターが開いた"
       },
       "intros": [
         {
-          "text": "お昼すぎ、人通りの少なくなった商店街に一人だけ残っていた。シャッターは下り、アーケードの出口の横で、小さなパネルが光っている。",
+          "text": "お昼すぎ、人通りの少なくなった商店街に一人だけ残っていた。シャッターは下り、いちばん奥の店の横で、小さなパネルが光っている。",
           "gives": []
         },
         {
-          "text": "昼の商店街。赤い飾りが風にゆれ、聞こえるのは、遠くの銭湯の水の音だけ。出口の横で、小さなパネルが光っている。",
+          "text": "昼の商店街。赤い飾りが風にゆれ、聞こえるのは、遠くの銭湯の水の音だけ。いちばん奥の店の横で、小さなパネルが光っている。",
           "gives": []
         },
         {
-          "text": "商店街の最後の営業日。閉店の放送が流れたあとも、なぜか出口のシャッターだけが上がらない。",
+          "text": "商店街の最後の営業日。閉店の放送が流れたあと、長く閉じたままだった奥の店の横で、小さなパネルが光りだした。",
           "gives": []
         }
       ],
@@ -10873,7 +10876,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "announceLines": [
         "本日の始発列車が、まもなく到着いたします。",
         "ただいま、駅のいくつかの場所に鍵がかかっております。",
-        "出発の信号は、合言葉が分かればいつでも青になります。",
+        "帰り道の木戸は、合言葉が分かればいつでも開きます。",
         "木の杭を数えるときは、端から順に。"
       ],
       "start": {
@@ -10885,19 +10888,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "lines": [
             "行きたい場所を地図で押せば、森の中の道を歩いて行けるよ。",
             "鍵のかかった場所は、どこかで手に入れた道具で開くはず。",
-            "出発信号のパネルは、いつでも使えるみたいだ。"
+            "木戸のパネルは、いつでも使えるみたいだ。"
           ],
           "art": "person",
           "linesAlt": [
             [
               "行きたい場所は、地図を押せば、森の道を歩いて行けるよ。",
               "鍵がかかった所は、見つけた道具があれば開くかもしれない。",
-              "出発信号のパネルは、いつでも使っていいんだ。"
+              "木戸のパネルは、いつでも使っていいんだ。"
             ],
             [
               "地図で場所を選ぶと、そこまで森を歩いて行けるよ。",
               "閉まったままの場所は、どこかで拾った道具で開くことがあるよ。",
-              "合言葉が分かったら、出発信号のパネルに入れておくれ。"
+              "合言葉が分かったら、木戸のパネルに入れておくれ。"
             ]
           ]
         },
@@ -11222,19 +11225,19 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       "midIntro": "待合室の黒板に、これまでの答えを書き込む枠がある。",
       "bigIntro": "重い扉の向こうに、また枠が並んでいる。",
       "blank": "地図の上で、行けない場所はもう無いようだ。",
-      "finalTitle": "出発信号のパネル",
-      "finalScene": "出発信号のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
+      "finalTitle": "木戸のパネル",
+      "finalScene": "木戸のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
       "bgm": "",
       "vars": {
         "place": "森の奥の駅",
         "keeper": "駅長",
-        "lock": "出発信号のパネル",
+        "lock": "木戸のパネル",
         "slot": "窓",
-        "opens": "出発信号が青に変わった"
+        "opens": "木戸が開いた"
       },
       "intros": [
         {
-          "text": "始発を待つ朝、まだ「森の奥の駅」にいた。帰りの汽車は、もう出たあとだ。線路のわきで小さな信号のパネルが光っている。",
+          "text": "始発を待つ朝、まだ「森の奥の駅」にいた。帰りの汽車は、もう出たあとだ。帰り道の木戸の横で、小さなパネルが光っている。",
           "gives": []
         },
         {
@@ -11242,7 +11245,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
           "gives": []
         },
         {
-          "text": "山あいの無人駅「森の奥の駅」。始発の時刻なのに、なぜか出発の信号だけが青にならない。",
+          "text": "山あいの無人駅「森の奥の駅」。始発の時刻なのに、なぜか帰り道の木戸だけが開かない。",
           "gives": []
         }
       ],
@@ -53166,7 +53169,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   // src/puzzles/extra_a_hashi.js
   var S8 = 5;
   function edgesOf(isl) {
-    const at3 = new Map(isl.map((p2, i) => [p2[0] * S8 + p2[1], i])), E2 = [];
+    const at3 = new Map(isl.map((p2, i) => [p2[0] * S8 + p2[1], i])), E3 = [];
     isl.forEach(([r2, c2], i) => {
       for (const [a, b] of [[0, 1], [1, 0]]) {
         let x = r2 + a, y = c2 + b;
@@ -53174,7 +53177,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         while (x >= 0 && x < S8 && y >= 0 && y < S8) {
           const j = at3.get(x * S8 + y);
           if (j !== void 0) {
-            E2.push({ a: i, b: j, cells: cells3 });
+            E3.push({ a: i, b: j, cells: cells3 });
             break;
           }
           cells3.push(x * S8 + y);
@@ -53183,12 +53186,12 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         }
       }
     });
-    return E2;
+    return E3;
   }
   var crosses = (e2, f) => e2.cells.some((c2) => f.cells.includes(c2));
-  function solveAll(isl, num2, E2) {
-    const n = isl.length, cnt = Array(E2.length).fill(0), rem = num2.slice(), left2 = Array(n).fill(0);
-    E2.forEach((e2) => {
+  function solveAll(isl, num2, E3) {
+    const n = isl.length, cnt = Array(E3.length).fill(0), rem = num2.slice(), left2 = Array(n).fill(0);
+    E3.forEach((e2) => {
       left2[e2.a]++;
       left2[e2.b]++;
     });
@@ -53196,23 +53199,23 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     const conn = () => {
       const p2 = [...Array(n).keys()];
       const f = (x) => p2[x] === x ? x : p2[x] = f(p2[x]);
-      E2.forEach((e2, i) => {
+      E3.forEach((e2, i) => {
         if (cnt[i]) p2[f(e2.a)] = f(e2.b);
       });
       return new Set(p2.map((_, i) => f(i))).size === 1;
     };
     const rec = (i) => {
       if (found2.length > 1) return;
-      if (i === E2.length) {
+      if (i === E3.length) {
         if (rem.every((x) => x === 0) && conn()) found2.push(cnt.slice());
         return;
       }
-      const e2 = E2[i];
+      const e2 = E3[i];
       left2[e2.a]--;
       left2[e2.b]--;
       for (let k = 0; k <= 2; k++) {
         if (k > rem[e2.a] || k > rem[e2.b]) break;
-        if (k && E2.some((f, j) => j < i && cnt[j] && crosses(e2, f))) break;
+        if (k && E3.some((f, j) => j < i && cnt[j] && crosses(e2, f))) break;
         const ra = rem[e2.a] - k, rb = rem[e2.b] - k;
         if (ra > 2 * left2[e2.a] || rb > 2 * left2[e2.b]) continue;
         cnt[i] = k;
@@ -53239,17 +53242,17 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       for (let t = 0; t < 4e3; t++) {
         const cells3 = R.shuffle([...Array(S8 * S8).keys()]).slice(0, R.int(5, 8)), isl = cells3.map((c2) => [Math.floor(c2 / S8), c2 % S8]);
         if (isl.some((p2, i) => isl.some((q, j) => j > i && Math.abs(p2[0] - q[0]) + Math.abs(p2[1] - q[1]) === 1))) continue;
-        const E2 = edgesOf(isl), cnt = E2.map(() => R.int(0, 9) < 3 ? 0 : R.int(0, 9) < 4 ? 2 : 1);
-        if (E2.some((e2, i) => cnt[i] && E2.some((f, j) => j < i && cnt[j] && crosses(e2, f)))) continue;
+        const E3 = edgesOf(isl), cnt = E3.map(() => R.int(0, 9) < 3 ? 0 : R.int(0, 9) < 4 ? 2 : 1);
+        if (E3.some((e2, i) => cnt[i] && E3.some((f, j) => j < i && cnt[j] && crosses(e2, f)))) continue;
         const num2 = Array(isl.length).fill(0);
-        E2.forEach((e2, i) => {
+        E3.forEach((e2, i) => {
           num2[e2.a] += cnt[i];
           num2[e2.b] += cnt[i];
         });
         if (num2.some((x) => x < 1 || x > 8)) continue;
-        const dbl = [...new Set(E2.flatMap((e2, i) => cnt[i] === 2 ? e2.cells : []))].sort((a, b) => a - b);
+        const dbl = [...new Set(E3.flatMap((e2, i) => cnt[i] === 2 ? e2.cells : []))].sort((a, b) => a - b);
         if (dbl.length !== A3.length) continue;
-        const sv2 = solveAll(isl, num2, E2);
+        const sv2 = solveAll(isl, num2, E3);
         if (sv2.length !== 1 || sv2[0].join() !== cnt.join()) continue;
         const letters = [...Array(S8 * S8)].map(() => R.pick(K2.G));
         dbl.forEach((c2, i) => {
@@ -53260,9 +53263,9 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       return null;
     },
     solve(d) {
-      const E2 = edgesOf(d.isl), s = solveAll(d.isl, d.num, E2);
+      const E3 = edgesOf(d.isl), s = solveAll(d.isl, d.num, E3);
       if (s.length !== 1) return [];
-      const dbl = [...new Set(E2.flatMap((e2, i) => s[0][i] === 2 ? e2.cells : []))].sort((a, b) => a - b);
+      const dbl = [...new Set(E3.flatMap((e2, i) => s[0][i] === 2 ? e2.cells : []))].sort((a, b) => a - b);
       return [dbl.map((c2) => d.letters[c2]).join("")];
     },
     hints: () => ["島は、まっすぐ（たて・よこ）に橋でつなぐ。島から出る橋は、数字の本数ぶん。橋は2本まで並べてよく、ほかの橋と交差しない。全部の島が1つにつながる。", "島が1つしかつなげない所や、数字が大きい島から決める。", "橋が2本になった所の下にあるマスの字を、左上から順に読む。"],
@@ -57609,8 +57612,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     rcRender(w);
   };
   function rcRender(w) {
-    const P6 = JSON.parse(w.dataset.p), E2 = JSON.parse(w.dataset.e), c2 = JSON.parse(w.dataset.cart);
-    const parts2 = c2.map((n, k) => n ? E2[k] + "×" + n : "").filter(Boolean);
+    const P6 = JSON.parse(w.dataset.p), E3 = JSON.parse(w.dataset.e), c2 = JSON.parse(w.dataset.cart);
+    const parts2 = c2.map((n, k) => n ? E3[k] + "×" + n : "").filter(Boolean);
     const sum = c2.reduce((a, n, k) => a + n * P6[k], 0);
     w.querySelector(".rc-cart").textContent = parts2.length ? "かご：" + parts2.join("　") + "　合計 " + sum + "円" : "かご：まだ何もない";
   }
@@ -62153,6 +62156,36 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     });
   }
 
+  // src/cases/ends.js
+  var E2 = {
+    cafe: "base=out card7=kitchen basket=counterseat dango=out-night sign=out-night toji=kitchen can=counterseat bell=windowseat heir=counterseat order=menuboard heart=kitchen",
+    museum: "base=storage tail=dinosaur flute=instrument sky=planet butterfly=specimen frame=gallery midnight=oldclock stone=mineral loupe=dinosaur bird=gallery doll=oldclock",
+    school: "base=out badge=nurse return=library meteor=rooftop piano=musicroom line=gym drawer=staffroom water=musicroom board=classroom chime=staffroom desk=classroom",
+    station: "base=platform hat=path ramune=platform sleeper=bridge stump=stumps board=timetable firefly=platform ladder=watertower arrow=crossing lever=signalhut letter=platform",
+    ship: "base=gears dish=gears anchor=chandelier light=telescope plates=doors star=out-night coin=out bottle=medkit book=bookshelf ticket=dining whistle=out-night",
+    library: "base=shelves flute=storycorner marker=readdesk card=shelves swan=ladder airing=readdesk author=counter nibble=dictstand fox=counter orders=storycorner moving=shelves",
+    park: "base=train clown=tent clock=out* gondola=wheel ghost=ghosthouse popcorn=stall bottle=boat horse=carousel gate=gate bear=tent lantern=out*",
+    mansion: "base=out flower=plant eye=clock bar=piano plan=tools portrait=portrait cake=stove comet=telescope lullaby=stove dove=clock gift=out",
+    study: "base=desk globe=globe thimble=sofa button=wardrobe draft=desk carving=fireplace cover=bookshelf cushion=sofa vase=vanity stamp=desk skylight=window",
+    atelier: "base=easel colour=out* carved=window vane=weathervane hat=hatstand barrel=barrel plinth=bust light=window spider=cobweb skies=easel portrait=easel",
+    aquarium: "base=dolphin eggs=deepsea stamp=shop ray=tunnel band=penguin moon=jellyfish chart=feedroom starfish=touchpool mark=bigtank tide=bigtank cards=feedroom",
+    lighthouse: "base=lookout scarf=pier bread=lighthouse bells=belltower white=out-night* labels=fishport flag=fishport shell=lighthouse apple=market horn=out* letter=postoffice",
+    onsen: "base=out cup=tatami towel=desk pingpong=pingpong stone=garden tags=bath yuzu=footbath pinch=kitchen cushion=tatami tanuki=footbath hundred=out",
+    shotengai: "base=out* clock=hiroba slip=tofu milk=sento coin=hiroba fish=sakanaya wish=hiroba gap=honya bicycle=jitensha cafe=kissaten scale=yaoya",
+    space: "base=out* whistle=airlock parcel=storage tomato=greenhouse lights=dome nametag=quarters meal=mess hum=power laststar=deck blink=cockpit snow=comms",
+    // 季節や時間のちがう舞台（話の無い回だけ）
+    cafe_sunny: "gen=out",
+    lighthouse_dusk: "gen=out-dusk*",
+    station_spring: "gen=platform"
+  };
+  var GEN = "cafe=out museum=out school=out station=platform ship=out library=out park=out* mansion=out study=desk atelier=window aquarium=bigtank lighthouse=out* onsen=out shotengai=out* space=out*";
+  var ENDS = Object.fromEntries(Object.entries(E2).map(([k, v]) => [k, Object.fromEntries(v.split(" ").map((x) => x.split("=")))]));
+  GEN.split(" ").forEach((x) => {
+    const [k, v] = x.split("=");
+    ENDS[k].gen = v;
+  });
+  var endOf = (stage, tale) => (ENDS[stage] || {})[tale || "base"] || "";
+
   // src/ui/scenes.js
   var SC = {
     school: "schoolgate@night schoolyard@night rooftop@night classroom sciencelab musicroom library gym staffroom nurse shoebox classroom@night sciencelab@night musicroom@night library@night gym@night staffroom@night nurse@night shoebox@night",
@@ -62190,6 +62223,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     if (!v && !s.has(ar.art)) return null;
     const g = SHEET[id2 + (v ? "@" + v : "")];
     return { src: `assets/art/${id2}/bgs${v ? "-" + v : ""}.webp`, k: g.indexOf(ar.art), n: g.length, tint: v ? "" : w.tint };
+  }
+  function endView(G3, ST2) {
+    const id2 = ST2.art && (ST2.art.share || ST2.id), w = !id2 || ST2.art.images === false ? "" : endOf(G3.case ? id2 : ST2.id, G3.case ? G3.C.tale : "gen"), e2 = w.replace("*", ""), out2 = e2.startsWith("out"), u2 = `assets/art/${id2}/${e2}.webp`, sc = e2 && !out2 && sceneOf(ST2, { art: e2 });
+    return { out: out2 && e2 === w, html: out2 ? `<span class="back scn"><span class="fr sq"><img src="${u2}" data-k="${u2}" data-ext="" alt="" decoding="sync"></span></span>` : sc ? sceneHtml(sc) : "" };
   }
   var sceneHtml = (sc) => `<span class="back scn hasimg${sc.tint ? " t-" + sc.tint : ""}"><span class="fr"><img class="bgs" style="height:${sc.n * 100}%;top:${-sc.k * 100}%" src="${sc.src}" data-k="${sc.src}" data-ext="" alt="" decoding="sync"></span></span>`;
   var tinted = (ST2, night2, html2) => {
@@ -62479,6 +62516,121 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return `<svg class="cs-svg inner${bw > bh ? " wide" : bh > bw * 2 ? " tall" : ""}" viewBox="${bx} ${by} ${bw} ${bh}" width="${bw}" height="${bh}" role="img" aria-label="四角のならびの上に、矢印の道と、${inner.kind === "slot" ? "小さなマスの列" : inner.kind === "ring" ? "黒い点と白い点" : "点"}が彫ってある${q ? "。門の印がひとつ" : ""}">${o.join("")}</svg>`;
   }
 
+  // src/ui/fx.js
+  var calm = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var esc9 = (s) => String(s).replace(/[&<>"]/g, (c2) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c2]);
+  var now = null;
+  function show2(cls, html2, ms) {
+    if (now) now();
+    if (typeof document === "undefined" || calm()) return;
+    const el = document.createElement("div");
+    el.className = "fxov " + cls;
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = html2;
+    document.body.appendChild(el);
+    const off = () => {
+      clearTimeout(t);
+      el.remove();
+      if (now === off) now = null;
+    }, t = setTimeout(off, ms);
+    now = off;
+    el.addEventListener("click", (e2) => {
+      e2.stopPropagation();
+      off();
+    });
+  }
+  var word = (w, at3, gap = 0.09) => `<div class="fxw">${[...w].map((c2, i) => `<b style="animation-delay:${(at3 + i * gap).toFixed(2)}s">${esc9(c2)}</b>`).join("")}</div>`;
+  var rays = '<i class="rays"></i>';
+  var dust = (n) => `<span class="dust">${Array.from({ length: n }, (_, i) => {
+    const a = -Math.PI * (0.12 + 0.76 * i / (n - 1)), r2 = 90 + i * 37 % 70;
+    return `<i style="--x:${(Math.cos(a) * r2).toFixed(0)}px;--y:${(Math.sin(a) * r2).toFixed(0)}px;--d:${(i * 7 % 5 * 0.05).toFixed(2)}s"></i>`;
+  }).join("")}</span>`;
+  function glow2(sel, wait3, gap) {
+    if (typeof document === "undefined" || calm()) return;
+    setTimeout(() => {
+      const an = [...document.querySelectorAll(sel)].filter((e2) => e2.animate && e2.getBoundingClientRect().width).map((e2, i) => e2.animate([{ filter: "none", transform: "none" }, { filter: "brightness(1.25) drop-shadow(0 0 7px #ffc93a)", transform: "scale(1.16)", offset: 0.4 }, { filter: "none", transform: "none" }], { duration: 800, delay: i * gap, easing: "ease-in-out" }));
+      if (an.length) addEventListener("pointerdown", () => an.forEach((a) => a.cancel()), { once: true, capture: true });
+    }, wait3);
+  }
+  var DOOR = { aquarium: ["L", 28, 7, 43, 85, "18%/9%"], atelier: ["L", 25, 12, 46, 82, "", "polygon(0 0,69% 0,100% 15%,100% 100%,0 100%)"], cafe: ["R", 29.5, 9.5, 42.5, 85, ""], library: ["D", 29, 13, 42, 81, "50% 50% 0 0/26% 26% 0 0"], lighthouse: ["L", 29.5, 15, 41.5, 76, "50% 50% 0 0/27% 27% 0 0"], mansion: ["D", 19.5, 11, 60.5, 84, ""], museum: ["D", 24.5, 24.5, 51, 69.5, ""], onsen: ["S", 19.5, 14.5, 61.5, 80, ""], park: ["D", 20.5, 11.5, 60, 83, ""], school: ["S", 18, 7.5, 65, 87, ""], ship: ["L", 28.5, 10, 43.5, 83, ""], shotengai: ["U", 22.5, 22.5, 56, 67, ""], space: ["L", 24.5, 13.5, 53, 77, "14%/10%"], station: ["L", 31.5, 18, 39.5, 68, "50% 50% 0 0/28% 28% 0 0"], study: ["L", 30, 11.5, 40.5, 81.5, ""] };
+  var PAD = '<span class="lkp"><img class="sh" src="assets/art/puzzle/pad_sh.webp" alt=""><img class="bo" src="assets/art/puzzle/pad_bo.webp" alt=""></span>';
+  var LOCK = { aquarium: [65.7, 53, 9.6], atelier: [66.6, 52, 9, "saturate(.45) brightness(.82)"], ship: [67, 54, 9.4], park: [54.8, 52, 10], shotengai: [50.2, 63.5, 8.6, "saturate(.25) brightness(.85)"] };
+  var EDGE2 = { aquarium: ["#7a8f8b", 4.6], atelier: ["#967c62", 3.2], cafe: ["#8a9c80", 3], library: ["#785b46", 3.4], lighthouse: ["#394e60", 3.6], mansion: ["#795844", 3.8], museum: ["#6f6149", 3.8], park: ["#c37a6d", 3], ship: ["#967556", 3.2], space: ["#adaca8", 5.2], station: ["#6e5a41", 3.4], study: ["#765844", 3.2] };
+  var HANGS = Object.keys(LOCK);
+  var doorPic = (st, view) => {
+    const k = DOOR[st] ? st : "mansion", [ty, x, y, w, h, r2, cp] = DOOR[k], cl = cp ? `;clip-path:${cp}` : "", lk = LOCK[k], u2 = `url(assets/art/${k}/${lk ? "door_open" : "furniture_lockdoor"}.webp)`;
+    const [col, T4] = EDGE2[k] || ["#6b4a2c", 3], n4 = (t) => {
+      const v = t.trim().split(" ").map(parseFloat);
+      return v.length === 1 ? [v[0], v[0], v[0], v[0]] : v;
+    }, [RX, RY] = r2 ? r2.split("/").map(n4) : [[0, 0, 0, 0], [0, 0, 0, 0]], U2 = (v) => `calc(var(--s)*${(v / 100).toFixed(4)})`;
+    const face = (lx, lw) => `background-image:${u2};background-size:${1e4 / lw}% ${1e4 / h}%;background-position:${lx / (100 - lw) * 100}% ${y / (100 - h) * 100}%`;
+    const board3 = (c2, lx, lw) => {
+      const right = c2 === "tl", q = right ? 1 : 0, a = RX[q] / 100 * w, b = RY[q] / 100 * h, a2 = RX[3 - q] / 100 * w, b2 = RY[3 - q] / 100 * h, arc = (cx, cy, A3, B2, f, t) => Array.from({ length: 9 }, (_, i) => {
+        const z = (f + (t - f) * i / 8) * Math.PI / 180;
+        return [cx + A3 * Math.cos(z), cy + B2 * Math.sin(z)];
+      });
+      let pt = cp ? [[lw, h], [lw, h * 0.15], [lw * 0.69, 0]] : ty === "D" ? [[lw, h], ...a ? arc(a, b, a, b, -90, -180) : [[lw, 0]]] : [...a2 ? arc(lw - a2, h - b2, a2, b2, 90, 0) : [[lw, h]], ...a ? arc(lw - a, b, a, b, 0, -90) : [[lw, 0]]];
+      if (!right) pt = pt.map(([X, Y]) => [lw - X, Y]);
+      const ed = pt.slice(1).map(([X, Y], i) => {
+        const [x02, y0] = pt[i], L2 = Math.hypot(X - x02, Y - y0);
+        return L2 < 0.05 ? "" : `<s style="left:${U2(x02)};top:${U2(y0)};width:${U2(L2 + 0.12)};height:${U2(T4)};transform:rotate(${(Math.atan2(Y - y0, X - x02) * 180 / Math.PI).toFixed(2)}deg) rotateX(-90deg)"></s>`;
+      }).join("");
+      const rad = !r2 ? "" : ty === "D" ? `;border-radius:${right ? `${a / lw * 100}% 0 0 0/${RY[0]}% 0 0 0` : `0 ${a / lw * 100}% 0 0/0 ${RY[1]}% 0 0`}` : `;border-radius:${r2}`, st2 = face(lx, lw) + cl + rad;
+      return `<i class="dlf ${c2}" style="left:${(lx - x) / w * 100}%;width:${lw / w * 100}%;--e:${col}"><b class="bk" style="${st2};transform:translateZ(${U2(-T4)})"></b>${ed}<b class="fr" style="${st2}"></b></i>`;
+    };
+    const flat2 = (c2, lx, lw) => `<i class="dlf ${c2}" style="left:${(lx - x) / w * 100}%;width:${lw / w * 100}%;${face(lx, lw)}"></i>`;
+    const lv = ty === "D" ? board3("tl", x, w / 2) + board3("tr", x + w / 2, w / 2) : ty === "S" ? flat2("sl", x, w / 2) + flat2("sr", x + w / 2, w / 2) : ty === "U" ? flat2("tu", x, w) : board3(ty === "L" ? "tl" : "tr", x, w);
+    return `<i class="wal" style="background-image:url(assets/art/${k}/bg.webp)"></i><div class="dpic" style="background-image:${u2};transform-origin:${x + w / 2}% ${y + h * 0.55}%"><div class="ho${ty === "S" || ty === "U" ? " cut" : cp ? " np" : ""}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;border-radius:${r2 || 0}"><i class="in" style="border-radius:inherit${cl}">${view}</i>${lv}</div>${lk ? `<div class="plk" style="left:${lk[0] - lk[2] / 2}%;top:${lk[1]}%;width:${lk[2]}%${lk[3] ? `;--f:${lk[3]}` : ""}">${PAD}</div>` : ""}</div>`;
+  };
+  var FX = {
+    solve(A3, p2, snd) {
+      if (p2.tier === "mid") {
+        glow2(".pane.on .cs-night svg", 1500, 0);
+        return show2("fx-no", word(p2.answer, 0.1, 0.16), 1500);
+      }
+      if (p2.tier === "big") {
+        glow2(".pane.on .cs-tag .st", 2600, 220);
+        setTimeout(() => snd.play("chest"), 650);
+        return show2("fx-chest", `${rays}<div class="fxch"><svg class="in" viewBox="0 0 260 96" preserveAspectRatio="none"><defs><linearGradient id="ci" x2="0" y2="1"><stop offset="0" stop-color="#8a5630"/><stop offset=".45" stop-color="#5b3419"/><stop offset="1" stop-color="#2a150a"/></linearGradient><linearGradient id="cg" x2="0" y2="1"><stop offset="0" stop-color="#f0d27a"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><path d="M5 2H255L247 96H13Z" fill="url(#cg)" stroke="#4a3210" stroke-width="1.5"/><path d="M14 11H246L239 96H21Z" fill="url(#ci)" stroke="#3a2410"/><path d="M15 31H245M17 52H243M19 74H241" stroke="#1d0e06" stroke-width="1.4" opacity=".7"/><path d="M50 11H66L69 96H54ZM194 11H210L206 96H191Z" fill="url(#cg)" stroke="#4a3210" opacity=".85"/><path d="M112 0H148V13Q130 22 112 13Z" fill="url(#cg)" stroke="#4a3210" stroke-width="1.5"/></svg><i class="lid"></i><i class="glow"></i><i class="body"></i>${dust(14)}</div>${word(p2.answer, 1.05, 0.12)}`, 2700);
+      }
+      if (A3.G.flow !== "explore") return void 0;
+      setTimeout(() => snd.play("key"), 480);
+      return show2("fx-safe", `<div class="sf"><img class="a" src="assets/art/_common/furniture_safe.png" alt=""><img class="b" src="assets/art/_common/furniture_safeopen.png" alt=""><img class="k" src="assets/art/puzzle/key.webp" alt="">${dust(8)}</div>${word(p2.answer, 0.1, 0.06)}`, 1700);
+    },
+    unlock() {
+      show2("fx-lock", `<div class="fxlk">${PAD}<span class="kh"><img class="k" src="assets/art/puzzle/key.webp" alt=""></span></div>`, 1250);
+    },
+    // 鍵が「どうぐ」へ飛ぶ（描き直しのあとで、行き先の位置を見る）
+    take(from, to) {
+      if (typeof document === "undefined" || calm() || !from.getBoundingClientRect || !from.animate) return;
+      const a = from.getBoundingClientRect();
+      setTimeout(() => {
+        const t = to(), b = t && t.getBoundingClientRect();
+        if (!b || !b.width) return;
+        const el = document.createElement("img");
+        el.src = "assets/art/puzzle/key.webp";
+        el.className = "fx-fly";
+        el.alt = "";
+        document.body.appendChild(el);
+        const x02 = a.left + a.width / 2 - 14, y0 = a.top - 60, x1 = b.left + b.width / 2 - 14, y1 = b.top - 10, m = `translate(${(x02 + x1) / 2}px,${Math.min(y0, y1) - 60}px) rotate(200deg) scale(1)`;
+        el.animate([{ transform: `translate(${x02}px,${y0}px) scale(1.4)` }, { transform: m }, { transform: `translate(${x1}px,${y1}px) rotate(360deg) scale(.45)` }], { duration: 620, easing: "ease-in-out" }).finished.then(() => {
+          el.remove();
+          t.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 220 });
+        }, () => el.remove());
+      }, 30);
+    },
+    // 正面の扉：結末の画面を先に描き、その上に閉じた扉を重ねて、開く。真の結末は、扉の向こうが、その話の結末の場所（view）になる。外で終わる話は扉のすき間から景色が見え、中で終わる話は灯りだけが見える（quick：2回目からは短く）。偽りの結末は、暗い中に、まだ使っていない札の言葉が光る
+    gate(good, w, snd, ending, { quick = false, tags = [], st = "", view = { out: false, html: "" } } = {}) {
+      ending();
+      if (good) {
+        setTimeout(() => snd.play("gate"), 60);
+        setTimeout(() => snd.play("dawn"), calm() ? 60 : quick ? 350 : 800);
+      } else snd.play("bad");
+      const back = good ? `<i class="sky${view.out ? " o" : ""}">${view.html}</i>` : `<i class="gloom"></i><span class="lit">${tags.map((t, i) => `<b style="animation-delay:${(1.6 + i * 0.1).toFixed(2)}s">${esc9(t)}</b>`).join("")}</span>`;
+      show2("fx-gate" + (good ? quick ? " quick" : "" : " dim"), `${doorPic(st, good && view.out ? view.html : "")}${back}${word(w || "", 0.1, quick ? 0.03 : 0.07)}`, quick && good ? 1500 : 2600);
+    }
+  };
+
   // src/cases/when.js
   var WHEN = {
     atelier: { vane: "night", light: "evening" },
@@ -62488,10 +62640,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     mansion: { flower: "night", comet: "night", lullaby: "night" },
     onsen: { yuzu: "night.winter" },
     park: { gate: "night.winter" },
-    school: { meteor: "night", piano: "night" },
+    school: { meteor: "night", piano: "night", drawer: "night" },
     ship: { base: "night", dish: "night", star: "night", whistle: "night" },
     shotengai: { clock: "evening" },
-    station: { hat: "evening", ramune: "night", board: "night", firefly: "night" },
+    station: { base: "night", sleeper: "night", stump: "night", arrow: "night", hat: "evening", ramune: "night", board: "night", firefly: "night" },
     study: { carving: "evening.winter" }
   };
   var whenOfTale = (C7) => (WHEN[C7.id] || {})[C7.tale || "base"] || "";
@@ -64210,13 +64362,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     solve: (d) => [d.c.join("")],
     hints: (d, a) => ["びんの中の玉は、大きさがちがう。揺らすと、どうなるだろう。", "揺らすと、小さい玉はすき間から下へ、大きい玉は上へ集まる。上から順、つまり大きい順に読む。", head(a)],
-    view: (d, h, th) => say5(th, "字の玉がつまった、びん。") + wrap5("jar", `<div class="jr">${d.z.map((k) => `<b style="--s:${size(k)}px;--p:${top(d.z.slice(0, d.z.indexOf(k)))}px;--q:${top(seq(k))}px">${h.esc(d.c[k])}</b>`).join("")}</div>`)
+    view: (d, h, th) => say5(th, "字の玉がつまった、びん。") + wrap5("jar", `<div class="jr" style="--o:${Math.max(0, 250 - top(seq(d.z.length)))}px">${d.z.map((k) => `<b style="--s:${size(k)}px;--p:${top(d.z.slice(0, d.z.indexOf(k)))}px;--q:${top(seq(k))}px">${h.esc(d.c[k])}</b>`).join("")}</div>`)
   });
   ON.jar = (b) => b.classList.add("on");
   def("globe", "shake", {
     gen: (a, R, { K: K2 }) => board2(a, R, K2, 16, true),
     hints: (d, a) => ["雪がつもって、地面が見えない。雪が下にたまっているのは、しばらくさわっていないから。", "揺らすと、雪が舞い上がって、地面が見える。灯りのともった家の字を、上の段の左から読む。", head(a)],
-    view: (d, h, th) => say5(th, "雪のつもった、スノードーム。") + wrap5("globe", `<div class="gl7">${grid(d, h, (i) => d.at.includes(i) ? ' class="hs"' : "")}<i class="sn"></i>${seq(26).map((i) => `<u style="--x:${i * 37 % 100}%;--y:${i * 53 % 90}%;--d:${i % 7 * 0.13}s"></u>`).join("")}</div>`)
+    view: (d, h, th) => say5(th, "雪のつもった、スノードーム。") + wrap5("globe", `<div class="gw7"><div class="gl7">${grid(d, h, (i) => d.at.includes(i) ? ' class="hs"' : "")}<i class="sn"></i>${seq(26).map((i) => `<u style="--x:${i * 37 % 100}%;--y:${i * 53 % 90}%;--d:${i % 7 * 0.13}s"></u>`).join("")}</div></div>`)
   });
   ON.globe = (b) => {
     b.classList.remove("on");
@@ -64267,7 +64419,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   def("sand", "blow", {
     gen: (a, R, { K: K2 }) => board2(a, R, K2, 16, true),
     hints: (d, a) => ["砂は、とても軽い。手を使わなくても、どかせそうだ。", "息を吹くと、砂が飛ぶ。下から出てきた、丸で囲まれた字を、上の段の左から読む。", head(a)],
-    view: (d, h, th) => say5(th, "砂をかぶった、石の板。") + wrap5("sand", `<div class="sd">${grid(d, h, (i) => d.at.includes(i) ? ' class="rg"' : "")}<div class="sc7">${seq(16).map((i) => `<i style="--k:${i * 7 % 5}"></i>`).join("")}</div></div>`)
+    view: (d, h, th) => say5(th, "砂をかぶった、石の板。") + wrap5("sand", `<div class="sd">${grid(d, h, (i) => d.at.includes(i) ? ' class="rg"' : "")}<div class="sc7">${seq(16).map((i) => `<i style="--k:${i * 7 % 5};--x:${i % 4 * 33.33}%;--y:${Math.floor(i / 4) * 33.33}%"></i>`).join("")}</div></div>`)
   });
   ON.sand = (b) => {
     const c2 = [...b.querySelectorAll(".sc7 i:not(.go)")], n = 4;
@@ -64280,7 +64432,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     hints: (d, a) => ["ガラスは、きれいに見える。けれど、だれかの指がふれたあとは、見えないだけで残っている。", "息を吹きかけて、ガラスをくもらせる。指で書いた字だけが、くもらずに浮かぶ。", head(a)],
     view: (d, h, th) => {
       const L2 = d.c.length, p2 = Math.min(56, 300 / L2), W10 = L2 * p2 + 24, H6 = 130, k = p2 * 0.66 / 10;
-      return say5(th, "冷たい、窓ガラス。") + wrap5("fog", `<svg class="cs-svg" viewBox="0 0 ${W10} ${H6}" width="${W10}" height="${H6}" role="img" aria-label="窓ガラス"><rect width="${W10}" height="${H6}" rx="4" fill="#4d6d86"/><path d="M0 ${H6 * 0.75}L${W10 * 0.3} ${H6 * 0.5}L${W10 * 0.55} ${H6 * 0.7}L${W10 * 0.8} ${H6 * 0.45}L${W10} ${H6 * 0.68}V${H6}H0z" fill="#38556a"/><g class="fg"><rect width="${W10}" height="${H6}" fill="#e6eef0" opacity=".9"/>${d.c.map((c2, i) => `<path transform="translate(${12 + i * p2 + p2 * 0.17} ${(H6 - 12 * k) / 2}) scale(${k})" d="${path2(ST[c2])}" fill="none" stroke="#3f5f77" stroke-width="${(5 / k).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g><rect x="2" y="2" width="${W10 - 4}" height="${H6 - 4}" fill="none" stroke="#6d4a2c" stroke-width="5"/></svg>`);
+      return say5(th, "冷たい、窓ガラス。") + wrap5("fog", `<svg class="cs-svg" viewBox="0 0 ${W10} ${H6}" width="${W10}" height="${H6}" role="img" aria-label="窓ガラス"><image href="assets/art/puzzle/v_night.webp" width="${W10}" height="${H6}" preserveAspectRatio="xMidYMid slice"/><g class="fg"><rect width="${W10}" height="${H6}" fill="#e6eef0" opacity=".9"/>${d.c.map((c2, i) => `<path transform="translate(${12 + i * p2 + p2 * 0.17} ${(H6 - 12 * k) / 2}) scale(${k})" d="${path2(ST[c2])}" fill="none" stroke="#3f5f77" stroke-width="${(5 / k).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g><rect x="2" y="2" width="${W10 - 4}" height="${H6 - 4}" fill="none" stroke="#6d4a2c" stroke-width="5"/></svg>`);
     }
   });
   ON.fog = (b) => {
@@ -64313,7 +64465,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     hints: (d, a) => ["昼の空にも、星はある。見えていないだけ。", "カメラを手で覆うと、夜になって、星と線が見える。いちばん大きい星から、線のとおりに字を読む。", head(a)],
     view: (d, h, th) => {
       const xy = (i) => `${i % 5 * 58 + 29} ${Math.floor(i / 5) * 46 + 23}`;
-      return say5(th, "昼の空に、字がうかんでいる。") + wrap5("sky", `<svg class="cs-svg" viewBox="0 0 290 184" width="290" height="184" role="img" aria-label="字のうかぶ空"><rect class="bg" width="290" height="184" rx="8"/><g class="st"><path d="M${d.at.map(xy).join("L")}"/>${d.at.map((i, k) => `<circle cx="${xy(i).split(" ")[0]}" cy="${xy(i).split(" ")[1]}" r="${k ? 13 : 19}"/>`).join("")}</g>${d.g.map((c2, i) => `<text x="${xy(i).split(" ")[0]}" y="${+xy(i).split(" ")[1] + 6}" text-anchor="middle">${h.esc(c2)}</text>`).join("")}</svg>`);
+      return say5(th, "昼の空に、字がうかんでいる。") + wrap5("sky", `<svg class="cs-svg" viewBox="0 0 290 184" width="290" height="184" role="img" aria-label="字のうかぶ空"><image href="assets/art/puzzle/v_sky.webp" x="0" y="0" width="290" height="184" preserveAspectRatio="none"/><rect class="bg" width="290" height="184"/><g class="st"><path d="M${d.at.map(xy).join("L")}"/>${d.at.map((i, k) => `<circle cx="${xy(i).split(" ")[0]}" cy="${xy(i).split(" ")[1]}" r="${k ? 13 : 19}"/>`).join("")}</g>${d.g.map((c2, i) => `<text x="${xy(i).split(" ")[0]}" y="${+xy(i).split(" ")[1] + 6}" text-anchor="middle">${h.esc(c2)}</text>`).join("")}</svg>`);
     }
   });
   ON.glow = ON.eyes = ON.sky = (b, v) => {
@@ -65130,7 +65282,7 @@ pleat|じゃばらの看板|じゃばらの看板|じゃばらの看板と、そ
   }
 
   // src/cases/mech8.js
-  var calm = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
+  var calm2 = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
   var box = (id2, body, t) => wrap5(id2, body, `<button type="button" class="cs-btn" data-toy="cs_hand">${t}</button>`);
   var def2 = (id2, sense, o) => def(id2, sense, { ...o, gen: (a, ...r2) => {
     const d = o.gen(a, ...r2);
@@ -65176,7 +65328,7 @@ pleat|じゃばらの看板|じゃばらの看板|じゃばらの看板と、そ
   });
   ON.bingo8 = (b) => {
     const m = b.querySelector(".mc8"), q = m.dataset.b.split(","), i = +m.dataset.i, now2 = q.slice(i, i + 3);
-    if (m.animate && !calm()) m.querySelector(".dm8").animate([{ rotate: "0deg" }, { rotate: "-9deg" }, { rotate: "9deg" }, { rotate: "0deg" }], 300);
+    if (m.animate && !calm2()) m.querySelector(".dm8").animate([{ rotate: "0deg" }, { rotate: "-9deg" }, { rotate: "9deg" }, { rotate: "0deg" }], 300);
     if (!now2.length) return;
     m.dataset.i = i + now2.length;
     m.querySelectorAll(".dm8 i:not(.go)").forEach((e2, k) => e2.classList.toggle("go", k < now2.length));
@@ -65213,7 +65365,7 @@ pleat|じゃばらの看板|じゃばらの看板|じゃばらの看板と、そ
     const t = Date.now();
     if (t - (b._t || 0) < 350) return;
     b._t = t;
-    const m = b.querySelector(".di8"), i = (+m.dataset.i + 1) % 8, go = !calm();
+    const m = b.querySelector(".di8"), i = (+m.dataset.i + 1) % 8, go = !calm2();
     m.dataset.i = i;
     m.querySelectorAll("span").forEach((e2, k) => {
       const f = e2.querySelector("i");
@@ -65308,7 +65460,7 @@ pleat|じゃばらの看板|じゃばらの看板|じゃばらの看板と、そ
     stopBug(b);
     b.classList.add("on");
     later(b, "_t", () => stopBug(b), 3e4);
-    if (calm()) return;
+    if (calm2()) return;
     b._an = [];
     b.querySelectorAll(".bz8").forEach((g) => {
       const S19 = strokes8(g.dataset.p), L2 = S19.map((s) => s.slice(1).reduce((t2, q, i) => t2 + dist4(s[i], q), 0)), sum = L2.reduce((x, y) => x + y, 0), gap = 0.05, run4 = 0.84 - gap * (S19.length - 1), kf = [], at3 = (p2, o, t2) => kf.push({ transform: `translate(${p2[0]}px,${p2[1]}px)`, opacity: o, offset: Math.min(1, t2) });
@@ -65364,7 +65516,7 @@ pleat|じゃばらの看板|じゃばらの看板|じゃばらの看板と、そ
     },
     view: (d, h, th) => {
       const N12 = d.it.length;
-      return say5(th, "草の上の凧と、番号をつけた子どもたち。") + box("kite8", `<svg class="cs-svg" viewBox="0 0 300 324" width="300" height="324" role="img" aria-label="草の上の凧と、子どもたち"><rect width="300" height="324" rx="6" fill="#bfe2f2"/><path d="M0 178Q80 162 160 176T300 170V318q0 6 -6 6H6q-6 0 -6 -6z" fill="#8dbb6d"/><g class="ln8">${d.it.map((x, i) => `<path d="M${kid8(i, N12).join(" ")}L${x.p.join(" ")}"/>`).join("")}</g>${d.it.map((x, i) => `<g class="kt8" style="--x:${KG(x.g)[0]}px;--y:${KG(x.g)[1]}px;--u:${x.p[0]}px;--v:${x.p[1]}px"><path d="M0 -23L20 0L0 23L-20 0z" fill="${HUE8[(i * 2 + x.g) % 5]}" stroke="#33291c" stroke-width="1.5"/><text y="7" text-anchor="middle" font-size="19" font-weight="700" fill="#33220e">${h.esc(x.c)}</text></g>`).join("")}${d.it.map((x, i) => {
+      return say5(th, "草の上の凧と、番号をつけた子どもたち。") + box("kite8", `<svg class="cs-svg" viewBox="0 0 300 324" width="300" height="324" role="img" aria-label="草の上の凧と、子どもたち"><image href="assets/art/puzzle/v_kite.webp" x="0" y="0" width="300" height="324" preserveAspectRatio="none"/><g class="ln8">${d.it.map((x, i) => `<path d="M${kid8(i, N12).join(" ")}L${x.p.join(" ")}"/>`).join("")}</g>${d.it.map((x, i) => `<g class="kt8" style="--x:${KG(x.g)[0]}px;--y:${KG(x.g)[1]}px;--u:${x.p[0]}px;--v:${x.p[1]}px"><path d="M0 -23L20 0L0 23L-20 0z" fill="${HUE8[(i * 2 + x.g) % 5]}" stroke="#33291c" stroke-width="1.5"/><text y="7" text-anchor="middle" font-size="19" font-weight="700" fill="#33220e">${h.esc(x.c)}</text></g>`).join("")}${d.it.map((x, i) => {
         const X = kid8(i, N12)[0];
         return x.k ? `<text x="${X}" y="300" text-anchor="middle" font-size="27">${i % 2 ? "👧" : "👦"}</text><circle cx="${X}" cy="312" r="10.5" fill="#fffdf6" stroke="#33291c" stroke-width="1.5"/><text x="${X}" y="317.5" text-anchor="middle" font-size="16" font-weight="700" fill="#33220e">${x.k}</text>` : `<text x="${X}" y="312" text-anchor="middle" font-size="36">🌲</text>`;
       }).join("")}</svg>`, "💨 吹く");
@@ -65602,7 +65754,7 @@ boat8|舟の水そう|舟の水そう|水そうの舟と、紙に描いた舟。
     },
     solve: (d) => [d.m.map((m) => d.g[(m - d.ph + 10) % 10]).join("")],
     hints: (d, a) => ["日記には、日付がない。描いてあるのは、その夜の月だけ。月の形は、毎晩同じだろうか。", `カメラを手で覆うと夜、はなすと次の朝になり、赤い枠が1日進む。今日は${d.t + 1}日。まず今夜の月を見て、日記の1枚目と同じ月が出るのは何日かを調べる。その日の字が、1文字目。`, head(a)],
-    view: (d, h, th) => say5(th, "日付の落ちた、月の絵日記。どの夜も、窓の下のこよみの中にある。") + `<p class="nk9">${d.m.map((m) => `<svg viewBox="-20 -20 40 40" width="44" height="44" aria-hidden="true"><rect x="-20" y="-20" width="40" height="40" fill="#1d2745"/>${moon(m, 15)}</svg>`).join("")}</p>` + wrap5("tsuki9", `<svg class="cs-svg wd9" viewBox="0 0 290 104" width="290" height="104" role="img" aria-label="窓"><rect class="sk9" width="290" height="104"/><circle class="su9" cx="145" cy="46" r="24" fill="#ffb52e"/><g transform="translate(145 46)">${seq(10).map((p2) => `<g class="mo9${p2 === (d.t + d.ph) % 10 ? " at9" : ""}">${moon(p2, 30)}</g>`).join("")}</g><path class="hl9" d="M0 104V88L40 78L88 90L140 82L200 92L250 80L290 88V104z"/><rect x="3" y="3" width="284" height="98" fill="none" stroke="#6d4a2c" stroke-width="6"/></svg><div class="ky9" data-t="${d.t}" data-p="${d.ph}">${d.g.map((c2, i) => `<span class="${i === d.t ? "td9" : ""}"><small>${i + 1}日</small><b>${h.esc(c2)}</b></span>`).join("")}</div>`)
+    view: (d, h, th) => say5(th, "日付の落ちた、月の絵日記。どの夜も、窓の下のこよみの中にある。") + `<p class="nk9">${d.m.map((m) => `<svg viewBox="-20 -20 40 40" width="44" height="44" aria-hidden="true"><rect x="-20" y="-20" width="40" height="40" fill="#1d2745"/>${moon(m, 15)}</svg>`).join("")}</p>` + wrap5("tsuki9", `<svg class="cs-svg wd9" viewBox="0 0 290 104" width="290" height="104" role="img" aria-label="窓"><image href="assets/art/puzzle/v_road.webp" x="0" y="0" width="290" height="122" preserveAspectRatio="none"/><image href="assets/art/puzzle/v_night.webp" x="0" y="0" width="290" height="112" preserveAspectRatio="none" class="nt9"/><image class="su9" href="assets/art/puzzle/v_sun.webp" x="123" y="14" width="44" height="44"/><g transform="translate(145 46)">${seq(10).map((p2) => `<g class="mo9${p2 === (d.t + d.ph) % 10 ? " at9" : ""}">${moon(p2, 30)}</g>`).join("")}</g><rect x="3" y="3" width="284" height="98" fill="none" stroke="#6d4a2c" stroke-width="6"/></svg><div class="ky9" data-t="${d.t}" data-p="${d.ph}">${d.g.map((c2, i) => `<span class="${i === d.t ? "td9" : ""}"><small>${i + 1}日</small><b>${h.esc(c2)}</b></span>`).join("")}</div>`)
   });
   ON.tsuki9 = night((b, on2) => {
     const k = b.querySelector(".ky9");
@@ -65687,7 +65839,7 @@ boat8|舟の水そう|舟の水そう|水そうの舟と、紙に描いた舟。
     hints: (d, a) => ["外が明るいうちは、窓のむこうが見える。外が暗くなると、窓に見えるのは、こちら側の部屋。", `カメラを手で覆うと、夜になる。窓に、背中の壁の紙が映る。鏡と同じなので、数字も矢印も左右が逆。${/* @__PURE__ */ ((k) => k === "u" || k === "d" ? `1の矢印は${k === "u" ? "上" : "下"}向きで、これは本当も同じ。左右の矢印だけを、反対にする` : `1の矢印は、窓では${k === "r" ? "左" : "右"}向きだが、本当は${k === "r" ? "右" : "左"}向き`)(d.m[0])}。★から1マスずつ進み、入ったマスの字を読む。`, head(a)],
     view(d, h, th) {
       const n = d.m.length, q = 38, w = n * q + 12, x02 = (290 - w) / 2;
-      return say5(th, "窓と、床の字。道順の紙は、背中の壁に貼ってある。") + wrap5("mado9", `<svg class="cs-svg wd9" viewBox="0 0 290 124" width="290" height="124" role="img" aria-label="窓"><rect class="sk9" width="290" height="124"/><g class="dy9"><circle cx="232" cy="34" r="15" fill="#ffb52e"/><path d="M0 124V84L70 58L130 88L200 66L290 92V124z" fill="#6f9d5c"/><path d="M48 70h8v22h-8z" fill="#5a3d22"/><path d="M34 74H70L52 36z" fill="#3f6f43"/></g><g class="rf9"><g transform="translate(290 0) scale(-1 1)"><rect x="${x02}" y="24" width="${w}" height="74" fill="#e9dcbc"/><circle cx="145" cy="28" r="3.5" fill="#d0402b"/>${d.m.map((k, i) => {
+      return say5(th, "窓と、床の字。道順の紙は、背中の壁に貼ってある。") + wrap5("mado9", `<svg class="cs-svg wd9" viewBox="0 0 290 124" width="290" height="124" role="img" aria-label="窓"><rect class="sk9" width="290" height="124"/><g class="dy9"><image href="assets/art/puzzle/v_road.webp" x="0" y="0" width="290" height="140" preserveAspectRatio="none"/><image href="assets/art/puzzle/v_sun.webp" x="217" y="15" width="30" height="30"/><text x="54" y="92" text-anchor="middle" font-size="46">🌲</text></g><g class="rf9"><g transform="translate(290 0) scale(-1 1)"><rect x="${x02}" y="24" width="${w}" height="74" fill="#e9dcbc"/><circle cx="145" cy="28" r="3.5" fill="#d0402b"/>${d.m.map((k, i) => {
         const x = x02 + 6 + (i + 0.5) * q;
         return `<text x="${x}" y="54" text-anchor="middle" font-size="20" font-weight="700" fill="#33220e">${i + 1}</text><path transform="translate(${x} 77) ${AR3[k]}" d="M-13 -3.5H2V-11L14 0L2 11V3.5H-13z" fill="#a8321f"/>`;
       }).join("")}</g></g><rect x="3" y="3" width="284" height="118" fill="none" stroke="#6d4a2c" stroke-width="6"/></svg><div class="fl9">${d.g.map((c2) => `<b${c2 === "★" ? ' class="s9"' : ""}>${h.esc(c2)}</b>`).join("")}</div>`);
@@ -67167,9 +67319,9 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
       },
       view(d, h, th) {
         const S19 = GW4 * GC, [hx, hy] = xyW(d.at), [gx, gy] = xyW(d.goal);
-        return say5(th, "見えない風の吹く庭。石をどければ、帽子は字をひろいながら、木まで飛ぶ。") + box3("winds12", svg5(S19, S19, "字の書かれた庭と、葉", d.g.map((c2, i) => {
+        return say5(th, "見えない風の吹く庭。石をどければ、帽子は字をひろいながら、木まで飛ぶ。") + box3("winds12", svg5(S19, S19, "字の書かれた庭と、葉", '<image href="assets/art/puzzle/v_grass.webp" width="' + S19 + '" height="' + S19 + '" preserveAspectRatio="none"/>' + d.g.map((c2, i) => {
           const [x, y] = xyW(i);
-          return `<rect x="${x + 1}" y="${y + 1}" width="${GC - 2}" height="${GC - 2}" rx="3" fill="${i % 2 ? "#dcebc3" : "#cfe2b2"}"/>${c2 ? tx3(x + 14, y + 21, h.esc(c2), 19) : ""}`;
+          return `<rect x="${x + 1}" y="${y + 1}" width="${GC - 2}" height="${GC - 2}" rx="3" fill="#fbf8e6" fill-opacity="${i % 2 ? 0.8 : 0.7}"/>${c2 ? tx3(x + 14, y + 21, h.esc(c2), 19) : ""}`;
         }).join("") + `<text x="${gx + 28}" y="${gy + 42}" text-anchor="middle" font-size="38">🌳</text><text x="${hx + 37}" y="${hy + 39}" text-anchor="middle" font-size="24">👒</text><path d="M${hx + 26} ${hy + 53}q-2 -12 10 -12q14 -1 13 12z" fill="#8b8a85" stroke="#3f3e3b" stroke-width="1.5"/>` + d.t.map((t, j) => `<g class="tl_a12" data-t="${t.map((i) => xyW(i).map((v) => v + 28).join(" ")).join()}"><path d=""/><g class="lf_a12" style="transform:translate(${xyW(t[0])[0]}px,${xyW(t[0])[1]}px)"><circle cx="35" cy="34" r="16" fill="#fffdf6" stroke="#5a7a3c" stroke-width="1.5"/><text x="35" y="42" text-anchor="middle" font-size="22">${LEAF[j]}</text></g></g>`).join("")) + '<p class="br_a12" data-i="0"><i>💨</i><i>💨</i><i>💨</i></p>', "👆 吹く");
       }
     });
@@ -67459,15 +67611,15 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
         const f = d.nt.find((x) => x[1] === d.day[0]), z = d.nt.find((x) => !d.day.includes(x[1]));
         return ["書きつけには、時刻がない。その人は、書きながら、何を見ていたのだろう。", `じっとしていると、窓の外で、一日が過ぎていく。朝いちばんに通るのは${EV2[d.day[0]][1]}。だから「${NOTE4[f[0]]}」が、はじめの書きつけ。${EV2[z[1]][1]}のように、この日には通らない物の紙は、別の日の物。窓を通った順に、書きつけの頭の字を読む。`, head(a)];
       },
-      view: (d, h, th) => say5(th, "窓辺の書きつけ。ほかの日に書いた物も、まざっている。") + box3("note12", `<div class="wn_a12" data-i="0" data-e="${d.day.map((e2) => EV2[e2][0] + (AIR.has(e2) ? "^" : "")).join()}">${svg5(290, 128, "窓", `<rect class="sk_a12" width="290" height="128"/><g class="su_a12"><circle r="13"/></g><path d="M0 84Q70 66 150 82T290 78V128H0z" fill="#7fa765"/><path d="M0 98H290V120H0z" fill="#cdb98a"/><g><text class="ev" x="215" y="116" text-anchor="middle" font-size="46"></text></g><rect class="dk_a12" width="290" height="128"/><path d="M145 0V128M0 3H290M0 125H290M3 0V128M287 0V128" stroke="#6d4a2c" stroke-width="6"/>`)}</div><ul class="nt_a12">${d.nt.map(([c2, e2]) => `<li><b>${h.esc(c2)}</b>${h.esc([...NOTE4[c2]].slice(1).join(""))}<span>外に、${EV2[e2][1]}。</span></li>`).join("")}</ul>`, "👆 待つ")
+      view: (d, h, th) => say5(th, "窓辺の書きつけ。ほかの日に書いた物も、まざっている。") + box3("note12", `<div class="wn_a12" data-i="0" data-e="${d.day.map((e2) => EV2[e2][0] + (AIR.has(e2) ? "^" : "")).join()}">${svg5(290, 128, "窓", `<image href="assets/art/puzzle/v_road.webp" x="0" y="0" width="290" height="128" preserveAspectRatio="none"/><rect class="sk_a12" width="290" height="128"/><g class="su_a12"><image href="assets/art/puzzle/v_sun.webp" x="-14" y="-14" width="28" height="28" preserveAspectRatio="none"/></g><g><text class="ev" x="215" y="116" text-anchor="middle" font-size="46"></text></g><rect class="dk_a12" width="290" height="128"/><path d="M145 0V128M0 3H290M0 125H290M3 0V128M287 0V128" stroke="#6d4a2c" stroke-width="6"/>`)}</div><ul class="nt_a12">${d.nt.map(([c2, e2]) => `<li><b>${h.esc(c2)}</b>${h.esc([...NOTE4[c2]].slice(1).join(""))}<span>外に、${EV2[e2][1]}。</span></li>`).join("")}</ul>`, "👆 待つ")
     });
     const scene2 = (b, i) => {
       const m = b.querySelector(".wn_a12"), e2 = m.dataset.e.split(","), n = e2.length, t = i ? (i - 1) / (n - 1) : 0, x = e2[i - 1] || "", v = m.querySelector(".ev");
       m.dataset.i = i;
       m.style.setProperty("--x", `${22 + t * 246}px`);
-      m.style.setProperty("--y", `${62 - Math.sin(t * Math.PI) * 42}px`);
+      m.style.setProperty("--y", `${42 - Math.sin(t * Math.PI) * 22}px`);
       m.style.setProperty("--d", i === n ? 0.42 : 0);
-      m.style.setProperty("--k", i < 2 ? "#f7c9a0" : i === n ? "#e58f5a" : "#a9d6ee");
+      m.style.setProperty("--k", i < 2 ? "#ffd3a6" : i === n ? "#f3a06a" : "#ffffff");
       v.textContent = x.replace("^", "");
       v.setAttribute("y", x.includes("^") ? 72 : 116);
       if (x && v.animate && !calm3()) v.parentNode.animate([{ transform: "translateX(120px)", opacity: 0 }, { transform: "none", opacity: 1 }], 420);
@@ -67625,7 +67777,7 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
     });
     const DYE = { r: "#d2402f", b: "#2f62b5", y: "#f2c52e", w: "#ffffff", k: "#2b2b2b" }, DN3 = { r: "赤", b: "青", y: "黄", w: "白", k: "黒" };
     const MIXED = [["緑", "#3f9a4d", "by"], ["だいだい", "#ee8a2a", "ry"], ["紫", "#7c4a9e", "br"], ["桃色", "#f3a3b0", "rw"], ["水色", "#9cc9ec", "bw"], ["灰色", "#9a9a9a", "kw"]];
-    const BT = "M17 4H31V16Q42 21 42 33V66Q42 72 36 72H12Q6 72 6 66V33Q6 21 17 16z";
+    const BT = "M8.500 37Q9 32 15 29.500L19 27V22H29V27L33 29.500Q39 32 39.500 37V69Q39.500 72 36 72H12Q8.500 72 8.500 69z";
     def6("mix12", "shake", {
       kin: "mix",
       ok: not2((w, c2) => len6(3, 6)(w, c2) && uniq8([...w]).length <= 5, ["だいだい", "みずいろ", "あぶら", "えのぐ", "はいいろ"]),
@@ -67648,8 +67800,8 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
         return ["紙のしみの色は、どのびんの中にも見あたらない。びんは長いあいだ、だれもさわっていない。", `紙の左はしは、${m[0]}。${DN3[m[2][0]]}と${DN3[m[2][1]]}に分かれたびんなら、端末を振ると${m[0]}になりそうだ。${n > 1 ? `そのびんは${n}本ある。ところが、片方は油で、振ってもまた分かれてしまう。` : ""}振ったあとの色が紙と同じびんを探し、紙の左から順に、びんの字を読む。`, head(a)];
       },
       view: (d, h, th) => say5(th, "2色に分かれたびんと、しみのついた紙。油のびんも、まざっている。") + `<p class="bl_b12">${d.p.map((m) => `<svg viewBox="0 0 40 40" width="42" height="42" aria-hidden="true"><path d="M20 3C28 2 30 9 35 13C41 19 35 25 35 30C33 38 25 34 19 37C12 39 9 33 6 28C0 22 5 17 7 11C10 5 14 4 20 3z" fill="${MIXED[m][1]}" stroke="#0003"/></svg>`).join("<i>▶</i>")}</p>` + wrap5("mix12", `<div class="bo_b12">${d.it.map((x, i) => {
-        const [p2, q] = x.f ? [...MIXED[x.m][2]].reverse() : [...MIXED[x.m][2]], y = 44;
-        return `<span class="${x.o ? "oi_b12" : "pa_b12"}"><svg viewBox="0 0 48 76" width="54" height="84" aria-hidden="true"><clipPath id="bt${i}_b12"><path d="${BT}"/></clipPath><path d="${BT}" fill="#eef4f4"/><g clip-path="url(#bt${i}_b12)"><g class="ly_b12"><path d="M0 24H48V${y}H0z" fill="${DYE[p2]}"/><path d="M0 ${y}H48V76H0z" fill="${DYE[q]}"/></g><path class="mx_b12" d="M0 24H48V76H0z" fill="${MIXED[x.m][1]}"/><g class="dr_b12">${[[13, 33, 4], [24, 38, 5], [35, 31, 4], [14, 54, 5], [27, 50, 4], [36, 60, 5], [20, 65, 4]].map(([X, Y, r2], j) => `<circle cx="${X}" cy="${Y}" r="${r2}" fill="${DYE[j < 3 ? q : p2]}"/>`).join("")}</g></g><path d="${BT}" fill="none" stroke="#50606a" stroke-width="2.5"/><path d="M15 1H33V9H15z" fill="#a8743f" stroke="#5e4214"/></svg><b>${h.esc(x.c)}</b></span>`;
+        const [p2, q] = x.f ? [...MIXED[x.m][2]].reverse() : [...MIXED[x.m][2]], y = 50;
+        return `<span class="${x.o ? "oi_b12" : "pa_b12"}"><svg viewBox="0 0 48 76" width="54" height="84" aria-hidden="true"><clipPath id="bt${i}_b12"><path d="${BT}"/></clipPath><image href="assets/art/puzzle/o_cork.webp" x="5.5" y="0" width="37" height="76" preserveAspectRatio="none"/><g opacity=".88" clip-path="url(#bt${i}_b12)"><g class="ly_b12"><path d="M0 29H48V${y}H0z" fill="${DYE[p2]}"/><path d="M0 ${y}H48V76H0z" fill="${DYE[q]}"/></g><path class="mx_b12" d="M0 29H48V76H0z" fill="${MIXED[x.m][1]}"/><g class="dr_b12">${[[13, 33, 4], [24, 38, 5], [35, 31, 4], [14, 54, 5], [27, 50, 4], [36, 60, 5], [20, 65, 4]].map(([X, Y, r2], j) => `<circle cx="${X}" cy="${Y}" r="${r2}" fill="${DYE[j < 3 ? q : p2]}"/>`).join("")}</g></g><path d="M12 36V60" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/></svg><b>${h.esc(x.c)}</b></span>`;
       }).join("")}</div>`)
     });
     ON.mix12 = (b) => {
@@ -67686,7 +67838,7 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
             const s = (y2 - HZ) / 106;
             return `<ellipse class="po_b12" cx="${x}" cy="${f13(y2)}" rx="${f13(8 + s * 14)}" ry="${f13(2.6 + s * 4.6)}"/>`;
           })(DY2(p2.k, d.L));
-          return `${q}<g class="${p2.k < 0 ? "of_b12" : "lt_b12"}"><path d="M${x} 0V${f13(y - r2)}" stroke="#6d5a45" stroke-width="1.5"/><ellipse cx="${x}" cy="${f13(y)}" rx="${f13(r2)}" ry="${f13(r2 * 1.1)}"/><path d="M${f13(x - r2 * 0.5)} ${f13(y - r2 * 1.02)}h${f13(r2)}M${f13(x - r2 * 0.5)} ${f13(y + r2 * 1.02)}h${f13(r2)}" stroke="#3a2a1c" stroke-width="3.5"/><text x="${x}" y="${f13(y + 6)}" text-anchor="middle">${h.esc(p2.c)}</text></g>`;
+          return `${q}<g class="${p2.k < 0 ? "of_b12" : "lt_b12"}"><path d="M${x} 0V${f13(y - r2)}" stroke="#6d5a45" stroke-width="1.5"/><image href="assets/art/puzzle/o_lan.webp" x="${f13(x - r2 * 1.04)}" y="${f13(y - r2 * 1.44)}" width="${f13(r2 * 2.08)}" height="${f13(r2 * 2.98)}" preserveAspectRatio="none"/><ellipse cx="${x}" cy="${f13(y)}" rx="${f13(r2)}" ry="${f13(r2 * 0.98)}"/><text x="${x}" y="${f13(y + 6)}" text-anchor="middle">${h.esc(p2.c)}</text></g>`;
         }).join("")}`, "提灯をつるした広場"));
       }
     });
@@ -67822,12 +67974,12 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
     });
     ON.sora12 = night2();
     const PL3 = {
-      house: ['<path d="M8 66V32L36 8L64 32V66z" fill="#e8cfa6"/><path d="M3 34L36 5L69 34L64 38L36 14L8 38z" fill="#b4533b"/>', [[22, 36], [36, 36], [50, 36], [22, 54], [36, 54], [50, 54]]],
-      ship: ['<path d="M4 44H68L60 66H12z" fill="#3f6d92"/><path d="M12 44V25H56V44z" fill="#f4f0e4"/><path d="M36 26V6H45V26z" fill="#c4513a"/>', [[20, 35], [34, 35], [48, 35], [18, 55], [36, 55], [54, 55]]],
-      tree: ['<path d="M32 66V50H40V66z" fill="#7a5330"/><path d="M36 4L52 26H46L60 44H50L66 58H6L22 44H12L26 26H20z" fill="#4d8a4b"/>', [[36, 17], [27, 34], [45, 34], [18, 51], [36, 49], [54, 51]]],
-      tower: ['<path d="M22 66L27 18H45L50 66z" fill="#f2efe4"/><path d="M24 48L25.500 34H46.500L48 48z" fill="#c4513a"/><path d="M24 18H48L36 4z" fill="#5a6a78"/>', [[36, 24], [30, 38], [42, 38], [29, 57], [43, 57], [36, 12]]]
+      house: ['<image href="assets/art/puzzle/o_house.webp" x="2" y="0" width="68" height="70" preserveAspectRatio="none"/>', [[22, 36], [36, 36], [50, 36], [22, 54], [36, 54], [50, 54]]],
+      ship: ['<image href="assets/art/puzzle/o_ship.webp" x="0" y="21" width="72" height="48" preserveAspectRatio="none"/>', [[23, 46, 4], [41, 42, 4], [13, 58, 4], [27, 59, 4], [41, 59, 4], [55, 58, 4]]],
+      tree: ['<image href="assets/art/puzzle/o_fir.webp" x="8" y="-2" width="56" height="73" preserveAspectRatio="none"/>', [[36, 17], [27, 34], [45, 34], [18, 51], [36, 49], [54, 51]]],
+      tower: ['<image href="assets/art/puzzle/o_light.webp" x="20" y="-2" width="32" height="73" preserveAspectRatio="none"/>', [[36, 13, 3.6], [36, 22, 3.6], [36, 31.5, 3.6], [36, 41, 3.6], [36, 50.5, 3.6], [36, 60, 3.6]]]
     }, PKN = Object.keys(PL3), SW3 = 74, SH8 = 102;
-    const place2 = (p2, x, y) => `<g transform="translate(${x} ${y})">${PL3[p2.k][0].replace(/\.500/g, ".5")}${PL3[p2.k][1].map(([X, Y], i) => `<circle class="${p2.l[i] ? "ln_b12" : "l0_b12"}" cx="${X}" cy="${Y}" r="5"/>`).join("")}</g>`;
+    const place2 = (p2, x, y) => `<g transform="translate(${x} ${y})">${PL3[p2.k][0]}${PL3[p2.k][1].map(([X, Y, r2 = 5], i) => `<circle class="${p2.l[i] ? "ln_b12" : "l0_b12"}" cx="${X}" cy="${Y}" r="${r2}"/>`).join("")}</g>`;
     def6("spots12", "dark", {
       kin: "spots",
       ok: not2(len6(3, 5), ["みなと", "しゃしん", "まっくら", "ばしょ"]),
@@ -67862,7 +68014,7 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
         const n = d.f[0].l.reduce((x, y) => x + y, 0), nm = { house: "家", ship: "船", tree: "木", tower: "灯台" }[d.f[0].k];
         return ["切れはしに写っているのは、この町のどこか。けれど、今ではない。", `カメラを手で覆うと、絵の町も夜になる。左はしの切れはしは、灯りが${n}つともった${nm}。${nm}は2つあるので、灯りのついた所をくらべて、同じほうを選ぶ。切れはしの左から順に、その札の字を読む。`, head(a)];
       },
-      view: (d, h, th) => say5(th, "港町の絵と、写真の切れはし。") + `<p class="ph_b12">${d.f.map((f) => `<svg viewBox="0 0 72 72" width="56" height="56" role="img" aria-label="写真の切れはし"><rect width="72" height="72" fill="#10152a"/>${place2(f, 0, 0)}</svg>`).join("")}</p>` + wrap5("spots12", svg5(300, 212, `<rect class="sk_b12" width="300" height="212" rx="5"/>${[0, 1].map((r2) => `<rect class="gd_b12" y="${70 + r2 * 104}" width="300" height="38"/>`).join("")}${d.g.map((p2, i) => {
+      view: (d, h, th) => say5(th, "港町の絵と、写真の切れはし。") + `<p class="ph_b12">${d.f.map((f) => `<svg viewBox="0 0 72 72" width="56" height="56" role="img" aria-label="写真の切れはし"><rect width="72" height="72" fill="#10152a"/>${place2(f, 0, 0)}</svg>`).join("")}</p>` + wrap5("spots12", svg5(300, 212, `<rect class="sk_b12" width="300" height="212" rx="5"/>${[0, 1].map((r2) => `<image class="qy_b12" href="assets/art/puzzle/v_quay.webp" y="${r2 * 106}" width="300" height="106" preserveAspectRatio="none"/>`).join("")}${d.g.map((p2, i) => {
         const x = 2 + i % 4 * SW3, y = 4 + Math.floor(i / 4) * (SH8 + 2);
         return `<g class="pl_b12">${place2(p2, x + 1, y)}</g><rect x="${x + 24}" y="${y + 70}" width="26" height="26" rx="2" fill="#fbf3dc" stroke="#6b5a3c"/><text x="${x + 37}" y="${y + 90}" text-anchor="middle" font-size="19" font-weight="700" fill="#33220e">${h.esc(p2.c)}</text>`;
       }).join("")}`, "港町の絵"))
@@ -67980,7 +68132,7 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
       },
       view(d, h, th) {
         const sh3 = (q, an, l) => `<path transform="translate(${PX2(q)} ${PY3(q)}) rotate(${an})" d="M0 -5L${l} -8V8L0 5z"/>`;
-        return say5(th, "砂浜の、石と杭。夜ごとに、どれかの石へ置かれるランプは、描かれていない。") + wrap5("shadow12", svg5(300, 238, `<rect class="sn_b12" width="300" height="238" rx="6"/>${d.g.map((_, i) => `<ellipse class="st_b12" cx="${SX(i)}" cy="${SY2(i)}" rx="19" ry="17"/>`).join("")}<g class="dy_b12">${d.p.map((q) => sh3(q, d.s, 24)).join("")}</g>${d.n.map((n) => `<g class="nt_b12">${d.p.map((q, j) => sh3(q, n[j][0], n[j][1])).join("")}</g>`).join("")}${d.p.map((q) => `<circle cx="${PX2(q)}" cy="${PY3(q)}" r="7.5" fill="#a8743f" stroke="#4d3117" stroke-width="2.5"/>`).join("")}${d.g.map((c2, i) => `<text x="${SX(i)}" y="${SY2(i) + 7}" text-anchor="middle">${h.esc(c2)}</text>`).join("")}`, "砂浜の石と杭") + `<p class="ni_b12" data-i="-1">${d.n.map((_, i) => `<i>${i + 1}夜目</i>`).join("")}</p>`);
+        return say5(th, "砂浜の、石と杭。夜ごとに、どれかの石へ置かれるランプは、描かれていない。") + wrap5("shadow12", svg5(300, 238, `<rect class="sn_b12" width="300" height="238" rx="6"/><image class="sa_b12" href="assets/art/puzzle/v_sand.webp" width="300" height="238" preserveAspectRatio="none"/>${d.g.map((_, i) => `<ellipse class="st_b12" cx="${SX(i)}" cy="${SY2(i)}" rx="19" ry="17"/>`).join("")}<g class="dy_b12">${d.p.map((q) => sh3(q, d.s, 24)).join("")}</g>${d.n.map((n) => `<g class="nt_b12">${d.p.map((q, j) => sh3(q, n[j][0], n[j][1])).join("")}</g>`).join("")}${d.p.map((q) => `<circle cx="${PX2(q)}" cy="${PY3(q)}" r="7.5" fill="#a8743f" stroke="#4d3117" stroke-width="2.5"/>`).join("")}${d.g.map((c2, i) => `<text x="${SX(i)}" y="${SY2(i) + 7}" text-anchor="middle">${h.esc(c2)}</text>`).join("")}`, "砂浜の石と杭") + `<p class="ni_b12" data-i="-1">${d.n.map((_, i) => `<i>${i + 1}夜目</i>`).join("")}</p>`);
       }
     });
     ON.shadow12 = night2((b, on2) => {
@@ -69105,10 +69257,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
         const w = i * Math.PI / 6;
         return [120 + r2 * Math.sin(w), 120 - r2 * Math.cos(w)].map((v) => +v.toFixed(1));
       };
-      return say5(th, "針が1本だけの花時計と、時計の絵。") + `<p class="wt_c13${d.t.length > 5 ? " n6" : ""}">${d.t.map((t) => `<i>${String.fromCodePoint(128336 + (t + 11) % 12)}</i>`).join("")}</p>` + wrap5("hands13", `<div class="fc_c13" data-h="${d.h}" data-s="${d.s}" data-k="0">${svg4(240, 240, "針が1本だけの花時計", `<circle cx="120" cy="120" r="117" fill="#7fa35a" stroke="#4d6b34" stroke-width="3"/>${seq(24).map((i) => {
-        const [x, y] = P6(107, i / 2 + 0.25);
-        return `<circle cx="${x}" cy="${y}" r="6" fill="${["#e98aa6", "#f5d25c", "#f6f1e4"][i % 3]}" stroke="#4d6b34" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="2" fill="#a8602a"/>`;
-      }).join("")}<circle cx="120" cy="120" r="60" fill="#e9d6a8" stroke="#4d6b34" stroke-width="2"/>${d.g.map((c2, i) => {
+      return say5(th, "針が1本だけの花時計と、時計の絵。") + `<p class="wt_c13${d.t.length > 5 ? " n6" : ""}">${d.t.map((t) => `<i>${String.fromCodePoint(128336 + (t + 11) % 12)}</i>`).join("")}</p>` + wrap5("hands13", `<div class="fc_c13" data-h="${d.h}" data-s="${d.s}" data-k="0">${svg4(240, 240, "針が1本だけの花時計", `<circle cx="120" cy="120" r="103" fill="#dfe8c8"/><image href="assets/art/puzzle/o_wreath.webp" x="0" y="0" width="240" height="240" preserveAspectRatio="none"/><circle cx="120" cy="120" r="60" fill="#e9d6a8" stroke="#4d6b34" stroke-width="2"/>${d.g.map((c2, i) => {
         const [x, y] = P6(82, i);
         return `<circle cx="${x}" cy="${y}" r="17" fill="#fffdf6" stroke="#6b4a2c" stroke-width="1.8"/>${tx2(x, y + 7, h.esc(c2))}`;
       }).join("")}<g class="hd_c13" style="transform:rotate(${d.s * 30}deg)"><path d="M115 128L113.500 86H107L120 60L133 86H126.500L125 128z" fill="#4a2f1a" stroke="#fff3d2" stroke-width="1.2"/></g><circle cx="120" cy="120" r="8" fill="#c79a4a" stroke="#4a2f1a" stroke-width="2"/>`)}<p class="bl_c13"></p></div>`, `${btn2("cs_hour_c13", "◀ もどす", ' data-k="0"')} ${btn2("cs_hour_c13", "進める ▶", ' data-k="1"')}`);
@@ -69305,7 +69454,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
       return say5(th, "線路の図と、つり革をうつした紙。") + `<p class="tk_c13">${d.m.map((m, i) => {
         const w = L2 * 25 + 38;
         return `<svg viewBox="0 0 ${w} 38" width="${w}" height="38" aria-hidden="true"><rect x=".5" y=".5" width="${w - 1}" height="37" rx="3" fill="#cfd8d6" stroke="#8a8f8a"/><path d="M16 9H${w - 17}" stroke="#55606e" stroke-width="2.500"/>${tx2(8, 23, i + 1, 13, "#a3321f")}${m.map((s, k) => `<g transform="translate(${29 + k * 25} 9) scale(.62)">${STRAP(s)}</g>`).join("")}<circle cx="${w - 10}" cy="19" r="6" fill="#fffdf6" stroke="#5a3a24" stroke-width="1.8"/></svg>`;
-      }).join("")}</p>` + wrap5("rail13", `<div class="rl_c13" data-i="0" data-p="${st.map((x) => x.join(" ")).join()}" data-t="${bend(d.n).join("")}">${svg4(288, 240, "線路の図", `<rect width="288" height="240" rx="6" fill="#dfe8cb"/><path d="${line3}" fill="none" stroke="#7a5a3a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="${line3}" fill="none" stroke="#f6ecd2" stroke-width="4.500" stroke-linejoin="round" stroke-dasharray="5 4"/><path d="M${e2[0] - 9} ${e2[1] - 9}l18 18m0 -18l-18 18" stroke="#7a5a3a" stroke-width="5" stroke-linecap="round"/><g class="tr_c13" style="transform:translate(${S0[0]}px,${S0[1]}px) rotate(${S0[2]}deg)"><path d="M-14 21V-10Q-14 -24 0 -24Q14 -24 14 -10V21z" fill="#c4513a" stroke="#4a2018" stroke-width="2"/><path d="M-9 -12Q0 -21 9 -12L8 -9H-8z" fill="#d6ecf7" stroke="#4a2018"/></g>${d.g.map((c2, i) => {
+      }).join("")}</p>` + wrap5("rail13", `<div class="rl_c13" data-i="0" data-p="${st.map((x) => x.join(" ")).join()}" data-t="${bend(d.n).join("")}">${svg4(288, 240, "線路の図", `<rect width="288" height="240" rx="6" fill="#dfe8cb"/><path d="${line3}" fill="none" stroke="#7a5a3a" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="${line3}" fill="none" stroke="#f6ecd2" stroke-width="4.500" stroke-linejoin="round" stroke-dasharray="5 4"/><path d="M${e2[0] - 9} ${e2[1] - 9}l18 18m0 -18l-18 18" stroke="#7a5a3a" stroke-width="5" stroke-linecap="round"/><g class="tr_c13" style="transform:translate(${S0[0]}px,${S0[1]}px) rotate(${S0[2]}deg)"><image href="assets/art/puzzle/o_loco.webp" x="-27" y="-12.5" width="54" height="25" preserveAspectRatio="none" transform="rotate(-90)"/></g>${d.g.map((c2, i) => {
         const [x, y] = M(i);
         return `<circle cx="${x}" cy="${y}" r="12.500" fill="#fffdf6" stroke="#5a3a24" stroke-width="1.8"/>${tx2(x, y + 6, h.esc(c2), 17)}`;
       }).join("")}`)}<svg class="cb_c13" viewBox="0 0 74 74" width="62" height="62" role="img" aria-label="車内のつり革"><rect x="1" y="1" width="72" height="72" rx="6" fill="#cfd8d6" stroke="#6b7672" stroke-width="2"/><rect x="9" y="22" width="56" height="34" rx="4" fill="#bfe0ee" stroke="#6b7672" stroke-width="2"/><path d="M4 12H70" stroke="#55606e" stroke-width="4"/><g transform="translate(37 12)">${STRAP(null, 1.5)}</g></svg></div>`, `${btn2("cs_run_c13", "◀ もどる", ' data-k="0"')} ${btn2("cs_run_c13", "走る ▶", ' data-k="1"')}`);
@@ -69465,7 +69614,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
       return say5(th, "水の入ったびんと、楽譜。") + wrap5("strings13", svg4(300, H6, "楽譜", `<rect width="300" height="${H6}" rx="5" fill="#fffdf6" stroke="#cdb98a"/>${seq(m).map((p2) => `<path d="M8 ${Y(p2)}H242" stroke="#b9a58c" stroke-width="1.4"/><path d="M252 ${Y(p2)}H294" stroke="#b9a58c" stroke-width="1.4"/>`).join("")}<path d="M247 4V${H6 - 4}" stroke="#8a6a3a" stroke-width="1.5" stroke-dasharray="4 4"/>${d.t.map(([k, p2], i) => {
         const x = 10 + w * (i + 0.5);
         return `<circle cx="${x.toFixed(1)}" cy="${Y(p2)}" r="7.500" fill="#22262e"/>${k ? `<text x="${x.toFixed(1)}" y="${H6 - 8}" text-anchor="middle" font-size="21">💨</text>` : MALLET(x.toFixed(1), H6 - 19)}`;
-      }).join("")}<g class="nt_c13" data-y="${Y(0)}" data-g="${G3}"><circle cx="273" cy="${Y(0)}" r="7.500" fill="#d0402b"/></g><g class="bl0_c13">${MALLET(273, H6 - 19)}</g><g class="bl1_c13"><text x="273" y="${H6 - 8}" text-anchor="middle" font-size="21">💨</text></g>`) + `<div class="bt_c13" data-m="${m}">${d.b.map(([r2, c2]) => `<button type="button" data-toy="cs_tap_c13" data-r="${r2}" data-tones="${m - 1 - r2}" aria-label="びん"><svg viewBox="0 0 34 92" width="${B2 - 4}" height="${m > 6 ? 92 : 104}" aria-hidden="true"><clipPath id="bo${r2}_c13"><path d="M12 3H22V20Q32 26 32 38V84Q32 90 26 90H8Q2 90 2 84V38Q2 26 12 20z"/></clipPath><path d="M12 3H22V20Q32 26 32 38V84Q32 90 26 90H8Q2 90 2 84V38Q2 26 12 20z" fill="#edf6f4"/><rect clip-path="url(#bo${r2}_c13)" y="${84 - r2 * 60 / (m - 1)}" width="34" height="92" fill="#6fb3cf"/><path d="M12 3H22V20Q32 26 32 38V84Q32 90 26 90H8Q2 90 2 84V38Q2 26 12 20z" fill="none" stroke="#4c6a74" stroke-width="2"/><path d="M10 3H24" stroke="#4c6a74" stroke-width="3.500" stroke-linecap="round"/></svg><b>${h.esc(c2)}</b></button>`).join("")}</div>`, hand2("💨 吹く", ` data-tones="${d.b[0][0]}"`));
+      }).join("")}<g class="nt_c13" data-y="${Y(0)}" data-g="${G3}"><circle cx="273" cy="${Y(0)}" r="7.500" fill="#d0402b"/></g><g class="bl0_c13">${MALLET(273, H6 - 19)}</g><g class="bl1_c13"><text x="273" y="${H6 - 8}" text-anchor="middle" font-size="21">💨</text></g>`) + `<div class="bt_c13" data-m="${m}">${d.b.map(([r2, c2]) => `<button type="button" data-toy="cs_tap_c13" data-r="${r2}" data-tones="${m - 1 - r2}" aria-label="びん"><svg viewBox="0 0 34 92" width="${B2 - 4}" height="${m > 6 ? 92 : 104}" aria-hidden="true"><clipPath id="bo${r2}_c13"><path d="M12.500 13H21.500V20Q23 27 31 37V84Q31 88 27 88H7Q3 88 3 84V37Q11 27 12.500 20z"/></clipPath><image href="assets/art/puzzle/o_btl.webp" x="0" y="0" width="34" height="92" preserveAspectRatio="none"/><rect opacity=".82" clip-path="url(#bo${r2}_c13)" y="${84 - r2 * 60 / (m - 1)}" width="34" height="92" fill="#6fb3cf"/><path d="M7 42V72" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/></svg><b>${h.esc(c2)}</b></button>`).join("")}</div>`, hand2("💨 吹く", ` data-tones="${d.b[0][0]}"`));
     }
   });
   var sound = (b, k) => {
@@ -69867,11 +70016,12 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     const [art, mech, name, thing, ask, talk2] = l.split("|");
     return { art, up: { up: minOf(mech), mech, name, thing, talk: talk2, desc: void 0, seen: void 0, th: { ...ask ? { ask } : {}, ...(EX[st] || {})[mech] || {}, ...mech === "price" && BAG[st] ? { bag: BAG[st], ics: ICS[st].split(" ") } : {} } } };
   })]));
+  var NOT_AT = { note12: ["space", "ship", "aquarium"] };
   function withUpper(st, rooms, lv, R, sense = false) {
     if (!lv) return rooms;
     const rate = { 4: 0.6, 5: 0.75 }[lv] || 0.45;
     const easy = (r2) => lv >= 3 && r2.mech === "note" && !r2.must;
-    const need = (x) => NEED.has(MECH[x.mech].sense), pool4 = R.shuffle(Object.values(ANY).filter((x) => x.up <= lv && (!need(x) || sense && sense.includes(GRP[MECH[x.mech].sense]))));
+    const need = (x) => NEED.has(MECH[x.mech].sense), pool4 = R.shuffle(Object.values(ANY).filter((x) => x.up <= lv && !(NOT_AT[x.mech] || []).includes(st) && (!need(x) || sense && sense.includes(GRP[MECH[x.mech].sense]))));
     {
       const w = new Map(pool4.map((x) => [x, R() - (sense && need(x) ? "bf".includes(GRP[MECH[x.mech].sense]) ? 0.6 : 0.25 : 0) - (x.up === lv ? 0.35 : 0)]));
       pool4.sort((a, b) => w.get(a) - w.get(b));
@@ -70633,7 +70783,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     hintLine: "席がえのあとは、黒板のほうを向いて、自分の席をたしかめましょう。",
     mid: { art: "nurse", name: "保健室の日誌", thing: "保健室の日誌" },
     big: { art: "shoebox", name: "名札のない靴箱", thing: "名札のない靴箱", openName: "靴箱の中" },
-    toFinal: "校門へ",
+    toFinal: "昇降口へ",
     B: { 4: ["くつした", "すいとう", "はんかち", "おまもり", "くつひも"], 5: ["しろいくつ", "あかいくつ", "あおいくつ", "あおいかさ", "あかいかさ", "しろいかさ"] },
     T: { 4: ["なかよし", "おかえり", "よろしく", "となりへ", "よくきた", "うれしい", "またあす", "きみのな"], 5: ["なかまいり", "きみのせき", "みんなのこ", "となりのこ", "ここにいて", "またあした", "よくきたね", "ここへきて", "はなそうよ", "すわろうよ", "あいたいな", "うたおうよ"] },
     rules: { roster: { sort: true, ch: (w) => w[w.length - 1] } },
@@ -70756,10 +70906,10 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     },
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
     near: "ダイヤルは、ことりと鳴って、また元に戻った。手帳の中の名札が、まだ一度も名前を呼ばれていない気がする。",
-    finalScene: "校門の錠前に、合言葉を合わせるダイヤルが{{windows}}つ並んでいる。その下に、書きかけの新しい名札がぶら下がっている。",
+    finalScene: "昇降口の錠に、合言葉を合わせるダイヤルが{{windows}}つ並んでいる。その下に、書きかけの新しい名札がぶら下がっている。",
     finalHints: { roster: ["席の図は、もう使い終わった。残っているのは、名札の言葉のほう。名簿は、何の順に並んでいるだろう。", "名札の言葉を「あいうえお順」に並べ直して、それぞれの最後の字を読む。"] },
     how: { roster: "名札を番号の順ではなく、名簿と同じ「あいうえお順」に並べ直し、それぞれの最後の字を読むと、転校生への言葉になる。" },
-    good: ["校門の錠前を「{T}」に合わせた。ダイヤルが揃い、校門が開いた。", "門の外に、靴下のままの子が立っていた。今日、転校してきたばかりの子だった。{people}が、つぎつぎに校舎から走ってきた。", "名札のない靴箱に、みんなで書いた新しい名札を貼った。字は、少しだけ曲がっている。", "校長先生が、名札を見てうなずいた。「『{B}』を返すだけなら、落とし物係でもできたからね」"]
+    good: ["昇降口の錠を「{T}」に合わせた。ダイヤルが揃い、戸が開いた。", "戸の外に、靴下のままの子が立っていた。今日、転校してきたばかりの子だった。{people}が、つぎつぎに廊下を走ってきた。", "名札のない靴箱に、みんなで書いた新しい名札を貼った。字は、少しだけ曲がっている。", "校長先生が、名札を見てうなずいた。「『{B}』を返すだけなら、落とし物係でもできたからね」"]
   };
 
   // src/cases/station.js
@@ -70775,7 +70925,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     hintLine: "分かれ道では、運転士は、進む向きを見て左右を決めます。",
     mid: { art: "signalhut", name: "信号係の記録", thing: "信号係の記録" },
     big: { art: "path", name: "回る道しるべ", thing: "道しるべ", openName: "止まった道しるべ" },
-    toFinal: "出発信号へ",
+    toFinal: "帰り道の木戸へ",
     B: { 4: ["やまおく", "きたやま", "ゆきやま", "もりおく"], 5: ["ほしのえき", "つきのえき", "もりのまち", "うみのまち", "みなとまち", "ゆきのまち"] },
     T: { 4: ["ふるさと", "おかえり", "いえのひ", "まちのひ", "かえろう", "まつひと", "さとのひ", "かえるね"], 5: ["かえりみち", "かえるいえ", "さとのいえ", "まちのひと", "かえるひと", "いえのひと", "さとのひと", "まちのこえ", "ははのこえ", "かえろうね", "さとのうた", "やまのさと"] },
     rules: { home: { no: (k, B2) => B2.length - k, ch: (w) => w[w.length - 1] } },
@@ -70899,10 +71049,10 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     },
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
     near: "パネルの窓が一瞬だけ灯り、すぐに消えた。道しるべは、まだ駅と反対の方角を指したままだ。",
-    finalScene: "出発信号のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。パネルの隅に、「おかえりの方へ」と小さく書いてある。",
+    finalScene: "帰り道の木戸のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。パネルの隅に、「おかえりの方へ」と小さく書いてある。",
     finalHints: { home: ["行き先は、もう告げた。今度は帰り道。行きと帰りでは、杭に出会う順番も、札の見え方も逆になる。", "札を番号の大きい順に並べて、それぞれの言葉の、いちばんうしろの字を読む。"] },
     how: { home: "帰り道では、杭に出会う順番が逆になる。札を番号の大きいほうから並べ、言葉もうしろの字を読むと、帰る人への言葉になる。" },
-    good: ["出発信号のパネルに「{T}」と入れた。窓がそろって灯り、出発信号が青に変わった。", "森の奥で、道しるべがゆっくりと向きを変え、駅の灯りをまっすぐに指した。", "最後の列車から、大きな荷物の人が降りてきた。{people}が、ホームで手を振っている。", "駅長がランプを掲げた。「『{B}』へ行く人は、案内板で足ります。道しるべは、帰ってくる人のためのものです」"]
+    good: ["木戸のパネルに「{T}」と入れた。窓がそろって灯り、帰り道の木戸が開いた。", "森の奥で、道しるべがゆっくりと向きを変え、駅の灯りをまっすぐに指した。", "最後の列車から、大きな荷物の人が降りてきた。{people}が、ホームで手を振っている。", "駅長がランプを掲げた。「『{B}』へ行く人は、案内板で足ります。道しるべは、帰ってくる人のためのものです」"]
   };
 
   // src/cases/ship.js
@@ -70918,7 +71068,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     hintLine: "ただいま、船は向きを変えております。北の方角は、いつもと変わりません。",
     mid: { art: "helm", name: "船長室の航海日誌", thing: "航海日誌" },
     big: { art: "gears", name: "止まった歯車", thing: "歯車の箱", openName: "歯車の箱の中" },
-    toFinal: "鍵箱へ",
+    toFinal: "甲板の扉へ",
     B: { 4: ["おうかん", "かんむり", "ほうせき"], 5: ["きんのさら", "あおいほし", "しろいふえ", "きんのふえ", "うみのほし", "つきのいし"] },
     T: { 4: ["ふなのり", "うみのこ", "ふねのわ", "ひとのて", "せんいん", "ひとのわ", "とものて", "ふねのこ"], 5: ["ふねのひと", "うみのひと", "なかまたち", "みんなのて", "ふねのとも", "うみのとも", "なかまのて", "なかまのわ", "みんなのわ", "まわすひと", "あせとちえ", "ひとのこえ"] },
     rules: { heart: { ch: (w) => w.length % 2 ? w[(w.length - 1) / 2] : "", fit: (w) => w.length % 2 === 1 } },
@@ -71041,12 +71191,12 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       wave: { ord: "up", ch: "alt", say: "波は、船首と船尾をかわりばんこに持ち上げる。1番は、船首から", hint: "言葉を船に見立てる。船首はいちばん前の字、船尾はいちばんうしろの字。" }
     },
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
-    near: "鍵箱のダイヤルは、かちりと鳴ったきり動かない。足の下で、歯車はまだ止まったままだ。",
-    finalScene: "救命ボートの鍵箱には、合言葉を合わせるダイヤルが{{windows}}つ。ふたの裏に「この船を動かす宝を」と刻んである。",
+    near: "扉のダイヤルは、かちりと鳴ったきり動かない。足の下で、歯車はまだ止まったままだ。",
+    finalScene: "甲板へ出る扉に、合言葉を合わせるダイヤルが{{windows}}つ。取っ手の横に「この船を動かす宝を」と刻んである。",
     finalHints: { heart: ["羅針盤の絵は、もう使い終わった。機関士の紙は、札の言葉のどこを見ろと言っているだろう。", "札を番号の小さい順に並べて、それぞれの言葉の、ちょうど真ん中の字を読む。"] },
     how: { heart: "船の心臓は真ん中にある。札を番号の順に並べ、言葉の真ん中の字を読むと、船を動かしているものの名になる。" },
-    taleGood: "鍵箱のダイヤルを「{T}」に合わせた。かちりと揃い、鍵箱のふたが開いた。中のハンドルを回すと、足の下で、止まっていた歯車がゆっくり動きだした。",
-    good: ["鍵箱のダイヤルを「{T}」に合わせた。かちりと揃い、鍵箱のふたが開いた。", "中にあったのは、歯車を回すための、すり減ったハンドルだった。{people}が、つぎつぎに機関室へ下りてきた。", "みんなでハンドルを押すと、歯車がゆっくりと回りはじめた。機関士の顔が、煤だらけのまま笑っている。", "船長が帽子を取った。「『{B}』なら、港へ着けば下ろしてしまう。下ろせない宝が、この船にはある」"]
+    taleGood: "甲板の扉のダイヤルを「{T}」に合わせた。かちりと揃い、扉が開いた。扉の裏に掛かっていたハンドルを回すと、足の下で、止まっていた歯車がゆっくり動きだした。",
+    good: ["甲板の扉のダイヤルを「{T}」に合わせた。かちりと揃い、扉が開いた。", "扉の裏に、歯車を回すための、すり減ったハンドルが掛かっていた。{people}が、つぎつぎに機関室へ下りてきた。", "みんなでハンドルを押すと、歯車がゆっくりと回りはじめた。機関士の顔が、煤だらけのまま笑っている。", "船長が帽子を取った。「『{B}』なら、港へ着けば下ろしてしまう。下ろせない宝が、この船にはある」"]
   };
 
   // src/cases/library.js
@@ -71345,7 +71495,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     hintLine: "となりが右へ回れば、こちらは左へ回る。からくりとは、そういうものだ。",
     mid: { art: "telescope", name: "天文学者の日記", thing: "天文学者の日記" },
     big: { art: "candle", name: "屋根裏の古いトランク", thing: "古いトランク", openName: "トランクの中" },
-    toFinal: "正門へ",
+    toFinal: "玄関へ",
     B: { 4: ["ひこうき", "からくり", "ふうせん", "きのうま"], 5: ["そらのふね", "つきのふね", "きんのはね", "とりのはね", "きんのとり", "ほしのふね", "しろいとり"] },
     T: { 4: ["やくそく", "おかえり", "あえたね", "あいたい", "むかえに", "とおいひ", "またあう", "きみのて"], 5: ["おかのうえ", "そらのうえ", "いつかまた", "あいにいく", "きみのこえ", "あのひから", "またあえる", "きみとそら", "あのおかへ", "そらのみち", "あいたいな", "ふたりのひ"] },
     rules: { winding: { ch: (w, no) => no % 2 ? w[0] : w[w.length - 1] } },
@@ -71469,10 +71619,10 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     },
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
     near: "輪は半分だけ回って、また戻った。どこか遠くで、巻き残したねじが、きりりと鳴った。",
-    finalScene: "正門のダイヤル錠に、合言葉を合わせる輪が{{windows}}つ。錠の下に「表の仕掛けだけでは、外には出られない」と彫ってある。",
-    finalHints: { winding: ["正門の錠は、表の仕掛けだけでは開かない。ねじは、右と左を交互に巻いてきた。巻いた向きで、札の読む場所が変わる。", "札を番号の小さい順に並べて、奇数番目（1、3、5…）は言葉の最初の字、偶数番目（2、4…）は言葉の最後の字を読む。"] },
+    finalScene: "玄関のダイヤル錠に、合言葉を合わせる輪が{{windows}}つ。錠の下に「表の仕掛けだけでは、外には出られない」と彫ってある。",
+    finalHints: { winding: ["玄関の錠は、表の仕掛けだけでは開かない。ねじは、右と左を交互に巻いてきた。巻いた向きで、札の読む場所が変わる。", "札を番号の小さい順に並べて、奇数番目（1、3、5…）は言葉の最初の字、偶数番目（2、4…）は言葉の最後の字を読む。"] },
     how: { winding: "ねじは、右、左とかわりばんこに巻く。札を番号の順に並べ、奇数番目は言葉の最初の字、偶数番目は最後の字を読むと、主がずっと思っていたことになる。" },
-    good: ["正門のダイヤル錠を「{T}」に合わせた。かちりと輪がそろい、正門が開いた。", "門の外に、布をかけた飛行機があった。席は、ふたつ。片方の席には、もう白髪の幼なじみが座って待っていた。", "{people}が、飛行機を丘の上まで押していく。館じゅうのからくりが、いっせいに鳴りはじめた。", "館の主が、照れくさそうに言った。「設計図の題は『{B}』。でも、あれを作りながら、ずっと思っていたのは、『{T}』だったんだ」"]
+    good: ["玄関のダイヤル錠を「{T}」に合わせた。かちりと輪がそろい、扉が開いた。", "扉の外に、布をかけた飛行機があった。席は、ふたつ。片方の席には、もう白髪の幼なじみが座って待っていた。", "{people}が、飛行機を丘の上まで押していく。館じゅうのからくりが、いっせいに鳴りはじめた。", "館の主が、照れくさそうに言った。「設計図の題は『{B}』。でも、あれを作りながら、ずっと思っていたのは、『{T}』だったんだ」"]
   };
 
   // src/cases/study.js
@@ -71633,7 +71783,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     taleBn: ["旅の絵はがき", "古いトランク"],
     mid: { art: "cobweb", name: "画家の日記", thing: "くもの巣の下の日記" },
     big: { art: "trunk", name: "旅の絵はがき", thing: "古いトランク", openName: "トランクの中" },
-    toFinal: "降り口の錠へ",
+    toFinal: "降り口へ",
     B: { 4: ["ゆきやま", "さいはて", "やまおく", "おきなわ"], 5: ["きたのうみ", "とおいまち", "しろいまち", "みなとまち", "ゆきのまち", "たにのまち"] },
     T: { 4: ["またかく", "みつけた", "たのしい", "うれしい", "かきたい", "あいたい", "かえろう", "またくる"], 5: ["たのしかれ", "いつかまた", "わすれるな", "かきたいな", "かえりたい", "またかこう", "みせたいな", "うつくしい", "うれしいな", "あいたいな", "いえのいろ", "またいこう"] },
     rules: { sky: { no: (k, B2) => (B2.length === 4 ? [2, 3, 1, 4] : [3, 2, 4, 1, 5])[k], ch: (w) => w[w.length - 1] } },
@@ -71758,10 +71908,10 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     tagWord: "絵はがき",
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
     near: "輪は、かたんと鳴って止まった。描きかけの絵の、まだ塗られていない所が、やけに目につく。",
-    finalScene: "降り口の錠には、合言葉を合わせる輪が{{windows}}つ並んでいる。ふたの裏に、絵の具で「旅先の名では、もう降りられない」と書いてある。",
+    finalScene: "降り口の戸の錠に、合言葉を合わせる輪が{{windows}}つ並んでいる。戸の横に、絵の具で「旅先の名では、もう降りられない」と書いてある。",
     finalHints: { sky: ["画家は、真ん中から描きはじめて、左、右と外へ広げる。絵はがきも、番号の順に一列に並べて、真ん中から取ってみよう。", "真ん中から、左、右、左、右と外へ向かって取る。4枚のときは、2枚目から始めて、3枚目、1枚目、4枚目の順。それぞれの言葉の、最後の字を読む。"] },
     how: { sky: "絵を描くように、絵はがきを真ん中から左、右と外へ向かって取る。言葉の最後の字を読むと、旅先の画家が、未来の自分へ送った言葉になる。" },
-    good: ["降り口の錠の輪を「{T}」に合わせた。かちりと音がそろい、降り口のふたが開いた。", "はしごの下から、画家が上がってきた。絵はがきの束を受けとり、一枚ずつ、ゆっくりと読み返す。", "{people}が見守る中、画家はひさしぶりに筆をとった。", "「『{B}』まで行かないと、分からなかったよ。いちばん遠くで思ったのは、『{T}』だったんだ」"]
+    good: ["降り口の錠の輪を「{T}」に合わせた。かちりと音がそろい、戸が開いた。", "はしごの下から、画家が上がってきた。絵はがきの束を受けとり、一枚ずつ、ゆっくりと読み返す。", "{people}が見守る中、画家はひさしぶりに筆をとった。", "「『{B}』まで行かないと、分からなかったよ。いちばん遠くで思ったのは、『{T}』だったんだ」"]
   };
 
   // src/cases/aquarium.js
@@ -72068,7 +72218,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     hintLine: "お履き物は、お帰りの向きに、そろえなおしてございます。",
     mid: { art: "desk", name: "宿帳", thing: "宿帳" },
     big: { art: "shop", name: "おみやげの箱", thing: "おみやげの箱", openName: "おみやげの箱の中" },
-    toFinal: "金庫へ",
+    toFinal: "玄関へ",
     B: { 4: ["ようかん", "ゆのはな", "はちみつ", "ほしいも"], 5: ["やまのさち", "きのうつわ", "たけのはし", "きのおわん", "やまのいも", "うめのさけ"] },
     T: { 4: ["またきて", "あいたい", "あえたね", "うれしい", "またあす", "よくきた", "おかえり", "たのしい"], 5: ["またきてね", "いつかまた", "またあした", "あいにきて", "なつかしい", "おしあわせ", "わすれない", "またあおう", "またあえる", "うれしいな", "よくきたね", "またいつか"] },
     rules: { bow: { no: (k, B2) => B2.length - k, ch: (w) => w[0] } },
@@ -72192,10 +72342,10 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     },
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
     near: "パネルの窓が一瞬だけ灯り、すぐに消えた。番頭さんが何か言いかけて、だまって頭を下げた。",
-    finalScene: "帳場の金庫のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
+    finalScene: "玄関のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
     finalHints: { bow: ["お見送りの順は、着いた順の逆。最初に見送るのは、いちばん最後に着いたお客さま。", "札を番号の大きいほうから並べて、それぞれの言葉の、いちばん前の字（頭の字）を読む。"] },
     how: { bow: "お見送りは、最後に着いたお客さまから。札を番号の大きいほうから並べ、言葉の頭の字を読むと、番頭さんがお客さまに伝えたかった言葉になる。" },
-    good: ["帳場の金庫のパネルに「{T}」と入れた。窓がそろって灯り、金庫の扉が開いた。玄関のほうで、かちりと戸のかぎの外れる音がした。", "中にあったのは、お金ではなく、四十年ぶんの宿帳だった。どのページにも、お客さまのひとことが書きとめてある。", "玄関に、{people}が並んだ。今夜は、番頭さんが見送られる番だ。", "女将が、深く頭を下げた。「番頭さんのおみやげは『{B}』。でも、四十年、お客さまに持って帰っていただいたのは、『{T}』の気持ちでしたね」"]
+    good: ["玄関のパネルに「{T}」と入れた。窓がそろって灯り、玄関の戸が開いた。", "番頭さんの風呂敷包みから、そろばんと、四十年ぶんの宿帳がのぞいていた。どのページにも、お客さまのひとことが書きとめてある。", "戸の外に、{people}が並んだ。今夜は、番頭さんが見送られる番だ。", "女将が、深く頭を下げた。「番頭さんのおみやげは『{B}』。でも、四十年、お客さまに持って帰っていただいたのは、『{T}』の気持ちでしたね」"]
   };
 
   // src/cases/shotengai.js
@@ -72211,7 +72361,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     hintLine: "福引きのあみだくじは、横棒に来たら、かならず曲がってください。",
     mid: { art: "chochin", name: "提灯屋の帳面", thing: "提灯屋の帳面" },
     big: { art: "hiroba", name: "先代の封筒", thing: "先代の封筒", openName: "封筒の中" },
-    toFinal: "出口へ",
+    toFinal: "先代の店へ",
     B: { 4: ["ゆうやけ", "おまつり", "はなみち"], 5: ["あかいはな", "しろいとり", "あきのつき", "ふゆのはな", "まつとつる"] },
     T: { 4: ["みまもる", "うれしい", "またくる", "よくきた", "おかえり", "たのしい", "おつかれ", "ともそう"], 5: ["わすれない", "またかえる", "いつもいる", "みんないる", "たのしいね", "みているよ", "まかせたよ", "あかるいね", "うれしいね", "かえりたい", "またあした", "またいくよ"] },
     rules: { zig: { no: (k, B2) => k % 2 ? B2.length - (k - 1) / 2 : k / 2 + 1, ch: (w) => w[w.length - 1] } },
@@ -72334,10 +72484,10 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     },
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
     near: "パネルの窓が一瞬だけ灯り、すぐに消えた。通りのちょうちんは、まだ一つも灯っていない。",
-    finalScene: "出口のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
+    finalScene: "先代の店のシャッターに、合言葉を入れる窓が{{windows}}つ並んでいる。三十年、下りたままの店だ。横に小さく「表の答えでは、灯りはともりません」と書いてある。",
     finalHints: { zig: ["ちょうちんの灯りは、両端から順に、真ん中へ向かう。", "札を、1番目→いちばん大きい番号→2番目→その次に大きい番号…と、両端から交互に取り、言葉の最後の字を読む。"] },
     how: { zig: "ちょうちんをともすように、札を両端から交互に、真ん中へ向かって取る。言葉の最後の字を読むと、先代が伝えたかったひとことになる。" },
-    good: ["出口のパネルに「{T}」と入れた。窓がそろって灯り、アーケードの出口が開いた。", "通りのちょうちんが、両端から順にともっていく。最後のふたつの灯りが、広場の真ん中で出会った。", "{people}が、店先に出て灯りを見上げている。", "提灯屋のお兄さんが、絵を灯りにかざした。「絵柄は『{B}』。でも、先代が届けたかったのは、『{T}』のひとことだったんですね」"]
+    good: ["先代の店のシャッターに「{T}」と入れた。窓がそろって灯り、三十年ぶりに、シャッターが開いた。", "店の奥から灯りがこぼれ、通りのちょうちんが、両端から順にともっていく。最後のふたつの灯りが、広場の真ん中で出会った。", "{people}が、店先に出て灯りを見上げている。", "提灯屋のお兄さんが、絵を灯りにかざした。「絵柄は『{B}』。でも、先代が届けたかったのは、『{T}』のひとことだったんですね」"]
   };
 
   // src/cases/space.js
@@ -72903,18 +73053,18 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
   var BAD = {
     cafe: "外へ出ても、舌の上に、プリンのしょっぱさが残っている。つぼのラベルは、まだ入れかわったままだ。",
     museum: "外の風に、手帳の展示札が、かさりと鳴った。番号のない箱の底は、まだ何かを隠している。",
-    school: "校門のわきに、書きかけの名札がぶら下がっている。まだ一度も、名前を呼ばれていない。",
+    school: "昇降口のわきに、書きかけの名札がぶら下がっている。まだ一度も、名前を呼ばれていない。",
     station: "汽車が動き出した。けれど、窓の外の道しるべは、駅と反対の方角を指したまま、小さくなっていく。",
-    ship: "ボートは手に入った。けれど、足の下で、しろがね丸の歯車は止まったままだ。",
+    ship: "甲板には出られた。けれど、足の下で、しろがね丸の歯車は止まったままだ。",
     library: "外はもう星空。返却ポストの二冊は、まだ入れ替わった最終章を抱えて、相手の本のほうを見ている。",
     park: "ゲートの外で、片道切符がひらりと裏返った。持ち主は、まだ何も言えていない。",
-    mansion: "門の外まで、巻き残したねじの音が、きりりと聞こえてきた。飛行機は、まだ飛んでいない。",
+    mansion: "庭の先まで、巻き残したねじの音が、きりりと聞こえてきた。飛行機は、まだ飛んでいない。",
     study: "背中で、祖父の書きつけが、すきま風にふわりと裏返った。祖父の字は、まだ終わっていないらしい。",
     atelier: "はしごの下から見上げると、描きかけの絵の、まだ塗られていない所が、やけに目についた。",
     aquarium: "帰り道、水の向こうで、だれかがこちらを見て、そっともぐった。ホイッスルは、まだ見つかっていない。",
     lighthouse: "外に出ると、灯りは足もとを照らさず、ゆっくりと通りすぎていった。古いレンズは、まだ何か言いたそうだ。",
     onsen: "番頭さんが何か言いかけて、だまって頭を下げた。見送りの言葉を、まだ聞いていない。",
-    shotengai: "通りに出た。ちょうちんは、まだ一つも灯っていない。",
+    shotengai: "店の中は、暗いままだった。通りのちょうちんも、まだ一つも灯っていない。",
     space: "窓の外を、十六回目の朝が、お祝いされないまま通りすぎていった。"
   };
 
@@ -75266,7 +75416,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
   var openLines = (g) => C22(g).map((t) => four(sub(t, g), g.n));
   var C22 = (g) => g.lv >= 3 || g.C.quiet && g.lv === 2 ? g.C.open.hard : g.C.openBy[g.rule] || g.C.open.guide;
   var nearLine = (g) => g.C.near;
-  var falseLines = (g, v) => [(g.C.good[0].match(/^.*?(?:開いた|変わった|外れた)。/) || [g.C.good[0]])[0].replace(/\{T\}/g, v), v === g.B ? g.C.bad || g.C.near : "出ていこうとした手が、扉の飾りにふれた。", falseClue(g, v), "謎は、まだ終わっていない。"];
+  var falseLines = (g, v) => [(g.C.good[0].match(/^.*?(?:開いた|変わった|外れた)。/) || [g.C.good[0]])[0].replace(/\{T\}/g, v), v === g.B ? g.C.bad || g.C.near : "進もうとした手が、扉の飾りにふれた。", falseClue(g, v), "謎は、まだ終わっていない。"];
   var falseClue = (g, v) => v !== g.B ? INNER[(g.inner || {}).kind || "pip"].clue : `${g.C.tagName}のすみの${g.C.wheel ? "矢印" : g.C.stampName}が教えてくれたのは、箱の答えまで。けれど、${g.C.tagWord || "札"}の言葉のほうは、まだ一度も使っていない。${g.inner ? "扉の古い字は、その言葉の読み方らしい。そして、その下の飾り彫りも、言葉の読み方に見える。" : "扉の古い字は、その言葉のことを言っていたのだ。どの順に並べ、どこの一字を拾うのかを。"}`;
   var afterOf = (g, r2) => r2.other && g.rule !== g.C.easyRule ? r2.other : r2.after;
   var placeOf = (g, a) => {
@@ -75801,6 +75951,9 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         grab(artHtml(ST2, ar.art, ar.icon));
       });
       ["lockdoor", "safe", "safeopen"].forEach((k) => grab(artHtml(ST2, k, "", "furniture")));
+      const st = ST2.art && ST2.art.share || ST2.id;
+      grab(endView(A3.G, ST2).html);
+      ["puzzle/pad_sh", "puzzle/pad_bo", "puzzle/key", ...HANGS.includes(st) ? [st + "/door_open"] : []].forEach((x) => urls.push([`assets/art/${x}.webp`, ""]));
       urls.forEach(([u2, ex]) => {
         if (PRE.has(u2)) return;
         PRE.add(u2);
@@ -76160,98 +76313,6 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       }
     });
   }
-
-  // src/ui/fx.js
-  var calm2 = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var esc9 = (s) => String(s).replace(/[&<>"]/g, (c2) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c2]);
-  var now = null;
-  function show2(cls, html2, ms) {
-    if (now) now();
-    if (typeof document === "undefined" || calm2()) return;
-    const el = document.createElement("div");
-    el.className = "fxov " + cls;
-    el.setAttribute("aria-hidden", "true");
-    el.innerHTML = html2;
-    document.body.appendChild(el);
-    const off = () => {
-      clearTimeout(t);
-      el.remove();
-      if (now === off) now = null;
-    }, t = setTimeout(off, ms);
-    now = off;
-    el.addEventListener("click", (e2) => {
-      e2.stopPropagation();
-      off();
-    });
-  }
-  var word = (w, at3, gap = 0.09) => `<div class="fxw">${[...w].map((c2, i) => `<b style="animation-delay:${(at3 + i * gap).toFixed(2)}s">${esc9(c2)}</b>`).join("")}</div>`;
-  var rays = '<i class="rays"></i>';
-  var dust = (n) => `<span class="dust">${Array.from({ length: n }, (_, i) => {
-    const a = -Math.PI * (0.12 + 0.76 * i / (n - 1)), r2 = 90 + i * 37 % 70;
-    return `<i style="--x:${(Math.cos(a) * r2).toFixed(0)}px;--y:${(Math.sin(a) * r2).toFixed(0)}px;--d:${(i * 7 % 5 * 0.05).toFixed(2)}s"></i>`;
-  }).join("")}</span>`;
-  function glow2(sel, wait3, gap) {
-    if (typeof document === "undefined" || calm2()) return;
-    setTimeout(() => {
-      const an = [...document.querySelectorAll(sel)].filter((e2) => e2.animate && e2.getBoundingClientRect().width).map((e2, i) => e2.animate([{ filter: "none", transform: "none" }, { filter: "brightness(1.25) drop-shadow(0 0 7px #ffc93a)", transform: "scale(1.16)", offset: 0.4 }, { filter: "none", transform: "none" }], { duration: 800, delay: i * gap, easing: "ease-in-out" }));
-      if (an.length) addEventListener("pointerdown", () => an.forEach((a) => a.cancel()), { once: true, capture: true });
-    }, wait3);
-  }
-  var DOOR = { aquarium: ["L", 28, 7, 43, 85, "18%/9%"], atelier: ["L", 25, 12, 46, 82, "", "polygon(0 0,69% 0,100% 15%,100% 100%,0 100%)"], cafe: ["R", 29.5, 9.5, 42.5, 85, ""], library: ["D", 29, 13, 42, 81, "50% 50% 0 0/26% 26% 0 0"], lighthouse: ["L", 29.5, 15, 41.5, 76, "50% 50% 0 0/27% 27% 0 0"], mansion: ["D", 19.5, 11, 60.5, 84, ""], museum: ["D", 24.5, 24.5, 51, 69.5, ""], onsen: ["S", 19.5, 14.5, 61.5, 80, ""], park: ["D", 20.5, 11.5, 60, 83, ""], school: ["S", 18, 7.5, 65, 87, ""], ship: ["L", 28.5, 10, 43.5, 83, ""], shotengai: ["U", 22.5, 22.5, 56, 67, ""], space: ["L", 24.5, 13.5, 53, 77, "14%/10%"], station: ["L", 31.5, 18, 39.5, 68, "50% 50% 0 0/28% 28% 0 0"], study: ["L", 30, 11.5, 40.5, 81.5, ""] };
-  var doorPic = (st) => {
-    const k = DOOR[st] ? st : "mansion", [ty, x, y, w, h, r2, cp] = DOOR[k], cl = cp ? `;clip-path:${cp}` : "", u2 = `url(assets/art/${k}/furniture_lockdoor.webp)`;
-    const leaf = (c2, lx, lw) => `<i class="lf ${c2}" style="left:${(lx - x) / w * 100}%;width:${lw / w * 100}%;background-image:${u2};background-size:${1e4 / lw}% ${1e4 / h}%;background-position:${lx / (100 - lw) * 100}% ${y / (100 - h) * 100}%${cl}"></i>`;
-    const lv = ty === "D" || ty === "S" ? leaf(ty === "D" ? "tl" : "sl", x, w / 2) + leaf(ty === "D" ? "tr" : "sr", x + w / 2, w / 2) : leaf({ L: "tl", R: "tr", U: "tu" }[ty], x, w);
-    return `<i class="wal" style="background-image:url(assets/art/${k}/bg.webp)"></i><div class="dpic" style="background-image:${u2};transform-origin:${x + w / 2}% ${y + h * 0.55}%"><div class="ho" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;border-radius:${r2 || 0}"><i class="in" style="${cl.slice(1)}"></i>${lv}</div></div>`;
-  };
-  var FX = {
-    solve(A3, p2, snd) {
-      if (p2.tier === "mid") {
-        glow2(".pane.on .cs-night svg", 1500, 0);
-        return show2("fx-no", word(p2.answer, 0.1, 0.16), 1500);
-      }
-      if (p2.tier === "big") {
-        glow2(".pane.on .cs-tag .st", 2600, 220);
-        setTimeout(() => snd.play("chest"), 650);
-        return show2("fx-chest", `${rays}<div class="fxch"><svg class="in" viewBox="0 0 260 96" preserveAspectRatio="none"><defs><linearGradient id="ci" x2="0" y2="1"><stop offset="0" stop-color="#8a5630"/><stop offset=".45" stop-color="#5b3419"/><stop offset="1" stop-color="#2a150a"/></linearGradient><linearGradient id="cg" x2="0" y2="1"><stop offset="0" stop-color="#f0d27a"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><path d="M5 2H255L247 96H13Z" fill="url(#cg)" stroke="#4a3210" stroke-width="1.5"/><path d="M14 11H246L239 96H21Z" fill="url(#ci)" stroke="#3a2410"/><path d="M15 31H245M17 52H243M19 74H241" stroke="#1d0e06" stroke-width="1.4" opacity=".7"/><path d="M50 11H66L69 96H54ZM194 11H210L206 96H191Z" fill="url(#cg)" stroke="#4a3210" opacity=".85"/><path d="M112 0H148V13Q130 22 112 13Z" fill="url(#cg)" stroke="#4a3210" stroke-width="1.5"/></svg><i class="lid"></i><i class="glow"></i><i class="body"></i>${dust(14)}</div>${word(p2.answer, 1.05, 0.12)}`, 2700);
-      }
-      if (A3.G.flow !== "explore") return void 0;
-      setTimeout(() => snd.play("key"), 480);
-      return show2("fx-safe", `<div class="sf"><img class="a" src="assets/art/_common/furniture_safe.png" alt=""><img class="b" src="assets/art/_common/furniture_safeopen.png" alt=""><img class="k" src="assets/art/puzzle/key.webp" alt="">${dust(8)}</div>${word(p2.answer, 0.1, 0.06)}`, 1700);
-    },
-    unlock() {
-      show2("fx-lock", '<div class="fxlk"><img class="k" src="assets/art/puzzle/key.webp" alt=""><img class="p" src="assets/art/puzzle/padlock.webp" alt=""></div>', 1e3);
-    },
-    // 鍵が「どうぐ」へ飛ぶ（描き直しのあとで、行き先の位置を見る）
-    take(from, to) {
-      if (typeof document === "undefined" || calm2() || !from.getBoundingClientRect || !from.animate) return;
-      const a = from.getBoundingClientRect();
-      setTimeout(() => {
-        const t = to(), b = t && t.getBoundingClientRect();
-        if (!b || !b.width) return;
-        const el = document.createElement("img");
-        el.src = "assets/art/puzzle/key.webp";
-        el.className = "fx-fly";
-        el.alt = "";
-        document.body.appendChild(el);
-        const x02 = a.left + a.width / 2 - 14, y0 = a.top - 60, x1 = b.left + b.width / 2 - 14, y1 = b.top - 10, m = `translate(${(x02 + x1) / 2}px,${Math.min(y0, y1) - 60}px) rotate(200deg) scale(1)`;
-        el.animate([{ transform: `translate(${x02}px,${y0}px) scale(1.4)` }, { transform: m }, { transform: `translate(${x1}px,${y1}px) rotate(360deg) scale(.45)` }], { duration: 620, easing: "ease-in-out" }).finished.then(() => {
-          el.remove();
-          t.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 220 });
-        }, () => el.remove());
-      }, 30);
-    },
-    // 正面の扉：結末の画面を先に描き、その上に閉じた扉を重ねて、開く。真の結末は、扉の向こうで夜が明ける（quick：2回目からは短く）。偽りの結末は、暗い中に、まだ使っていない札の言葉が光る
-    gate(good, w, snd, ending, { quick = false, tags = [], st = "" } = {}) {
-      ending();
-      if (good) {
-        setTimeout(() => snd.play("gate"), 60);
-        setTimeout(() => snd.play("dawn"), calm2() ? 60 : quick ? 350 : 800);
-      } else snd.play("bad");
-      const back = good ? '<i class="sky"></i><i class="sun"></i>' : `<i class="gloom"></i><span class="lit">${tags.map((t, i) => `<b style="animation-delay:${(1.6 + i * 0.1).toFixed(2)}s">${esc9(t)}</b>`).join("")}</span>`;
-      show2("fx-gate" + (good ? quick ? " quick" : "" : " dim"), `${doorPic(st)}${back}${word(w || "", 0.1, quick ? 0.03 : 0.07)}`, quick && good ? 1500 : 2600);
-    }
-  };
 
   // src/ui/app.js
   var KEY_SAVE = "nazo.v5.save";
@@ -77701,7 +77762,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       save();
       const won = S19.result === "true", seen2 = won && store.get(KEY_DAWN, 0);
       if (won) store.set(KEY_DAWN, 1);
-      FX.gate(won, S19.submitted, SND, ending, { quick: !!seen2, st: A3.ST.art && A3.ST.art.share || A3.ST.id, tags: A3.G.case ? A3.G.puzzles.filter((p2) => p2.tier === "small").sort((a, b) => a.tag.no - b.tag.no).map((p2) => p2.answer) : [] });
+      FX.gate(won, S19.submitted, SND, ending, { quick: !!seen2, st: A3.ST.art && A3.ST.art.share || A3.ST.id, view: endView(A3.G, A3.ST), tags: A3.G.case ? A3.G.puzzles.filter((p2) => p2.tier === "small").sort((a, b) => a.tag.no - b.tag.no).map((p2) => p2.answer) : [] });
     }
     function missOf(S19) {
       return (S19.wrong || 0) + (A3.G && A3.G.lv >= 4 ? S19.fails || 0 : 0) + Object.values(S19.tries || {}).reduce((a, x) => a + x, 0);
@@ -77746,7 +77807,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       const url = !S19.memoT && location.origin && location.origin !== "null" ? location.origin + location.pathname + buildQuery({ seed: S19.seed, mode: "race", n: Math.max(2, S19.n), d: S19.d, k: S19.k, f: S19.f, st: S19.st || (stages.some((s) => s.id === S19.storyId) ? S19.storyId : ""), env: S19.env }) : "";
       const en = S19.env && (S19.env.device || S19.env.earphone) ? `（環境：${ENV_NAME(S19.env)}）` : "";
       return `くりかえしの謎解き帖「${A3.ST.title}」
-${good ? "クリア" : "夜は、まだ明けない"}　時間 ${fmt(ms)}　ヒント ${hintTotal()}${["hard", "master"].includes(S19.d) ? `　不正解 ${missOf(S19)}回` : ""}
+${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}　ヒント ${hintTotal()}${["hard", "master"].includes(S19.d) ? `　不正解 ${missOf(S19)}回` : ""}
 同じ謎で勝負：種「${S19.seed}」（${DIFF_NAME[S19.d] || DIFF_NAME.normal}）${S19.k ? "（知識あり）" : ""}${S19.f ? "（構成：" + FLOW_NAME[S19.f] + "）" : ""}${en}${S19.memoT ? "\n（特別な設定の回なので、同じ種でも別の謎になる）" : ""}${url ? "\n" + url : ""}`;
     }
     function ending() {
@@ -77756,9 +77817,9 @@ ${good ? "クリア" : "夜は、まだ明けない"}　時間 ${fmt(ms)}　ヒ�
       const { S: S19, G: G3, ST: ST2 } = A3, good = S19.result === "true", ms = (S19.end || Date.now()) - S19.start;
       const txt3 = shareText(good);
       A3.V = null;
-      root2.innerHTML = `<div class="game endv fadein${good ? " dawned" : ""}"><header class="bar"><div class="tt"><b>${esc10(ST2.title)}</b><span class="st">${good ? "真の結末" : "偽りの結末"}</span></div><button id="bMenu">表紙</button></header>
-    <main class="stage" id="stage"><section class="pane on" data-pane="end"><div class="end win ${good ? "good" : "bad"}"><div class="fit" data-min="0.75"><div class="fitin">
-    <h2>${good ? "真の結末" : "偽りの結末"}</h2><p class="tag">${good ? "クリア" : "夜は、まだ明けない"}</p>
+      root2.innerHTML = `<div class="game endv fadein"><header class="bar"><div class="tt"><b>${esc10(ST2.title)}</b><span class="st">${good ? "真の結末" : "偽りの結末"}</span></div><button id="bMenu">表紙</button></header>
+    <main class="stage" id="stage"><section class="pane on" data-pane="end">${good && endView(G3, ST2).html ? `<div class="epic">${endView(G3, ST2).html}</div>` : ""}<div class="end win ${good ? "good" : "bad"}"><div class="fit" data-min="0.75"><div class="fitin">
+    <h2>${good ? "真の結末" : "偽りの結末"}</h2><p class="tag">${good ? "クリア" : "扉の向こうは、まだ暗い"}</p>
     <div class="story">${(good ? ST2.good.filter((t) => G3.hidden || !t.includes("{{false}}")) : G3.case ? falseLines(G3, S19.submitted) : ST2.bad).map((t) => `<p>${esc10(fill(t, G3, S19.submitted))}</p>`).join("")}${good && S19.ai && S19.ai.outro ? S19.ai.outro.map((t) => `<p>${esc10(t)}</p>`).join("") : ""}${good && memoLine(memo2()) ? `<p>${esc10(memoLine(memo2()))}</p>` : ""}</div>
     ${good && S19.metaGot ? `<p class="small">物語を1つ解くたびに、文字が1つ残る。今回は「${esc10(S19.metaGot)}」。そろうと、表紙で「周回の謎」になる。</p>` : ""}
     ${good ? `<div class="stats"><div><small>時間</small><b>${fmt(ms)}</b></div><div><small>ヒント</small><b>${hintTotal()}回</b></div>${G3.hidden ? `<div><small>不正解</small><b>${missOf(S19)}回</b></div>` : ""}<div><small>種</small><b>${esc10(S19.seed)}</b></div></div>
