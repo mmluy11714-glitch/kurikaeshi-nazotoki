@@ -2,26 +2,26 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
 <title>くりかえしの謎解き帖</title>
 <meta name="claude:search" content="毎回ちがう謎と話が出る、ひとりでも4人でも遊べる謎解きゲーム。喫茶店・図書館・客船など15の舞台で部屋を調べ、札を集めて最後の扉を開ける。気づかずに答えると偽りの結末、隠された謎に気づけば真の結末。難しさは5段、ヒントの数は0から3で選べる。脱出ゲーム風、なぞとき、協力と早解き対戦。">
 <meta name="theme-color" content="#1f2a3a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;
+/* 絵も紙も明るい配色で作ってあるので、端末のダークモードでも、明るい色のまま使う（文字だけ明るくなり、紙に溶けこんでいた） */
+:root{color-scheme:only light;
 --bg:light-dark(#18181b,#101012);--paper:light-dark(#fbf6ea,#2a2018);--ink:light-dark(#22262e,#e8e6e1);
---sub:light-dark(#6b5d4b,#bfae93);--line:light-dark(#dccdb0,#5a4636);--acc:#d9772b;--acc2:light-dark(#b85f1c,#f0a060);
+--sub:light-dark(#6b5d4b,#bfae93);--line:light-dark(#dccdb0,#5a4636);--acc:#d9772b;--pri:#c0621c;--acc2:light-dark(#b85f1c,#f0a060);
 --ok:light-dark(#2f7a4f,#7fcf9c);--box:light-dark(#fffdf6,#33271d);--soft:light-dark(#f3ebd9,#30251b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wrap{max-width:680px;margin:0 auto;padding:0 14px 80px}
 h1,h2,h3,.story{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif}
 button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--box);color:var(--ink);min-height:44px;padding:8px 16px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
 button:disabled{opacity:.45;cursor:default}
 input,select{font:inherit;font-size:17px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--box);color:var(--ink);padding:8px 12px}
 /* 表紙 */
@@ -455,8 +455,8 @@ button.wide{width:100%;flex:none;margin-top:6px}
 .cmd:hover:not(:disabled),.cmd:focus-visible,.cmd[aria-pressed=true]{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
 /* 選ばれている物があるときは、指した物に▶を付けない（▶が2つ並んで見えたため） */
 .cmds:not(:has([aria-pressed=true])) .cmd:hover:not(:disabled)::before,.cmds:not(:has([aria-pressed=true])) .cmd:focus-visible::before,.cmd[aria-pressed=true]::before{content:"▶";position:absolute;left:3px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--gold)}
-.cmd:disabled{opacity:.35}
-.cmd.pri{background:var(--acc);border-color:var(--acc)}
+.cmd:disabled{opacity:.6}
+.cmd.pri{background:var(--pri);border-color:var(--pri)}
 .pager{grid-template-columns:44px minmax(0,1fr) 44px minmax(58px,auto) minmax(52px,auto);grid-auto-flow:row}
 .pager .step{padding:0}
 .pager .lbl{padding:2px 6px;font-weight:400;font-family:"Zen Old Mincho",serif}
@@ -521,7 +521,7 @@ button.wide{width:100%;flex:none;margin-top:6px}
 .cover p{font-size:clamp(13px,2.2dvh,16px);line-height:1.6}
 .menu{display:grid;gap:4px;width:min(100%,360px);padding:8px}
 .menu button{position:relative;width:100%;text-align:left;padding:6px 12px 6px 28px;background:transparent;color:#f3efe6;border:1px solid transparent;border-radius:6px}
-.menu button.pri{background:var(--acc);border-color:var(--acc)}
+.menu button.pri{background:var(--pri);border-color:var(--pri)}
 .menu button:hover,.menu button:focus-visible{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08)}
 .menu button.pri:hover,.menu button.pri:focus-visible{background:var(--acc2)}
 .menu button:hover::before,.menu button:focus-visible::before{content:"▶";position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--gold)}
@@ -997,7 +997,7 @@ button[data-toy]{min-width:44px;min-height:44px}
 .cs-nos{display:grid;grid-template-columns:1fr 1fr;gap:5px}.cs-no{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:4px 10px;font-size:15px;line-height:1.25;text-align:left}.cs-no b{font-size:20px;color:var(--acc2)}.cs-no.dup b{color:#c43d2f;text-decoration:underline wavy}
 .cs-letter{margin:4px 0 8px;padding:12px;background:#fbf3dc;color:#3a2a18;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.25);font-family:"Zen Old Mincho",serif;font-size:16px}
 .cs-tl{display:grid;gap:5px;margin:8px auto;max-width:340px}
-.cs-tag{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:6px;padding:2px 8px;background:#fffdf6;color:#22262e;border:1px solid #b99b66;border-radius:5px;line-height:1.2}.cs-tag .no{font-size:14px;color:#6b5d4b;white-space:nowrap}.cs-tag b{font-size:18px;text-align:left;letter-spacing:.12em}.cs-tag b i{font-style:normal}.cs-tag .st{display:grid;place-items:center;width:38px;height:38px;border:2px solid #c0392b;border-radius:50%;color:#c0392b;font-weight:700;font-size:17px}.cs-tag.none{opacity:.55}.cs-tag.none .st{border-style:dashed}.cs-tag.none b{font-size:14px;font-weight:400}
+.cs-tag{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:6px;padding:2px 8px;background:#fffdf6;color:#22262e;border:1px solid #b99b66;border-radius:5px;line-height:1.2}.cs-tag .no{font-size:14px;color:#6b5d4b;white-space:nowrap}.cs-tag b{font-size:18px;text-align:left;letter-spacing:.12em}.cs-tag b i{font-style:normal}.cs-tag .st{display:grid;place-items:center;width:38px;height:38px;border:2px solid #c0392b;border-radius:50%;color:#c0392b;font-weight:700;font-size:17px}.cs-tag.none{opacity:.8}.cs-tag.none .st{border-style:dashed}.cs-tag.none b{font-size:14px;font-weight:400}
 
 /* 本編の謎の画面は、盤を大きく見せる：台詞の窓は上に重ねて出し、読み終えたら消す。メモは見出しの横に置く */
 @media (max-width:899px){.game:has(.pane.on>.cscard:not(.solved)){position:relative}.game:has(.pane.on>.cscard:not(.solved)) .dock{position:static}}
@@ -1545,6 +1545,9 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 /* 立体のしかけ2種（mech19.js） */
 .hb19{perspective:900px;margin:10px auto;width:264px}.hr19{position:relative;width:264px;height:264px;transform-style:preserve-3d;transition:transform .7s}.on19 .hr19{transform:rotateY(180deg)}.hf19{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);padding:6px;box-sizing:border-box;background:#b98850;border:2px solid #6d4a2c;border-radius:5px;backface-visibility:hidden;-webkit-backface-visibility:hidden}.ft19{transform:translateZ(13px)}.bk19{transform:rotateY(180deg) translateZ(13px);background:#a87a48}.hf19::before{content:"";position:absolute;top:0;width:20px;height:20px;background:#c23b2c}.ft19::before{left:0;clip-path:polygon(0 0,100% 0,0 100%)}.bk19::before{right:0;clip-path:polygon(0 0,100% 0,100% 100%)}.hf19 span{display:grid;justify-items:center;align-content:center;gap:1px}.hf19 i{width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#1c130c 55%,#5d3f24)}.hf19 b{font-size:20px;line-height:1.1;color:#1f1610}.hr19 u{position:absolute;top:2px;bottom:2px;width:26px;background:#8f6538;left:calc(50% - 13px)}.hr19 u:nth-of-type(1){transform:rotateY(90deg) translateZ(130px)}.hr19 u:nth-of-type(2){transform:rotateY(-90deg) translateZ(130px)}@media (prefers-reduced-motion:reduce){.hr19{transition:none}}
 .kp19{display:flex;justify-content:center;gap:16px;margin:4px 0 8px}.kp19 svg{max-width:46%;height:auto}
+
+/* 中断した回の一覧 */
+.conts{display:grid;gap:8px}.conts>div{display:grid;grid-template-columns:1fr 44px;gap:6px}.conts button{text-align:left;padding:8px 12px}.conts small{display:block;font-size:12px;opacity:.8}.conts .del{text-align:center;padding:0}#bCont .cnt{margin-left:6px;font-size:12px;opacity:.8}
 </style>
 </head>
 <body>
@@ -54397,9 +54400,9 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     const n = d.n;
     const base2 = [...d.L, null];
     const all = perms5(base2.map((x, i) => i)).map((p2) => p2.map((i) => base2[i]));
-    const uniq9 = /* @__PURE__ */ new Map();
-    all.forEach((r2) => uniq9.set(r2.map((x) => x ?? "_").join(""), r2));
-    const opts = [...uniq9.values()];
+    const uniq8 = /* @__PURE__ */ new Map();
+    all.forEach((r2) => uniq8.set(r2.map((x) => x ?? "_").join(""), r2));
+    const opts = [...uniq8.values()];
     const out2 = /* @__PURE__ */ new Set(), at3 = Array(n).fill(null), ord = [d.row, ...Array(n).keys()].filter((r2, i) => i === 0 || r2 !== d.row);
     const edge = (c2, v, a, b) => v == null || !at3[a] || (at3[a][c2] ? at3[a][c2] === v : !at3[b] || at3[b][c2] === v);
     const fits4 = (r2) => {
@@ -54910,16 +54913,16 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     },
     gen(ans, R, { K: K2 }) {
       const A3 = K2.chars(ans);
-      const uniq9 = [...new Set(A3)];
+      const uniq8 = [...new Set(A3)];
       for (let t = 0; t < 200; t++) {
         const dirs = R.shuffle(DK);
         const map = {};
-        uniq9.forEach((c3, i) => {
+        uniq8.forEach((c3, i) => {
           map[dirs[i]] = c3;
         });
         const keys2 = {};
         DK.forEach((k) => {
-          keys2[k] = map[k] || R.pick(K2.G.filter((g) => !uniq9.includes(g)));
+          keys2[k] = map[k] || R.pick(K2.G.filter((g) => !uniq8.includes(g)));
         });
         const seq2 = A3.map((c3) => DK.find((k) => map[k] === c3));
         let r2 = R.int(0, S15 - 1), c2 = R.int(0, S15 - 1);
@@ -57276,12 +57279,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       }
       if (tg.length < A3.length) return null;
       const dc = P7.filter((p2) => !tg.includes(p2)).slice(0, R.int(3, 5));
-      const rev5 = false;
+      const rev4 = false;
       const sorted = tg.slice().sort(cmp);
-      if (rev5) sorted.reverse();
+      if (rev4) sorted.reverse();
       const tag = new Map(sorted.map((p2, k) => [p2.n, A3[k]]));
       const items = place(R, [...tg.map((p2) => ({ e: p2.e, n: p2.n, c: tag.get(p2.n) })), ...dc.map((p2) => ({ e: p2.e, n: p2.n, c: "" }))], 3, 6);
-      return { rev: rev5, items };
+      return { rev: rev4, items };
     },
     solve(d) {
       const t = d.items.filter((i) => i.c).sort(cmp);
@@ -59430,14 +59433,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var firstCell = (cells3) => cells3.reduce((b, c2) => c2[0] < b[0] || c2[0] === b[0] && c2[1] < b[1] ? c2 : b);
   function placements(rots, W10, H6, cell) {
     const out2 = [];
-    for (const sh3 of rots) {
-      const f2 = firstCell(sh3), dr = cell[0] - f2[0], dc = cell[1] - f2[1];
-      const cs2 = sh3.map(([r2, c2]) => [r2 + dr, c2 + dc]);
+    for (const sh2 of rots) {
+      const f2 = firstCell(sh2), dr = cell[0] - f2[0], dc = cell[1] - f2[1];
+      const cs2 = sh2.map(([r2, c2]) => [r2 + dr, c2 + dc]);
       if (cs2.every(([r2, c2]) => r2 >= 0 && c2 >= 0 && r2 < H6 && c2 < W10)) out2.push(cs2);
     }
     return out2;
   }
-  var canon = (sh3) => rotations(sh3).map((r2) => r2.map((p2) => p2.join(",")).sort().join(";")).sort()[0];
+  var canon = (sh2) => rotations(sh2).map((r2) => r2.map((p2) => p2.join(",")).sort().join(";")).sort()[0];
   function solveTiling(W10, H6, shapes2, valid) {
     const used = shapes2.map(() => false), grid2 = Array(W10 * H6).fill(-1);
     for (let i = 0; i < W10 * H6; i++) if (!valid.has(i)) grid2[i] = -2;
@@ -59534,7 +59537,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         const keys2 = shapes2.map(canon);
         if (new Set(keys2).size !== keys2.length) continue;
         const valid = new Set(cells3);
-        if (solveTiling(W8, H5, shapes2.map((sh3) => rotations(sh3)), valid).count !== 1) continue;
+        if (solveTiling(W8, H5, shapes2.map((sh2) => rotations(sh2)), valid).count !== 1) continue;
         const pick = R.shuffle([...Array(m).keys()]).slice(0, L2);
         const star = Array(m).fill(null);
         pick.forEach((p2) => {
@@ -59551,7 +59554,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         let k = 0;
         for (let p2 = 0; p2 < m; p2++) if (ch[p2] === void 0) ch[p2] = dec[k++];
         if (ch.join("").includes(ans)) continue;
-        const pieces = shapes2.map((sh3, p2) => ({ base: sh3, ch: ch[p2], star: star[p2], r0: R.int(0, 3) }));
+        const pieces = shapes2.map((sh2, p2) => ({ base: sh2, ch: ch[p2], star: star[p2], r0: R.int(0, 3) }));
         return { W: W8, H: H5, valid: cells3, pieces };
       }
       return null;
@@ -59589,8 +59592,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     if (el.getAttribute("aria-pressed") === "true") {
       const r2 = ((+el.dataset.r || 0) + 1) % 4;
       el.dataset.r = String(r2);
-      const sh3 = el.querySelector(".bf-sh");
-      if (sh3) sh3.outerHTML = shapeHtml(rotateBy(parseBase(el.dataset.base), r2));
+      const sh2 = el.querySelector(".bf-sh");
+      if (sh2) sh2.outerHTML = shapeHtml(rotateBy(parseBase(el.dataset.base), r2));
       return;
     }
     box5.querySelectorAll(".bf-p").forEach((x) => x.setAttribute("aria-pressed", "false"));
@@ -61102,8 +61105,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         let cands4 = i === forceSeq ? [TYPE.seq] : tiers.flatMap((ls) => P7.shuffle(all.filter((ty) => ls.includes(lv(ty)) && (D3 !== "easy" || ty.hira))));
         if (i !== forceSeq && D3 === "easy") cands4 = cands4.concat(tiers.flatMap((ls) => P7.shuffle(all.filter((ty) => ls.includes(lv(ty)) && !ty.hira))));
         if (opts.coop && i !== forceSeq && !memoUser.has(i) && MX2() < 0.85) {
-          const sh3 = P7.shuffle(all.filter((ty) => SHARE_TYPES.has(ty.id) && (lv3Set.has(i) || lv(ty) < 3)));
-          cands4 = sh3.concat(cands4.filter((ty) => !sh3.includes(ty)));
+          const sh2 = P7.shuffle(all.filter((ty) => SHARE_TYPES.has(ty.id) && (lv3Set.has(i) || lv(ty) < 3)));
+          cands4 = sh2.concat(cands4.filter((ty) => !sh2.includes(ty)));
         }
         if (i !== forceSeq && forceAt[i]) {
           const f2 = P7.shuffle(all.filter(forceAt[i]));
@@ -61297,8 +61300,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
           p2.frag = w;
         });
         if (bad) continue;
-        const rev5 = TA.slice().reverse().join("");
-        if (rev5 !== T4 && dict.has(rev5)) continue;
+        const rev4 = TA.slice().reverse().join("");
+        if (rev4 !== T4 && dict.has(rev4)) continue;
       }
       const game = { plan: opts.plan || null, seed, d: D3, hidden: hidden2, n, m, H: H6, stencil, partTable, T: hidden2 ? T4 : B2, B: B2, mids: mids2, smalls, puzzles, flow, map, bigVar, heDir, k: !!ctx.k };
       if (hidden2) {
@@ -62346,295 +62349,6 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return L2.length ? `<div class="cast" style="--c:${L2.length}">${L2.map((n) => `<span>${npcHtml(ST2, n)}</span>`).join("")}</div>` : "";
   };
 
-  // src/cases/words.js
-  var WEAK = new Set(`
-あさいゆ まるいわ
-あおいは まるいは こなた かなた うすいほん まるいせ あかいひ まるいひ ねむるうお あおいうお あかいうお うおのかわ うおのむれ きのこま あさのに はこのな ほしのな あさのれつ れつのひと ほんのとき にしのま かえすたま きのみのゆ くもま くるうはり にらむさめ
-ひとのほん ひとのこえ とおるひと とまるひと とまるむし とまるうま のこるしお のこるおと のこりのとき もしのなみ せのもし みちのいし みちのほん みちのえ まちのうえ まちのかお よこのしま むらのくさ むらのいも てつのもの いしのおけ くまのひる くまのまくら いぬのまくら あさのかみ あさのぬの あさのかお あさのしお はねのこな
-みなとのひと まつのこと まつひと かうひと すわるひと やすむひ まえのわ まえのとし ろうかのひと のみのあと うまのめん いつかのかお おののおと しおのあと しみのあと いとのうえ いたのおと くいのうえ すみのほう そこのはこ つなのうえ ときのわ はりのおと むねのおと むねのなか よるのさか よるのまえ ひとしな ひとはけ ふたつのわ
-あかいくら かわのくら しろいとう そらのほん むかしのとき むかしのもの わのなか あめのかん みつのかん ほしのかん てんのいろ しるのみ つみにのやま つゆのあめ ひかるつち ねむるほね かるいたま ふるいくい たなのおく おくのま きいろいひれ なみもり にかいせき
-`.split(/\s+/).filter(Boolean));
-  var BANK = [...new Set(`
-あいさつ あいて あおおに あかいかお あかいはた あかいひも あかいふく あかいやね あかおに あかみそ あかり あきのよ あさいち あさつゆ あさのそら あさひ あさもや あさやけ あした あたま あまいかき あみもの あめのあさ あめのおと あめのよ あゆむ あられ
-いきもの いくよ いけのそこ いしのはし いしや いたりあ いつつ いつも いとこ いなか いなほ いねのほ いのち いもうと いよいよ いれもの いろは いわのうえ いわのこけ いんてりあ
-うしろ うすあかり うすいいた うたえる うちあわせ うちわ うまのせ うみいろ うみのあお うみのしお うみのそこ うみへ うめのき うらおもて うらみち うれしさ
-えいえん えかき えきまえ えのきたけ えのなか えほん えんそく えんとう えんとつ えんにち
-おうさま おおきさ おおなわ おかゆ おくりもの おしいれ おしらせ おしろ おすし おたま おつきさま おとうと おとしもの おとな おひさま おひる おふろ おへそ おまもり おみせ おもち おもて おやつ おりもの
-かいそう かいもの かいわ かえり かえる かおり かかし かさや かすてら かすみ かたかた かちかち かみふうせん かめら からす かんむり
-きいろ ききて きしむ きせつ きつね きぬのふく きのいえ きのいす きのうえ きのうす きのおけ きのこ きのたな きのは きのはこ きのふえ きのふた きのへや きのみ きもの きもち きらきら きりえ きりさめ きりん
-くさのは くさもち くすり くちふえ くつひも くつや くものうえ くりかえし くりすます くるま くるみ くろいぬ くろつち くろねこ
-けいと けしき けむり けやき けんこう
-こいぬ こうえん こえのぬし こころ こさめ こすもす こたえ こたつ ことり こなゆき このは こめや こもりうた
-さいころ さいふ さかな さかみち さくら さくらのは さくらもち さといも さらさら さるのて さんかく
-しあわせ しいたけ しまりす しらぬまち しろいいぬ しろいくも しろいすな しろいはた しろいふく しろいへや しろいほ しろいまゆ しろねこ しろみそ
-すいか すいとう すいふ すきま すしや すすきのほ すまほ すみれ すもも すれすれ
-せいうち せいと せきゆ せともの せなか せまいみち せみのこえ せわしない せんたく せんろ
-そうこ そうめん そとのこえ そとへ そらいろ そらのあお そらのいろ そりのあと
-たいこ たいせつ たいよう たおる たかさ たからもの たけのこ たけのふえ たすけ たぬき たのしさ たのしみ たのしむ たんす
-ちいさなうそ ちいさなて ちいさなみせ ちかみち ちから ちくわ ちちのて ちへいせん ちりとり
-つきあかり つきみ つきよ つくえ つくえのうえ つけもの つつむ つなひき つめたさ つもるゆき
-ていれ てつのはし てにす てのひら てまり てらのかね てんき てんし てんとう
-とうふ とうろう とおいくに とこや ところ となり となりへ とりいれ とりのこえ とりのむれ とりのめ とりよせ とれたて とんかつ
-ないふ なかにわ なかま なつくさ なつのあさ なつのあめ なつのひ なつのよ なつのよる なつふく なのは なのはな なまえ なみのり
-におい にくまん にしのそら にもつ にもの にわとり にわのはな にんき
-ぬいもの ぬくもり ぬけあな ぬけみち ぬののはな ぬりえ ぬるいおゆ
-ねいろ ねこのかお ねこのて ねこのみみ ねこのめ ねむけ ねむるねこ ねんりん
-のうえん のきした のこり のはら のはらのみち のらいぬ のりもの のれん のろのろ
-はいいろ はきもの はこのなか はこのふた はさみ はつゆき はつゆめ はなうた はなのたね はなのみせ はなのみつ はなみ はなや ははのて はるさめ はるのあさ はるのよ はれのひ
-ひいらき ひかり ひかる ひそひそ ひとくち ひとつ ひとのこえ ひとのわ ひとみ ひとめ ひとり ひなた ひのき ひみつ ひらひら ひるのつき ひるま ひろいいけ ひろいにわ ひろさ
-ふうせん ふうとう ふうふ ふかいたに ふくのすそ ふくろ ふたつ ふたり ふねのほ ふみこむ ふゆのひ ふゆのよる ふゆふく ふるいいえ ふるいけ ふるいふえ ふるえ
-へいや へいわ へいのうえ へたなうそ へちま へやのすみ へんか へんしん
-ほうき ほうろう ほおむ ほしのくに ほそいみち ほたて ほたる ほほえみ ほほえむ ほりもの ほんのみせ ほんや
-まえあし まえへ まくら まちあわせ まちや まつたけ まつのき まつのは まつよ まつり まにあ まねきねこ まふゆ まよなか まるいいえ まるいつき まるいはこ まわりみち
-みかん みけねこ みそしる みちのおく みなさま みなみへ みのり みみなり みらいへ みんな
-むかし むこう むしのこえ むすこ むすめ むらさき むらのおく むらのみち むらまつり
-めいろ めうし めかくし めくるおと めしるし めもり めろん めんこ めんつゆ
-もうふ もけい もくもく もちつき もみのき もものはな もよう もりのおく もりのこや もりのなか もりへ
-やかん やきいも やきたて やきにく やきもち やくそく やさい やさしいて やさしさ やすみ やすむ やねのうえ やまのおく やまのこや やまのすそ やまのみね やまへ やまみち
-ゆうえんち ゆうひ ゆうやけ ゆきのあさ ゆきのくに ゆきのなか ゆきのひ ゆきのみね ゆきのよ ゆきみち ゆけむり ゆのみ ゆめのくに ゆらゆら ゆりのはな
-よあけ ようかん ようせい よこみち よそいき よふけ よみち よやく よりみち よるのまち
-らいおん らいねん らくえん らせん らふらんす らんらん
-りかしつ りくのうえ りこう りすのいえ りすのしま りそう りゆう りんりん
-るりいろ るりのいし るりのさら
-れきし れたす れもん れもんいろ れんこん
-ろうか ろうかのおく ろうそく ろくにん ろくろ ろしあ ろまん
-わかくさ わかめ わすれもの わたし わたゆき わたりろうか わらい わらうかお わらうねこ わらのいえ わらのやね
-`.split(/\s+/).filter((w) => w && !WEAK.has(w)))];
-
-  // src/cases/twist.js
-  var G50 = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわ";
-  var sh = (q) => (w) => {
-    const o = [...w].map((c2) => {
-      const i = G50.indexOf(c2);
-      return i < 0 ? -1 : i + q;
-    });
-    return o.some((i) => i < 0 || i >= G50.length) ? null : o.map((i) => G50[i]).join("");
-  };
-  var rev2 = (w) => [...w].reverse().join("");
-  var swap = (w) => {
-    const a = [...w];
-    for (let i = 0; i + 1 < a.length; i += 2) [a[i], a[i + 1]] = [a[i + 1], a[i]];
-    return a.join("");
-  };
-  var ends = (w) => {
-    const a = [...w];
-    [a[0], a[a.length - 1]] = [a[a.length - 1], a[0]];
-    return a.join("");
-  };
-  var rotL = (w) => w.slice(1) + w[0];
-  var rotR = (w) => w.slice(-1) + w.slice(0, -1);
-  var TWIST = {
-    rev: { f: rev2, b: rev2, t: "うしろから逆さまに" },
-    rotL: { f: rotL, b: rotR, t: "最初の字を、いちばん後ろへ" },
-    rotR: { f: rotR, b: rotL, t: "最後の字を、いちばん前へ" },
-    swap: { f: swap, b: swap, t: "2字ずつ、前と後ろを入れかえて" },
-    ends: { f: ends, b: ends, t: "最初と最後の字だけを入れかえて" },
-    next: { f: sh(1), b: sh(-1), t: "どの字も、五十音の1つ次の字へ" },
-    prev: { f: sh(-1), b: sh(1), t: "どの字も、五十音の1つ前の字へ" },
-    // x：重ね技（いちばん上の段だけ）
-    revnext: { x: true, f: (w) => {
-      const v = sh(1)(w);
-      return v && rev2(v);
-    }, b: (w) => sh(-1)(rev2(w)), t: "どの字も五十音の1つ次の字にして、そのうえ逆さまに" },
-    revprev: { x: true, f: (w) => {
-      const v = sh(-1)(w);
-      return v && rev2(v);
-    }, b: (w) => sh(1)(rev2(w)), t: "どの字も五十音の1つ前の字にして、そのうえ逆さまに" },
-    swapnext: { x: true, f: (w) => {
-      const v = sh(1)(w);
-      return v && swap(v);
-    }, b: (w) => sh(-1)(swap(w)), t: "どの字も五十音の1つ次の字にして、そのうえ2字ずつ前後を入れかえて" }
-  };
-  var uniq = (a) => [...new Set(a)];
-  var twistOut = (tw, mid) => uniq(Object.values(TWIST).filter((r2) => tw.sm.every(([a, b]) => r2.f(a) === b)).map((r2) => r2.f(mid)).filter(Boolean));
-  function makeTwist(ans, R, K2, ban = [], lv = 4) {
-    for (const key2 of R.shuffle(Object.keys(TWIST).filter((k) => !ban.includes(k) && (lv >= 5 || !TWIST[k].x)))) {
-      const r2 = TWIST[key2], mid = r2.b(ans);
-      if (!mid || mid === ans || r2.f(mid) !== ans || !K2.ok(mid)) continue;
-      const n = [...ans].length, bk = BANK.filter((w) => K2.ok(w) && w !== ans && uniq([...w]).length === [...w].length && r2.b(w) && r2.b(w) !== w);
-      for (let t = 0; t < 40; t++) {
-        const a = R.pick(bk.filter((w) => [...w].length === n && n <= 5).concat(n > 5 ? bk.filter((w) => [...w].length === 4) : [])), b = R.pick(bk.filter((w) => [...w].length === (n === 4 ? 5 : 4)));
-        if (!a || !b || a === b) continue;
-        const tw = { key: key2, mid, sm: [[r2.b(a), a], [r2.b(b), b]] }, o = twistOut(tw, mid);
-        if (o.length === 1 && o[0] === ans) return tw;
-      }
-    }
-    return null;
-  }
-  var slipHtml = (tw, esc11, seal = "") => `<div class="cs-tw" role="group" aria-label="書き直しのあと"><small>書き直しのあと${seal ? `<b class="seal">${seal}</b>` : ""}</small>${tw.sm.map(([a, b]) => `<span><s>${esc11(a)}</s><i aria-label="を直して">→</i><b>${esc11(b)}</b></span>`).join("")}</div>`;
-  var twistHtml = (tw, esc11) => tw.seal ? `<p class="cs-seal">すみに、小さな印。<b class="seal">${tw.seal}</b></p>` : slipHtml(tw, esc11);
-  var slipsAt = (g, cells3, esc11) => (g.slips || []).filter((s) => cells3.includes(s.c)).map((s) => slipHtml(g.puzzles.find((p2) => p2.id === s.id).tw, esc11, s.seal)).join("");
-  function reachAll(g, at3) {
-    const cell = {}, solved = /* @__PURE__ */ new Set();
-    g.puzzles.forEach((p2) => {
-      cell[p2.cell] = p2;
-    });
-    const shut2 = (c2) => {
-      const p2 = cell[c2];
-      return !!p2 && !!p2.lock && !p2.lock.every((x) => solved.has(x));
-    };
-    for (let r2 = 0; r2 < 20; r2++) {
-      const seen2 = /* @__PURE__ */ new Set([0]), q = [0];
-      while (q.length) {
-        const x = q.shift();
-        if (shut2(x)) continue;
-        g.map.edges.forEach(([a, b]) => {
-          const y = a === x ? b : b === x ? a : -1;
-          if (y >= 0 && !seen2.has(y)) {
-            seen2.add(y);
-            q.push(y);
-          }
-        });
-      }
-      const n = solved.size;
-      g.puzzles.forEach((p2) => {
-        if (seen2.has(p2.cell) && !shut2(p2.cell) && (!p2.tw || seen2.has(at3[p2.id])) && (p2.far == null || seen2.has(p2.far))) solved.add(p2.id);
-      });
-      if (solved.size === g.puzzles.length) return true;
-      if (solved.size === n) return false;
-    }
-    return false;
-  }
-  function placeSlips(g, R, isFar) {
-    const cs2 = g.map.cells.filter((c2) => c2.kind !== "puzzle").map((c2) => c2.i), ps = g.puzzles.filter((p2) => p2.tw), seals = R.shuffle(["◆", "●", "▲", "★", "■"]);
-    for (let t = 0; t < 80; t++) {
-      const at3 = {}, o = R.shuffle(cs2);
-      ps.forEach((p2, i) => {
-        at3[p2.id] = o[i % o.length];
-      });
-      const fs = g.puzzles.filter((p2) => p2.tier === "small" && isFar(p2)), ns = R.shuffle(g.map.cells.filter((c2) => c2.kind === "npc").map((c2) => c2.i));
-      fs.forEach((p2, i) => {
-        p2.far = (ns.length ? ns : cs2)[i % (ns.length || cs2.length)];
-      });
-      g.farAll = fs;
-      if (!reachAll(g, at3)) continue;
-      ps.forEach((p2, i) => {
-        p2.tw.seal = seals[i];
-        p2.hints[1] = `出てきた言葉は、そのままでは通らない。盤と同じ印の紙切れが、人のいる場所か入口に落ちている。その紙切れの書き直しは、2つとも「${TWIST[p2.tw.key].t}」直してある。`;
-      });
-      return ps.map((p2, i) => ({ id: p2.id, c: at3[p2.id], seal: seals[i] }));
-    }
-    return null;
-  }
-  var twistHints = (hs, tw) => [hs[1], `出てきた言葉は、そのままでは通らない。書き直しのあとは、2つとも「${TWIST[tw.key].t}」直してある。`, hs[2]];
-  var INNER = {
-    pip: { how: "道が立ち寄る部屋の札を、点の数だけ数えた字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。彫られた道は、場所から場所へ。小さな点は……その場所の札の字を、いくつめまで数えるか。読む順は、もう番号ではない。道のとおりだ。" },
-    ring: { how: "道が立ち寄る部屋の札を、黒い点は頭から、白い点はうしろから、その数だけ数えた字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。小さな点は、その場所の札の字を、いくつめまで数えるか。けれど、点には黒と白がある。……白いほうは、反対の端から数えたら、どうなるだろう。読む順は、もう番号ではない。道のとおりだ。" },
-    slot: { how: "道が立ち寄る部屋の札を、横に並んだマスと重ね、黒いマスに当たる字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。道が立ち寄る所の、小さなマスの列。数えてみると、その場所の札の字の数と、ぴったり同じだ。読む順は、もう番号ではない。道のとおりだ。" },
-    turn: { how: "ただし、地図は回して彫ってあった。入口の印を合わせてから、道が立ち寄る部屋の札を、点の数だけ数えた字が、本当の答えだった。", clue: "四角の並びに、小さな門の印がひとつ。……入口だ。これは、歩いてきた地図を回したものだ。小さな点は、その場所の札の字を、いくつめまで数えるか。読む順は、もう番号ではない。道のとおりだ。" }
-  };
-  var readInner = (g, d = g.inner) => {
-    const byCell = {};
-    g.puzzles.filter((p2) => p2.tier === "small").forEach((p2) => {
-      byCell[p2.cell] = p2;
-    });
-    return d.st.map((s) => {
-      const a = [...(byCell[s.c] || { answer: "" }).answer];
-      return (s.b ? a[a.length - s.k] : a[s.k - 1]) || "";
-    }).join("");
-  };
-  function makeInner(g, C7, R, K2, len8, U0) {
-    const sm = g.puzzles.filter((p2) => p2.tier === "small"), ng = new Set(g.puzzles.map((p2) => p2.answer).concat([g.T, g.B]));
-    if (ng.has(U0) || !K2.ok(U0) || [...U0].length !== len8) return null;
-    for (let q = 0; q < 12; q++) {
-      const U2 = U0;
-      const st = [], go = (k) => {
-        if (k === [...U2].length) return true;
-        for (const p2 of R.shuffle(sm)) {
-          if (st.some((s) => s.c === p2.cell)) continue;
-          const at3 = R.shuffle([...p2.answer].map((c2, i) => c2 === [...U2][k] ? i + 1 : 0).filter(Boolean))[0];
-          if (!at3) continue;
-          st.push({ c: p2.cell, k: at3 });
-          if (go(k + 1)) return true;
-          st.pop();
-        }
-        return false;
-      };
-      if (!go(0)) continue;
-      const no = st.map((s) => sm.find((p2) => p2.cell === s.c).tag.no);
-      if (no.every((x, i) => !i || x > no[i - 1])) continue;
-      const kind = R.pick(Object.keys(INNER)), L2 = (c2) => [...sm.find((p2) => p2.cell === c2).answer].length;
-      if (kind === "ring") {
-        const w = R.shuffle(st.map((_, i) => i)), n = R.int(2, st.length - 2 || 1);
-        st.forEach((s, i) => {
-          if (w.indexOf(i) < n) {
-            s.b = 1;
-            s.k = L2(s.c) + 1 - s.k;
-          }
-        });
-      }
-      if (kind === "slot") st.forEach((s) => {
-        s.n = L2(s.c);
-      });
-      return { U: U2, st, kind, q: kind === "turn" ? R.int(1, 3) : 0 };
-    }
-    return null;
-  }
-  var kS = (b, w = 26) => `<svg viewBox="0 0 ${w} 18" width="${w}" height="18" aria-hidden="true">${b}</svg>`;
-  var kP = (n, f2) => Array.from({ length: n }, (_, i) => `<circle cx="${7 + i * 11}" cy="9" r="3.6" fill="${f2 ? "#fffaf0" : "#2b1d12"}" stroke="#2b1d12" stroke-width="1.6"/>`).join("");
-  var innerKey = (g) => {
-    const k = g.inner.kind, it = [[kS('<circle cx="13" cy="9" r="7" fill="none" stroke="#9a3b24" stroke-width="2.4"/>'), "はじまり"]];
-    if (k === "slot") it.push([kS([0, 1, 2].map((i) => `<rect x="${3 + i * 7}" y="5" width="6" height="8" fill="${i === 1 ? "#2b1d12" : "#fffaf0"}" stroke="#2b1d12"/>`).join("")), "読む字"]);
-    else it.push([kS(kP(2, 0)), "前から2つ目"]);
-    if (k === "ring") it.push([kS(kP(2, 1)), "後ろから2つ目"]);
-    if (k === "turn") it.push([kS('<path d="M6 16V8a7 7 0 0 1 14 0v8zM13 1.500V16" fill="none" stroke="#5d4a30" stroke-width="2"/>'), "入口"]);
-    return `<span class="cvkey">${it.map(([s, t]) => `<span>${s}<i>${t}</i></span>`).join("")}</span>`;
-  };
-  function innerSvg(g) {
-    const { map, inner } = g, S19 = 46, G3 = 20, P7 = 12, q = inner.q || 0;
-    const at3 = (c2) => {
-      const x = map.cells[c2], [r2, k] = q === 1 ? [x.c, map.H - 1 - x.r] : q === 2 ? [map.H - 1 - x.r, map.W - 1 - x.c] : q === 3 ? [map.W - 1 - x.c, x.r] : [x.r, x.c];
-      return [P7 + k * (S19 + G3) + S19 / 2, P7 + r2 * (S19 + G3) + S19 / 2];
-    };
-    const bb = [0, 1].map((k) => {
-      const v = map.cells.map((x) => at3(x.i)[k]);
-      return [Math.min(...v) - S19 / 2 - P7, Math.max(...v) + S19 / 2 + P7];
-    }), [bx, by] = bb.map((v) => v[0]), [bw, bh] = bb.map((v) => v[1] - v[0]);
-    const o = map.cells.map((x) => {
-      const [cx, cy] = at3(x.i);
-      return `<rect x="${cx - S19 / 2}" y="${cy - S19 / 2}" width="${S19}" height="${S19}" rx="9" fill="#e9dfc8" stroke="#8a7657" stroke-width="2"/>`;
-    });
-    if (q) {
-      const [cx, cy] = at3(0);
-      o.push(`<path d="M${cx - 9} ${cy + 13}V${cy - 3}a9 9 0 0 1 18 0V${cy + 13}zM${cx} ${cy - 12}V${cy + 13}" fill="none" stroke="#5d4a30" stroke-width="2.6"/>`);
-    }
-    const f14 = (v) => v.toFixed(1), stops2 = inner.st.map((s) => at3(s.c)), used = [];
-    inner.st.forEach((s, i) => {
-      if (!i) return;
-      const [ax, ay] = stops2[i - 1], [zx, zy] = stops2[i], dx = zx - ax, dy = zy - ay, l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l;
-      const best = [0, 26, -26, 46, -46, 66, -66].map((bend2) => {
-        const mx2 = (ax + zx) / 2 + nx * bend2, my2 = (ay + zy) / 2 + ny * bend2, la = Math.hypot(mx2 - ax, my2 - ay), lb = Math.hypot(zx - mx2, zy - my2), vx2 = (zx - mx2) / lb, vy2 = (zy - my2) / lb;
-        const sx2 = ax + (mx2 - ax) / la * 20, sy2 = ay + (my2 - ay) / la * 20, ex2 = zx - vx2 * 20, ey2 = zy - vy2 * 20, pts = Array.from({ length: 21 }, (_, k) => {
-          const t = k / 20, u2 = 1 - t;
-          return [u2 * u2 * sx2 + 2 * u2 * t * mx2 + t * t * ex2, u2 * u2 * sy2 + 2 * u2 * t * my2 + t * t * ey2];
-        });
-        let bad = Math.abs(bend2) * 0.05;
-        pts.forEach(([x, y], k) => {
-          if (x < bx + 5 || y < by + 5 || x > bx + bw - 5 || y > by + bh - 5) bad += 50;
-          stops2.forEach(([cx, cy], n) => {
-            if (n !== i && n !== i - 1 && Math.hypot(x - cx, y - cy) < 19) bad += 20;
-          });
-          map.cells.forEach((c2) => {
-            const [cx, cy] = at3(c2.i);
-            if (!stops2.some((q2) => q2[0] === cx && q2[1] === cy) && Math.abs(x - cx) < S19 / 2 && Math.abs(y - cy) < S19 / 2) bad += 1;
-          });
-          if (used.some(([a, b]) => Math.hypot(x - a, y - b) < 7)) bad += k < 3 || k > 17 ? 4 : 1.5;
-        });
-        return { bad, mx: mx2, my: my2, sx: sx2, sy: sy2, ex: ex2, ey: ey2, vx: vx2, vy: vy2, pts };
-      }).sort((a, b) => a.bad - b.bad)[0], { mx, my, sx, sy, ex, ey, vx, vy } = best;
-      used.push(...best.pts);
-      o.push(`<path d="M${f14(sx)} ${f14(sy)}Q${f14(mx)} ${f14(my)} ${f14(ex)} ${f14(ey)}" fill="none" stroke="#9a3b24" stroke-width="3.2" stroke-linecap="round"/><path d="M${f14(ex)} ${f14(ey)}l${f14(-vx * 9 - vy * 6)} ${f14(-vy * 9 + vx * 6)}M${f14(ex)} ${f14(ey)}l${f14(-vx * 9 + vy * 6)} ${f14(-vy * 9 - vx * 6)}" stroke="#9a3b24" stroke-width="3.2" stroke-linecap="round"/>`);
-    });
-    const PIP2 = { 1: [[0, 0]], 2: [[-6, 0], [6, 0]], 3: [[-7, 5], [7, 5], [0, -6]], 4: [[-6, -6], [6, -6], [-6, 6], [6, 6]], 5: [[-7, -7], [7, -7], [-7, 7], [7, 7], [0, 0]], 6: [[-6, -9], [6, -9], [-6, 0], [6, 0], [-6, 9], [6, 9]] };
-    inner.st.forEach((s, i) => {
-      const [cx, cy] = at3(s.c);
-      if (!i) o.push(`<circle cx="${cx}" cy="${cy}" r="${s.n ? 20.5 : 17}" fill="none" stroke="#9a3b24" stroke-width="2.5"/>`);
-      if (s.n) for (let j = 0; j < s.n; j++) o.push(`<rect x="${(cx + (j - s.n / 2) * 6.6 + 0.6).toFixed(1)}" y="${cy - 3.6}" width="5.4" height="7.2" fill="${j === s.k - 1 ? "#2b1d12" : "#fffaf0"}" stroke="#2b1d12" stroke-width="1.1"/>`);
-      else PIP2[s.k].forEach(([x, y]) => o.push(`<circle cx="${cx + x}" cy="${cy + y}" r="${s.b ? 3.7 : 4.4}" fill="${s.b ? "#fffaf0" : "#2b1d12"}" stroke="#2b1d12" stroke-width="${s.b ? 1.7 : 0}"/>`));
-    });
-    return `<svg class="cs-svg inner${bw > bh ? " wide" : bh > bw * 2 ? " tall" : ""}" viewBox="${bx} ${by} ${bw} ${bh}" width="${bw}" height="${bh}" role="img" aria-label="四角のならびの上に、矢印の道と、${inner.kind === "slot" ? "小さなマスの列" : inner.kind === "ring" ? "黒い点と白い点" : "点"}が彫ってある${q ? "。門の印がひとつ" : ""}">${o.join("")}</svg>`;
-  }
-
   // src/ui/fx.js
   var calm = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var esc9 = (s) => String(s).replace(/[&<>"]/g, (c2) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c2]);
@@ -62658,7 +62372,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       e2.stopPropagation();
       off();
     });
+    return el;
   }
+  var settled = (go) => {
+    const v = typeof visualViewport === "undefined" ? null : visualViewport, ok = () => !v || v.scale > 1.02 || v.offsetTop < 2 && v.height > innerHeight - 90;
+    if (ok()) return go();
+    const t0 = Date.now(), f2 = () => ok() || Date.now() - t0 > 800 ? go() : setTimeout(f2, 40);
+    setTimeout(f2, 40);
+  };
   var word = (w, at3, gap2 = 0.09, style = "") => `<div class="fxw" style="${style}">${[...w].map((c2, i) => `<b style="animation-delay:${(at3 + i * gap2).toFixed(2)}s">${esc9(c2)}</b>`).join("")}</div>`;
   var rays = '<i class="rays"></i>';
   var dust = (n) => `<span class="dust">${Array.from({ length: n }, (_, i) => {
@@ -62713,18 +62434,34 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       if (p2.tier === "big") {
         const k = OPENS[A3.ST.art && A3.ST.art.share || A3.ST.id];
         glow2(".pane.on .cs-tag .st", 2600, 220);
-        setTimeout(() => snd.play("chest"), 450);
-        return show2("fx-chest", `${rays}<div class="sf bg${k ? " one" : ""}">${k ? `<i class="glow"></i><img class="o" src="assets/art/${k}" alt="">` : `${boxes}<i class="glow"></i>`}${dust(14)}</div>${word(p2.answer, 1.05, 0.12)}`, 2700);
+        return settled(() => {
+          setTimeout(() => snd.play("chest"), 450);
+          show2("fx-chest", `${rays}<div class="sf bg${k ? " one" : ""}">${k ? `<i class="glow"></i><img class="o" src="assets/art/${k}" alt="">` : `${boxes}<i class="glow"></i>`}${dust(14)}</div>${word(p2.answer, 1.05, 0.12)}`, 2700);
+        });
       }
       if (A3.G.flow !== "explore") return void 0;
       setTimeout(() => snd.play("key"), 480);
-      const e2 = document.querySelector(".pane.on #safe .doorart .art"), r2 = e2 && e2.getBoundingClientRect(), z = r2 && Math.min(r2.width, r2.height), b = document.querySelector(".pane.on #safe [data-take]"), y = b && b.getBoundingClientRect().top;
+      const e2 = document.querySelector(".pane.on #safe .doorart .art"), b = document.querySelector(".pane.on #safe [data-take]");
       if (e2) e2.style.visibility = "hidden";
       const ky = e2 && e2.parentNode.querySelector(".inbox");
       if (ky) ky.style.visibility = "hidden";
-      return show2("fx-safe", `<div class="sf"${z ? ` style="position:fixed;left:${r2.left + (r2.width - z) / 2}px;top:${r2.top + (r2.height - z) / 2}px;width:${z}px;height:${z}px"` : ""}>${boxes}<span class="kc"><img class="k" src="assets/art/puzzle/key.webp" alt=""></span>${dust(8)}</div>${word(p2.answer, 0.1, 0.06, y ? `position:fixed;left:0;right:0;top:${Math.round(y - 64)}px` : "")}`, 1700, () => [e2, ky].forEach((x) => {
+      const back2 = () => [e2, ky].forEach((x) => {
         if (x) x.style.visibility = "";
-      }));
+      });
+      return settled(() => {
+        if (e2 && !e2.isConnected) return;
+        const el = show2("fx-safe", `<div class="sf">${boxes}<span class="kc"><img class="k" src="assets/art/puzzle/key.webp" alt=""></span>${dust(8)}</div>${word(p2.answer, 0.1, 0.06)}`, 1700, back2);
+        if (!el) return back2();
+        const s = el.querySelector(".sf"), w = el.querySelector(".fxw"), at3 = () => {
+          if (!el.isConnected || !e2 || !e2.isConnected) return;
+          const r2 = e2.getBoundingClientRect(), z = Math.min(r2.width, r2.height);
+          if (z) s.style.cssText = `position:fixed;left:${r2.left + (r2.width - z) / 2}px;top:${r2.top + (r2.height - z) / 2}px;width:${z}px;height:${z}px`;
+          const y = b && b.isConnected && b.getBoundingClientRect();
+          if (y && y.width) w.style.cssText = `position:fixed;left:0;right:0;top:${Math.round(y.top - 64)}px`;
+          requestAnimationFrame(at3);
+        };
+        at3();
+      });
     },
     unlock() {
       show2("fx-lock", `<div class="fxlk">${PAD}<span class="kh"><img class="k" src="assets/art/puzzle/key.webp" alt=""></span></div>`, 1450);
@@ -62779,7 +62516,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var whenOfTale = (C7) => (WHEN[C7.id] || {})[C7.tale || "base"] || "";
 
   // src/cases/mech.js
-  var uniq2 = (a) => [...new Set(a)];
+  var uniq = (a) => [...new Set(a)];
   var len2 = (a, b) => (w, { K: K2 }) => K2.ok(w) && [...w].length >= a && [...w].length <= b;
   var fill2 = (R, K2, ban, n) => R.shuffle(K2.G.slice(0, 45).filter((c2) => !ban.includes(c2))).slice(0, n);
   var slip = (th) => (th && th.ask || "").match(/レシート|控え|伝票|$/)[0] || "レシート";
@@ -62848,9 +62585,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   };
   var strings = {
     id: "strings",
-    ok: (w, c2) => len2(3, 6)(w, c2) && uniq2([...w]).length >= 3,
+    ok: (w, c2) => len2(3, 6)(w, c2) && uniq([...w]).length >= 3,
     gen(ans, R, { K: K2 }, lv) {
-      const a = [...ans], set = uniq2(a), m = Math.min(8, Math.max(set.length, lv === 1 ? 4 : 6));
+      const a = [...ans], set = uniq(a), m = Math.min(8, Math.max(set.length, lv === 1 ? 4 : 6));
       const chs = R.shuffle(set.concat(fill2(R, K2, set, m - set.length)));
       const pos2 = R.shuffle([...Array(m).keys()]);
       if (pos2.every((x, i) => i === 0 || x > pos2[i - 1])) return null;
@@ -62898,7 +62635,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return out2;
   }
   var priceWays = (d, r2) => {
-    const it = uniq2(r2.it), tg = d.tags.map((t) => t[0]);
+    const it = uniq(r2.it), tg = d.tags.map((t) => t[0]);
     let n = 0;
     const go = (i, s, us) => {
       if (i === it.length) {
@@ -62925,7 +62662,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return null;
   };
   function priceStep(d, th) {
-    const u2 = th.unit || "枚", one = d.rec.find((r2) => uniq2(r2.it).length === 1);
+    const u2 = th.unit || "枚", one = d.rec.find((r2) => uniq(r2.it).length === 1);
     if (one) return `合計${one.sum}${u2}の行は、同じ品だけ。${one.it.length}で割ると、その品の値段が出る。`;
     const f2 = priceDiff(d);
     if (f2) return `合計${f2[0].sum}${u2}の行と${f2[1].sum}${u2}の行をくらべる。同じ品を消すと、${f2[2] ? "残った2つの品の、値段の差が分かる" : "残った品の値段が分かる"}。`;
@@ -62934,9 +62671,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   }
   var price = {
     id: "price",
-    ok: (w, c2) => len2(3, 6)(w, c2) && uniq2([...w]).length <= 5 && uniq2([...w]).length >= 3,
+    ok: (w, c2) => len2(3, 6)(w, c2) && uniq([...w]).length <= 5 && uniq([...w]).length >= 3,
     gen(ans, R, { K: K2 }, lv, th) {
-      const a = [...ans], set = uniq2(a), k = set.length, m = k + (lv === 1 ? 1 : 2);
+      const a = [...ans], set = uniq(a), k = set.length, m = k + (lv === 1 ? 1 : 2);
       const nums = R.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, m), pr = nums.slice(0, k), ics = R.shuffle((th.ics || ["🧸", "🦖", "🦋", "🔑", "📕", "🎈"]).slice()).slice(0, k), dec = fill2(R, K2, set, m - k);
       const tags = set.map((c2, i) => [pr[i], c2]).concat(dec.map((c2, i) => [nums[k + i], c2])).sort((x, y) => x[0] - y[0]);
       for (let t = 0; t < 60; t++) {
@@ -62944,7 +62681,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         while (d.rec.length < k + 1 && priceSols(d).length !== 1) {
           const q = R.pick(lv === 1 ? [2, 2] : [2, 2, 3]), it = [...Array(q)].map(() => R.int(0, k - 1)).sort((x, y) => x - y);
           if (d.rec.some((r2) => r2.it.join() === it.join())) continue;
-          if (lv > 1 && uniq2(it).length === 1 && d.rec.some((r2) => uniq2(r2.it).length === 1)) continue;
+          if (lv > 1 && uniq(it).length === 1 && d.rec.some((r2) => uniq(r2.it).length === 1)) continue;
           d.rec.push({ it, sum: it.reduce((s, x) => s + pr[x], 0) });
         }
         if (priceSols(d).length !== 1) continue;
@@ -62958,7 +62695,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       }
       return null;
     },
-    solve: (d) => uniq2(priceSols(d, 50).map((v) => d.bag.map((i) => (d.tags.find((t) => t[0] === v[i]) || [])[1]).join(""))),
+    solve: (d) => uniq(priceSols(d, 50).map((v) => d.bag.map((i) => (d.tags.find((t) => t[0] === v[i]) || [])[1]).join(""))),
     hints: (d, ans, th) => [th.hint1 || slip(th) + "の合計から、1つの値段を割り出す。値段は、値札の中のどれか。ちがう品は、ちがう値段。", priceStep(d, th), head(ans)],
     view(d, h, th) {
       return say(th.ask || "かごの品を、値札の字で読む。") + `<div class="cs-recs">${d.rec.map((r2) => `<div class="cs-rec">${r2.it.map((i) => `<span>${d.ics[i]}</span>`).join("<i>＋</i>")}<b>${r2.sum}${th.unit || "枚"}</b></div>`).join("")}</div>
@@ -62966,7 +62703,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       <p class="cs-lab">${th.bag || "かごの中"}</p><div class="cs-bag">${d.bag.map((i) => `<span>${d.ics[i]}</span>`).join("<i>→</i>")}</div>`;
     }
   };
-  var LC = [["赤", "#c43d2f", "●"], ["青", "#2f62b5", "◆"], ["黄", "#b98500", "▲"], ["緑", "#35803f", "■"]];
+  var LC = [["赤", "#c43d2f", "●"], ["青", "#2f62b5", "◆"], ["黄", "#946a00", "▲"], ["緑", "#35803f", "■"]];
   var lampLeft = (d, mask) => d.cells.filter((x) => !(mask >> x.c & 1)).map((x) => x.ch).join("");
   var lamp = {
     id: "lamp",
@@ -62995,7 +62732,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return null;
     },
     // 残った字がちょうど n 字で、言葉になる当て方（辞書か、この場所の言葉）
-    solve: (d, ctx) => uniq2([...Array(1 << d.C).keys()].map((m) => lampLeft(d, m)).filter((w) => [...w].length === d.n && (ctx.dict.has(w) || ctx.words && ctx.words.has(w)))),
+    solve: (d, ctx) => uniq([...Array(1 << d.C).keys()].map((m) => lampLeft(d, m)).filter((w) => [...w].length === d.n && (ctx.dict.has(w) || ctx.words && ctx.words.has(w)))),
     hints: (d, ans) => ["ボタンで光を当てると、同じ色の字が光にまぎれて見えなくなる。いくつ同時に当ててもよい。", `残る字が、ちょうど${d.n}つになる当て方を探す。その中で、言葉になるものは1つだけ。`, head(ans)],
     view(d, h, th) {
       return say((th.ask || "この石は、{n}文字の名を持つ。").replace("{n}", d.n)) + `<div class="cs-lamp" data-lampbox><div class="cs-lgrid" style="grid-template-columns:repeat(${d.cells.length === 9 ? 3 : 4},56px)">${d.cells.map((x) => `<span data-c="${x.c}" style="--c:${LC[x.c][1]}"><i>${LC[x.c][2]}</i>${h.esc(x.ch)}</span>`).join("")}</div>
@@ -63089,7 +62826,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       }
       return null;
     },
-    solve: (d) => uniq2(starFinds(d).map((f2) => f2.map((i) => d.stars[i].ch).join(""))),
+    solve: (d) => uniq(starFinds(d).map((f2) => f2.map((i) => d.stars[i].ch).join(""))),
     hints: (d, ans, th) => [th.hint1 || "札の線は、星空の中の、ある星たちを結んだ形。まわりの関係ない星に惑わされない。", d.turned ? "札は、くるりと回っている。札の向きを変えて（回すボタン）、同じ形を探す。太い丸から、矢印の向きに読む。" : "同じ形、同じ大きさの並びを探す。太い丸から、矢印の向きに読む。", head(ans)],
     view(d, h, th) {
       const g = 48, W10 = d.W * g + 8, H6 = d.H * g + 8;
@@ -63113,13 +62850,68 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   };
   var MECH = { strata, strings, price, lamp, frames, stars: stars2 };
 
+  // src/cases/words.js
+  var WEAK = new Set(`
+あさいゆ まるいわ
+あおいは まるいは こなた かなた うすいほん まるいせ あかいひ まるいひ ねむるうお あおいうお あかいうお うおのかわ うおのむれ きのこま あさのに はこのな ほしのな あさのれつ れつのひと ほんのとき にしのま かえすたま きのみのゆ くもま くるうはり にらむさめ
+ひとのほん ひとのこえ とおるひと とまるひと とまるむし とまるうま のこるしお のこるおと のこりのとき もしのなみ せのもし みちのいし みちのほん みちのえ まちのうえ まちのかお よこのしま むらのくさ むらのいも てつのもの いしのおけ くまのひる くまのまくら いぬのまくら あさのかみ あさのぬの あさのかお あさのしお はねのこな
+みなとのひと まつのこと まつひと かうひと すわるひと やすむひ まえのわ まえのとし ろうかのひと のみのあと うまのめん いつかのかお おののおと しおのあと しみのあと いとのうえ いたのおと くいのうえ すみのほう そこのはこ つなのうえ ときのわ はりのおと むねのおと むねのなか よるのさか よるのまえ ひとしな ひとはけ ふたつのわ
+あかいくら かわのくら しろいとう そらのほん むかしのとき むかしのもの わのなか あめのかん みつのかん ほしのかん てんのいろ しるのみ つみにのやま つゆのあめ ひかるつち ねむるほね かるいたま ふるいくい たなのおく おくのま きいろいひれ なみもり にかいせき
+`.split(/\s+/).filter(Boolean));
+  var BANK = [...new Set(`
+あいさつ あいて あおおに あかいかお あかいはた あかいひも あかいふく あかいやね あかおに あかみそ あかり あきのよ あさいち あさつゆ あさのそら あさひ あさもや あさやけ あした あたま あまいかき あみもの あめのあさ あめのおと あめのよ あゆむ あられ
+いきもの いくよ いけのそこ いしのはし いしや いたりあ いつつ いつも いとこ いなか いなほ いねのほ いのち いもうと いよいよ いれもの いろは いわのうえ いわのこけ いんてりあ
+うしろ うすあかり うすいいた うたえる うちあわせ うちわ うまのせ うみいろ うみのあお うみのしお うみのそこ うみへ うめのき うらおもて うらみち うれしさ
+えいえん えかき えきまえ えのきたけ えのなか えほん えんそく えんとう えんとつ えんにち
+おうさま おおきさ おおなわ おかゆ おくりもの おしいれ おしらせ おしろ おすし おたま おつきさま おとうと おとしもの おとな おひさま おひる おふろ おへそ おまもり おみせ おもち おもて おやつ おりもの
+かいそう かいもの かいわ かえり かえる かおり かかし かさや かすてら かすみ かたかた かちかち かみふうせん かめら からす かんむり
+きいろ ききて きしむ きせつ きつね きぬのふく きのいえ きのいす きのうえ きのうす きのおけ きのこ きのたな きのは きのはこ きのふえ きのふた きのへや きのみ きもの きもち きらきら きりえ きりさめ きりん
+くさのは くさもち くすり くちふえ くつひも くつや くものうえ くりかえし くりすます くるま くるみ くろいぬ くろつち くろねこ
+けいと けしき けむり けやき けんこう
+こいぬ こうえん こえのぬし こころ こさめ こすもす こたえ こたつ ことり こなゆき このは こめや こもりうた
+さいころ さいふ さかな さかみち さくら さくらのは さくらもち さといも さらさら さるのて さんかく
+しあわせ しいたけ しまりす しらぬまち しろいいぬ しろいくも しろいすな しろいはた しろいふく しろいへや しろいほ しろいまゆ しろねこ しろみそ
+すいか すいとう すいふ すきま すしや すすきのほ すまほ すみれ すもも すれすれ
+せいうち せいと せきゆ せともの せなか せまいみち せみのこえ せわしない せんたく せんろ
+そうこ そうめん そとのこえ そとへ そらいろ そらのあお そらのいろ そりのあと
+たいこ たいせつ たいよう たおる たかさ たからもの たけのこ たけのふえ たすけ たぬき たのしさ たのしみ たのしむ たんす
+ちいさなうそ ちいさなて ちいさなみせ ちかみち ちから ちくわ ちちのて ちへいせん ちりとり
+つきあかり つきみ つきよ つくえ つくえのうえ つけもの つつむ つなひき つめたさ つもるゆき
+ていれ てつのはし てにす てのひら てまり てらのかね てんき てんし てんとう
+とうふ とうろう とおいくに とこや ところ となり となりへ とりいれ とりのこえ とりのむれ とりのめ とりよせ とれたて とんかつ
+ないふ なかにわ なかま なつくさ なつのあさ なつのあめ なつのひ なつのよ なつのよる なつふく なのは なのはな なまえ なみのり
+におい にくまん にしのそら にもつ にもの にわとり にわのはな にんき
+ぬいもの ぬくもり ぬけあな ぬけみち ぬののはな ぬりえ ぬるいおゆ
+ねいろ ねこのかお ねこのて ねこのみみ ねこのめ ねむけ ねむるねこ ねんりん
+のうえん のきした のこり のはら のはらのみち のらいぬ のりもの のれん のろのろ
+はいいろ はきもの はこのなか はこのふた はさみ はつゆき はつゆめ はなうた はなのたね はなのみせ はなのみつ はなみ はなや ははのて はるさめ はるのあさ はるのよ はれのひ
+ひいらき ひかり ひかる ひそひそ ひとくち ひとつ ひとのこえ ひとのわ ひとみ ひとめ ひとり ひなた ひのき ひみつ ひらひら ひるのつき ひるま ひろいいけ ひろいにわ ひろさ
+ふうせん ふうとう ふうふ ふかいたに ふくのすそ ふくろ ふたつ ふたり ふねのほ ふみこむ ふゆのひ ふゆのよる ふゆふく ふるいいえ ふるいけ ふるいふえ ふるえ
+へいや へいわ へいのうえ へたなうそ へちま へやのすみ へんか へんしん
+ほうき ほうろう ほおむ ほしのくに ほそいみち ほたて ほたる ほほえみ ほほえむ ほりもの ほんのみせ ほんや
+まえあし まえへ まくら まちあわせ まちや まつたけ まつのき まつのは まつよ まつり まにあ まねきねこ まふゆ まよなか まるいいえ まるいつき まるいはこ まわりみち
+みかん みけねこ みそしる みちのおく みなさま みなみへ みのり みみなり みらいへ みんな
+むかし むこう むしのこえ むすこ むすめ むらさき むらのおく むらのみち むらまつり
+めいろ めうし めかくし めくるおと めしるし めもり めろん めんこ めんつゆ
+もうふ もけい もくもく もちつき もみのき もものはな もよう もりのおく もりのこや もりのなか もりへ
+やかん やきいも やきたて やきにく やきもち やくそく やさい やさしいて やさしさ やすみ やすむ やねのうえ やまのおく やまのこや やまのすそ やまのみね やまへ やまみち
+ゆうえんち ゆうひ ゆうやけ ゆきのあさ ゆきのくに ゆきのなか ゆきのひ ゆきのみね ゆきのよ ゆきみち ゆけむり ゆのみ ゆめのくに ゆらゆら ゆりのはな
+よあけ ようかん ようせい よこみち よそいき よふけ よみち よやく よりみち よるのまち
+らいおん らいねん らくえん らせん らふらんす らんらん
+りかしつ りくのうえ りこう りすのいえ りすのしま りそう りゆう りんりん
+るりいろ るりのいし るりのさら
+れきし れたす れもん れもんいろ れんこん
+ろうか ろうかのおく ろうそく ろくにん ろくろ ろしあ ろまん
+わかくさ わかめ わすれもの わたし わたゆき わたりろうか わらい わらうかお わらうねこ わらのいえ わらのやね
+`.split(/\s+/).filter((w) => w && !WEAK.has(w)))];
+
   // src/cases/mech2.js
-  var uniq3 = (a) => [...new Set(a)];
+  var uniq2 = (a) => [...new Set(a)];
   var len3 = (a, b) => (w, { K: K2 }) => K2.ok(w) && [...w].length >= a && [...w].length <= b;
   var fill3 = (R, K2, ban, n) => R.shuffle(K2.G.slice(0, 45).filter((c2) => !ban.includes(c2))).slice(0, n);
   var EYE = '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><path d="M30 8V3" stroke="#5a3a1c" stroke-width="2.4"/><circle cx="30" cy="3.5" r="2.8" fill="#c99a3f" stroke="#5a3a1c"/><rect x="3" y="24" width="8" height="14" rx="4" fill="#b98046" stroke="#5a3a1c" stroke-width="1.6"/><rect x="49" y="24" width="8" height="14" rx="4" fill="#b98046" stroke="#5a3a1c" stroke-width="1.6"/><path d="M9 30Q9 8 30 8Q51 8 51 30V36Q51 54 30 54Q9 54 9 36z" fill="#e9c48e" stroke="#5a3a1c" stroke-width="2"/><path d="M9.5 24Q12 8 30 8Q48 8 50.5 24z" fill="#a8703a" stroke="#5a3a1c" stroke-width="1.6"/><circle cx="40" cy="32" r="5.5" fill="#fff" stroke="#5a3a1c" stroke-width="1.6"/><circle cx="40" cy="32" r="3" fill="#3f86c4"/><path d="M15 32Q20 36.5 25 32" fill="none" stroke="#5a3a1c" stroke-width="2.2" stroke-linecap="round"/><path d="M24 45Q30 48.5 36 45" fill="none" stroke="#5a3a1c" stroke-width="2" stroke-linecap="round"/></svg>';
   var say2 = (d, th, t) => `<p class="cs-say">${d.lv === 1 && th.easy || th.ask || t}</p>`;
-  var G502 = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん";
+  var G50 = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん";
   var arrows = (h, size2 = 60, one = false) => {
     const c2 = 32, ar = (deg, l, w, hd, col = "#3a2a18") => {
       const a = (deg - 90) * Math.PI / 180, x = c2 + Math.cos(a) * l, y = c2 + Math.sin(a) * l, p2 = (s) => `${(x - Math.cos(a + s) * hd).toFixed(1)} ${(y - Math.sin(a + s) * hd).toFixed(1)}`;
@@ -63152,7 +62944,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     id: "hands",
     ok: len3(3, 6),
     gen(ans, R, { K: K2 }, lv) {
-      const a = [...ans], set = uniq3(a), face2 = R.shuffle(set.concat(fill3(R, K2, set, 12 - set.length))), sg = a.map((c2) => ({ h: face2.indexOf(c2) }));
+      const a = [...ans], set = uniq2(a), face2 = R.shuffle(set.concat(fill3(R, K2, set, 12 - set.length))), sg = a.map((c2) => ({ h: face2.indexOf(c2) }));
       if (lv > 1 && a.length < 6) sg.splice(R.int(1, a.length), 0, { h: R.pick([3, 9]), one: true });
       const fall = lv > 1 && R.int(0, 2) > 0;
       if (fall) R.shuffle(sg.map((_, i) => i).slice(1).filter((i) => !sg[i].one)).slice(0, R.int(1, 2)).forEach((i) => {
@@ -63353,42 +63145,42 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return say2(d, th, "コースターの記念写真が2枚。") + `<div class="cs-photos"><figure><div>${d.before.map((p2) => `<span>${person(p2, 1, d.flip)}<b>${h.esc(p2.ch)}</b></span>`).join("")}</div><figcaption>出発${d.flip ? "（うしろから）" : ""}</figcaption></figure><figure><div>${d.before.map((_, i) => `<span>${person(d.before[seat(i)], !d.before[seat(i)].off, 0)}<b>&nbsp;</b></span>`).join("")}</div><figcaption>到着${d.flip ? "（前から）" : ""}</figcaption></figure></div>`;
     }
   };
-  var sh2 = (q) => (w) => {
-    const o = [...w].map((c2) => G502.indexOf(c2) + q);
-    return o.some((i) => i < 0 || i > 44) || [...w].some((c2) => G502.indexOf(c2) < 0 || G502.indexOf(c2) > 43) ? null : o.map((i) => G502[i]).join("");
+  var sh = (q) => (w) => {
+    const o = [...w].map((c2) => G50.indexOf(c2) + q);
+    return o.some((i) => i < 0 || i > 44) || [...w].some((c2) => G50.indexOf(c2) < 0 || G50.indexOf(c2) > 43) ? null : o.map((i) => G50[i]).join("");
   };
-  var rev3 = (w) => [...w].reverse().join("");
+  var rev2 = (w) => [...w].reverse().join("");
   var RULE = {
-    rev: { f: rev3, b: rev3, t: "うしろから逆さまに言っている", u: "いま言っている言葉を、うしろから読めばよい。" },
+    rev: { f: rev2, b: rev2, t: "うしろから逆さまに言っている", u: "いま言っている言葉を、うしろから読めばよい。" },
     rot: { f: (w) => w.slice(1) + w[0], b: (w) => w.slice(-1) + w.slice(0, -1), t: "最初の字を、いちばん後ろへ回して言っている", u: "いま言っている言葉の、最後の字を先頭へ戻せばよい。" },
-    next: { f: sh2(1), b: sh2(-1), t: "どの字も、五十音の1つ次の字に変えて言っている（あ→い、か→き）", u: "どの字も、1つ前の字へ戻せばよい。" },
-    prev: { f: sh2(-1), b: sh2(1), t: "どの字も、五十音の1つ前の字に変えて言っている（い→あ、き→か）", u: "どの字も、1つ次の字へ戻せばよい。" },
+    next: { f: sh(1), b: sh(-1), t: "どの字も、五十音の1つ次の字に変えて言っている（あ→い、か→き）", u: "どの字も、1つ前の字へ戻せばよい。" },
+    prev: { f: sh(-1), b: sh(1), t: "どの字も、五十音の1つ前の字に変えて言っている（い→あ、き→か）", u: "どの字も、1つ次の字へ戻せばよい。" },
     revnext: { f: (w) => {
-      const x = sh2(1)(w);
-      return x && rev3(x);
+      const x = sh(1)(w);
+      return x && rev2(x);
     }, b: (w) => {
-      const x = sh2(-1)(rev3(w));
+      const x = sh(-1)(rev2(w));
       return x;
     }, t: "どの字も五十音の1つ次の字に変えて、しかも逆さまに言っている", u: "うしろから読んで、どの字も1つ前の字へ戻せばよい。" }
   };
   var dollKeys = (lv) => lv === 1 ? ["rev", "rot"] : lv === 2 ? ["rot", "next", "prev"] : ["next", "prev", "revnext"];
   var doll = {
     id: "doll",
-    ok: (w, c2) => len3(3, 6)(w, c2) && uniq3([...w]).length >= 3 && [...w].every((ch) => {
-      const i = G502.indexOf(ch);
+    ok: (w, c2) => len3(3, 6)(w, c2) && uniq2([...w]).length >= 3 && [...w].every((ch) => {
+      const i = G50.indexOf(ch);
       return i > 0 && i < 43;
     }),
     gen(ans, R, { K: K2 }, lv) {
       const key2 = R.pick(dollKeys(lv)), F = RULE[key2].f, out2 = F(ans);
       if (!out2 || out2 === ans || RULE[key2].b(out2) !== ans) return null;
       for (let t = 0; t < 80; t++) {
-        const sm = R.shuffle(BANK.filter((w) => K2.ok(w) && [...w].length <= 4 && [...w].length >= 3 && w !== ans && uniq3([...w]).length >= 3 && F(w) && F(w) !== w)).slice(0, 3).map((w) => [w, F(w)]);
+        const sm = R.shuffle(BANK.filter((w) => K2.ok(w) && [...w].length <= 4 && [...w].length >= 3 && w !== ans && uniq2([...w]).length >= 3 && F(w) && F(w) !== w)).slice(0, 3).map((w) => [w, F(w)]);
         const d = { lv, sm, out: out2 };
         if (sm.length === 3 && this.solve(d).length === 1) return d;
       }
       return null;
     },
-    solve: (d) => uniq3(Object.values(RULE).filter((r2) => d.sm.every(([a, b]) => r2.f(a) === b)).map((r2) => r2.b(d.out)).filter(Boolean)),
+    solve: (d) => uniq2(Object.values(RULE).filter((r2) => d.sm.every(([a, b]) => r2.f(a) === b)).map((r2) => r2.b(d.out)).filter(Boolean)),
     hints: (d, ans, th = {}) => [`3つの言葉を、${th.nm || "人形"}に話しかけてみる。返事は、もとの言葉とどこがちがうだろう。`, ((r2) => `${th.nm || "人形"}は、${r2.t}。${r2.u}`)(Object.values(RULE).find((r2) => d.sm.every(([a, b]) => r2.f(a) === b))), head(ans)],
     view: (d, h, th) => say2(d, th, "まねっこ人形が、だれかの言葉をまねしている。") + `<div class="cs-doll"><span class="dl" role="img" aria-label="${th.nm || "人形"}">${th.pic === "eye" ? EYE : th.em || "🤡"}</span><p class="bub" aria-live="polite">「${h.esc(d.out)}」</p></div><p class="cs-lab">${th.nm || "人形"}に話しかける</p><div class="cs-lbtn">${d.sm.map(([a, b]) => `<button type="button" class="cs-btn" data-toy="cs_doll" data-b="${h.esc(b)}">${h.esc(a)}</button>`).join("")}</div><ul class="cs-said"></ul><p class="cs-lab">さいごに${th.nm || "人形"}が聞いた、もとの言葉は？</p>`
   };
@@ -63463,9 +63255,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   }));
 
   // src/cases/mech3.js
-  var uniq4 = (a) => [...new Set(a)];
+  var uniq3 = (a) => [...new Set(a)];
   var len4 = (a, b) => (w, { K: K2 }) => K2.ok(w) && [...w].length >= a && [...w].length <= b;
-  var uq = (a, b) => (w, c2) => len4(a, b)(w, c2) && uniq4([...w]).length === [...w].length;
+  var uq = (a, b) => (w, c2) => len4(a, b)(w, c2) && uniq3([...w]).length === [...w].length;
   var fill4 = (R, K2, ban, n) => R.shuffle(K2.G.slice(0, 45).filter((c2) => !ban.includes(c2))).slice(0, n);
   var say3 = (d, th, t) => `<p class="cs-say">${d.lv === 1 && th.easy || th.ask || t}</p>`;
   var rotI = (i, q) => {
@@ -63724,7 +63516,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const L2 = a.length, out2 = [];
     for (const w of new Set([...ctx.words || []].concat((ctx.dict && ctx.dict.list || []).map((e2) => e2.kana)))) {
       const b = [...w];
-      if (b.length !== L2 || uniq4(b).length !== L2 || !ctx.K.ok(w)) continue;
+      if (b.length !== L2 || uniq3(b).length !== L2 || !ctx.K.ok(w)) continue;
       const no = b.filter((c2) => !a.includes(c2));
       if (no.length === 1 || no.length === 2) out2.push(no);
     }
@@ -65372,11 +65164,11 @@ pleat|じゃばらの看板|じゃばらの看板|じゃばらの看板と、そ
     };
     mq2("(orientation: landscape)", (v) => each("land", v));
     mq2("(prefers-color-scheme: dark)", () => root2.querySelectorAll(".s-ink").forEach((b) => emit(b)));
-    const sh3 = (v) => (e2) => {
+    const sh2 = (v) => (e2) => {
       if (e2.key === "Shift" && !e2.repeat) each("shift", v);
     };
-    addEventListener("keydown", sh3(true));
-    addEventListener("keyup", sh3(false));
+    addEventListener("keydown", sh2(true));
+    addEventListener("keyup", sh2(false));
     if (navigator.getBattery) navigator.getBattery().then((b) => b.addEventListener("chargingchange", () => each("charge"))).catch(() => {
     });
     addEventListener("offline", () => each("offline", true));
@@ -66138,9 +65930,9 @@ boat8|舟の水そう|舟の水そう|水そうの舟と、紙に描いた舟。
         if (s.length === c2.length + 1 && new Set(s).size > 2) q = { s, u: u2 };
       }
       if (!q) return null;
-      const fx = R.int(0, 1), fy = R.int(0, 1), ln2 = R.shuffle(R.pick(MAP9)).map((l) => l.map((v, i) => i % 2 ? fy ? 230 - v : v : fx ? 300 - v : v)), xs = PAIR.map(([x, y]) => cross2(ln2[x], ln2[y])), ends2 = ln2.flatMap((l) => [[l[0], l[1]], [l[2], l[3]]]);
+      const fx = R.int(0, 1), fy = R.int(0, 1), ln2 = R.shuffle(R.pick(MAP9)).map((l) => l.map((v, i) => i % 2 ? fy ? 230 - v : v : fx ? 300 - v : v)), xs = PAIR.map(([x, y]) => cross2(ln2[x], ln2[y])), ends = ln2.flatMap((l) => [[l[0], l[1]], [l[2], l[3]]]);
       const dc = fill6(R, K2, c2, 14);
-      return { ln: ln2, st: [...xs.map((p2, i) => [...p2, q.u[i] || dc[i]]), ...ends2.map((p2, i) => [...p2, dc[6 + i]])], k: R.shuffle(N42), s: q.s };
+      return { ln: ln2, st: [...xs.map((p2, i) => [...p2, q.u[i] || dc[i]]), ...ends.map((p2, i) => [...p2, dc[6 + i]])], k: R.shuffle(N42), s: q.s };
     },
     solve: (d) => [d.s.slice(1).map((x, i) => {
       const p2 = cross2(d.ln[d.s[i]], d.ln[x]), p22 = cross2(d.ln[x], d.ln[d.s[i]]), z = d.st.find((v) => [p2, p22].some((w) => Math.hypot(v[0] - w[0], v[1] - w[1]) < 3));
@@ -66222,7 +66014,7 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
   var mod = (v, n) => (v % n + n) % n;
   var btn = (toy, attr, t, label = "") => `<button type="button" class="cs-btn" data-toy="${toy}" ${attr}${label ? ` aria-label="${label}"` : ""}>${t}</button>`;
   var slider = (id2, v, label) => `<input class="sljj" type="range" data-toyin="cs_sljj" min="0" max="100" value="${v}" aria-label="${label}">`;
-  var rev4 = (w, m) => {
+  var rev3 = (w, m) => {
     const r2 = [...w].reverse().join("");
     return r2 === w ? ["", ""] : [r2, m];
   };
@@ -66264,7 +66056,7 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
       return { g, e: e2, n: L2 };
     },
     solve: (d) => [seq(8).filter((i) => d.e[i]).sort((x, y) => d.e[x] - d.e[y]).slice(0, d.n).map((i) => d.g[i]).join("")],
-    near: (d) => rev4(seq(8).filter((i) => d.e[i]).sort((x, y) => d.e[x] - d.e[y]).slice(0, d.n).map((i) => d.g[i]).join(""), "船の向きが、逆らしい。"),
+    near: (d) => rev3(seq(8).filter((i) => d.e[i]).sort((x, y) => d.e[x] - d.e[y]).slice(0, d.n).map((i) => d.g[i]).join(""), "船の向きが、逆らしい。"),
     hints: (d, a) => {
       const s = seq(8).filter((i) => d.e[i]).sort((x, y) => d.e[x] - d.e[y])[0];
       return ["霧で、島までの遠さは見えない。けれど、声なら届く。", `島へ向かってさけぶと、声が返る。返るまでの時間（⏱）が短い島ほど、近い。いちばん早く返るのは「${d.g[s]}」。そこから近い順に、紙の島の数だけ、札の字を読む。`, head(a)];
@@ -66450,7 +66242,7 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
       return { t: at3.map((p2, i) => ({ c: i < c2.length ? c2[i] : dc[i - c2.length], p: p2, z: Math.max(0, c2.length - i) })).sort((x, y) => x.p - y.p) };
     },
     solve: (d) => [d.t.filter((x) => x.z).sort((x, y) => y.z - x.z).map((x) => x.c).join("")],
-    near: (d) => rev4(d.t.filter((x) => x.z).sort((x, y) => y.z - x.z).map((x) => x.c).join(""), "それでは、奥から手前へ出てきてしまう。"),
+    near: (d) => rev3(d.t.filter((x) => x.z).sort((x, y) => y.z - x.z).map((x) => x.c).join(""), "それでは、奥から手前へ出てきてしまう。"),
     hints: (d, a) => ["正面からだと、手前の札も奥の札も、同じに見える。顔を左右に動かすと、景色はどう動くだろう。", `箱を左右に傾けると、手前の札ほど、大きく動く。いちばん動くのは「${d.t.find((x) => x.z === Math.max(...d.t.map((y) => y.z))).c}」。大きく動く順に読む。かべの絵の札は、まったく動かない。`, head(a)],
     view: (d, h, th) => {
       const rows = Math.ceil((Math.max(...d.t.map((x) => x.p)) + 1) / 2), H6 = rows * 44 + 12;
@@ -66475,12 +66267,12 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
     gen(a, R, { K: K2 }) {
       const c2 = [...a], dc = R.shuffle(K2.G.slice(0, 45).filter((x) => !c2.includes(x)));
       for (let t = 0; t < 60; t++) {
-        const sh3 = R.shuffle(seq(7)), n = Math.min(7, c2.length + 1), sl = R.shuffle(seq(10)).slice(0, n), st = R.shuffle(seq(10)).slice(0, n), m = seq(n).map((i) => ({ s: sh3[i], h: sl[i], v: st[i] })), at3 = m.map((x) => x.h % 5 * 5 + x.v % 5);
+        const sh2 = R.shuffle(seq(7)), n = Math.min(7, c2.length + 1), sl = R.shuffle(seq(10)).slice(0, n), st = R.shuffle(seq(10)).slice(0, n), m = seq(n).map((i) => ({ s: sh2[i], h: sl[i], v: st[i] })), at3 = m.map((x) => x.h % 5 * 5 + x.v % 5);
         if (new Set(at3).size < n) continue;
         return { g: seq(25).map((i) => {
           const k = at3.indexOf(i);
           return k >= 0 && k < c2.length ? c2[k] : dc[i % dc.length];
-        }), m: R.shuffle(m), o: sh3.slice(0, c2.length) };
+        }), m: R.shuffle(m), o: sh2.slice(0, c2.length) };
       }
       return null;
     },
@@ -66528,7 +66320,7 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
       return { g, s, n: L2 };
     },
     solve: (d) => [seq(8).sort((x, y) => d.s[x] - d.s[y]).slice(0, d.n).map((i) => d.g[i]).join("")],
-    near: (d) => rev4(seq(8).sort((x, y) => d.s[x] - d.s[y]).slice(0, d.n).map((i) => d.g[i]).join(""), "それは、あとから終わった順らしい。"),
+    near: (d) => rev3(seq(8).sort((x, y) => d.s[x] - d.s[y]).slice(0, d.n).map((i) => d.g[i]).join(""), "それは、あとから終わった順らしい。"),
     hints: (d, a) => ["砂の量は、どれも同じ。それでも、同じ時計とはかぎらない。", `台を起こすたびに、砂が少しずつ落ちる。落ちる速さは、どれもちがう。はじめに空になるのは「${d.g[d.s.indexOf(1)]}」。空になった順に、下の溝の数だけ札を取る。`, head(a)],
     view: (d, h, th) => say5(th, "寝かせた台に、砂時計。早く終わる物から、札を溝へならべる。") + wrap5("hourjj", `<div class="hrjj" data-k="0">${d.g.map((c2, i) => `<span data-s="${d.s[i]}"><svg viewBox="0 0 56 78" width="56" height="78" aria-hidden="true"><clipPath id="hc${d.n}${i}jj"><path d="M15 13H41C41 30 30 33 29 39C30 45 41 48 41 67H15C15 48 26 45 27 39C26 33 15 30 15 13z"/></clipPath><image href="assets/art/puzzle/hourglass.webp" x="5" width="46" height="78"/><g clip-path="url(#hc${d.n}${i}jj)" fill="#d79a2b" opacity=".88"><rect class="tp" y="14" width="56" height="25"/><rect class="bt" y="67" width="56" height="28"/></g></svg><b>${h.esc(c2)}</b></span>`).join("")}</div><p class="gvjj">${"<i></i>".repeat(d.n)}</p>`, btn("cs_hand", "", "⏳ 起こす") + " " + btn("cs_hrjj", "", "⏮ はじめ"))
   });
@@ -66564,7 +66356,7 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
       return { g: seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc[k++]), p: p2, t: R.int(6, 11 - Math.min(5, c2.length - 1)) };
     },
     solve: (d) => [d.p.slice(1).map((s, i) => d.g[[...s].findIndex((v, j) => v !== d.p[i][j])]).join("")],
-    near: (d) => rev4(d.p.slice(1).map((s, i) => d.g[[...s].findIndex((v, j) => v !== d.p[i][j])]).join(""), "時間が、さかさまに流れているらしい。"),
+    near: (d) => rev3(d.p.slice(1).map((s, i) => d.g[[...s].findIndex((v, j) => v !== d.p[i][j])]).join(""), "時間が、さかさまに流れているらしい。"),
     hints: (d, a) => {
       const j = [...d.p[1]].findIndex((v, i) => v !== d.p[0][i]);
       return ["1枚だけ見ていても、何も分からない。めくる前と、めくったあとを見くらべる。", `1枚めくるごとに、つくか消えるか、窓が1つだけ変わる。はじめの1枚から次へめくると、変わるのは「${d.g[j]}」の窓。変わった窓の字を、めくる順に読む。`, head(a)];
@@ -66604,7 +66396,7 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
     },
     // k は、下から上へ重なる順
     solve: (d) => [d.k.filter((x) => x.f).map((x) => x.c).join("")],
-    near: (d) => rev4(d.k.filter((x) => x.f).map((x) => x.c).join(""), "それでは、あとから置いた札が先になる。"),
+    near: (d) => rev3(d.k.filter((x) => x.f).map((x) => x.c).join(""), "それでは、あとから置いた札が先になる。"),
     hints: (d, a) => ["先に置いた札の上に、次の札がのる。机は、ガラス。裏からも見える。", `表では、札の絵と、重なりの順が見える。先に置いた札は、下になっている。いちばん先に置いた🌸の裏は「${d.k.find((x) => x.f).c}」。裏から見ると、左右が入れかわる。🌸の札の字を、置いた順に読む。`, head(a)],
     view: (d, h, th) => {
       const n = d.k.length, face2 = (bk) => `<div class="lfjj ${bk ? "bkjj" : ""}">${d.k.map((x, i) => [x, i]).sort((p2, q) => p2[0].x - q[0].x).map(([x, i]) => `<b class="${bk ? "" : x.f ? "fwjj" : "wvcjj"}" style="left:${(bk ? GW2 - x.x : x.x) - CW4 / 2}px;top:${x.y - CH2 / 2}px;z-index:${bk ? n - i : i + 1}">${bk ? h.esc(x.c) : x.f ? "🌸" : "🌊"}</b>`).join("")}</div>`;
@@ -66647,7 +66439,7 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
         o += d.g[p2];
         p2 = d.y.indexOf(d.x[p2]);
       }
-      return rev4(o, "話が、あとから前へ進んでいる。");
+      return rev3(o, "話が、あとから前へ進んでいる。");
     },
     hints: (d, a) => {
       const p2 = d.y.indexOf("🤠");
@@ -66677,7 +66469,7 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
     const d = o.gen(a, ...q);
     return d && o.hints(d, a).slice(0, 2).some((t) => t.includes(a)) ? null : d;
   } });
-  var uniq5 = (a) => [...new Set(a)];
+  var uniq4 = (a) => [...new Set(a)];
   var SK3 = Object.keys(ST);
   var box2 = (el, k) => el.closest(k);
   var buzz = (p2) => {
@@ -66745,7 +66537,7 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
   def4("buzzkk", "", {
     ok: len6(3, 6),
     gen(a, R, { K: K2 }) {
-      const u2 = uniq5([...a]), g = R.shuffle(u2.concat(fill6(R, K2, [...a], 8 - u2.length))), p2 = R.shuffle(PAT);
+      const u2 = uniq4([...a]), g = R.shuffle(u2.concat(fill6(R, K2, [...a], 8 - u2.length))), p2 = R.shuffle(PAT);
       return g.join("").includes(a) ? null : { g, p: p2, o: [...a].map((c2) => p2[g.indexOf(c2)]) };
     },
     solve: (d) => [d.o.map((x) => d.g[d.p.indexOf(x)]).join("")],
@@ -66781,7 +66573,7 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
   def4("safekk", "", {
     ok: len6(3, 5),
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], u2 = uniq5(c2);
+      const c2 = [...a], u2 = uniq4(c2);
       if (c2.some((x, i) => i && x === c2[i - 1])) return null;
       const at3 = R.shuffle(seq(NS2 - 1).map((i) => i + 1)).slice(0, u2.length), dc = fill6(R, K2, c2, NS2), d = { g: seq(NS2).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), at: c2.map((x) => at3[u2.indexOf(x)]) };
       return (d.g.join("") + d.g.join("")).includes(a) || (d.g.join("") + d.g.join("")).includes([...c2].reverse().join("")) ? null : d;
@@ -67130,7 +66922,7 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
       p2.setAttribute("d", "");
       return;
     }
-    const ts = uniq5([...x || [], ...y || []].flat().map((z) => z[0]).concat(seq(400).map((i) => i * 0.2))).sort((a, b) => a - b);
+    const ts = uniq4([...x || [], ...y || []].flat().map((z) => z[0]).concat(seq(400).map((i) => i * 0.2))).sort((a, b) => a - b);
     let o = "", pen = false;
     for (const t of ts) {
       const a = x ? valkk(x, t) : 5, b = y ? valkk(y, t) : 6;
@@ -67148,7 +66940,7 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
   };
   def4("warmkk", "", {
     look: "マス目",
-    ok: (w, c2) => len6(3, 6)(w, c2) && uniq5([...w]).length === [...w].length,
+    ok: (w, c2) => len6(3, 6)(w, c2) && uniq4([...w]).length === [...w].length,
     gen(a, R, { K: K2 }) {
       const c2 = [...a], dc = fill6(R, K2, c2, 14), n = R.int(2, 3), s = [...dc.slice(0, n), "取消", ...c2, "開く"], keys2 = R.shuffle(s.concat(dc.slice(n)).slice(0, 16));
       let t = 21;
@@ -67292,7 +67084,7 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
   {
     const calm3 = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
     const box5 = (id2, body, t, more = "") => wrap5(id2, body, `<button type="button" class="cs-btn" data-toy="cs_hand">${t}</button>${more}`);
-    const uniq9 = (a) => [...new Set(a)], Hx5 = { esc: String }, flat5 = (s) => {
+    const uniq8 = (a) => [...new Set(a)], Hx5 = { esc: String }, flat5 = (s) => {
       const b = s.replace(/<p class="cs-say">.*?<\/p>/g, "");
       return b.replace(/<[^>]*>/g, "").replace(/\s+/g, "") + "|" + b.replace(/<[^>]*>/g, " ").split(/\s+/).filter((x) => /^[ぁ-ん]$/.test(x)).join("");
     };
@@ -67300,7 +67092,7 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
       const d = o.gen(a, ...r2);
       return d && (o.hints(d, a).slice(0, 2).some((x) => x.includes(a)) || flat5(o.view(d, Hx5, {})).includes(a)) ? null : d;
     } });
-    const uq2 = (a, b) => (w, c2) => len6(a, b)(w, c2) && uniq9([...w]).length === [...w].length;
+    const uq2 = (a, b) => (w, c2) => len6(a, b)(w, c2) && uniq8([...w]).length === [...w].length;
     const puff = (b) => {
       const t = Date.now(), run5 = t - (b._e || 0) < 420 && t - (b._p || 0) < 1800;
       b._e = t;
@@ -67365,7 +67157,7 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
             }
             return o2;
           });
-          if (seq(BR + 1).some((i) => uniq9(t.map((x) => x[i])).length < 4)) continue;
+          if (seq(BR + 1).some((i) => uniq8(t.map((x) => x[i])).length < 4)) continue;
           const dc = fill6(R, K2, c2, GW5 * GW5);
           let k = 0, o = R.shuffle(seq(4)), d = { g: seq(GW5 * GW5).map((i) => i === goal ? "" : p2.includes(i) ? c2[p2.indexOf(i)] : dc[k++]), at: p2[0], goal, t: o.map((i) => t[i]) };
           if (this.solve(d)[0] === a) return d;
@@ -67436,7 +67228,7 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
             const [l, r2] = R.shuffle([x, y]);
             b.push([l.c, r2.c, l.v - r2.v]);
           }
-          if (bad || uniq9(b.map((x) => Math.abs(x[2]))).length < 3) continue;
+          if (bad || uniq8(b.map((x) => Math.abs(x[2]))).length < 3) continue;
           const d = { star, ring: at3.map((i) => rest[i]), b: R.shuffle(b) };
           if (this.solve(d)[0] === a) return d;
         }
@@ -67478,41 +67270,41 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
         if (k > 3 || !b.isConnected) clearInterval(b._iv);
       }, 620);
     };
-    const G504 = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん", shf = (w, q) => {
-      const o = [...w].map((c2) => G504.indexOf(c2) + q);
-      return o.some((i) => i < 0 || i > 43) || [...w].some((c2) => G504.indexOf(c2) > 43) ? null : o.map((i) => G504[i]).join("");
-    }, rev5 = (w) => [...w].reverse().join("");
-    const TALK = { rev: [rev5, rev5], next: [(w) => shf(w, 1), (w) => shf(w, -1)], prev: [(w) => shf(w, -1), (w) => shf(w, 1)], rnext: [(w) => {
+    const G503 = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん", shf = (w, q) => {
+      const o = [...w].map((c2) => G503.indexOf(c2) + q);
+      return o.some((i) => i < 0 || i > 43) || [...w].some((c2) => G503.indexOf(c2) > 43) ? null : o.map((i) => G503[i]).join("");
+    }, rev4 = (w) => [...w].reverse().join("");
+    const TALK = { rev: [rev4, rev4], next: [(w) => shf(w, 1), (w) => shf(w, -1)], prev: [(w) => shf(w, -1), (w) => shf(w, 1)], rnext: [(w) => {
       const x = shf(w, 1);
-      return x && rev5(x);
-    }, (w) => shf(rev5(w), -1)], rprev: [(w) => {
+      return x && rev4(x);
+    }, (w) => shf(rev4(w), -1)], rprev: [(w) => {
       const x = shf(w, -1);
-      return x && rev5(x);
-    }, (w) => shf(rev5(w), 1)], rot: [(w) => w.slice(1) + w[0], (w) => w.slice(-1) + w.slice(0, -1)] };
+      return x && rev4(x);
+    }, (w) => shf(rev4(w), 1)], rot: [(w) => w.slice(1) + w[0], (w) => w.slice(-1) + w.slice(0, -1)] };
     const fits4 = (d, k) => Object.values(TALK).filter(([f2]) => d.sm.every((s) => f2(s[0]) === s[k]));
     const PT4 = "assets/art/puzzle/p12_", POLLY = (cls, up) => `<span class="po_a12 ${cls}" aria-hidden="true"><img src="${PT4}pol${up ? 1 : 0}.webp" alt=""></span>`;
     def9("doll12", "clap", {
       kin: "doll",
-      ok: (w, c2) => len6(3, 6)(w, c2) && uniq9([...w]).length >= 3 && rev5(w) !== w && [...w].every((x) => {
-        const i = G504.indexOf(x);
+      ok: (w, c2) => len6(3, 6)(w, c2) && uniq8([...w]).length >= 3 && rev4(w) !== w && [...w].every((x) => {
+        const i = G503.indexOf(x);
         return i > 0 && i < 43;
       }),
       gen(a, R, { K: K2 }) {
         const s = R.pick([1, -1]), f2 = (w) => shf(w, s), g = (w) => {
           const x = f2(w);
-          return x && rev5(x);
+          return x && rev4(x);
         }, out2 = g(a);
-        if (!out2 || out2 === a || rev5(a) === out2) return null;
+        if (!out2 || out2 === a || rev4(a) === out2) return null;
         const sm = R.shuffle(BANK.filter((w) => {
           const L2 = [...w];
-          return K2.ok(w) && L2.length > 2 && L2.length < 5 && w !== a && uniq9(L2).length === L2.length && f2(w);
+          return K2.ok(w) && L2.length > 2 && L2.length < 5 && w !== a && uniq8(L2).length === L2.length && f2(w);
         })).slice(0, 3).map((w) => [w, f2(w), g(w)]), d = { sm, out: out2 };
         return sm.length === 3 && this.solve(d).length === 1 ? d : null;
       },
-      solve: (d) => uniq9(fits4(d, 2).map((r2) => r2[1](d.out)).filter(Boolean)),
+      solve: (d) => uniq8(fits4(d, 2).map((r2) => r2[1](d.out)).filter(Boolean)),
       near: (d) => [fits4(d, 1)[0][1](d.out), "おうむは、そのとき、落ち着いていただろうか。"],
       hints: (d, a) => {
-        const [w, x, y] = d.sm[0], up = G504.indexOf(x[0]) > G504.indexOf(w[0]);
+        const [w, x, y] = d.sm[0], up = G503.indexOf(x[0]) > G503.indexOf(w[0]);
         return ["戸が、ばたんと閉まった。おうむは、そのとき、どんな様子だったろう。吹き出しの形も、いつもとちがう。", `手をたたいて、おどろかせてから話しかける。「${w}」は、ふだんなら「${x}」、おどろくと「${y}」。どちらも、五十音の1つ${up ? "次" : "前"}の字に変わり、おどろいたときだけ、うしろから言う。絵の言葉は、うしろから読んで、どの字も1つ${up ? "前" : "次"}の字へ戻す。`, head(a)];
       },
       view: (d, h, th) => say5(th, "見張りのおうむ。戸がばたんと閉まったとき、聞いた言葉をまねしたという。") + `<div class="ev_a12">${POLLY("", 1)}<b class="jg_a12">${h.esc(d.out)}</b></div>` + box5("doll12", `<div class="tk_a12"><p>${POLLY("cm", 0)}${POLLY("su", 1)}</p><div>${d.sm.map(([w, x, y]) => `<button type="button" class="cs-btn" data-toy="cs_say_a12" data-x="${h.esc(x)}" data-y="${h.esc(y)}">${h.esc(w)}</button><i></i><i></i>`).join("")}</div></div>`, "👏 たたく")
@@ -67535,7 +67327,7 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
       ok: len6(3, 6),
       // ring：★から右まわりの字。w0：盤のおもり（2つ）　w：紙ごとのおもり
       gen(a, R, { K: K2 }) {
-        const c2 = [...a], u2 = uniq9(c2), at3 = R.shuffle(seq(NW)).slice(0, u2.length), dc = fill6(R, K2, c2, NW), ring = seq(NW).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), one = R.shuffle(c2.map((_, i) => i % 2));
+        const c2 = [...a], u2 = uniq8(c2), at3 = R.shuffle(seq(NW)).slice(0, u2.length), dc = fill6(R, K2, c2, NW), ring = seq(NW).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), one = R.shuffle(c2.map((_, i) => i % 2));
         if (c2.length === 3 && !one.includes(1)) return null;
         const w = c2.map((x, i) => {
           const m = (at3[u2.indexOf(x)] + 4) % NW;
@@ -67585,9 +67377,9 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
       // y[i]：上から i 枚目の砂の足あと [だれ, どこ]
       gen(a, R, { K: K2 }) {
         const c2 = [...a], n = c2.length, SW3 = 5, N12 = SW3 * 4;
-        if (rev5(a) === a) return null;
+        if (rev4(a) === a) return null;
         for (let q = 0; q < 60; q++) {
-          const u2 = uniq9(c2), at3 = R.shuffle(seq(N12)).slice(0, u2.length), dc = fill6(R, K2, c2, N12), g = seq(N12).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), who = R.shuffle(seq(6)), me = who[0];
+          const u2 = uniq8(c2), at3 = R.shuffle(seq(N12)).slice(0, u2.length), dc = fill6(R, K2, c2, N12), g = seq(N12).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), who = R.shuffle(seq(6)), me = who[0];
           const off = who.slice(1).map((k, i) => ({ k, no: R.shuffle(seq(n)).slice(0, n === 3 || i < 3 ? 1 : 2) })), y = seq(n).map((i) => {
             const ks = off.filter((o) => !o.no.includes(i)).map((o) => o.k).slice(0, 4), my = at3[u2.indexOf(c2[n - 1 - i])], ps = R.shuffle(seq(N12).filter((p2) => p2 !== my));
             return R.shuffle([[me, my], ...ks.map((k, j) => [k, ps[j]])]);
@@ -67676,7 +67468,7 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
         const c2 = [...a], n = c2.length, ev = R.shuffle(seq(EV3.length)), day = ev.slice(0, n + 1), no = R.int(1, n - 1), use = day.filter((_, i) => i !== no), ex = R.shuffle(Object.keys(NOTE4).filter((x) => !c2.includes(x))).slice(0, 2), nt = R.shuffle(c2.map((x, i) => [x, use[i]]).concat(ex.map((x, i) => [x, ev[n + 1 + i]]))), rd = nt.map((x) => x[0]).filter((x) => c2.includes(x)).join("");
         void lv;
         void ctx;
-        return rd === a || rev5(rd) === a ? null : { day, nt };
+        return rd === a || rev4(rd) === a ? null : { day, nt };
       },
       solve: (d) => [d.day.map((e2) => (d.nt.find((x) => x[1] === e2) || [""])[0]).join("")],
       hints(d, a) {
@@ -67746,12 +67538,12 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
         for (let t = 0; t < 40; t++) {
           const p2 = R.shuffle(seq(m)).slice(0, n), dc = fill6(R, K2, c2, 2), lk = seq(3).map(() => LOOKS.map(() => R.int(0, 1))), lie = R.shuffle([1, 0, R.int(0, 1)]), qs = R.shuffle(seq(4));
           let k = 0, left3 = ws;
-          if (uniq9(lk.map((x) => x.join(""))).length < 3 || lk.some((x) => !x.includes(1))) continue;
+          if (uniq8(lk.map((x) => x.join(""))).length < 3 || lk.some((x) => !x.includes(1))) continue;
           const row2 = seq(m).map((i) => p2.includes(i) ? c2[p2.indexOf(i)] : dc[k++]), s = seq(3).map((i) => ({ chk: [qs[i], 0], f: [] })), all = [], sw2 = (i, tr) => tr ? 1 - lie[i] : lie[i];
           s.forEach((x, i) => {
             x.chk[1] = sw2(i, !!lk[i][x.chk[0]]);
           });
-          if (uniq9(s.map((x, i) => lk[i][x.chk[0]])).length < 2) continue;
+          if (uniq8(s.map((x, i) => lk[i][x.chk[0]])).length < 2) continue;
           for (let q = 0; q < 6; q++) {
             const i = q % 3;
             let best = null;
@@ -67777,7 +67569,7 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
       },
       solve(d) {
         const m = d.row.length, fs = d.s.flatMap((s) => truth2(d, s));
-        return uniq9(perm3(m, d.n).filter((p2) => fs.every(([f2, t]) => FACT[f2.k](p2, f2, m) === t)).map((p2) => p2.map((i) => d.row[i]).join("")));
+        return uniq8(perm3(m, d.n).filter((p2) => fs.every(([f2, t]) => FACT[f2.k](p2, f2, m) === t)).map((p2) => p2.map((i) => d.row[i]).join("")));
       },
       hints(d, a) {
         const s = d.s[0], [q, z] = s.chk, has = !!d.lk[0][q], lieBig = has !== !!z, w = z ? "大きく揺れた" : "小さいまま", [f2, v] = s.f[0], tr = truth2(d, s)[0][1];
@@ -67807,7 +67599,7 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
       const d = o.gen(a, R, ctx, lv, th);
       return !d || o.hints(d, a).slice(0, 2).some((t) => t.includes(a)) || o.near && o.near(d)[0] === a || shown(o.view(d, { esc: String }, {})).includes(a) ? null : d;
     } });
-    const uniq9 = (a) => [...new Set(a)], noDbl2 = (p2, q) => (w, c2) => len6(p2, q)(w, c2) && [...w].every((x, i, a) => !i || x !== a[i - 1]);
+    const uniq8 = (a) => [...new Set(a)], noDbl2 = (p2, q) => (w, c2) => len6(p2, q)(w, c2) && [...w].every((x, i, a) => !i || x !== a[i - 1]);
     const not2 = (ok, ws) => (w, c2) => ok(w, c2) && !ws.some((x) => x.includes(w));
     const night2 = (f2) => (b, v) => {
       const was = b.classList.contains("on"), on2 = v == null ? !was : !!v;
@@ -67852,9 +67644,9 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
     const BT = "M8.500 37Q9 32 15 29.500L19 27V22H29V27L33 29.500Q39 32 39.500 37V69Q39.500 72 36 72H12Q8.500 72 8.500 69z";
     def9("mix12", "shake", {
       kin: "mix",
-      ok: not2((w, c2) => len6(3, 6)(w, c2) && uniq9([...w]).length <= 5, ["だいだい", "みずいろ", "あぶら", "えのぐ", "はいいろ"]),
+      ok: not2((w, c2) => len6(3, 6)(w, c2) && uniq8([...w]).length <= 5, ["だいだい", "みずいろ", "あぶら", "えのぐ", "はいいろ"]),
       gen(a, R, { K: K2 }) {
-        const c2 = [...a], u2 = uniq9(c2), M = R.shuffle(seq(6)), dc = fill6(R, K2, c2, 8), it = u2.map((x, i) => ({ c: x, m: M[i], o: 0 }));
+        const c2 = [...a], u2 = uniq8(c2), M = R.shuffle(seq(6)), dc = fill6(R, K2, c2, 8), it = u2.map((x, i) => ({ c: x, m: M[i], o: 0 }));
         R.shuffle(u2.map((_, i) => i)).slice(0, Math.min(u2.length, 3)).forEach((i) => it.push({ c: dc.pop(), m: M[i], o: 1 }));
         let k = u2.length;
         while (it.length < 8) {
@@ -67927,7 +67719,7 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
       kin: "price",
       ok: not2(len6(3, 5), ["にもつ", "はかり", "おもさ", "めもり", "ひとつ"]),
       gen(a, R, { K: K2 }) {
-        const c2 = [...a], u2 = uniq9(c2);
+        const c2 = [...a], u2 = uniq8(c2);
         for (let t = 0; t < 80; t++) {
           const v = R.shuffle([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, u2.length), w = c2.map((x) => v[u2.indexOf(x)]), rs = reads2({ w }), ex = rs.slice(0, -1);
           if (ex.some((r2) => v.includes(r2))) continue;
@@ -67991,15 +67783,15 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
             return out2;
           };
           const it = mk([...a]);
-          if (!it || uniq9(it.map((x) => x.n)).length < 2) continue;
-          const nm = R.shuffle(BANK.filter((w) => [...w].length === 3 && w !== a && K2.ok(w) && uniq9([...w]).length === 3))[0], ex = mk([...nm]);
-          if (!ex || uniq9(ex.map((x) => x.n)).length < 2) continue;
+          if (!it || uniq8(it.map((x) => x.n)).length < 2) continue;
+          const nm = R.shuffle(BANK.filter((w) => [...w].length === 3 && w !== a && K2.ok(w) && uniq8([...w]).length === 3))[0], ex = mk([...nm]);
+          if (!ex || uniq8(ex.map((x) => x.n)).length < 2) continue;
           if (ex.filter((x) => cut2(x, T4).length !== x.n).length < 2) continue;
           return { it, ex, nm };
         }
         return null;
       },
-      solve: (d) => uniq9([1, 2].filter((k) => d.ex.map((x) => rd(x, k)).join("") === d.nm).map((k) => d.it.map((x) => rd(x, k)).join(""))),
+      solve: (d) => uniq8([1, 2].filter((k) => d.ex.map((x) => rd(x, k)).join("") === d.nm).map((k) => d.it.map((x) => rd(x, k)).join(""))),
       hints(d, a) {
         const k = [1, 2].find((q) => d.ex.map((x2) => rd(x2, q)).join("") === d.nm), x = d.ex[0];
         return ["見本のレシートは、名前が破れていない。品物の字と、個数と、名前の3字。そのまま見ても、つじつまが合わない。", `色の下じきを重ねると、同じ色のインクの字だけ、見えなくなる。${INK[k]}い物をカメラに映すと、見本の1行目は「${cut2(x, k).join("")}」。その${x.n}つ目が、名前の「${rd(x, k)}」。個数は、残った字の何番目かを表している。破れたほうも同じに、上の行から順に読む。`, head(a)];
@@ -68057,7 +67849,7 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
       kin: "spots",
       ok: not2(len6(3, 5), ["みなと", "しゃしん", "まっくら", "ばしょ"]),
       gen(a, R, { K: K2 }) {
-        const c2 = [...a], u2 = uniq9(c2), dc = fill6(R, K2, c2, 8 - u2.length);
+        const c2 = [...a], u2 = uniq8(c2), dc = fill6(R, K2, c2, 8 - u2.length);
         for (let t = 0; t < 60; t++) {
           const ls = [];
           for (const k of PKN) {
@@ -68156,7 +67948,7 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
         const C7 = 40, O2 = 42, S19 = O2 * 2 + C7 * 5, sd2 = d.at.map((x) => x.p[0]), y0 = sd2.includes(0) ? 0 : 28, y1 = sd2.includes(1) ? S19 : S19 - 32, col = ["", "#f3ead2", "#e6d3a6", "#d3b478", "#b38c4d", "#8a6431"];
         const cell = d.g.map((v, i) => {
           const x = O2 + i % 5 * C7, y = O2 + Math.floor(i / 5) * C7, q = v * 1.6;
-          return `<g class="${d.l[i] ? "li_b12" : ""}"><rect class="tw_b12" x="${f14(x + 2 - q / 2)}" y="${f14(y + 2 - q)}" width="${C7 - 5}" height="${C7 - 5}" rx="3" fill="${col[v]}" stroke="#5b4327"/><text class="hi_b12" x="${f14(x + C7 / 2 - 1 - q / 2)}" y="${f14(y + C7 / 2 + 5 - q)}" text-anchor="middle" font-size="17" font-weight="700" fill="${v > 3 ? "#fffaf0" : "#3b2a16"}">${v}</text>${d.l[i] ? `<circle class="la_b12" cx="${f14(x + C7 / 2 - 1 - q / 2)}" cy="${f14(y + C7 / 2 - 1 - q)}" r="8"/>` : ""}</g>`;
+          return `<g class="${d.l[i] ? "li_b12" : ""}"><rect class="tw_b12" x="${f14(x + 2 - q / 2)}" y="${f14(y + 2 - q)}" width="${C7 - 5}" height="${C7 - 5}" rx="3" fill="${col[v]}" stroke="#5b4327"/><text class="hi_b12" x="${f14(x + C7 / 2 - 1 - q / 2)}" y="${f14(y + C7 / 2 + 5 - q)}" text-anchor="middle" font-size="17" font-weight="700" fill="${v > 4 ? "#fffaf0" : "#2a1c0c"}">${v}</text>${d.l[i] ? `<circle class="la_b12" cx="${f14(x + C7 / 2 - 1 - q / 2)}" cy="${f14(y + C7 / 2 - 1 - q)}" r="8"/>` : ""}</g>`;
         }).join("");
         const doll2 = d.at.map(({ p: [s, k], c: c2 }) => {
           const m = O2 + k * C7 + C7 / 2, x = s < 2 ? m : s === 2 ? 17 : S19 - 17, y = s === 0 ? 17 : s === 1 ? S19 - 17 : m;
@@ -68172,10 +67964,10 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
       kin: "shadow",
       ok: not2(noDbl2(3, 5), ["すなはま", "ランプ", "とうだい", "かげの", "みぎ", "ひだり"]),
       gen(a, R, { K: K2 }) {
-        const c2 = [...a], u2 = uniq9(c2);
+        const c2 = [...a], u2 = uniq8(c2);
         for (let t = 0; t < 200; t++) {
           const p2 = R.shuffle(seq(12)).slice(0, 4), xs = p2.map((i) => i % 4), ys = p2.map((i) => Math.floor(i / 4));
-          if (Math.max(...xs) - Math.min(...xs) < 2 || Math.max(...ys) - Math.min(...ys) < 2 || uniq9(xs).length < 3) continue;
+          if (Math.max(...xs) - Math.min(...xs) < 2 || Math.max(...ys) - Math.min(...ys) < 2 || uniq8(xs).length < 3) continue;
           const nt = (i) => p2.map((q) => {
             const x = PX2(q) - SX(i), y = PY3(q) - SY2(i);
             return [ang3(x, y), Math.round(Math.min(62, 16 + Math.hypot(x, y) * 0.26))];
@@ -68204,8 +67996,8 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
         return ["昼の影は、どの杭も同じ向き。夜の影は、杭ごとに向きがちがう。夜の灯りは、ずっと近くにある。", `カメラを手で覆うと1夜目になり、はなして、また覆うと2夜目になる。1夜目、${d.p[0] === Math.min(...d.p) ? "いちばん上の段の杭の影は" : "影のひとつは"}${w[0]}へ伸びている。ランプは、その反対側。2本の影を杭から逆へのばして、交わる所の石が、ランプの置かれた石。夜の順に、石の字を読む。`, head(a)];
       },
       view(d, h, th) {
-        const sh3 = (q, an, l) => `<path transform="translate(${PX2(q)} ${PY3(q)}) rotate(${an})" d="M0 -5L${l} -8V8L0 5z"/>`;
-        return say5(th, "砂浜の、石と杭。夜ごとに、どれかの石へ置かれるランプは、描かれていない。") + wrap5("shadow12", svg5(300, 238, `<rect class="sn_b12" width="300" height="238" rx="6"/><image class="sa_b12" href="assets/art/puzzle/v_sand.webp" width="300" height="238" preserveAspectRatio="none"/>${d.g.map((_, i) => `<ellipse class="st_b12" cx="${SX(i)}" cy="${SY2(i)}" rx="19" ry="17"/>`).join("")}<g class="dy_b12">${d.p.map((q) => sh3(q, d.s, 24)).join("")}</g>${d.n.map((n) => `<g class="nt_b12">${d.p.map((q, j) => sh3(q, n[j][0], n[j][1])).join("")}</g>`).join("")}${d.p.map((q) => `<circle cx="${PX2(q)}" cy="${PY3(q)}" r="7.5" fill="#a8743f" stroke="#4d3117" stroke-width="2.5"/>`).join("")}${d.g.map((c2, i) => `<text x="${SX(i)}" y="${SY2(i) + 7}" text-anchor="middle">${h.esc(c2)}</text>`).join("")}`, "砂浜の石と杭") + `<p class="ni_b12" data-i="-1">${d.n.map((_, i) => `<button type="button" data-toy="cs_night_b12" data-k="${i}">${i + 1}夜目</button>`).join("")}</p>`);
+        const sh2 = (q, an, l) => `<path transform="translate(${PX2(q)} ${PY3(q)}) rotate(${an})" d="M0 -5L${l} -8V8L0 5z"/>`;
+        return say5(th, "砂浜の、石と杭。夜ごとに、どれかの石へ置かれるランプは、描かれていない。") + wrap5("shadow12", svg5(300, 238, `<rect class="sn_b12" width="300" height="238" rx="6"/><image class="sa_b12" href="assets/art/puzzle/v_sand.webp" width="300" height="238" preserveAspectRatio="none"/>${d.g.map((_, i) => `<ellipse class="st_b12" cx="${SX(i)}" cy="${SY2(i)}" rx="19" ry="17"/>`).join("")}<g class="dy_b12">${d.p.map((q) => sh2(q, d.s, 24)).join("")}</g>${d.n.map((n) => `<g class="nt_b12">${d.p.map((q, j) => sh2(q, n[j][0], n[j][1])).join("")}</g>`).join("")}${d.p.map((q) => `<circle cx="${PX2(q)}" cy="${PY3(q)}" r="7.5" fill="#a8743f" stroke="#4d3117" stroke-width="2.5"/>`).join("")}${d.g.map((c2, i) => `<text x="${SX(i)}" y="${SY2(i) + 7}" text-anchor="middle">${h.esc(c2)}</text>`).join("")}`, "砂浜の石と杭") + `<p class="ni_b12" data-i="-1">${d.n.map((_, i) => `<button type="button" data-toy="cs_night_b12" data-k="${i}">${i + 1}夜目</button>`).join("")}</p>`);
       }
     });
     const nth = (b, i, on2 = true) => {
@@ -68234,8 +68026,8 @@ skyline12|灯りの箱庭|塔の箱庭|箱庭を囲む、石の人形。灯り�
 shadow12|描かれないランプ|砂浜の杭の絵|砂浜の、石と杭。夜ごとに、どれかの石へ置かれるランプは、描かれていない。|砂浜の絵がある。杭の影が、どれも長く伸びている。|4`);
   }
   {
-    const uniq9 = (a) => [...new Set(a)], calm3 = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
-    const uq2 = (a, b) => (w, c2) => len6(a, b)(w, c2) && uniq9([...w]).length === [...w].length;
+    const uniq8 = (a) => [...new Set(a)], calm3 = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches);
+    const uq2 = (a, b) => (w, c2) => len6(a, b)(w, c2) && uniq8([...w]).length === [...w].length;
     const def9 = (id2, sense, o) => def(id2, sense, { ...o, gen: (a, ...q) => {
       const d = o.gen(a, ...q);
       return d && o.hints(d, a).slice(0, 2).some((t) => t.includes(a)) ? null : d;
@@ -68337,7 +68129,7 @@ shadow12|描かれないランプ|砂浜の杭の絵|砂浜の、石と杭。夜
       solve: (d) => [d.off.map((o) => spot(o, (d.tc - d.hc + 4) % 4, d.S)).sort((x, y) => x - y).map((p2) => d.g[p2]).join("")],
       near: (d) => [d.off.map((o) => spot(o, (d.tc - d.hc + 4) % 4, 5 - d.S)).sort((x, y) => x - y).map((p2) => d.g[p2]).join(""), "影のふちが、赤い線と合っていないようだ。"],
       hints: (d, a) => ["壁の赤い線は、前に影のふちをなぞったあと。いまの影とは、大きさも、欠けた角の場所もちがう。", `灯りを札に近づけるほど、影は大きくなる。札を回して、欠けた角を${CNR[d.tc]}にし、影のふちが赤い線と重なる大きさに合わせる。影の中の、光のもれた${d.off.length}つの穴の字を、上の段の左から読む。`, head(a)],
-      view: (d, h, th) => say5(th, "灯りの前の札。壁の赤い線は、影のあと。") + `<div class="ol_d12" style="--s:1.3;--r:0deg" data-r="0"><svg class="cs-svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="札の影が落ちた、字の壁"><rect width="300" height="300" rx="6" fill="#f7e6b8"/>${d.g.map((c2, i) => `<text x="${150 + (i % 7 - 3) * GP}" y="${158 + (Math.floor(i / 7) - 3) * GP}" text-anchor="middle" font-size="21" font-weight="700" fill="#33220e">${h.esc(c2)}</text>`).join("")}<g transform="translate(150 150)"><path class="sh_d12" d="${cardP(d.hc, 1, 14)}${d.off.map(([x, y]) => `M${x * GP - 6.5} ${y * GP - 6.5}h13v13h-13z`).join("")}" fill="#2c2a36" fill-opacity=".94" fill-rule="evenodd"/><path d="${cardP(d.tc, d.S, 14)}" fill="none" stroke="#e2442e" stroke-width="4" stroke-dasharray="10 6"/></g></svg><p class="sl_d12"><span>灯り</span><small>遠く</small><input type="range" data-toyin="cs_lamp_d12" min="120" max="320" value="130" aria-label="灯りの場所"><small>近く</small></p><p class="cs-c cs-sb">${btn6("cs_card_d12", "↻ 札を回す")}</p></div>`
+      view: (d, h, th) => say5(th, "灯りの前の札。壁の赤い線は、影のあと。") + `<div class="ol_d12" style="--s:1.3;--r:0deg" data-r="0"><svg class="cs-svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="札の影が落ちた、字の壁"><rect width="300" height="300" rx="6" fill="#f7e6b8"/>${d.g.map((c2, i) => `<text x="${150 + (i % 7 - 3) * GP}" y="${158 + (Math.floor(i / 7) - 3) * GP}" text-anchor="middle" font-size="21" font-weight="700" fill="#33220e">${h.esc(c2)}</text>`).join("")}<g transform="translate(150 150)"><path class="sh_d12" d="${cardP(d.hc, 1, 14)}${d.off.map(([x, y]) => `M${x * GP - 6.5} ${y * GP - 6.5}h13v13h-13z`).join("")}" fill="#2c2a36" fill-rule="evenodd"/><path d="${cardP(d.tc, d.S, 14)}" fill="none" stroke="#e2442e" stroke-width="4" stroke-dasharray="10 6"/></g></svg><p class="sl_d12"><span>灯り</span><small>遠く</small><input type="range" data-toyin="cs_lamp_d12" min="120" max="320" value="130" aria-label="灯りの場所"><small>近く</small></p><p class="cs-c cs-sb">${btn6("cs_card_d12", "↻ 札を回す")}</p></div>`
     });
     const lampSet = (b, s) => {
       s = Math.max(1.2, Math.min(3.2, s));
@@ -68411,7 +68203,7 @@ shadow12|描かれないランプ|砂浜の杭の絵|砂浜の、石と杭。夜
         }
         return null;
       },
-      solve: (d) => uniq9([0, 1].flatMap((f2) => seq(4).filter((q) => same2(shp2(d.S, q, f2), d.P)).map((q) => d.holes.map((i) => rc(i, q, f2)).sort((x, y) => x - y).map((i) => d.face[i]).join("")))),
+      solve: (d) => uniq8([0, 1].flatMap((f2) => seq(4).filter((q) => same2(shp2(d.S, q, f2), d.P)).map((q) => d.holes.map((i) => rc(i, q, f2)).sort((x, y) => x - y).map((i) => d.face[i]).join("")))),
       hints: (d, a) => {
         const e2 = ["上", "右", "下", "左"];
         return ["紙のふちには、欠けた角と、三角の切りこみ。もう1枚の紙と合わせるための形だとしたら、その1枚は、この部屋には無い。", `入口か、人のいる場所に、四角い穴のあいた紙が落ちている。欠けた角は${CNR[d.P[0]]}、三角は${e2[d.P[1]]}のふち。穴の紙は、どう回しても、両方は合わない。裏返してから回して重ね、穴の字を、上の段の左から読む。`, head(a)];
@@ -68450,7 +68242,7 @@ shadow12|描かれないランプ|砂浜の杭の絵|砂浜の、石と杭。夜
       kin: "plug",
       ok: uq2(3, 5),
       gen(a, R, ctx) {
-        const c2 = [...a], L2 = c2.length, [f2] = words2(a, R, ctx, 1, (w) => uniq9(w).length < L2 || w.some((x) => c2.includes(x)));
+        const c2 = [...a], L2 = c2.length, [f2] = words2(a, R, ctx, 1, (w) => uniq8(w).length < L2 || w.some((x) => c2.includes(x)));
         if (!f2) return null;
         const P7 = [], N12 = R.shuffle([1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14, 6, 9].slice(0, 12));
         for (const p2 of N12) if (P7.length < L2 && !P7.includes(rv(p2))) P7.push(p2);
@@ -68606,7 +68398,7 @@ shadow12|描かれないランプ|砂浜の杭の絵|砂浜の、石と杭。夜
       kin: "swap",
       ok: len6(3, 6),
       gen(a, R, { K: K2 }) {
-        const c2 = [...a], u2 = uniq9(c2), k = seq(3).map((i) => R.shuffle(seq(3).map((j) => i * 3 + j))), pr = [[k[0][0], k[1][0]], [k[1][1], k[2][0]], [k[2][1], k[0][1]]].map((p2) => R.shuffle(p2)), at3 = R.shuffle(seq(9)).slice(0, u2.length), dc = fill6(R, K2, c2, 9), g = seq(9).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), z = R.shuffle(seq(9));
+        const c2 = [...a], u2 = uniq8(c2), k = seq(3).map((i) => R.shuffle(seq(3).map((j) => i * 3 + j))), pr = [[k[0][0], k[1][0]], [k[1][1], k[2][0]], [k[2][1], k[0][1]]].map((p2) => R.shuffle(p2)), at3 = R.shuffle(seq(9)).slice(0, u2.length), dc = fill6(R, K2, c2, 9), g = seq(9).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), z = R.shuffle(seq(9));
         const d = { g, z, pr, s: seq(9).map((i) => 0) };
         d.s = seq(9).map((i) => cls(inn(d, i)));
         d.m = c2.map((x) => inn(d, g.indexOf(x)));
@@ -68643,7 +68435,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
   }
 
   // src/cases/keys.js
-  var uniq6 = (a) => [...new Set(a)];
+  var uniq5 = (a) => [...new Set(a)];
   var S18 = (vb, size2, label, body, cls = "") => {
     const [, , w, h] = vb.split(" ").map(Number);
     return `<svg class="cs-mk ${cls}" viewBox="${vb}" width="${(size2 * w / h).toFixed(0)}" height="${size2}" role="img" aria-label="${label}">${body}</svg>`;
@@ -68771,7 +68563,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
             let best = null, g = 0;
             for (const w of W10) {
               if (bk.includes(w)) continue;
-              const q = uniq6([...w]).filter((c2) => need.has(c2)).length;
+              const q = uniq5([...w]).filter((c2) => need.has(c2)).length;
               if (q > g) {
                 g = q;
                 best = w;
@@ -68855,7 +68647,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
     mix: {
       n: 9,
       C: { r: ["赤", "#d2402f"], b: ["青", "#2f62b5"], y: ["黄", "#f2c52e"], w: ["白", "#ffffff"], k: ["黒", "#2b2b2b"] },
-      O: [["緑", "#3f9a4d", "by"], ["橙", "#ee8a2a", "ry"], ["紫", "#7c4a9e", "br"], ["桃", "#f3a3b0", "rw"], ["水", "#9cc9ec", "bw"], ["灰", "#9a9a9a", "kw"], ["赤", "#d2402f"], ["青", "#2f62b5"], ["黄", "#f2c52e"]],
+      O: [["緑", "#3f9a4d", "by"], ["橙", "#ee8a2a", "ry"], ["紫", "#7c4a9e", "br"], ["桃", "#f3a3b0", "rw"], ["水", "#9cc9ec", "bw"], ["灰", "#7c7c7c", "kw"], ["赤", "#d2402f"], ["青", "#2f62b5"], ["黄", "#f2c52e"]],
       make: (R, lv, set, ex) => ({ lv, face: put(R, 9, set, ex, [0, 1, 2, 3, 4, 5]), ord: R.shuffle([...Array(9).keys()]) }),
       enc(R, st, i) {
         return this.O[i][2] ? { p: R.shuffle([...this.O[i][2]]) } : null;
@@ -69059,7 +68851,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
   var extra = (R, K2, ban, n) => R.shuffle(K2.G.slice(0, 45).filter((c2) => !ban.includes(c2))).slice(0, n);
   var markHtml = (key2, m, size2, st) => KEY3[key2].draw(m, size2, st);
   function keyBox(key2, B2, R, K2, lv, prev, at3 = []) {
-    const k = KEY3[key2], set = uniq6(B2);
+    const k = KEY3[key2], set = uniq5(B2);
     set.word = B2.join("");
     const st = k.make(R, lv, set, extra(R, K2, set, 16), prev || { pr: [] });
     if (!st) return null;
@@ -69077,7 +68869,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
       return K2.ok(w) && L2 >= 3 && L2 <= (id2 === "geta" ? 5 : 6);
     },
     gen(ans, R, { K: K2 }, lv) {
-      const a = [...ans], set = uniq6(a);
+      const a = [...ans], set = uniq5(a);
       set.word = ans;
       if (set.length > (k.slots || k.n) - (k.noEx || id2 === "spine" ? 0 : 1) && id2 !== "spine") return null;
       const st = k.make(R, lv, set, extra(R, K2, set, 16));
@@ -69110,7 +68902,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
       const rd = (s) => d.ms.map((m) => s.face[k.dec(s, m)]).join("");
       if (id2 !== "amida" || !d.st.tape) return [rd(d.st)];
       const [x, y] = d.st.tape, on2 = { ...d.st, g: d.st.g2.map((r2, q) => q === y ? r2.concat([x]) : r2) }, off = { ...d.st, g: d.st.g2 };
-      return uniq6([on2, off].filter((s) => d.ex.every((e2) => s.face[k.dec(s, e2.m)] === e2.c)).map(rd));
+      return uniq5([on2, off].filter((s) => d.ex.every((e2) => s.face[k.dec(s, e2.m)] === e2.c)).map(rd));
     },
     hints: (d, ans, th = {}) => [k.hints[0], k.hint2 ? k.hint2(d.st) : k.hints[1], head(ans)],
     view: (d, h, th) => `<p class="cs-say">${d.lv === 1 && th.easy || th.ask}</p><div class="cs-lf">` + k.board(d.st.tape ? { ...d.st, g: d.st.g2 } : d.st, h, false) + `</div><div class="cs-rt"><div class="cs-marks${k.mz ? " bigm" : d.ms.length > 5 ? " six" : ""}">${d.ms.map((m) => `<span>${k.draw(m, k.mz || 50, d.st)}</span>`).join("")}</div>` + (d.ex.length ? `<p class="cs-ex"><small>見本</small>${d.ex.map((e2) => `<span>${k.draw(e2.m, k.ez || 40, d.st)}<i>→</i><b>${h.esc(e2.c)}</b></span>`).join("")}</p>` : "") + "</div>"
@@ -69181,7 +68973,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
   };
 
   // src/cases/mech13.js
-  var uniq7 = (a) => [...new Set(a)];
+  var uniq6 = (a) => [...new Set(a)];
   var mod2 = (v, n) => (v % n + n) % n;
   var btn2 = (toy, t, at3 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at3}>${t}</button>`;
   var hand = (t, at3) => btn2("cs_hand", t, at3);
@@ -69211,7 +69003,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
     return g.map((x) => x || dc[k++]);
   };
   var slots = (a, R, pool4) => {
-    const u2 = uniq7(a), p2 = R.shuffle(pool4).slice(0, u2.length);
+    const u2 = uniq6(a), p2 = R.shuffle(pool4).slice(0, u2.length);
     return a.map((c2) => p2[u2.indexOf(c2)]);
   };
   var once2 = (b, ms) => {
@@ -69234,7 +69026,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
         if (w.every(Boolean)) out2.push(w.join(""));
       }
     }
-    return uniq7(out2);
+    return uniq6(out2);
   };
   var headS = (d) => {
     const at3 = new Map(d.st.map((s) => [s.x + "," + s.y, s.c]));
@@ -69323,7 +69115,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
         const s = R.int(0, 11), hr = R.int(1, 12), k = mod2(s - hr, 12);
         if (!k) continue;
         const f2 = q < 120 ? [...W10[q % W10.length]] : null, t = slots(c2, R, seq(12));
-        if (uniq7(t).length < 2) continue;
+        if (uniq6(t).length < 2) continue;
         const g = lay(12, c2, t.map((x) => (x + k) % 12), f2, t, R, K2);
         if (g) return { g, s, h: hr, t: t.map((x) => x || 12) };
       }
@@ -69363,7 +69155,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
       const c2 = [...a], W10 = others(a, R, K2).slice(0, 60);
       for (let q = 0; q < 260; q++) {
         const v = R.int(1, 7), t = slots(c2, R, seq(8)), f2 = q < 220 ? [...W10[q % W10.length]] : null, g = lay(8, c2, t, f2, t.map((x) => mod2(x - v, 8)), R, K2);
-        if (g && uniq7(t).length > 1) return { g, v, a: t.map((x) => mod2(v - x, 8)), s: R.pick([2, 3, 4, 5, 6]) };
+        if (g && uniq6(t).length > 1) return { g, v, a: t.map((x) => mod2(v - x, 8)), s: R.pick([2, 3, 4, 5, 6]) };
       }
       return null;
     },
@@ -69411,7 +69203,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
     ok: len6(3, 6),
     // g：はじめの席の字（空きは ''）　q：図 [席の形, 印の席]
     gen(a, R, { K: K2 }, lv) {
-      const c2 = [...a], u2 = uniq7(c2);
+      const c2 = [...a], u2 = uniq6(c2);
       for (let t = 0; t < 200; t++) {
         const pos2 = R.shuffle(seq(16)).slice(0, 10), dc = fill6(R, K2, c2, 10), g = Array(16).fill("");
         pos2.forEach((p2, i) => {
@@ -69424,21 +69216,21 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
           ms.push(sq);
           d.q.push([shape2(s), s.indexOf(g.indexOf(ch))]);
         });
-        if (uniq7(ms.map((x) => x[x.length - 1])).length < 3 || c2.some((x, i) => g[d.q[i][1]] === x)) continue;
+        if (uniq6(ms.map((x) => x[x.length - 1])).length < 3 || c2.some((x, i) => g[d.q[i][1]] === x)) continue;
         if (this.solve(d).join() === a) return d;
       }
       return null;
     },
     solve: (d) => {
       let out2 = [""];
-      for (const [sh3, m] of d.q) {
-        const hit4 = uniq7([...SQ1, ...SQ2].map((q) => run3(d, q)).filter((s) => shape2(s) === sh3).map((s) => d.g[s[m]]));
+      for (const [sh2, m] of d.q) {
+        const hit4 = uniq6([...SQ1, ...SQ2].map((q) => run3(d, q)).filter((s) => shape2(s) === sh2).map((s) => d.g[s[m]]));
         out2 = out2.flatMap((x) => hit4.map((c2) => x + c2));
       }
-      return uniq7(out2);
+      return uniq6(out2);
     },
     hints(d, a) {
-      const [sh3, m] = d.q[0], q = SQ1.find((x) => shape2(run3(d, x)) === sh3) || SQ2.find((x) => shape2(run3(d, x)) === sh3);
+      const [sh2, m] = d.q[0], q = SQ1.find((x) => shape2(run3(d, x)) === sh2) || SQ2.find((x) => shape2(run3(d, x)) === sh2);
       return ["小さな図の太い線は、黒板。どの図も、空いた席が、片側に集まっている。教室の席は、そうなっていない。", `机は、教室を傾けると、低いほうへすべって、つまる。左はしの図は、${q.length > 1 ? `${DN2[q[0]]}へ傾け、つづけて${DN2[q[1]]}` : DN2[q[0]]}へ傾けたときの席。そのとき、赤い席に来るのは「${d.g[run3(d, q)[m]]}」。1枚ごとに、もとの席へもどしてから、図の順に読む。`, head(a)];
     },
     view: (d, h, th) => {
@@ -69486,7 +69278,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
     ok: len6(3, 6),
     // n：線路の曲がり角（はじめと終わりも）　g：曲がったあとごとの駅の字　m：つり革のふれた向き（1 右・0 左）
     gen(a, R, { K: K2 }, lv) {
-      const c2 = [...a], u2 = uniq7(c2), N12 = 6, NY = 5, T4 = 12, w0 = lv > 3 || u2.length > 4 ? 4 : 3;
+      const c2 = [...a], u2 = uniq6(c2), N12 = 6, NY = 5, T4 = 12, w0 = lv > 3 || u2.length > 4 ? 4 : 3;
       for (let q = 0; q < 3e3; q++) {
         const w = q < 1500 ? w0 : 4;
         let p2 = [R.int(0, N12 - 1), R.int(0, NY - 1)], h = R.int(0, 3), ok = true;
@@ -69565,7 +69357,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
         const go = slots(c2, R, seq(9).map((i) => i + 2)), net = go.map((n) => R.int(Math.max(1, n - 5), n - 1)), f2 = q < 200 ? [...W10[q % W10.length]] : null;
         if (go.some((n, i) => go.some((x, j) => i < j && net[i] === net[j] && f2 && f2[i] !== f2[j]))) continue;
         const g = lay(12, c2, go.map((n) => 12 - n), f2, net.map((n) => 12 - n), R, K2);
-        if (!g || uniq7(go).length < 2) continue;
+        if (!g || uniq6(go).length < 2) continue;
         return { g, m: go.map((n, i) => {
           const x = R.int(1, n - 1);
           return [x, net[i] - n, n - x];
@@ -69671,15 +69463,15 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
   var MALLET = (x, y) => `<g transform="translate(${x} ${y}) rotate(40)"><path d="M0 -2V12" stroke="#8a5a2c" stroke-width="3" stroke-linecap="round"/><circle cy="-4" r="4.500" fill="#d0402b" stroke="#4a2018"/></g>`;
   def5("strings13", "blow", {
     kin: "strings",
-    ok: (w, c2) => len6(3, 6)(w, c2) && uniq7([...w]).length >= 3,
+    ok: (w, c2) => len6(3, 6)(w, c2) && uniq6([...w]).length >= 3,
     // b：左から、びんの [水の量, 字]　t：楽譜 [吹く1・たたく0, 高さ]
     gen(a, R, { K: K2 }, lv) {
-      const c2 = [...a], m = lv > 3 || uniq7(c2).length > 5 ? 8 : 6, W10 = others(a, R, K2).slice(0, 60);
+      const c2 = [...a], m = lv > 3 || uniq6(c2).length > 5 ? 8 : 6, W10 = others(a, R, K2).slice(0, 60);
       for (let q = 0; q < 200; q++) {
         const r2 = slots(c2, R, seq(m)), f2 = q < 170 ? [...W10[q % W10.length]] : null, g = lay(m, c2, r2, f2, r2.map((x) => m - 1 - x), R, K2);
         if (!g) continue;
         const k = c2.map(() => R.int(0, 1));
-        if (uniq7(k).length < 2) continue;
+        if (uniq6(k).length < 2) continue;
         const o = R.shuffle(seq(m));
         if (o.every((x, i) => !i || Math.abs(x - o[i - 1]) === 1)) continue;
         return { b: o.map((x) => [x, g[x]]), t: r2.map((x, i) => [k[i], k[i] ? x : m - 1 - x]) };
@@ -69734,7 +69526,7 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
           if (!o.length) break;
           p2.push(o[0]);
         }
-        if (p2.length < c2.length || uniq7(p2.map((x2) => x2[2])).length < 2) continue;
+        if (p2.length < c2.length || uniq6(p2.map((x2) => x2[2])).length < 2) continue;
         const x = R.shuffle(SYM2.filter(([w]) => [...w].length > 2 && w !== a && mch(w, 0) !== mch(w, 1) && !p2.some((q) => q[0] === w)))[0];
         return { p: p2, x: [...x, R.int(0, 1)] };
       }
@@ -69765,7 +69557,7 @@ strings13|びんの楽譜|水の入ったびん|水の入ったびんと、楽�
 mirror13|鏡と額|鏡と額の絵|額の絵と、鏡に映った絵。見ただけでは、分からない。|絵が並んでいる。いくつかは額の絵で、いくつかは、鏡に映った絵だという。|3`);
 
   // src/cases/mech14.js
-  var uniq8 = (a) => [...new Set(a)];
+  var uniq7 = (a) => [...new Set(a)];
   var mod3 = (v, n) => (v % n + n) % n;
   var clamp2 = (v, a, b) => Math.max(a, Math.min(b, v));
   var RD2 = Math.PI / 180;
@@ -70112,7 +69904,7 @@ mirror13|鏡と額|鏡と額の絵|額の絵と、鏡に映った絵。見ただ
       const X = x * C7 + z * S19, D3 = -x * S19 + z * C7;
       return [f2(X * K2), f2(14.6 + (y * cp + D3 * sp) * K2)];
     }, poly = (q, c2, ex = "") => `<path d="M${q.map((p2) => pr(...p2).join(" ")).join("L")}z" fill="${c2}"${ex}/>`;
-    const W10 = Math.abs(C7) + Math.abs(S19), sh3 = uniq8(v.map(([x, y, z]) => `${f2((x - 2) * C7 + (z - 2) * S19)},${y}`)).map((k) => {
+    const W10 = Math.abs(C7) + Math.abs(S19), sh2 = uniq7(v.map(([x, y, z]) => `${f2((x - 2) * C7 + (z - 2) * S19)},${y}`)).map((k) => {
       const [X, y] = k.split(",").map(Number);
       return `<rect x="${f2((X - W10 / 2) * 1.05)}" y="${f2(0.95 + y * 1.05)}" width="${f2(W10 * 1.05 + 0.03)}" height="1.08"/>`;
     }).join("");
@@ -70133,7 +69925,7 @@ mirror13|鏡と額|鏡と額の絵|額の絵と、鏡に映った絵。見ただ
       const X = (x * C7 + z * S19) * 4.1;
       return `<g transform="translate(${f2(X)} ${f2(18.75 + D3 * 1.05)}) scale(${f2(0.6 + 0.4 * Math.max(0, D3))} 1)"><circle r=".92" fill="#fff3d2" stroke="#5d3d22" stroke-width=".12"/><text y=".48" text-anchor="middle" font-size="1.35" font-weight="700" fill="#33220e">${k}</text></g>`;
     };
-    return `<rect x="-4.7" y=".2" width="9.4" height="8.7" rx=".2" fill="#fbf0cf" stroke="#b99b66" stroke-width=".15"/><g fill="#4a4038">${sh3}</g><ellipse cx="0" cy="18.6" rx="4.7" ry="1.5" fill="#d9b27c"/><path d="M-4.7 18.6v1a4.7 1.5 0 0 0 9.4 0v-1a4.7 1.5 0 0 1 -9.4 0" fill="#7a5230"/>${sides.filter((s) => s.d <= 0).map((s) => ed(s.q)).join("")}${[...v].sort((p2, q) => dep(p2) - dep(q) || q[1] - p2[1]).map(cube2).join("")}${sides.filter((s) => s.d > 0).map((s) => ed(s.q, "#eef8f822")).join("")}${ed([[-g, t, -g], [g, t, -g], [g, t, g], [-g, t, g]], "#ffffff44")}${mark2(n[0], 0, 1)}${mark2(n[1], -1, 0)}`;
+    return `<rect x="-4.7" y=".2" width="9.4" height="8.7" rx=".2" fill="#fbf0cf" stroke="#b99b66" stroke-width=".15"/><g fill="#4a4038">${sh2}</g><ellipse cx="0" cy="18.6" rx="4.7" ry="1.5" fill="#d9b27c"/><path d="M-4.7 18.6v1a4.7 1.5 0 0 0 9.4 0v-1a4.7 1.5 0 0 1 -9.4 0" fill="#7a5230"/>${sides.filter((s) => s.d <= 0).map((s) => ed(s.q)).join("")}${[...v].sort((p2, q) => dep(p2) - dep(q) || q[1] - p2[1]).map(cube2).join("")}${sides.filter((s) => s.d > 0).map((s) => ed(s.q, "#eef8f822")).join("")}${ed([[-g, t, -g], [g, t, -g], [g, t, g], [-g, t, g]], "#ffffff44")}${mark2(n[0], 0, 1)}${mark2(n[1], -1, 0)}`;
   };
   var spin = (b, y, drag) => {
     const n = Math.round(y / 90) * 90;
@@ -70228,9 +70020,10 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
     b.querySelectorAll(".ph15 button").forEach((x) => x.classList.toggle("on", b.classList.contains("on15")));
   };
   var CN = { 1: ["#dfe0de", "#8d8f8e", 17], 5: ["#d9b355", "#8c6a22", 19], 10: ["#b9764a", "#6c3f21", 20], 50: ["#d3d5d6", "#7d8285", 19], 100: ["#ccd0d2", "#757b7f", 20], 500: ["#dcc67c", "#8d7631", 23] };
+  var INKC = { 1: "#4c4e4d", 5: "#4f3a0c", 10: "#33190a", 50: "#3d4245", 100: "#3d4245", 500: "#4d3d0f" };
   var coin = (n) => {
     const [f2, s, r2] = CN[n], hole = n === 5 || n === 50;
-    return `<svg viewBox="-25 -25 50 50" width="50" height="50" role="img" aria-label="${n}円"><path fill-rule="evenodd" d="M${-r2} 0a${r2} ${r2} 0 1 0 ${2 * r2} 0a${r2} ${r2} 0 1 0 ${-2 * r2} 0${hole ? "M-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0" : ""}" fill="${f2}" stroke="${s}" stroke-width="1.6"/><circle r="${r2 - 3.2}" fill="none" stroke="${s}" stroke-width=".8" opacity=".6"/><text y="${hole ? -6 : 5}" text-anchor="middle" font-size="${hole ? 10 : n > 99 ? 12 : 14}" font-weight="700" fill="${s}">${n}</text></svg>`;
+    return `<svg viewBox="-25 -25 50 50" width="50" height="50" role="img" aria-label="${n}円"><path fill-rule="evenodd" d="M${-r2} 0a${r2} ${r2} 0 1 0 ${2 * r2} 0a${r2} ${r2} 0 1 0 ${-2 * r2} 0${hole ? "M-4.5 0a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0" : ""}" fill="${f2}" stroke="${s}" stroke-width="1.6"/><circle r="${r2 - 3.2}" fill="none" stroke="${s}" stroke-width=".8" opacity=".6"/><text y="${hole ? -6 : 5}" text-anchor="middle" font-size="${hole ? 10 : n > 99 ? 12 : 14}" font-weight="700" fill="${INKC[n]}">${n}</text></svg>`;
   };
   var FC = { 1: '<path d="M0 11V-3M0 3Q-8 3 -9 -4Q-1 -4 0 3M0 -1Q8 -1 9 -8Q1 -8 0 -1"/>', 5: '<path d="M-13 9Q-9 -9 3 -14M-11 2l-4 -3M-8 -4l-4 -4M-4 -9l-3 -5M-10 5l5 -1M-7 -1l0 0"/><path d="M6 12H14M4 9H15"/>', 10: '<path d="M-13 6H13M-10 6V0H10V6M-13 0Q-8 -2 -6 -5H6Q8 -2 13 0ZM-4 6V1M4 6V1M-3 -5V-8H3V-5"/>', 50: '<path d="M-13 2q-3 -6 3 -7q0 -6 6 -5M13 2q3 -6 -3 -7q0 -6 -6 -5M-12 7q5 6 11 5M12 7q-5 6 -11 5"/>', 100: [[-6, -4], [6, -5], [0, 6]].map(([x, y]) => [0, 72, 144, 216, 288].map((r2) => `<ellipse cx="${x}" cy="${y - 3.4}" rx="2" ry="2.9" transform="rotate(${r2} ${x} ${y})"/>`).join("")).join(""), 500: '<path d="M0 12V-2M0 5Q-12 8 -13 -2Q-5 -3 0 5Q12 8 13 -2Q5 -3 0 5M0 -2V-13M-6 -3V-10M6 -3V-10M-6 -4L0 -1L6 -4"/><g fill="currentColor"><circle cx="0" cy="-12" r="1.8"/><circle cx="-6" cy="-10" r="1.6"/><circle cx="6" cy="-10" r="1.6"/><circle cx="0" cy="-7" r="1.6"/></g>' };
   var coinF = (n) => {
@@ -70505,7 +70298,7 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
     const C7 = Math.cos((45 + a) * RD3), S19 = Math.sin((45 + a) * RD3), way = s.w.split(",").map(Number), at3 = way[way.length - 1];
     const pr = (x, y, z) => [f13((x * C7 + z * S19) * SZ), f13(((-x * S19 + z * C7) * 0.5774 - (y - 1.6) * 0.8165) * SZ)], dep = (p2) => (-p2[0] * S19 + p2[2] * C7) * 0.8165 + p2[1] * 0.5774;
     const o = seq(d.p.length).sort((i, j) => dep(d.p[i]) - dep(d.p[j])), cor = ([x, y, z], e2 = 0.5) => [[x - e2, y, z - e2], [x + e2, y, z - e2], [x + e2, y, z + e2], [x - e2, y, z + e2]].map((q) => pr(...q)), pt = (q) => q.map((v) => v.join(" ")).join("L");
-    const sh3 = o.map((i) => `<path d="M${pt(cor([d.p[i][0], -1.1, d.p[i][2]], 0.42))}z"/>`).join("");
+    const sh2 = o.map((i) => `<path d="M${pt(cor([d.p[i][0], -1.1, d.p[i][2]], 0.42))}z"/>`).join("");
     const side3 = o.map((i) => {
       const q = cor(d.p[i]);
       return `<path d="${q.map((v, k) => {
@@ -70524,7 +70317,7 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
       const [x, y] = pr(...d.p[i]);
       return `<text x="${f13(x + dx)}" y="${f13(y - 5)}" text-anchor="middle" font-size="24" pointer-events="none">${t}</text>`;
     };
-    return `<g fill="#5b6f86" opacity=".22">${sh3}</g><g fill="#a08a63" stroke="#7d6a49" stroke-width=".8">${side3}</g>${top2}${mk(d.e, "🚩", 17)}${mk(at3, "🧍", -17)}<g text-anchor="middle" font-size="20" font-weight="700" fill="#2c241c" stroke="#efe5cf" stroke-width="2.5" paint-order="stroke" pointer-events="none">${ch}</g>`;
+    return `<g fill="#5b6f86" opacity=".22">${sh2}</g><g fill="#a08a63" stroke="#7d6a49" stroke-width=".8">${side3}</g>${top2}${mk(d.e, "🚩", 17)}${mk(at3, "🧍", -17)}<g text-anchor="middle" font-size="20" font-weight="700" fill="#2c241c" stroke="#efe5cf" stroke-width="2.5" paint-order="stroke" pointer-events="none">${ch}</g>`;
   };
   TOYS.step16 = (el) => {
     const s = el.closest("[data-r16]"), d = JSON.parse(s.dataset.d), way = s.dataset.w.split(",").map(Number), at3 = way[way.length - 1], i = +el.dataset.i, a = s._to ?? +s.dataset.a, r2 = mod4(near90(a) / 90, 4);
@@ -71855,7 +71648,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       const C7 = 38, O2 = 42, S19 = O2 * 2 + C7 * 5, col = ["", "#f3ead2", "#e6d3a6", "#d3b478", "#b38c4d", "#8a6431"];
       const cell = d.g.map((v, i) => {
         const x = O2 + i % 5 * C7, y = O2 + Math.floor(i / 5) * C7, q = v * 1.6;
-        return `<g><rect x="${x + 2}" y="${y + 2}" width="${C7 - 4}" height="${C7 - 4}" rx="3" fill="#00000022"/><rect x="${x + 2 - q / 2}" y="${y + 2 - q}" width="${C7 - 5}" height="${C7 - 5}" rx="3" fill="${col[v]}" stroke="#5b4327"/><text x="${x + C7 / 2 - 1 - q / 2}" y="${y + C7 / 2 + 5 - q}" text-anchor="middle" font-size="16" font-weight="700" fill="${v > 3 ? "#fffaf0" : "#3b2a16"}">${v}</text></g>`;
+        return `<g><rect x="${x + 2}" y="${y + 2}" width="${C7 - 4}" height="${C7 - 4}" rx="3" fill="#00000022"/><rect x="${x + 2 - q / 2}" y="${y + 2 - q}" width="${C7 - 5}" height="${C7 - 5}" rx="3" fill="${col[v]}" stroke="#5b4327"/><text x="${x + C7 / 2 - 1 - q / 2}" y="${y + C7 / 2 + 5 - q}" text-anchor="middle" font-size="16" font-weight="700" fill="${v > 4 ? "#fffaf0" : "#2a1c0c"}">${v}</text></g>`;
       }).join("");
       const doll2 = d.at.map(({ p: [s, k], c: c2 }) => {
         const m = O2 + k * C7 + C7 / 2, x = s < 2 ? m : s === 2 ? 17 : S19 - 17, y = s === 0 ? 17 : s === 1 ? S19 - 17 : m, r2 = [180, 0, 90, 270][s];
@@ -71989,9 +71782,9 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
           tr.push({ p: hit4.p });
         }
         if (bad || tr[1].p.some((c2, i) => tr[2].p[i] === c2)) continue;
-        const dc = R.shuffle(K2.G.slice(0, 45)), sh3 = R.shuffle([0, 1, 2]);
+        const dc = R.shuffle(K2.G.slice(0, 45)), sh2 = R.shuffle([0, 1, 2]);
         tr.forEach((x, i) => {
-          x.s = sh3[i];
+          x.s = sh2[i];
         });
         const g = [...Array(SW2 * SH8).keys()].map((i) => cell[i] || dc[i % 45]), o = R.shuffle([0, 1, 2]);
         return { g, tr: o.map((i) => tr[i]), z: [...R.shuffle([0, 1, 2].filter((i) => o[i] !== 0)), o.indexOf(0)] };
@@ -72334,6 +72127,168 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     space: { cockpit: "たくさんのボタンに囲まれた、操縦席。", greenhouse: "丸いガラスの中に、小さな苗が並んでいる。", lab: "机の上に、試験管が並んでいる。", airlock: "分厚いハッチの横に、宇宙服が掛かっている。", mess: "長いテーブルに、人数分の食事が並んでいる。", dome: "大きな丸い窓の向こうに、青い地球が見える。", comms: "アンテナのついた通信機から、小さな音が聞こえる。", storage: "棚に、いろいろな色の箱がしまってある。", power: "大きな装置が、低い音をたてている。", deck: "手すりのある広い場所に、望遠鏡が立っている。" },
     station: { platform: "線路のわきに、ベンチがひとつ。落ち葉が積もっている。", path: "森の小道に、木の杭とロープが続いている。", wagon: "草に埋もれた、古い貨車。", crossing: "小さな踏切。遮断機は、上がったままだ。", shop: "古い木の商店。店先に、駄菓子が並んでいる。", timetable: "大きな時刻表の看板。字は、すっかり消えている。", watertower: "背の高い給水塔。はしごが掛かっている。", bridge: "谷にかかる、古い鉄橋。", stumps: "木を切った広場。切り株が、寄りそうように並んでいる。", signalhut: "線路わきの小さな信号小屋。となりに、腕木の信号が立っている。" }
   };
+
+  // src/cases/twist.js
+  function reachAll(g) {
+    const cell = {}, solved = /* @__PURE__ */ new Set();
+    g.puzzles.forEach((p2) => {
+      cell[p2.cell] = p2;
+    });
+    const shut2 = (c2) => {
+      const p2 = cell[c2];
+      return !!p2 && !!p2.lock && !p2.lock.every((x) => solved.has(x));
+    };
+    for (let r2 = 0; r2 < 20; r2++) {
+      const seen2 = /* @__PURE__ */ new Set([0]), q = [0];
+      while (q.length) {
+        const x = q.shift();
+        if (shut2(x)) continue;
+        g.map.edges.forEach(([a, b]) => {
+          const y = a === x ? b : b === x ? a : -1;
+          if (y >= 0 && !seen2.has(y)) {
+            seen2.add(y);
+            q.push(y);
+          }
+        });
+      }
+      const n = solved.size;
+      g.puzzles.forEach((p2) => {
+        if (seen2.has(p2.cell) && !shut2(p2.cell) && (p2.far == null || seen2.has(p2.far))) solved.add(p2.id);
+      });
+      if (solved.size === g.puzzles.length) return true;
+      if (solved.size === n) return false;
+    }
+    return false;
+  }
+  function placeFar(g, R, isFar) {
+    const cs2 = g.map.cells.filter((c2) => c2.kind !== "puzzle").map((c2) => c2.i), fs = g.puzzles.filter((p2) => p2.tier === "small" && isFar(p2));
+    g.farAll = fs;
+    for (let t = 0; t < 80; t++) {
+      const ns = R.shuffle(g.map.cells.filter((c2) => c2.kind === "npc").map((c2) => c2.i));
+      fs.forEach((p2, i) => {
+        p2.far = (ns.length ? ns : cs2)[i % (ns.length || cs2.length)];
+      });
+      if (reachAll(g)) return true;
+    }
+    return false;
+  }
+  var INNER = {
+    pip: { how: "道が立ち寄る部屋の札を、点の数だけ数えた字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。彫られた道は、場所から場所へ。小さな点は……その場所の札の字を、いくつめまで数えるか。読む順は、もう番号ではない。道のとおりだ。" },
+    ring: { how: "道が立ち寄る部屋の札を、黒い点は頭から、白い点はうしろから、その数だけ数えた字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。小さな点は、その場所の札の字を、いくつめまで数えるか。けれど、点には黒と白がある。……白いほうは、反対の端から数えたら、どうなるだろう。読む順は、もう番号ではない。道のとおりだ。" },
+    slot: { how: "道が立ち寄る部屋の札を、横に並んだマスと重ね、黒いマスに当たる字が、本当の答えだった。", clue: "この四角の並び、見おぼえがある。歩いてきた地図だ。道が立ち寄る所の、小さなマスの列。数えてみると、その場所の札の字の数と、ぴったり同じだ。読む順は、もう番号ではない。道のとおりだ。" },
+    turn: { how: "ただし、地図は回して彫ってあった。入口の印を合わせてから、道が立ち寄る部屋の札を、点の数だけ数えた字が、本当の答えだった。", clue: "四角の並びに、小さな門の印がひとつ。……入口だ。これは、歩いてきた地図を回したものだ。小さな点は、その場所の札の字を、いくつめまで数えるか。読む順は、もう番号ではない。道のとおりだ。" }
+  };
+  var readInner = (g, d = g.inner) => {
+    const byCell = {};
+    g.puzzles.filter((p2) => p2.tier === "small").forEach((p2) => {
+      byCell[p2.cell] = p2;
+    });
+    return d.st.map((s) => {
+      const a = [...(byCell[s.c] || { answer: "" }).answer];
+      return (s.b ? a[a.length - s.k] : a[s.k - 1]) || "";
+    }).join("");
+  };
+  function makeInner(g, C7, R, K2, len8, U0) {
+    const sm = g.puzzles.filter((p2) => p2.tier === "small"), ng = new Set(g.puzzles.map((p2) => p2.answer).concat([g.T, g.B]));
+    if (ng.has(U0) || !K2.ok(U0) || [...U0].length !== len8) return null;
+    for (let q = 0; q < 12; q++) {
+      const U2 = U0;
+      const st = [], go = (k) => {
+        if (k === [...U2].length) return true;
+        for (const p2 of R.shuffle(sm)) {
+          if (st.some((s) => s.c === p2.cell)) continue;
+          const at3 = R.shuffle([...p2.answer].map((c2, i) => c2 === [...U2][k] ? i + 1 : 0).filter(Boolean))[0];
+          if (!at3) continue;
+          st.push({ c: p2.cell, k: at3 });
+          if (go(k + 1)) return true;
+          st.pop();
+        }
+        return false;
+      };
+      if (!go(0)) continue;
+      const no = st.map((s) => sm.find((p2) => p2.cell === s.c).tag.no);
+      if (no.every((x, i) => !i || x > no[i - 1])) continue;
+      const kind = R.pick(Object.keys(INNER)), L2 = (c2) => [...sm.find((p2) => p2.cell === c2).answer].length;
+      if (kind === "ring") {
+        const w = R.shuffle(st.map((_, i) => i)), n = R.int(2, st.length - 2 || 1);
+        st.forEach((s, i) => {
+          if (w.indexOf(i) < n) {
+            s.b = 1;
+            s.k = L2(s.c) + 1 - s.k;
+          }
+        });
+      }
+      if (kind === "slot") st.forEach((s) => {
+        s.n = L2(s.c);
+      });
+      return { U: U2, st, kind, q: kind === "turn" ? R.int(1, 3) : 0 };
+    }
+    return null;
+  }
+  var kS = (b, w = 26) => `<svg viewBox="0 0 ${w} 18" width="${w}" height="18" aria-hidden="true">${b}</svg>`;
+  var kP = (n, f2) => Array.from({ length: n }, (_, i) => `<circle cx="${7 + i * 11}" cy="9" r="3.6" fill="${f2 ? "#fffaf0" : "#2b1d12"}" stroke="#2b1d12" stroke-width="1.6"/>`).join("");
+  var innerKey = (g) => {
+    const k = g.inner.kind, it = [[kS('<circle cx="13" cy="9" r="7" fill="none" stroke="#9a3b24" stroke-width="2.4"/>'), "はじまり"]];
+    if (k === "slot") it.push([kS([0, 1, 2].map((i) => `<rect x="${3 + i * 7}" y="5" width="6" height="8" fill="${i === 1 ? "#2b1d12" : "#fffaf0"}" stroke="#2b1d12"/>`).join("")), "読む字"]);
+    else it.push([kS(kP(2, 0)), "前から2つ目"]);
+    if (k === "ring") it.push([kS(kP(2, 1)), "後ろから2つ目"]);
+    if (k === "turn") it.push([kS('<path d="M6 16V8a7 7 0 0 1 14 0v8zM13 1.500V16" fill="none" stroke="#5d4a30" stroke-width="2"/>'), "入口"]);
+    return `<span class="cvkey">${it.map(([s, t]) => `<span>${s}<i>${t}</i></span>`).join("")}</span>`;
+  };
+  function innerSvg(g) {
+    const { map, inner } = g, S19 = 46, G3 = 20, P7 = 12, q = inner.q || 0;
+    const at3 = (c2) => {
+      const x = map.cells[c2], [r2, k] = q === 1 ? [x.c, map.H - 1 - x.r] : q === 2 ? [map.H - 1 - x.r, map.W - 1 - x.c] : q === 3 ? [map.W - 1 - x.c, x.r] : [x.r, x.c];
+      return [P7 + k * (S19 + G3) + S19 / 2, P7 + r2 * (S19 + G3) + S19 / 2];
+    };
+    const bb = [0, 1].map((k) => {
+      const v = map.cells.map((x) => at3(x.i)[k]);
+      return [Math.min(...v) - S19 / 2 - P7, Math.max(...v) + S19 / 2 + P7];
+    }), [bx, by] = bb.map((v) => v[0]), [bw, bh] = bb.map((v) => v[1] - v[0]);
+    const o = map.cells.map((x) => {
+      const [cx, cy] = at3(x.i);
+      return `<rect x="${cx - S19 / 2}" y="${cy - S19 / 2}" width="${S19}" height="${S19}" rx="9" fill="#e9dfc8" stroke="#8a7657" stroke-width="2"/>`;
+    });
+    if (q) {
+      const [cx, cy] = at3(0);
+      o.push(`<path d="M${cx - 9} ${cy + 13}V${cy - 3}a9 9 0 0 1 18 0V${cy + 13}zM${cx} ${cy - 12}V${cy + 13}" fill="none" stroke="#5d4a30" stroke-width="2.6"/>`);
+    }
+    const f14 = (v) => v.toFixed(1), stops2 = inner.st.map((s) => at3(s.c)), used = [];
+    inner.st.forEach((s, i) => {
+      if (!i) return;
+      const [ax, ay] = stops2[i - 1], [zx, zy] = stops2[i], dx = zx - ax, dy = zy - ay, l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l;
+      const best = [0, 26, -26, 46, -46, 66, -66].map((bend2) => {
+        const mx2 = (ax + zx) / 2 + nx * bend2, my2 = (ay + zy) / 2 + ny * bend2, la = Math.hypot(mx2 - ax, my2 - ay), lb = Math.hypot(zx - mx2, zy - my2), vx2 = (zx - mx2) / lb, vy2 = (zy - my2) / lb;
+        const sx2 = ax + (mx2 - ax) / la * 20, sy2 = ay + (my2 - ay) / la * 20, ex2 = zx - vx2 * 20, ey2 = zy - vy2 * 20, pts = Array.from({ length: 21 }, (_, k) => {
+          const t = k / 20, u2 = 1 - t;
+          return [u2 * u2 * sx2 + 2 * u2 * t * mx2 + t * t * ex2, u2 * u2 * sy2 + 2 * u2 * t * my2 + t * t * ey2];
+        });
+        let bad = Math.abs(bend2) * 0.05;
+        pts.forEach(([x, y], k) => {
+          if (x < bx + 5 || y < by + 5 || x > bx + bw - 5 || y > by + bh - 5) bad += 50;
+          stops2.forEach(([cx, cy], n) => {
+            if (n !== i && n !== i - 1 && Math.hypot(x - cx, y - cy) < 19) bad += 20;
+          });
+          map.cells.forEach((c2) => {
+            const [cx, cy] = at3(c2.i);
+            if (!stops2.some((q2) => q2[0] === cx && q2[1] === cy) && Math.abs(x - cx) < S19 / 2 && Math.abs(y - cy) < S19 / 2) bad += 1;
+          });
+          if (used.some(([a, b]) => Math.hypot(x - a, y - b) < 7)) bad += k < 3 || k > 17 ? 4 : 1.5;
+        });
+        return { bad, mx: mx2, my: my2, sx: sx2, sy: sy2, ex: ex2, ey: ey2, vx: vx2, vy: vy2, pts };
+      }).sort((a, b) => a.bad - b.bad)[0], { mx, my, sx, sy, ex, ey, vx, vy } = best;
+      used.push(...best.pts);
+      o.push(`<path d="M${f14(sx)} ${f14(sy)}Q${f14(mx)} ${f14(my)} ${f14(ex)} ${f14(ey)}" fill="none" stroke="#9a3b24" stroke-width="3.2" stroke-linecap="round"/><path d="M${f14(ex)} ${f14(ey)}l${f14(-vx * 9 - vy * 6)} ${f14(-vy * 9 + vx * 6)}M${f14(ex)} ${f14(ey)}l${f14(-vx * 9 + vy * 6)} ${f14(-vy * 9 - vx * 6)}" stroke="#9a3b24" stroke-width="3.2" stroke-linecap="round"/>`);
+    });
+    const PIP2 = { 1: [[0, 0]], 2: [[-6, 0], [6, 0]], 3: [[-7, 5], [7, 5], [0, -6]], 4: [[-6, -6], [6, -6], [-6, 6], [6, 6]], 5: [[-7, -7], [7, -7], [-7, 7], [7, 7], [0, 0]], 6: [[-6, -9], [6, -9], [-6, 0], [6, 0], [-6, 9], [6, 9]] };
+    inner.st.forEach((s, i) => {
+      const [cx, cy] = at3(s.c);
+      if (!i) o.push(`<circle cx="${cx}" cy="${cy}" r="${s.n ? 20.5 : 17}" fill="none" stroke="#9a3b24" stroke-width="2.5"/>`);
+      if (s.n) for (let j = 0; j < s.n; j++) o.push(`<rect x="${(cx + (j - s.n / 2) * 6.6 + 0.6).toFixed(1)}" y="${cy - 3.6}" width="5.4" height="7.2" fill="${j === s.k - 1 ? "#2b1d12" : "#fffaf0"}" stroke="#2b1d12" stroke-width="1.1"/>`);
+      else PIP2[s.k].forEach(([x, y]) => o.push(`<circle cx="${cx + x}" cy="${cy + y}" r="${s.b ? 3.7 : 4.4}" fill="${s.b ? "#fffaf0" : "#2b1d12"}" stroke="#2b1d12" stroke-width="${s.b ? 1.7 : 0}"/>`));
+    });
+    return `<svg class="cs-svg inner${bw > bh ? " wide" : bh > bw * 2 ? " tall" : ""}" viewBox="${bx} ${by} ${bw} ${bh}" width="${bw}" height="${bh}" role="img" aria-label="四角のならびの上に、矢印の道と、${inner.kind === "slot" ? "小さなマスの列" : inner.kind === "ring" ? "黒い点と白い点" : "点"}が彫ってある${q ? "。門の印がひとつ" : ""}">${o.join("")}</svg>`;
+  }
 
   // src/cases/museum.js
   var museum_default = {
@@ -76842,8 +76797,8 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
   var CASES = Object.fromEntries(Object.entries({ museum: museum_default, school: school_default, station: station_default, ship: ship_default, library: library_default, park: park_default, mansion: mansion_default, study: study_default, atelier: atelier_default, aquarium: aquarium_default, lighthouse: lighthouse_default, onsen: onsen_default, shotengai: shotengai_default, space: space_default, cafe: cafe_default }).filter(([, c2]) => c2).map(([k, c2]) => [k, { ...withReads(c2), bad: BAD[k], tales: (TALES[k] || []).map((t) => makeTale(c2, t)) }]));
   var caseOf = (stageId, o = {}) => o.mode === "coop" || o.plan || o.memoT ? null : CASES[String(stageId)] || null;
   var mechOf = (p2) => MECH[p2.typeId.replace(/^case_/, "")];
-  var G503 = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん";
-  var kanaNo = (c2) => G503.indexOf(c2);
+  var G502 = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん";
+  var kanaNo = (c2) => G502.indexOf(c2);
   var noOf = (C7, rule2, k, B2) => {
     const f2 = C7.rules[rule2].no;
     return f2 ? f2(k, [...B2], kanaNo) : k + 1;
@@ -76932,19 +76887,6 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
   var groupsOf = (m) => [lookOf(m), trickOf(m)].filter(Boolean);
   var LV3 = { intro: 1, easy: 2, normal: 3, hard: 4, master: 5 };
   var isMust = (r2, rule2) => r2.must === true || r2.must === rule2;
-  var canTwist = (g, cx, R) => {
-    const m = MECH[g.r.mech];
-    if (m.far) return false;
-    for (let q = 0; q < 4; q++) {
-      const tw = makeTwist(g.w, R, cx.K);
-      if (!tw || !m.ok(tw.mid, cx)) continue;
-      const d = m.gen(tw.mid, R, cx, 4, g.r.th || {});
-      if (!d) continue;
-      const s = m.solve(d, cx);
-      if (s.length === 1 && s[0] === tw.mid) return true;
-    }
-    return false;
-  };
   function generateCase(C0, seed, ctx, opts = {}) {
     for (let u2 = 0; u2 < 5; u2++) {
       const g = makeCase(C0, seed, ctx, opts, u2);
@@ -77036,34 +76978,23 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       if (t < 60 && lv >= 4 && !show3.some((g2) => g2.r.up === lv)) continue;
       const puzzles = [];
       let bad = false;
-      const twR = createRng(`${seed}:${C7.id}:tw:${t}`), twAt = /* @__PURE__ */ new Set(), twKeys = [];
-      if (lv >= 4) twR.shuffle(show3.map((_, i) => i).filter((i) => !isMust(show3[i].r, rule2) && show3[i].r.mech !== "doll" && show3[i].r.mech !== C7.key)).forEach((i) => {
-        if (twAt.size < 2 && canTwist(show3[i], cx, twR)) twAt.add(i);
-      });
-      if (lv >= 4 && twAt.size < 2) continue;
       show3.forEach((g2, i) => {
         if (bad) return;
         const m = MECH[g2.r.mech], id2 = "p" + String(i + 1).padStart(2, "0");
-        let d = null, tw = null, hs = null;
+        let d = null, hs = null;
         for (let r2 = 0; r2 < 14 && !d; r2++) {
-          const R = createRng(`${seed}:${C7.id}:${id2}:${r2}`);
-          tw = twAt.has(i) ? makeTwist(g2.w, R, K2, twKeys, lv) : null;
-          if (twAt.has(i) && !tw) continue;
-          const w = tw ? tw.mid : g2.w;
-          if (tw && !m.ok(w, cx)) continue;
+          const R = createRng(`${seed}:${C7.id}:${id2}:${r2}`), w = g2.w;
           d = m.gen(w, R, cx, lv, g2.r.th || {});
           if (!d) continue;
           const s = m.solve(d, cx);
           hs = easyHints(g2.r, d, g2.w, lv);
-          if (tw) hs = twistHints(m.hints(d, w, g2.r.th || {}).slice(0, 2).concat([head(g2.w)]), tw);
-          if (s.length !== 1 || s[0] !== w || m.view(d, { esc: String }, g2.r.th || {}).replace(/<[^>]*>/g, "").includes(g2.w) || seenPlain(m, d, g2.w, g2.r.th || {}) || tw && seenPlain(m, d, w, g2.r.th || {}) || inHints(hs, g2.w)) d = null;
+          if (s.length !== 1 || s[0] !== w || m.view(d, { esc: String }, g2.r.th || {}).replace(/<[^>]*>/g, "").includes(g2.w) || seenPlain(m, d, g2.w, g2.r.th || {}) || inHints(hs, g2.w)) d = null;
         }
         if (!d) {
           bad = true;
           return;
         }
-        if (tw) twKeys.push(tw.key);
-        puzzles.push({ id: id2, typeId: "case_" + g2.r.mech, tier: "small", data: d, answer: g2.w, page: i + 1, title: g2.r.name, room: g2.r, tag: { word: g2.w, no: g2.no, stamp: [...B2][g2.no - 1] }, hints: hs, ...tw ? { tw } : {} });
+        puzzles.push({ id: id2, typeId: "case_" + g2.r.mech, tier: "small", data: d, answer: g2.w, page: i + 1, title: g2.r.name, room: g2.r, tag: { word: g2.w, no: g2.no, stamp: [...B2][g2.no - 1] }, hints: hs });
       });
       if (bad) continue;
       const wheel = C7.wheel ? P7.shuffle([...new Set(B2)].concat(P7.shuffle(K2.G.slice(0, 45).filter((c2) => !B2.includes(c2))).slice(0, 12 - new Set(B2).size))) : null;
@@ -77106,12 +77037,13 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       const map = makeMap(P7, puzzles, null), usedArt = new Set(puzzles.map((p2) => p2.room.art));
       const g = { case: C7.id, C: C7, rule: rule2, seed, d: D3, lv, hidden: true, n, m: 1, H: "CASE", T: T4, B: B2, mids: [code2], smalls: sm.map((p2) => p2.answer), puzzles, flow: "explore", map, usedArt, k: !!ctx.k, coopRule: [], hiddenHints: [], hiddenRelated: ids, ...teeth2 ? { teeth: teeth2 } : {} };
       g.how = four(C7.how[rule2].replace(C7.rule[rule2], () => ruleText(g)), n);
-      g.finalHints = lv >= 4 ? [] : doorHints(g, C7.finalHints[rule2].map((t2) => four(t2, n))).concat([`${head(T4)}`]);
+      g.finalHints = doorHints(g, C7.finalHints[rule2].map((t2) => four(t2, n))).concat([`${head(T4)}`]);
       if (lv >= 5) {
         g.inner = makeInner(g, C7, createRng(`${seed}:${C7.id}:inner:${t}`), K2, n, U0);
         if (!g.inner) continue;
-        if (!(g.slips = placeSlips(g, createRng(`${seed}:${C7.id}:slips`), (p2) => !!mechOf(p2).far))) continue;
+        if (!placeFar(g, createRng(`${seed}:${C7.id}:slips`), (p2) => !!mechOf(p2).far)) continue;
         g.how = (/本当の答えになる。$/.test(g.how) ? g.how.replace(/本当の答えになる。$/, `「${T4}」になる。けれど、それも、まだ途中。`) : `${g.how}けれど、その言葉「${T4}」も、まだ途中。`) + `飾り彫りは、歩いてきた地図。${INNER[g.inner.kind].how}`;
+        g.finalHints = ["扉の飾り彫りは、歩いてきた地図。道が立ち寄る所の、札の言葉を見る。", INNER[g.inner.kind].clue, `${head(g.inner.U)}`];
       }
       if (verifyCase(g, cx).length) continue;
       return g;
@@ -77123,12 +77055,11 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     const gs = sm.flatMap((p2) => groupsOf(p2.typeId.slice(5)));
     if (new Set(gs).size !== gs.length) err.push("似た見た目の謎が重なる " + sm.map((p2) => p2.typeId.slice(5)).join());
     sm.forEach((p2) => {
-      let s = mechOf(p2).solve(p2.data, cx);
-      if (p2.tw && s.length === 1) s = s[0] === p2.tw.mid ? twistOut(p2.tw, s[0]) : [];
+      const s = mechOf(p2).solve(p2.data, cx);
       if (s.length !== 1 || s[0] !== p2.answer) err.push(`${p2.id} ${p2.typeId} ${s.join(",")}/${p2.answer}`);
       if (p2.hints.length !== 3) err.push("ヒント " + p2.id);
     });
-    if (g.puzzles.some((p2) => inHints(p2.hints, p2.answer)) || inHints(g.finalHints, g.T)) err.push("ヒントに答えが出ている");
+    if (g.puzzles.some((p2) => inHints(p2.hints, p2.answer)) || inHints(g.finalHints, g.T) || g.inner && inHints(g.finalHints, g.inner.U)) err.push("ヒントに答えが出ている");
     const so = m1.data.seq ? [m1.data.seq] : orderSols(m1.data.ids, m1.data.clues);
     if (so.length !== 1) return err.concat(["日誌の答えが" + so.length + "通り"]);
     const no = {};
@@ -77143,7 +77074,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     const ws = byNo.map((p2) => p2.answer);
     if (readT(C7, g.rule, ws, g.B) !== g.T) err.push("裏の答え");
     if (g.inner && (readInner(g) !== g.inner.U || [g.T, g.B].includes(g.inner.U))) err.push("奥の扉の答え");
-    if (g.slips && (g.slips.length !== sm.filter((p2) => p2.tw).length || new Set(g.slips.map((s) => s.seal)).size !== g.slips.length || !reachAll(g, Object.fromEntries(g.slips.map((s) => [s.id, s.c]))))) err.push("紙切れの置き場所");
+    if (g.farAll && g.farAll.length && !reachAll(g)) err.push("手がかりへ行けない");
     const all = new Set(g.puzzles.map((p2) => p2.answer));
     if (all.has(g.T) || g.T === g.B) err.push("答えの重なり");
     Object.keys(C7.rules).forEach((r2) => {
@@ -77225,7 +77156,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       h.found = (S19.seen || [0]).includes(p2.far);
       h.scene = farScene(A3, p2);
     }
-    if (p2.tier === "small") return `<div class="cs">${mechOf(p2).view(p2.data, h, p2.room.th || {})}</div>${p2.tw ? twistHtml(p2.tw, esc11) : ""}`;
+    if (p2.tier === "small") return `<div class="cs">${mechOf(p2).view(p2.data, h, p2.room.th || {})}</div>`;
     if (p2.tier === "mid" && p2.data.seq) return `<div class="cs"><p class="cs-say">${esc11(G3.lv === 1 && C7.midEasy || C7.midAsk)}</p>${G3.lv > 1 && C7.midIntro ? `<p class="cs-pre">${esc11(C7.midIntro)}</p>` : ""}
       <div class="cs-nos cs-night${C7.trace ? " day" : ""}" data-n="${p2.digits}">${p2.data.ids.map((id2) => {
       const q = G3.puzzles.find((x) => x.id === id2);
@@ -77285,8 +77216,8 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
   var left2 = (S19, p2, W10) => !!(p2 && S19.solved[p2.id] && W10.items[p2.id] && !haveItem(S19, p2.id));
   var markOf = (S19, p2, W10) => !p2 || p2.noans && done2(S19, p2) ? "" : left2(S19, p2, W10) ? '<i class="mk get" aria-hidden="true">✦</i>' : done2(S19, p2) ? '<i class="mk ok" aria-hidden="true">✓</i>' : !ready(S19, p2) ? '<i class="mk lk" aria-hidden="true">🔒</i>' : '<i class="mk q" aria-hidden="true">!</i>';
   var stepsOf = (ST2) => {
-    const sh3 = ST2 && ST2.shift;
-    return !sh3 ? [] : Array.isArray(sh3) ? sh3 : [sh3];
+    const sh2 = ST2 && ST2.shift;
+    return !sh2 ? [] : Array.isArray(sh2) ? sh2 : [sh2];
   };
   function shiftCount(A3) {
     const st = stepsOf(A3.ST);
@@ -77303,9 +77234,9 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     return r2 ? stepsOf(A3.ST)[r2 - 1] : null;
   }
   function stOf(A3) {
-    const sh3 = shiftOn(A3);
-    if (!sh3) return A3.ST;
-    return { ...A3.ST, art: { ...A3.ST.art, dir: "assets/art/" + sh3.to, share: A3.ST.art.share || A3.ST.id } };
+    const sh2 = shiftOn(A3);
+    if (!sh2) return A3.ST;
+    return { ...A3.ST, art: { ...A3.ST.art, dir: "assets/art/" + sh2.to, share: A3.ST.art.share || A3.ST.id } };
   }
   function arriveHtml(A3, i) {
     const { G: G3, esc: esc11 } = A3, ST2 = stOf(A3), W10 = worldOf(G3, A3.ST), ar = W10.area[i];
@@ -77496,7 +77427,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     if (here.kind !== "puzzle") {
       canTalk = true;
       const npc = ar.npc || {};
-      hereH += `<div class="scenebox fit"><div class="fitin"><div class="sprite${dim(ST2, ar) ? " dim" : ""}" data-around="1">${backOf(ST2, ar, S19.night).replace("</span></span>", `${marksAt(A3, S19.pos)}</span></span>`)}${noProp(ST2, ar) || ar.bg && !hasBackdrop(ar.bg) ? "" : `<span class="bgart">${artHtml(ST2, ar.art, ar.icon)}</span>`}<button type="button" class="who${["cat", "mocha"].includes(npc.art) ? " low" : ""}${flip4(ST2, ar)}" data-cmd="talk" aria-label="${esc11(npc.name || "人")}に話しかける">${npcStandHtml(ST2, npc, !(S19.talk && S19.talk[S19.pos]))}</button></div>${G3.case && !noProp(ST2, ar) && ar.bg && !hasBackdrop(ar.bg) ? `<span class="placeart">${artHtml(ST2, ar.art, ar.icon)}</span>` : ""}<p class="desc">${esc11(ar.desc)}</p>${slipsAt(G3, [S19.pos], esc11)}${sheetsAt(G3, [S19.pos])}</div></div>`;
+      hereH += `<div class="scenebox fit"><div class="fitin"><div class="sprite${dim(ST2, ar) ? " dim" : ""}" data-around="1">${backOf(ST2, ar, S19.night).replace("</span></span>", `${marksAt(A3, S19.pos)}</span></span>`)}${noProp(ST2, ar) || ar.bg && !hasBackdrop(ar.bg) ? "" : `<span class="bgart">${artHtml(ST2, ar.art, ar.icon)}</span>`}<button type="button" class="who${["cat", "mocha"].includes(npc.art) ? " low" : ""}${flip4(ST2, ar)}" data-cmd="talk" aria-label="${esc11(npc.name || "人")}に話しかける">${npcStandHtml(ST2, npc, !(S19.talk && S19.talk[S19.pos]))}</button></div>${G3.case && !noProp(ST2, ar) && ar.bg && !hasBackdrop(ar.bg) ? `<span class="placeart">${artHtml(ST2, ar.art, ar.icon)}</span>` : ""}<p class="desc">${esc11(ar.desc)}</p>${sheetsAt(G3, [S19.pos])}</div></div>`;
       if (here.kind === "start") hereH += `<div class="row"><button type="button" class="wide" data-pane="final">${esc11(ST2.finalTitle)}を見る</button></div>`;
       if (A3.canAsk && ar.npc) hereH += `<div class="row askrow"><button type="button" data-ask="${S19.pos}">${esc11(ar.npc.name)}と話しこむ</button></div>`;
     } else if (!isOpen(S19, p2)) {
@@ -77570,13 +77501,13 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     if (ev.k === "use" && ev.t) return { key: "use" + ev.n, lines: lines3(ev.t) };
     if (ev.k === "solve" && S19.lastSolved && S19.justGot) {
       const p2 = G3.puzzles.find((q) => q.id === S19.lastSolved);
-      const sh3 = shiftOn(A3), rc = shiftCount(A3);
-      if (sh3 && (rc > (S19.shiftN || 0) || S19.shiftAt === ev.n)) {
-        if (rc > (S19.shiftN || 0) && sh3.night != null) S19.night = !!sh3.night;
+      const sh2 = shiftOn(A3), rc = shiftCount(A3);
+      if (sh2 && (rc > (S19.shiftN || 0) || S19.shiftAt === ev.n)) {
+        if (rc > (S19.shiftN || 0) && sh2.night != null) S19.night = !!sh2.night;
         S19.shiftN = rc;
         S19.shiftAt = ev.n;
       }
-      const shL = sh3 && S19.shiftAt === ev.n ? [{ t: sh3.line }] : [];
+      const shL = sh2 && S19.shiftAt === ev.n ? [{ t: sh2.line }] : [];
       if (G3.case) return { key: "solve" + ev.n, lines: afterLines(G3, p2, S19).flatMap((l) => lines3(l.t, l.who)).concat(W10.items[p2.id] ? [{ t: "小箱が開いている。" }] : []) };
       return { key: "solve" + ev.n, lines: [{ who: "手帳", t: `「${titleOf(A3.G, p2)}」、解けた。手帳に書いておこう。` }].concat(W10.items[p2.id] ? [{ t: "小箱が開いている。" }] : []).concat(shL).concat(lines3(ST2.announceLines[solvedN % ST2.announceLines.length], ST2.announce)) };
     }
@@ -77848,7 +77779,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     ${S19.mode === "solo" && G3.case ? "" : `<p class="small center soft seedline">種 ${esc11(S19.seed)}　${DIFF_NAME[S19.d] || ""}${S19.mode !== "solo" ? "　" + { race: "早解き対戦", coop: "協力" }[S19.mode] + " " + S19.n + "人・" + S19.p + "番" : ""}${S19.k ? "　知識あり" : ""}</p>`}
     </div></div>
     <div class="ans"><input id="in-final" autocomplete="off" placeholder="${G3.case ? "合言葉" : "答え"}" enterkeyhint="done" aria-label="${G3.case ? `${esc11(ST2.finalTitle)}に伝える合言葉` : `${esc11(ST2.finalTitle)}の答え`}"><button class="hold" id="bFinal"><span>答える</span></button></div>
-    <p class="fb" id="fb-final"></p>
+    <p class="fb" id="fb-final"></p>${S19.mode === "solo" && G3.case ? '<p class="center"><button type="button" class="hbtn quiet" data-reveal>答え合わせ</button></p>' : ""}
   </section>`;
   }
   var carveBigHtml = (A3) => `<div class="win cvwin"><div class="carve">${innerSvg(A3.G)}${innerKey(A3.G)}</div><div class="cvtags">${A3.G.puzzles.filter((p2) => p2.tier === "small").map((p2) => `<span><small>${A3.esc(p2.room.short)}</small><b>${A3.S.solved[p2.id] ? A3.esc(p2.answer) : "？"}</b></span>`).join("")}</div><button type="button" class="close" data-close aria-label="閉じる">✕</button></div>`;
@@ -77928,7 +77859,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     const rest = solved.filter((p2) => !pins.includes(p2.id));
     return `${pinned.length ? `<div class="compare n${pinned.length}">${pinned.map((p2) => `<div class="pane">${cardHtml(A3, p2, true)}</div>`).join("")}</div>` : ""}
     <div class="story"><div class="mk">${A3.icon}</div>${ST2.sub ? `<p class="small center soft">${esc11(ST2.sub)}</p>` : ""}${ST2.prologue.map((t) => `<p>${esc11(t)}</p>`).join("")}</div>
-    ${G3.case ? `<div class="kizuki"><b>あつめた${esc11(G3.C.tagName)}</b>${tagsHtml(A3)}${G3.slips ? `<b>ひろった紙切れ</b>${slipsAt(G3, S19.seen || [0], esc11) + sheetsAt(G3, S19.seen || [0]) || '<p class="small soft">まだ無い。</p>'}` : ""}${(S19.falses || []).length ? `<b>偽りの結末で、気づいたこと</b>${S19.falses.map((v) => `<p>${esc11(falseClue(G3, v))}</p>`).join("")}` : ""}${S19.solved.b1 ? openLines(G3).map((t) => `<p>${esc11(t)}</p>`).join("") : ""}</div>` : ""}
+    ${G3.case ? `<div class="kizuki"><b>あつめた${esc11(G3.C.tagName)}</b>${tagsHtml(A3)}${G3.farAll && G3.farAll.length ? `<b>ひろった紙切れ</b>${sheetsAt(G3, S19.seen || [0]) || '<p class="small soft">まだ無い。</p>'}` : ""}${(S19.falses || []).length ? `<b>偽りの結末で、気づいたこと</b>${S19.falses.map((v) => `<p>${esc11(falseClue(G3, v))}</p>`).join("")}` : ""}${S19.solved.b1 ? openLines(G3).map((t) => `<p>${esc11(t)}</p>`).join("") : ""}</div>` : ""}
     ${G3.hidden && !G3.case ? `<div class="kizuki"><b>気になったこと</b><ul>${[ST2.foreshadow && ST2.foreshadow.plant].concat(solved.filter((p2) => p2.note).map((p2) => p2.note)).filter(Boolean).map((t) => `<li>${esc11(t)}</li>`).join("")}</ul></div>` : ""}
     ${rest.map((p2) => cardHtml(A3, p2, true)).join("")}
     ${G3.H === "HP" && G3.partTable ? `<div class="ptab"><p class="small center soft">道具箱の目録。</p><div class="ptrow">${G3.partTable.map((r2) => `<span class="ptc">${spr(r2.part, 34)}<b>${esc11(r2.ch)}</b></span>`).join("")}</div></div>` : ""}
@@ -78105,6 +78036,8 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
     return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0");
   };
   var FLOW_NAME = { "": "物語", mix: "寄せ集めの謎", explore: "広い舞台を歩く", room: "部屋を調べる", page: "謎だけ解く" };
+  var KEY_SLOTS = "nazo.v7.slots";
+  var KEY_BOARD = "nazo.v7.boards";
   var KEY_CASEH = "nazo.v6.caseHist";
   var KEY_HINT = "nazo.v6.hintMax";
   var KEY_DIFF = "nazo.v6.diff";
@@ -78207,18 +78140,135 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       if (v.st && !stages.some((s) => s.id === v.st)) return null;
       return v;
     }
+    const doing = (v) => v && !["true", "open"].includes(v.result), slots2 = () => {
+      const l = store.get(KEY_SLOTS, []);
+      return Array.isArray(l) ? l.filter((v) => savedOk(v) && doing(v)) : [];
+    };
+    function stash() {
+      const v = savedOk(store.get(KEY_SAVE, null));
+      if (!doing(v) || !v.introSeen) return;
+      if (!v.hiddenAt) v.hiddenAt = Date.now();
+      store.set(KEY_SLOTS, [v, ...slots2().filter((x) => x.bid !== v.bid || !v.bid)].slice(0, 12));
+      store.set(KEY_SAVE, null);
+    }
+    function resume(v) {
+      const cur = savedOk(store.get(KEY_SAVE, null)), same2 = (x) => x.seed === v.seed && x.start === v.start;
+      if (!cur || !same2(cur)) {
+        stash();
+        store.set(KEY_SLOTS, slots2().filter((x) => !same2(x)));
+      }
+      A3.S = v;
+      if (v.hiddenAt) {
+        if (!v.paused) v.start += Date.now() - v.hiddenAt;
+        v.hiddenAt = 0;
+      }
+      load();
+    }
+    const hash = (s) => {
+      let h = 5381;
+      for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0;
+      return h;
+    };
+    ["pointerdown", "input", "click", "keydown"].forEach((e2) => root2.addEventListener(e2, (ev2) => {
+      const f2 = ev2.target.closest && ev2.target.closest(".cscard:not(.solved) .fitin");
+      if (f2) f2.__touched = true;
+    }, true));
+    function keepBoards(toDisk) {
+      const S19 = A3.S;
+      if (!S19 || !S19.bid) return;
+      const M = A3.boards && A3.boards.id === S19.bid ? A3.boards : A3.boards = { id: S19.bid, m: { ...(store.get(KEY_BOARD, {}) || {})[S19.bid] || {} }, n: {} };
+      root2.querySelectorAll(".cscard:not(.solved) .fitin").forEach((f2) => {
+        if (!f2.__touched || f2.__src == null) return;
+        const id2 = f2.closest(".cscard").id;
+        M.n[id2] = [f2.__src, f2];
+        f2.querySelectorAll("input").forEach((i) => {
+          if (/checkbox|radio/.test(i.type)) i.toggleAttribute("checked", i.checked);
+          else i.setAttribute("value", i.value);
+        });
+        if (f2.innerHTML.length < 2e5) M.m[id2] = [f2.__src, f2.innerHTML];
+      });
+      Object.keys(M.m).forEach((k) => {
+        if (S19.solved[k.slice(2)]) {
+          delete M.m[k];
+          delete M.n[k];
+        }
+      });
+      if (toDisk) {
+        const live2 = new Set(slots2().map((x) => x.bid).concat(S19.bid)), all = store.get(KEY_BOARD, {}) || {};
+        Object.keys(all).forEach((k) => {
+          if (!live2.has(k)) delete all[k];
+        });
+        if (doing(S19)) all[S19.bid] = M.m;
+        else delete all[S19.bid];
+        store.set(KEY_BOARD, all);
+      }
+    }
+    function putBoards() {
+      const S19 = A3.S, M = A3.boards && A3.boards.id === S19.bid ? A3.boards : null;
+      root2.querySelectorAll(".cscard:not(.solved) .fitin").forEach((f2) => {
+        const id2 = f2.closest(".cscard").id, src = hash(f2.innerHTML);
+        f2.__src = src;
+        if (!M) return;
+        const n = M.n[id2], m = M.m[id2];
+        if (n && n[0] === src) f2.replaceWith(n[1]);
+        else if (m && m[0] === src) {
+          f2.innerHTML = m[1];
+          f2.__touched = true;
+        }
+      });
+    }
     function begin(P7, fresh, signal, gate) {
       const saved = savedOk(store.get(KEY_SAVE, null)), env = P7.env || {};
       if (!fresh && saved && !saved.memoT && saved.seed === P7.seed && saved.mode === P7.mode && saved.p === P7.p && saved.d === P7.d && !!saved.k === !!P7.k && (saved.f || "") === (P7.f || "") && (saved.st || "") === (P7.st || "") && JSON.stringify(saved.plan || null) === JSON.stringify(P7.plan || null) && envKey(saved.env) === envKey(env)) A3.S = saved;
       else {
+        stash();
         const mm = memo2(), memoT = P7.mode === "solo" && mm.useT && mm.word ? mm.word : "";
-        A3.S = { seed: P7.seed, mode: P7.mode, n: P7.n, p: P7.p, d: P7.d, k: !!P7.k, f: P7.f || "", st: P7.st || "", auto: !!P7.auto && P7.mode === "solo", plan: P7.plan || null, env: { device: env.device || "", earphone: !!env.earphone, sense: env.sense || "" }, memoT, storyId: null, solved: {}, hint: {}, tries: {}, wrong: 0, fails: 0, finalHint: 0, start: Date.now(), end: 0, result: null, view: "page", pins: [], late: false };
+        A3.S = { bid: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), seed: P7.seed, mode: P7.mode, n: P7.n, p: P7.p, d: P7.d, k: !!P7.k, f: P7.f || "", st: P7.st || "", auto: !!P7.auto && P7.mode === "solo", plan: P7.plan || null, env: { device: env.device || "", earphone: !!env.earphone, sense: env.sense || "" }, memoT, storyId: null, solved: {}, hint: {}, tries: {}, wrong: 0, fails: 0, finalHint: 0, start: Date.now(), end: 0, result: null, view: "page", pins: [], late: false };
       }
       load(gate ? signal : null, gate);
+    }
+    const FACES = ['400 16px "Zen Kaku Gothic New"', '700 16px "Zen Kaku Gothic New"', '400 16px "Zen Old Mincho"', '700 16px "Zen Old Mincho"'];
+    function faces(txt3, ms) {
+      const F = document.fonts;
+      try {
+        if (!F || !F.load || !F.check || FACES.every((f2) => F.check(f2, txt3))) return null;
+      } catch (e2) {
+        return null;
+      }
+      return Promise.race([Promise.all(FACES.map((f2) => F.load(f2, txt3).catch(() => 0))), new Promise((r2) => setTimeout(r2, ms))]);
+    }
+    function textsOf(...os) {
+      const cs2 = new Set("あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽっゃゅょ、。「」？！ー…0123456789答合見取図手帳表紙文字残謎扉部屋中鍵入地調話場所"), seen2 = /* @__PURE__ */ new Set();
+      const go = (o, d) => {
+        if (typeof o === "string") {
+          if (o.length < 4e3) {
+            for (const c2 of o) if (c2 > "⿿") cs2.add(c2);
+          }
+        } else if (o && typeof o === "object" && d < 7 && !seen2.has(o)) {
+          seen2.add(o);
+          for (const k of Object.keys(o)) if (k !== "tales") go(o[k], d + 1);
+        }
+      };
+      os.forEach((o) => go(o, 0));
+      return [...cs2].join("");
+    }
+    function show3(S19) {
+      const w = faces(textsOf(A3.ST, A3.G.C, A3.G.puzzles, S19.plan), 2500);
+      if (!w) {
+        A3.wait = null;
+        return render();
+      }
+      root2.innerHTML = '<div class="loadnote" role="status"><div class="spin" aria-hidden="true"></div><p>謎を組み立て中…</p></div>';
+      A3.wait = w.then(() => {
+        if (A3.S === S19 && root2.querySelector(".loadnote")) render();
+      });
     }
     function load(signal, gate) {
       const S19 = A3.S;
       A3.P = { plan: S19.plan || null, seed: S19.seed, mode: S19.mode, n: S19.n, p: S19.p, d: S19.d, k: !!S19.k, f: S19.f || "", st: S19.st || "", env: S19.env || {}, debug: !!(typeof location !== "undefined" && /[?&]debug=1/.test(location.search)) };
+      if (!S19.bid) S19.bid = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      A3.boards = null;
+      keepBoards();
       A3.pane = null;
       A3.back = null;
       A3.msg = null;
@@ -78277,6 +78327,8 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       A3.ST = composeStory(varyStage(list.find((s) => s.id === S19.storyId), S19.seed), data.story.parts, S19.seed, S19.storyPick);
       A3.ST = withForeshadow(A3.ST, foreshadowOf(A3.G));
       if (A3.G.case) A3.ST = caseStory(A3.ST, A3.G);
+      S19.ti = A3.ST.title;
+      S19.all = A3.G.puzzles.length;
       if (S19.plan && S19.plan.title) A3.ST.title = S19.plan.title;
       A3.ST.prologue = (A3.renew ? ["この回の謎は、新しく書き直されました。はじめのページから、もう一度どうぞ。"] : []).concat(S19.plan && S19.plan.intro ? S19.plan.intro : []).concat(A3.ST.prologue).map((t) => fill(t, A3.G));
       document.body.dataset.theme = A3.ST.id;
@@ -78292,12 +78344,12 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
           if (A3.S !== S19 || !gate(story)) return;
           if (story) S19.ai = story;
           save();
-          render();
+          show3(S19);
         });
         return;
       }
       save();
-      render();
+      show3(S19);
       if (AI.on() && !S19.extra && !Object.keys(S19.solved).length) AI.extraStory(A3.ST.title).then((t) => {
         if (t && A3.S === S19) {
           S19.extra = t;
@@ -78314,12 +78366,21 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       if (A3.S && A3.G && !A3.S.result && root2.querySelector(".game")) render();
     });
     function cover() {
+      if (A3.S && root2.querySelector(".game")) {
+        if (doing(A3.S)) {
+          keepDrafts();
+          keepBoards(true);
+          if (!A3.S.hiddenAt) A3.S.hiddenAt = Date.now();
+        }
+        save();
+        A3.S = null;
+      }
       delete document.body.dataset.theme;
       SND2.stop();
       clearInterval(timer);
       clearTimeout(nudge);
       nudge = 0;
-      const sv2 = savedOk(store.get(KEY_SAVE, null)), hist = store.get(KEY_HIST, []).slice(-5).reverse(), ai = AI.cfg(), mm = memo2(), es = envSet();
+      const sv0 = savedOk(store.get(KEY_SAVE, null)), conts = (doing(sv0) ? [sv0] : []).concat(slots2()), hist = store.get(KEY_HIST, []).slice(-5).reverse(), ai = AI.cfg(), mm = memo2(), es = envSet();
       const sheet = (id2, title, body) => `<div class="sheet" id="sh-${id2}" hidden role="dialog" aria-modal="true" aria-label="${title}"><div class="win sheetwin"><header><h2>${title}</h2><button class="close" data-close aria-label="閉じる">✕</button></header><div class="sheetbody">${body}</div></div></div>`;
       const help = `<div class="help"><ul>
           <li>「!」の部屋に、謎がひとつ。</li>
@@ -78351,7 +78412,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
     <h1>くりかえしの<br>謎解き帖</h1>
     <p>めくるたび、ちがう謎。</p></div>
     <div class="win menu" role="menu">
-      <button class="pri" id="bNew" role="menuitem">新しく始める</button>${sv2 && sv2.result !== "true" ? '<button id="bCont" role="menuitem">つづきから</button>' : ""}
+      <button class="pri" id="bNew" role="menuitem">新しく始める</button>${conts.length ? `<button id="bCont" role="menuitem">つづきから${conts.length > 1 ? `<span class="cnt">${conts.length}</span>` : ""}</button>` : ""}
       <button data-sheet="opt" role="menuitem">遊び方をえらぶ</button>
       <button data-sheet="set" role="menuitem">設定</button>
       ${hist.length ? '<button data-sheet="hist" role="menuitem">これまでの記録</button>' : ""}
@@ -78370,7 +78431,8 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       <button class="pri wide" id="bGo">はじめる</button>
       <p class="small soft" id="fMany" hidden>種と人数はみんな同じ、番号だけ別々に。</p>`)}
     ${sheet("set", "設定", `<div class="tabs" role="tablist">${TABS.map(([k, t], i) => `<button role="tab" data-tab="${k}" aria-selected="${i === 0}">${t}</button>`).join("")}</div>${TABS.map(([k, , b], i) => `<div class="tabp" data-tabp="${k}"${i ? " hidden" : ""}>${b}</div>`).join("")}`)}
-    ${hist.length ? sheet("hist", "これまでの記録", `<div class="hist">${hist.map((h) => `<p>${esc10(h.date)}　${esc10(h.title)}　${h.cleared ? "クリア" : "失敗"}<br><span class="small">${fmt(h.ms)}・ヒント${h.hints}・偽の結末${h.fails || 0}</span></p>`).join("")}</div>`) : ""}`;
+    ${conts.length > 1 ? sheet("cont", "つづきから", `<div class="conts">${conts.map((v, i) => `<div><button type="button" data-cont="${i}"><b>${esc10(v.ti || (stages.find((s) => s.id === v.storyId) || {}).title || "物語")}</b><small>${DIFF_NAME[v.d] || ""}　謎 ${Object.keys(v.solved).length}${v.all ? "/" + v.all : ""}　⏰${fmt(Math.max(0, (v.paused || v.hiddenAt || Date.now()) - v.start))}</small></button><button type="button" class="del" data-del="${i}" aria-label="消す">✕</button></div>`).join("")}</div>`) : ""}
+    ${hist.length ? sheet("hist", "これまでの記録", `<div class="hist">${hist.map((h) => `<p>${esc10(h.date)}　${esc10(h.title)}　${h.cleared ? "クリア" : h.open ? "答え合わせ" : "失敗"}<br><span class="small">${fmt(h.ms)}・ヒント${h.hints}・偽の結末${h.fails || 0}</span></p>`).join("")}</div>`) : ""}`;
       let opener = null;
       const openSheet = (id2) => {
         const s = $("sh-" + id2);
@@ -78442,14 +78504,22 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         }, 2600);
       };
       $("bNew").onclick = () => pickStart(diffOf(store.get(KEY_DIFF, "normal")), (d) => beginSoon({ seed: newSeedString(), auto: true, mode: "solo", n: 1, p: 1, d, k: false, f: "", env: envNow() }));
-      if ($("bCont")) $("bCont").onclick = () => {
-        A3.S = sv2;
-        if (sv2.hiddenAt) {
-          if (!sv2.paused) sv2.start += Date.now() - sv2.hiddenAt;
-          sv2.hiddenAt = 0;
-        }
-        load();
-      };
+      if ($("bCont")) {
+        if (conts.length > 1) $("bCont").dataset.sheet = "cont";
+        else $("bCont").onclick = () => resume(conts[0]);
+      }
+      root2.querySelectorAll("[data-cont]").forEach((b) => {
+        b.onclick = () => resume(conts[+b.dataset.cont]);
+      });
+      root2.querySelectorAll("[data-del]").forEach((b) => {
+        b.onclick = () => {
+          if (!confirm("この回を消しますか？")) return;
+          const v = conts[+b.dataset.del];
+          if (v === sv0) store.set(KEY_SAVE, null);
+          else store.set(KEY_SLOTS, slots2().filter((x) => !(x.seed === v.seed && x.start === v.start)));
+          cover();
+        };
+      });
       $("bGo").onclick = () => {
         const mode = $("fMode").value, n = mode === "solo" ? 1 : Math.max(2, +$("fN").value), p2 = Math.min(n, +$("fP").value);
         store.set(KEY_HINT, +$("fH").value);
@@ -78507,14 +78577,14 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       ${fixD ? "" : `<div class="stpl"><h3 id="stP">使う機能</h3><div class="plic" role="group" aria-labelledby="stP">${SENSE.map(([k, ic, n]) => `<button type="button" role="switch" data-pl="${k}"><i aria-hidden="true">${PL2(ic)}</i><span>${n}</span></button>`).join("")}</div></div>`}</div>
       <footer class="stft"><button class="pri wide" id="stGo">はじめる</button></footer></div>`;
       root2.appendChild(el);
-      const show3 = () => {
+      const show4 = () => {
         el.querySelectorAll("[data-d]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.d === d)));
         el.querySelectorAll("[data-h]").forEach((b) => b.setAttribute("aria-checked", String(+b.dataset.h === h)));
         el.querySelectorAll("[data-pl]").forEach((b) => b.setAttribute("aria-checked", String(feat().includes(b.dataset.pl))));
         const pl = el.querySelector(".stpl");
         if (pl) pl.classList.toggle("off", d === "intro" || d === "easy");
       };
-      show3();
+      show4();
       guardBack();
       el.addEventListener("click", (e2) => {
         const b = e2.target.closest("button");
@@ -78525,14 +78595,14 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         if (!b) return;
         if (b.dataset.d) {
           d = b.dataset.d;
-          show3();
+          show4();
         } else if (b.dataset.h) {
           h = +b.dataset.h;
-          show3();
+          show4();
         } else if (b.dataset.pl) {
           const f2 = feat(), k = b.dataset.pl;
           store.set(KEY_ENV, { ...envSet(), sense: senseOf(f2.includes(k) ? f2.replace(k, "") : f2 + k) });
-          show3();
+          show4();
         } else if (b.id === "stGo") {
           if (!fixD) store.set(KEY_DIFF, d);
           store.set(KEY_HINT, h);
@@ -78576,11 +78646,14 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       const left3 = G3.puzzles.filter((p2) => !S19.solved[p2.id] && !(p2.noans && S19.read && S19.read[p2.id])).length;
       const arr2 = A3.arrive && G3.flow === "explore" && S19.view !== "book" ? arriveHtml(A3, A3.arrive.i) : "";
       keepDrafts();
+      if (A3.shown === S19) keepBoards(true);
+      A3.shown = S19;
       root2.innerHTML = `<div class="game ${G3.flow === "explore" ? "ex" : "pg"}${S19.view === "book" ? " bk" : ""}${A3.scene !== scene2 && !arr2 ? " fadein" : ""}">
       <header class="bar"><div class="tt"><b><span class="ti">${esc10(ST2.title)}</span>${V2.place ? `<span class="where">　${esc10(V2.place)}</span>` : ""}</b><span class="st"><span id="st"></span><button type="button" class="stc pausebtn" id="bPause" aria-label="一時停止"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>${left3 ? `<span class="stc quest" title="残りの謎" aria-label="残りの謎 ${left3}"><i class="mk q" aria-hidden="true">!</i><span class="qk">謎 </span>あと${left3}</span>` : G3.case ? `<span class="stc quest" title="残りは最後の扉" aria-label="残りは最後の扉"><i class="mk q" aria-hidden="true">!</i>扉</span>` : ""}${V2.inv != null ? `<span class="stc dup" title="どうぐ">🎒${V2.inv}</span>` : ""}<span class="stc dup" title="解いた謎">📕${solvedN}</span></span></div>
       ${A3.badge ? `<button class="badge" id="bBadge" title="${esc10(A3.badge)}">${S19.mode === "coop" ? S19.p + "番" : "対戦"}</button>` : ""}<button id="bRef" aria-label="文字表（五十音・キーボード・ABC・数字）">文字表</button>${sndHtml()}<button id="bMenu">表紙</button></header>
       <main class="stage" id="stage">${V2.html}${arr2}</main>
       <footer class="dock">${msgHtml()}${V2.cmds}</footer></div>`;
+      putBoards();
       A3.scene = scene2;
       markLoaded(root2);
       preloadWorld(A3);
@@ -78646,6 +78719,10 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       const away = () => {
         const S19 = A3.S;
         if (S19 && S19.start && !S19.result && !S19.hiddenAt) {
+          if (root2.querySelector(".game") && A3.shown === S19) {
+            keepDrafts();
+            keepBoards(true);
+          }
           S19.hiddenAt = Date.now();
           save();
         }
@@ -78670,12 +78747,12 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       return [.../* @__PURE__ */ new Set([A3.pane === "final" ? V2.panes[0] : A3.pane, "final"])];
     }
     function applyPanes() {
-      const show3 = shownPanes(), V2 = A3.V, stage = $("stage");
+      const show4 = shownPanes(), V2 = A3.V, stage = $("stage");
       if (!stage) return;
-      stage.dataset.n = show3.length;
+      stage.dataset.n = show4.length;
       stage.querySelectorAll(":scope>.pane").forEach((p2) => {
-        const on2 = show3.includes(p2.dataset.pane);
-        p2.style.order = show3.indexOf(p2.dataset.pane);
+        const on2 = show4.includes(p2.dataset.pane);
+        p2.style.order = show4.indexOf(p2.dataset.pane);
         const an = A3.slide && p2.dataset.pane === "here" ? "slide" : "fade";
         if (on2 && (!p2.classList.contains("on") || an === "slide")) {
           p2.classList.remove("fade", "slide");
@@ -78684,16 +78761,16 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
           setTimeout(() => p2.classList.remove(an), 450);
         } else if (!on2) p2.classList.remove("on");
       });
-      root2.querySelectorAll(".cmds [data-pane]").forEach((b) => b.setAttribute("aria-pressed", String(show3.includes(b.dataset.pane) && (show3.length > 1 ? b.dataset.pane !== "map" : b.dataset.pane === A3.pane))));
+      root2.querySelectorAll(".cmds [data-pane]").forEach((b) => b.setAttribute("aria-pressed", String(show4.includes(b.dataset.pane) && (show4.length > 1 ? b.dataset.pane !== "map" : b.dataset.pane === A3.pane))));
       const lk = root2.querySelector('[data-cmd="look"]');
-      if (lk) lk.setAttribute("aria-pressed", String(show3.includes("here")));
+      if (lk) lk.setAttribute("aria-pressed", String(show4.includes("here")));
       const it = root2.querySelector('.cmds [data-cmd="items"]');
-      if (it) it.setAttribute("aria-pressed", String(show3.includes("items")));
+      if (it) it.setAttribute("aria-pressed", String(show4.includes("items")));
       const gd = root2.querySelector(".say.guide");
       if (gd && A3.G) gd.textContent = guideText();
       const pl = root2.querySelector(".pager .pl");
       if (pl) {
-        const cards = pagerList(), cur = cards.includes(A3.pane) ? A3.pane : show3.find((x) => cards.includes(x)) || cards[0];
+        const cards = pagerList(), cur = cards.includes(A3.pane) ? A3.pane : show4.find((x) => cards.includes(x)) || cards[0];
         pl.textContent = V2.labels[cur] || "";
         root2.querySelector(".pager .pn").textContent = cards.length > 1 ? `${cards.indexOf(cur) + 1}/${cards.length}` : "";
         root2.querySelectorAll(".pager .step").forEach((b) => {
@@ -78897,20 +78974,20 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       if (!g) return;
       const opener = document.activeElement;
       g.insertAdjacentHTML("beforeend", `<div class="sheet" id="sh-ref" role="dialog" aria-modal="true" aria-label="文字表"><div class="win sheetwin refwin"><header><h2>文字表</h2><button class="close" data-close aria-label="閉じる">✕</button></header><div class="sheetbody">${refBody(esc10)}</div></div></div>`);
-      const sh3 = $("sh-ref");
-      sh3.addEventListener("click", (e2) => {
-        if (e2.target === sh3 || e2.target.closest("[data-close]")) {
-          sh3.remove();
+      const sh2 = $("sh-ref");
+      sh2.addEventListener("click", (e2) => {
+        if (e2.target === sh2 || e2.target.closest("[data-close]")) {
+          sh2.remove();
           if (opener && opener.focus) opener.focus();
         }
       });
-      sh3.querySelectorAll("[data-rtab]").forEach((b) => b.onclick = () => {
-        sh3.querySelectorAll("[data-rtab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-        sh3.querySelectorAll("[data-rtabp]").forEach((p2) => {
+      sh2.querySelectorAll("[data-rtab]").forEach((b) => b.onclick = () => {
+        sh2.querySelectorAll("[data-rtab]").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+        sh2.querySelectorAll("[data-rtabp]").forEach((p2) => {
           p2.hidden = p2.dataset.rtabp !== b.dataset.rtab;
         });
       });
-      sh3.querySelector("[data-close]").focus();
+      sh2.querySelector("[data-close]").focus();
     }
     function ev(k, extra2) {
       A3.ev = { k, n: ++evN, ...extra2 || {} };
@@ -78928,8 +79005,8 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       A3.slide = false;
     }
     function keepDrafts() {
+      A3.draft = A3.S.draft || (A3.S.draft = {});
       if (A3.draftOf !== A3.S) {
-        A3.draft = {};
         A3.draftOf = A3.S;
         return;
       }
@@ -79018,6 +79095,9 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         if (st === "p") c2.classList.add("painted");
         if (st === "x") c2.classList.add("crossed");
       }));
+      root2.querySelectorAll("[data-reveal]").forEach((b) => {
+        b.onclick = reveal;
+      });
       if ($("bPause")) $("bPause").onclick = () => {
         if (S19.start) {
           S19.paused = Date.now();
@@ -79436,17 +79516,13 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
           ending();
           return;
         }
+        inp.blur();
         save();
         render();
         FX.solve(A3, fxp, SND2, $("stage"));
         return;
       }
       fbx.className = "fb";
-      if (p2.tw && v === p2.tw.mid && S19.d !== "master") {
-        fbx.textContent = "まだ、つづきがありそうだ。";
-        again(inp);
-        return;
-      }
       const nr = A3.G.case && p2.tier === "small" && mechOf(p2).near && mechOf(p2).near(p2.data);
       if (nr && v === nr[0]) {
         fbx.textContent = nr[1];
@@ -79464,6 +79540,28 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         const t = await AI.wrongHint(p2, v, A3.ST.title, TYPE[p2.typeId] ? TYPE[p2.typeId].name : p2.title);
         fbx.textContent = t ? "ちがうようだ。AIのひとこと：" + t : "ちがうようだ。";
       }
+    }
+    function reveal() {
+      const el = document.createElement("div");
+      el.className = "sheet";
+      el.id = "sh-open";
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-modal", "true");
+      el.setAttribute("aria-label", "答え合わせ");
+      el.innerHTML = '<div class="win sheetwin"><header><h2>答え合わせ</h2></header><div class="sheetbody"><p>この回を終えて、答えを見ますか？</p><div class="row"><button type="button" class="pri" id="opYes">見る</button><button type="button" id="opNo">見ない</button></div></div></div>';
+      root2.appendChild(el);
+      $("opNo").onclick = () => el.remove();
+      $("opNo").focus();
+      $("opYes").onclick = () => {
+        const S19 = A3.S;
+        el.remove();
+        S19.result = "open";
+        S19.end = Date.now();
+        S19.view = "page";
+        record(false);
+        save();
+        ending();
+      };
     }
     async function finalAnswer() {
       const S19 = A3.S, inp = $("in-final"), fbx = $("fb-final");
@@ -79540,7 +79638,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
     }
     function record(cleared) {
       const h = store.get(KEY_HIST, []), d = /* @__PURE__ */ new Date(), S19 = A3.S;
-      h.push({ date: `${d.getMonth() + 1}/${d.getDate()}`, title: A3.ST.title, cleared, ms: (S19.end || Date.now()) - S19.start, hints: hintTotal(), fails: missOf(S19), seed: S19.seed, mode: S19.mode });
+      h.push({ date: `${d.getMonth() + 1}/${d.getDate()}`, title: A3.ST.title, cleared, open: S19.result === "open", ms: (S19.end || Date.now()) - S19.start, hints: hintTotal(), fails: missOf(S19), seed: S19.seed, mode: S19.mode });
       store.set(KEY_HIST, h.slice(-30));
     }
     const HOW = {
@@ -79575,22 +79673,22 @@ ${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}�
       clearInterval(timer);
       clearTimeout(nudge);
       nudge = 0;
-      const { S: S19, G: G3, ST: ST2 } = A3, good = S19.result === "true", ms = (S19.end || Date.now()) - S19.start;
+      const { S: S19, G: G3, ST: ST2 } = A3, good = S19.result === "true", open = S19.result === "open", key2 = open ? G3.inner ? G3.inner.U : G3.T : S19.submitted, name = good ? "真の結末" : open ? "答え合わせ" : "偽りの結末", ms = (S19.end || Date.now()) - S19.start;
       const txt3 = shareText(good);
       A3.V = null;
-      root2.innerHTML = `<div class="game endv fadein"><header class="bar"><div class="tt"><b>${esc10(ST2.title)}</b><span class="st">${good ? "真の結末" : "偽りの結末"}</span></div><button id="bMenu">表紙</button></header>
+      root2.innerHTML = `<div class="game endv fadein"><header class="bar"><div class="tt"><b>${esc10(ST2.title)}</b><span class="st">${name}</span></div><button id="bMenu">表紙</button></header>
     <main class="stage" id="stage"><section class="pane on" data-pane="end">${good && endView(G3, ST2).html ? `<div class="epic">${endView(G3, ST2).html}${((at3) => at3 ? `<b class="epat">📍 ${esc10(at3)}</b>` : "")(endPlace(G3, ST2))}${endItemHtml(G3, ST2)}${castHtml(ST2, worldOf(G3, ST2).area, ST2.good.map((t) => fill(t, G3, S19.submitted)).join(""))}</div>` : ""}<div class="end win ${good ? "good" : "bad"}"><div class="fit" data-min="0.75"><div class="fitin">
-    <h2>${good ? "真の結末" : "偽りの結末"}</h2><p class="tag">${good ? "クリア" : "扉の向こうは、まだ暗い"}</p>
-    <div class="story">${(good ? ST2.good.filter((t) => G3.hidden || !t.includes("{{false}}")) : G3.case ? falseLines(G3, S19.submitted) : ST2.bad).map((t) => `<p>${esc10(fill(t, G3, S19.submitted))}</p>`).join("")}${good && S19.ai && S19.ai.outro ? S19.ai.outro.map((t) => `<p>${esc10(t)}</p>`).join("") : ""}${good && memoLine(memo2()) ? `<p>${esc10(memoLine(memo2()))}</p>` : ""}</div>
+    <h2>${name}</h2><p class="tag">${good ? "クリア" : open ? `合言葉は「${esc10(key2)}」` : "扉の向こうは、まだ暗い"}</p>
+    <div class="story">${(good || open ? ST2.good.filter((t) => G3.hidden || !t.includes("{{false}}")) : G3.case ? falseLines(G3, S19.submitted) : ST2.bad).map((t) => `<p>${esc10(fill(t, G3, key2))}</p>`).join("")}${good && S19.ai && S19.ai.outro ? S19.ai.outro.map((t) => `<p>${esc10(t)}</p>`).join("") : ""}${good && memoLine(memo2()) ? `<p>${esc10(memoLine(memo2()))}</p>` : ""}</div>
     ${good && S19.metaGot ? `<p class="small">物語を1つ解くたびに、文字が1つ残る。今回は「${esc10(S19.metaGot)}」。そろうと、表紙で「周回の謎」になる。</p>` : ""}
     ${good ? `<div class="stats"><div><small>時間</small><b>${fmt(ms)}</b></div><div><small>ヒント</small><b>${hintTotal()}回</b></div>${G3.hidden ? `<div><small>不正解</small><b>${missOf(S19)}回</b></div>` : ""}<div><small>種</small><b>${esc10(S19.seed)}</b></div></div>
-    ${G3.hidden ? `<p class="small">隠されていたしかけ：${esc10(G3.how || HOW[G3.H === "HE" ? G3.heDir === "desc" ? "HEd" : "HEa" : G3.H])}</p>` : ""}` : '<p class="small">まだ、間に合う。</p>'}
-    <div class="sharecard"><button id="bCopy">共有の文をコピー</button><span class="small" id="copyMsg"></span><details class="tblmore"><summary>文を見る</summary><pre id="shareTxt">${esc10(txt3)}</pre></details></div>
+    ${G3.hidden ? `<p class="small">隠されていたしかけ：${esc10(G3.how || HOW[G3.H === "HE" ? G3.heDir === "desc" ? "HEd" : "HEa" : G3.H])}</p>` : ""}` : open ? `<p class="small">隠されていたしかけ：${esc10(G3.how || "")}</p><div class="stats">${G3.puzzles.map((p2) => `<div><small>${esc10(titleOf(G3, p2))}</small><b>${esc10(p2.answer)}</b></div>`).join("")}</div>` : '<p class="small">まだ、間に合う。</p>'}
+    <div class="sharecard"${open ? " hidden" : ""}><button id="bCopy">共有の文をコピー</button><span class="small" id="copyMsg"></span><details class="tblmore"><summary>文を見る</summary><pre id="shareTxt">${esc10(txt3)}</pre></details></div>
     </div></div></div></section></main>
-    <footer class="dock"><div class="cmds">${good ? "" : '<button class="cmd pri" id="bRetry">解き直す</button>'}<button class="cmd${good ? " pri" : ""}" id="bNew2">新しいゲーム</button></div></footer></div>`;
+    <footer class="dock"><div class="cmds">${good || open ? "" : `<button class="cmd pri" id="bRetry">解き直す</button>${S19.mode === "solo" && G3.case ? '<button class="cmd" data-reveal>答え合わせ</button>' : ""}`}<button class="cmd${good || open ? " pri" : ""}" id="bNew2">新しいゲーム</button></div></footer></div>`;
       $("bMenu").onclick = cover;
       $("bNew2").onclick = () => pickStart(S19.d, (d) => {
-        if (!good) record(false);
+        if (!good && !open) record(false);
         beginSoon({ seed: newSeedString(), auto: true, mode: S19.mode, n: S19.n, p: S19.p, d, k: S19.k, f: S19.f, env: S19.mode === "solo" ? { ...S19.env, sense: envNow().sense } : S19.env });
       });
       $("bCopy").onclick = async () => {
@@ -79601,6 +79699,9 @@ ${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}�
           $("copyMsg").textContent = "コピーできなかった。「文を見る」から写してほしい。";
         }
       };
+      root2.querySelectorAll("[data-reveal]").forEach((b) => {
+        b.onclick = reveal;
+      });
       if ($("bRetry")) $("bRetry").onclick = () => {
         S19.result = null;
         S19.end = 0;
@@ -79745,11 +79846,11 @@ ${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}�
         sp.open = false;
         return true;
       }
-      const sh3 = [...root2.querySelectorAll(".sheet:not([hidden])")].pop();
-      if (sh3) {
-        const c2 = sh3.querySelector("[data-close]");
+      const sh2 = [...root2.querySelectorAll(".sheet:not([hidden])")].pop();
+      if (sh2) {
+        const c2 = sh2.querySelector("[data-close]");
         if (c2) c2.click();
-        else sh3.hidden = true;
+        else sh2.hidden = true;
         return true;
       }
       const hp = root2.querySelector(".pane.on .hpop [data-hintclose]");
@@ -79898,7 +79999,9 @@ ${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}�
       load();
     } else if (P0.seed) {
       const sv2 = savedOk(store.get(KEY_SAVE, null));
-      if (P0.debug || P0.plan || sv2 && sv2.seed === P0.seed) begin(P0, false);
+      const sl = !(sv2 && sv2.seed === P0.seed) && slots2().find((v) => v.seed === P0.seed && v.d === P0.d && (v.st || "") === (P0.st || "") && v.mode === P0.mode);
+      if (sl && !P0.debug) resume(sl);
+      else if (P0.debug || P0.plan || sv2 && sv2.seed === P0.seed) begin(P0, false);
       else {
         cover();
         pickStart(P0.d, () => beginSoon(P0), true);
@@ -79906,7 +80009,13 @@ ${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}�
     } else cover();
     void createRng;
     void ORDER2;
-    if (P0.debug) window.__nazo = Object.assign(A3, { render, applyPanes });
+    const pub = () => {
+      window.__nazo = Object.assign(A3, { render, applyPanes });
+    };
+    if (P0.debug) {
+      if (A3.wait) A3.wait.then(pub);
+      else pub();
+    }
     return A3;
   }
 
