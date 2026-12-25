@@ -1000,8 +1000,8 @@ button[data-toy]{min-width:44px;min-height:44px}
 .cs-tag{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:6px;padding:2px 8px;background:#fffdf6;color:#22262e;border:1px solid #b99b66;border-radius:5px;line-height:1.2}.cs-tag .no{font-size:14px;color:#6b5d4b;white-space:nowrap}.cs-tag b{font-size:18px;text-align:left;letter-spacing:.12em}.cs-tag b i{font-style:normal}.cs-tag .st{display:grid;place-items:center;width:38px;height:38px;border:2px solid #c0392b;border-radius:50%;color:#c0392b;font-weight:700;font-size:17px}.cs-tag.none{opacity:.55}.cs-tag.none .st{border-style:dashed}.cs-tag.none b{font-size:14px;font-weight:400}
 
 /* 本編の謎の画面は、盤を大きく見せる：台詞の窓は上に重ねて出し、読み終えたら消す。メモは見出しの横に置く */
-@media (max-width:899px){.game:has(.pane.on>.cscard:not(.solved)) .dock{position:relative}}
-@media (max-width:899px){.game:has(.pane.on>.cscard:not(.solved)) .msgwin{position:absolute;left:8px;right:8px;bottom:calc(100% - 8px);z-index:6;margin:0;box-shadow:0 0 0 2px var(--win-edge),0 6px 24px rgba(0,0,0,.55)}}
+@media (max-width:899px){.game:has(.pane.on>.cscard:not(.solved)){position:relative}.game:has(.pane.on>.cscard:not(.solved)) .dock{position:static}}
+@media (max-width:899px){.game:has(.pane.on>.cscard:not(.solved)) .msgwin{position:absolute;left:8px;right:8px;top:var(--bh,66px);height:calc(2 * 1.55em + 21px);line-height:1.55;z-index:6;margin:0;box-shadow:0 0 0 2px var(--win-edge),0 6px 24px rgba(0,0,0,.55)}}
 @media (max-width:899px){.game:has(.pane.on>.cscard:not(.solved)) .msgwin.closed{display:none}}
 .pane:has(>.cscard) .room.slim{padding:4px 8px}.pane:has(>.cscard) .room.slim>.furn{min-height:44px;padding:2px 6px}.pane:has(>.cscard) .room.slim>.furn .nm{white-space:normal;text-wrap:balance;min-width:0}
 .pane:has(>.cscard) .room.slim>.furn>.mk{top:0;right:0}
@@ -1164,7 +1164,7 @@ button:active:not(:disabled),summary:active{scale:.96;filter:brightness(.88)}
 /* 一度しか出ない話の途中：ほかのボタンと地図は薄くする。押すと、台詞の窓が光る */
 .game.atfinal .tileM .me{display:none}
 /* 会話の途中で地図などを押したとき：窓が光って、わけを言う */
-.game.talking .msgwin.call::after{content:'話のつづきが、まだある。';position:absolute;right:10px;top:-13px;z-index:3;padding:1px 10px;border-radius:99px;background:var(--gold);color:#2b2233;font:700 12px/20px "Zen Kaku Gothic New",sans-serif}
+.game.talking .msgwin.call::after{content:'話のつづきが、まだある。';position:absolute;right:10px;top:-25px;z-index:3;padding:1px 10px;border-radius:99px;background:var(--gold);color:#2b2233;font:700 12px/20px "Zen Kaku Gothic New",sans-serif}
 .game.talking .cmds .cmd,.game.talking .map.board{opacity:.4}
 .msgwin.call{animation:msgcall .5s ease-out}
 @keyframes msgcall{0%,60%{box-shadow:0 0 0 3px var(--gold),0 0 18px 4px rgba(246,210,122,.75)}100%{box-shadow:0 0 0 2px var(--win-edge)}}
@@ -1346,9 +1346,9 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .fx-gate .fxw{animation:fxout .25s ease-in calc(var(--g,.85s) + .05s) forwards}
 
 /* 端末の機能のしかけ（mech7.js） */
-.cs-sens{position:relative;max-width:330px;margin:6px auto;color:#33291c}.cs-sb{margin:10px 0 0}.cs-sb [aria-pressed=true]{background:#ffd98a;font-weight:700}.cs-sb :disabled{display:none}.cs-sens .cam{display:block;width:84px;height:84px;object-fit:cover;border-radius:50%;margin:8px auto 0;border:3px solid #8a6138}.cs-sens .cam[hidden]{display:none}
+.cs-sens{position:relative;max-width:330px;margin:6px auto;color:#33291c}.cs-sb{margin:10px 0 0}.cs-sb [aria-pressed=true]{background:#ffd98a;font-weight:700}.cs-sb :disabled{display:none}.cs-sb [data-toy=cs_sense]:disabled{display:inline-block;opacity:.5}.cs-sens .cam{display:block;width:84px;height:84px;object-fit:cover;border-radius:50%;margin:8px auto 0;border:3px solid #8a6138}.cs-sens .cam[hidden]{display:none}
 .cs-g7{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;width:264px;margin:0 auto;padding:10px;box-sizing:border-box;background:#8a6138;border-radius:6px}.cs-g7 b{position:relative;display:grid;place-items:center;height:46px;font-size:21px;background:#f6e8c4;border-radius:3px;color:#33220e}
-.s-nails b::before{content:"";position:absolute;top:4px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#666)}.s-nails .ls{transition:transform .7s cubic-bezier(.5,0,1,.6),opacity .2s .55s}.s-nails.on .ls{transform:translateY(240px) rotate(40deg);opacity:0}
+.s-nails b{background:#6b4a2b}.s-nails u{position:absolute;inset:0;display:grid;place-items:center;background:#f6e8c4;border-radius:3px;text-decoration:none}.s-nails em{font:700 17px/1 sans-serif;color:#ffe9a8;display:flex;gap:3px;align-items:center}.s-nails em i{font-style:normal;font-size:14px}.s-nails u::before{content:"";position:absolute;top:4px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#666)}.s-nails .ls u{transform:rotate(3deg);transition:transform .7s cubic-bezier(.5,0,1,.6),opacity .2s .55s}.s-nails.on .ls u{transform:translateY(240px) rotate(40deg);opacity:0;box-shadow:none}
 .jr{position:relative;width:120px;height:256px;margin:50px auto 12px}.jr::before{content:"";position:absolute;inset:-48px -30px -11px;background:url(assets/art/puzzle/o_jar.webp) center/100% 100% no-repeat}.jr b{position:absolute;left:50%;top:calc(var(--p) + var(--o));width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9a24e 75%);font-size:min(20px,calc(var(--s)*.6));color:#33220e;transition:top .9s cubic-bezier(.5,-.3,.4,1.3)}.s-jar.on .jr b{top:calc(var(--q) + var(--o))}
 .gw7{position:relative;width:288px;margin:0 auto;padding-bottom:46px}.gw7::before{content:"";position:absolute;left:18px;right:18px;bottom:0;height:82px;background:url(assets/art/puzzle/o_globe.webp) center/100% 100% no-repeat}.gw7::after{content:"";position:absolute;left:0;top:0;width:288px;height:288px;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse 34px 15px at 27% 17%,#ffffffb0,#fff0 100%),radial-gradient(circle,#fff0 62%,#bcd8e870 70%)}.gl7{position:relative;width:288px;height:288px;margin:0 auto;border-radius:50%;overflow:hidden;background:#33506b;border:6px solid #9fb8bd;box-sizing:border-box;display:grid;place-items:center}.gl7 .cs-g7{width:196px;background:none;padding:0;gap:4px}.gl7 b{height:42px;background:#24394e;color:#c6d3df}.gl7 .hs{background:#ffd766;color:#33220e;box-shadow:0 0 10px #ffd766}.gl7 .sn{position:absolute;inset:36px 0 0;background:radial-gradient(ellipse at 50% 0,#fff,#dfe9f1);border-radius:46% 54% 0 0/18% 12% 0 0;transition:transform 1.4s ease-in-out}.s-globe.on .sn{transform:translateY(102%);transition-duration:.5s}.gl7 u{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:#fff;opacity:0}.s-globe.on u{animation:snow7 2s linear var(--d) 3}@keyframes snow7{0%{opacity:.9;transform:translateY(-60px)}100%{opacity:0;transform:translate(16px,90px)}}
 .rt{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.rt span{width:94px;text-align:center;background:#f6e8c4;border-radius:6px;padding:6px 2px;box-sizing:border-box}.rt i{display:block;font-style:normal;font-size:34px;line-height:1.2}.rt b{display:block;font-size:17px}.rt small{display:block;min-height:32px;font-size:12px;line-height:16px;color:#a03a20}
@@ -1366,8 +1366,8 @@ button.carve{display:block;padding:0;border:0;cursor:pointer;color:#5b4a33;font:
 .rd{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;width:290px;margin:0 auto;padding:16px 8px;box-sizing:border-box;background:#17211a;border:6px solid #6b6f73;border-radius:8px}.rd b{font-size:24px;width:30px;text-align:center;color:#7dff9b;text-shadow:0 0 8px #3bff70;transition:opacity .4s}.s-radio.on .nz{opacity:0}
 .cs-rings g[data-toy]{transform-origin:150px 150px;transition:transform .3s;cursor:pointer}
 .cs-reel{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px auto}.cs-reel button{--r:0deg;position:relative;width:84px;height:84px;border-radius:50%;padding:0;background:radial-gradient(circle,#5d3d22 16%,#c79a63 17% 60%,#8a6138 61%)}.cs-reel button i{position:absolute;inset:0;transform:rotate(var(--r));transition:transform .15s}.cs-reel button i::after{content:"";position:absolute;left:50%;top:4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#33220e}.tp{display:flex;background:#fbf3dc;box-shadow:0 1px 4px #0005}.tp b{width:36px;height:46px;display:grid;place-items:center;font-size:22px;color:#33291c;border-right:1px dashed #cdbb90}
-.g7{transform:translateX(158px) scaleX(var(--v))}.cs-gum{max-width:330px;margin:0 auto}.cs-gum input,.cs-pleat input{display:block;width:260px;height:40px;margin:4px auto}
-.cs-pleat{position:relative;max-width:330px;margin:0 auto;padding-top:46px}.cs-pleat>i{position:absolute;top:0;font-size:34px;line-height:1;font-style:normal}.cs-pleat .l{left:2px}.cs-pleat .r{right:2px}.pl7{display:flex;justify-content:center;height:92px}.pl7 b{overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;color:#33220e;white-space:nowrap}.pl7 .x{width:calc(24px - var(--v)*24px);background:linear-gradient(90deg,#fff7e0,#e3d0a2)}.pl7 .y{width:calc(24px + var(--v)*24px);background:linear-gradient(90deg,#c9b27e,#e9d9ae)}
+.g7{transform:translateX(15px) scaleX(var(--v))}.rg7{transform:translateX(calc(15px + 288px*var(--v)))}.cs-gum{max-width:330px;margin:0 auto}.cs-gum input,.cs-pleat input{display:block;width:260px;height:40px;margin:4px auto}
+.cs-pleat{position:relative;max-width:330px;margin:0 auto;padding-top:56px}.cs-pleat>i{position:absolute;top:0;font-size:50px;line-height:1;font-style:normal}.cs-pleat .l{left:2px}.cs-pleat .r{right:2px}.pl7{display:flex;justify-content:center;height:92px}.pl7 b{overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;color:#33220e;white-space:nowrap}.pl7 .x{width:calc(24px - var(--v)*24px);background:linear-gradient(90deg,#fff7e0,#e3d0a2)}.pl7 .y{width:calc(24px + var(--v)*24px);background:linear-gradient(90deg,#c9b27e,#e9d9ae)}
 .cs-wide .tx{background:linear-gradient(90deg,#f7cdbb 0 35px,#fbf3dc 35px)}
 @media (prefers-reduced-motion:reduce){.s-globe.on u{animation:none}}
 .ly7{width:264px;height:264px;margin:0 auto}.ly7 .cs-g7{height:264px;grid-auto-rows:1fr;transition:transform .6s}.ly7 b{height:auto}.ly7 span{display:block;line-height:1}.s-lying.on .cs-g7{transform:rotate(-90deg)}
@@ -7542,12 +7542,11 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
             ]
           ]
         },
-        "art": "schoolgate",
+        "art": "entrance",
         "descAlt": [
           "ひっそりした昇降口。閉まった戸の脇で、宿直の先生が立っている。",
           "しんと静まった昇降口。宿直の先生が、こちらを見ている。"
-        ],
-        "bg": "gate"
+        ]
       },
       "areas": [
         {
@@ -62250,7 +62249,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
 
   // src/ui/scenes.js
   var SC = {
-    school: "schoolgate@night schoolyard@night rooftop@night classroom sciencelab musicroom library gym staffroom nurse shoebox classroom@night sciencelab@night musicroom@night library@night gym@night staffroom@night nurse@night shoebox@night",
+    school: "schoolgate@night schoolyard@night rooftop@night classroom sciencelab musicroom library gym staffroom nurse shoebox entrance classroom@night sciencelab@night musicroom@night library@night gym@night staffroom@night nurse@night shoebox@night entrance@night",
     cafe: "counterseat windowseat recordplayer kitchen menuboard bigplant showcase wallclock magazines umbrellastand",
     study: "door rug bookshelf desk globe fireplace sofa vanity wardrobe clock window",
     library: "entrance entrance@day newsrack@day shelves@day counter@day readdesk@day storycorner@day bookdrop@day dictstand@day ladder@day mapshelf@day wallclock@day newsrack shelves counter readdesk storycorner bookdrop dictstand ladder mapshelf wallclock",
@@ -62322,6 +62321,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
 
   // src/cases/words.js
   var WEAK = new Set(`
+あさいゆ まるいわ
 あおいは まるいは こなた かなた うすいほん まるいせ あかいひ まるいひ ねむるうお あおいうお あかいうお うおのかわ うおのむれ きのこま あさのに はこのな ほしのな あさのれつ れつのひと ほんのとき にしのま かえすたま きのみのゆ くもま くるうはり にらむさめ
 ひとのほん ひとのこえ とおるひと とまるひと とまるむし とまるうま のこるしお のこるおと のこりのとき もしのなみ せのもし みちのいし みちのほん みちのえ まちのうえ まちのかお よこのしま むらのくさ むらのいも てつのもの いしのおけ くまのひる くまのまくら いぬのまくら あさのかみ あさのぬの あさのかお あさのしお はねのこな
 みなとのひと まつのこと まつひと かうひと すわるひと やすむひ まえのわ まえのとし ろうかのひと のみのあと うまのめん いつかのかお おののおと しおのあと しみのあと いとのうえ いたのおと くいのうえ すみのほう そこのはこ つなのうえ ときのわ はりのおと むねのおと むねのなか よるのさか よるのまえ ひとしな ひとはけ ふたつのわ
@@ -64358,7 +64358,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var COL6 = { 赤: "#d8432f", 黄: "#f0bf2c", 緑: "#3f9c50", 青: "#3472c4" };
   var wrap5 = (id2, body, bar3 = "") => {
     const s = MECH[id2].sense;
-    return `<div class="cs-sens s-${id2}" data-id="${id2}" data-drv="${s}">${body}<p class="cs-c cs-sb">${LAB2[s] ? `<button type="button" class="cs-btn" data-toy="cs_sense" aria-pressed="false">${LAB2[s]}</button> ` : ""}${bar3 || `<button type="button" class="cs-btn" data-toy="cs_hand">${{ away: "👁 目を閉じる", offline: "📶 電波", land: "🔄 横向き", back: "⬅ 戻る", title: "🗂 タブ", shift: "🌑 Shift", charge: "🔌 充電", dark: "🌙 夜", shake: "👆 ゆらす", blow: "💨 ふく", face: "🔃 裏", clap: "👏 手", still: "🌊 静める" }[s] || "👆 指で"}</button>`}</p></div>`;
+    return `<div class="cs-sens s-${id2}" data-id="${id2}" data-drv="${s}">${body}<p class="cs-c cs-sb">${LAB2[s] ? `<button type="button" class="cs-btn" data-toy="cs_sense" aria-pressed="false">${LAB2[s]}</button> ` : ""}${bar3 || `<button type="button" class="cs-btn" data-toy="cs_hand">${{ away: "👁 目を閉じる", offline: "📶 電波", land: "🔄 横向き", back: "⬅ 戻る", title: "🗂 タブ", shift: "🌑 Shift", charge: "🔌 充電", dark: "🌙 夜", shake: "👆 ゆらす", blow: "💨 吹く", face: "🔃 裏", clap: "👏 手", still: "🌊 静める" }[s] || "👆 指で"}</button>`}</p></div>`;
   };
   var board2 = (ans, R, K2, n, inOrder) => {
     const a = [...ans], at3 = R.shuffle(seq(n)).slice(0, a.length);
@@ -64380,9 +64380,34 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     box5[k] = setTimeout(f2, ms);
   };
   def("nails", "shake", {
-    gen: (a, R, { K: K2 }) => board2(a, R, K2, 16, true),
-    hints: (d, a) => ["字の札は、どれも板に留まっているように見える。留め方は、同じだろうか。", "くぎの頭は同じでも、板まで届いていない札がある。揺らすと、その札は落ちる。残った字を、上の段の左から読む。", head(a)],
-    view: (d, h, th) => say5(th, "字の札をならべた、古い板。") + wrap5("nails", grid(d, h, (i) => d.at.includes(i) ? ' class="nl"' : ' class="ls"'))
+    ok: len6(3, 5),
+    gen(a, R, { K: K2 }) {
+      const c2 = [...a], B2 = { "▲": "▼", "▼": "▲", "◀": "▶", "▶": "◀" }, N12 = (i) => [[i - 4, "▲"], [i + 4, "▼"], [i % 4 ? i - 1 : -1, "◀"], [i % 4 < 3 ? i + 1 : -1, "▶"]].filter((x) => x[0] >= 0 && x[0] < 16);
+      for (let t = 0; t < 200; t++) {
+        const at3 = R.shuffle(seq(16)).slice(0, c2.length), f2 = [], m = [];
+        if (at3.every((x, i) => !i || x > at3[i - 1])) continue;
+        for (const x of at3) {
+          const o = R.shuffle(N12(x)).find((y) => !at3.includes(y[0]) && !f2.includes(y[0]));
+          if (!o) break;
+          f2.push(o[0]);
+          m.push(B2[o[1]]);
+        }
+        if (f2.length < c2.length) continue;
+        const dc = fill6(R, K2, c2, 16 - c2.length);
+        let k = 0;
+        return { g: seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc[k++]), at: at3, f: f2, m };
+      }
+      return null;
+    },
+    solve: (d) => {
+      const D3 = { "▲": -4, "▼": 4, "◀": -1, "▶": 1 };
+      return [d.f.map((p2, i) => d.g[p2 + D3[d.m[i]]]).join("")];
+    },
+    hints: (d, a) => ["字の札は、どれも板に留まっているように見える。よく見ると、少しかたむいた札がある。", "揺らすと、留まっていない札が落ちて、うしろの番号と矢印が見える。番号の順に、矢印のさす、となりの札の字を読む。", head(a)],
+    view: (d, h, th) => say5(th, "字の札をならべた、古い板。") + wrap5("nails", `<div class="cs-g7" style="--n:4">${d.g.map((c2, i) => {
+      const k = d.f.indexOf(i);
+      return `<b${k < 0 ? "" : ' class="ls"'}>${k < 0 ? "" : `<em>${k + 1}<i>${d.m[k]}</i></em>`}<u>${h.esc(c2)}</u></b>`;
+    }).join("")}</div>`)
   });
   ON.nails = (b) => b.classList.add("on");
   var size = (k) => 58 - k * 7;
@@ -64458,19 +64483,29 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const c2 = [...b.querySelectorAll(".sc7 i:not(.go)")], n = 4;
     c2.sort((x, y) => getComputedStyle(x).getPropertyValue("--k") - getComputedStyle(y).getPropertyValue("--k")).slice(0, n).forEach((e2) => e2.classList.add("go"));
   };
+  var FBAN = [..."いこへりさちき"];
+  var foot = (x, y, r2) => `<g transform="translate(${x} ${y}) scale(${r2})"><ellipse cy="-3" rx="4.4" ry="5"/><ellipse cy="6" rx="3.2" ry="2.8"/></g>`;
   def("fog", "blow", {
-    ok: okST2(3, 6),
-    gen: (a) => ({ c: [...a] }),
-    solve: (d) => [d.c.join("")],
-    hints: (d, a) => ["ガラスは、きれいに見える。けれど、だれかの指がふれたあとは、見えないだけで残っている。", "息を吹きかけて、ガラスをくもらせる。指で書いた字だけが、くもらずに浮かぶ。", head(a)],
+    ok: (w, c2) => len6(3, 5)(w, c2) && !["ふつう", "かける"].includes(w) && ![...w].some((x) => FBAN.includes(x)) && w !== [...w].reverse().join(""),
+    // f＝窓の中の人の言葉（ふつうの字・左から）、a＝外の人の言葉（裏返しの字・外から見て左から＝こちらの右から）
+    gen(a, R, ctx) {
+      const c2 = [...a], n = c2.length, f2 = R.shuffle(ctx.dict.list.map((e2) => e2.kana)).find((w) => ctx.K.ok(w) && [...w].length === n && ![...w].some((x) => FBAN.includes(x) || c2.includes(x)));
+      if (!f2) return null;
+      const at3 = R.shuffle(seq(n * 2)).slice(0, n).sort((x, y) => y - x);
+      let k = 0;
+      return { g: seq(n * 2).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : [...f2][k++]), at: at3, f: f2 };
+    },
+    solve: (d) => [d.at.map((i) => d.g[i]).join("")],
+    near: (d) => [d.f, "それは、窓の中の人が書いた言葉。"],
+    hints: (d, a) => ["息を吹きかけると、指で書いた字が浮かぶ。ふつうの字と、左右がさかさの字がある。", "さかさの字は、足あとの人が、外から書いた字。外に立ったつもりで、さかさの字だけを読む。外から見た左は、こちらの右。", head(a)],
     view: (d, h, th) => {
-      const L2 = d.c.length, p2 = Math.min(56, 300 / L2), W10 = L2 * p2 + 24, H6 = 130, k = p2 * 0.66 / 10;
-      return say5(th, "冷たい、窓ガラス。") + wrap5("fog", `<svg class="cs-svg" viewBox="0 0 ${W10} ${H6}" width="${W10}" height="${H6}" role="img" aria-label="窓ガラス"><image href="assets/art/puzzle/v_night.webp" width="${W10}" height="${H6}" preserveAspectRatio="xMidYMid slice"/><g class="fg"><rect width="${W10}" height="${H6}" fill="#e6eef0" opacity=".9"/>${d.c.map((c2, i) => `<path transform="translate(${12 + i * p2 + p2 * 0.17} ${(H6 - 12 * k) / 2}) scale(${k})" d="${path2(ST[c2])}" fill="none" stroke="#3f5f77" stroke-width="${(5 / k).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</g><rect x="2" y="2" width="${W10 - 4}" height="${H6 - 4}" fill="none" stroke="#6d4a2c" stroke-width="5"/></svg>`);
+      const n = d.g.length, p2 = 300 / n;
+      return say5(th, "冷たい、窓ガラス。中の人と、足あとの人が、指で言葉を書いた。足あとの人の言葉は？") + wrap5("fog", `<svg class="cs-svg" viewBox="0 0 324 150" width="324" height="150" role="img" aria-label="窓ガラス"><image href="assets/art/puzzle/v_night.webp" width="324" height="150" preserveAspectRatio="xMidYMid slice"/><path d="M0 98Q90 88 170 96T324 92V150H0z" fill="#e4edf4"/><g fill="#6d86a0">${[[262, 97, 0.4], [246, 101, 0.5], [236, 107, 0.65], [212, 111, 0.8], [200, 120, 1], [171, 124, 1.2], [151, 134, 1.5], [170, 134, 1.5]].map((v) => foot(...v)).join("")}</g><g class="fg"><rect width="324" height="150" fill="#e6eef0" opacity=".94"/>${d.g.map((c2, i) => `<text transform="translate(${(12 + (i + 0.5) * p2).toFixed(1)} ${86 + [0, 9, -7, 5, -9][i % 5]})${d.at.includes(i) ? " scale(-1 1)" : ""}" text-anchor="middle" font-size="${Math.min(40, p2 + 5).toFixed(0)}" font-weight="700" fill="#2f4d66">${h.esc(c2)}</text>`).join("")}</g><rect x="2" y="2" width="320" height="146" fill="none" stroke="#6d4a2c" stroke-width="5"/></svg>`);
     }
   });
   ON.fog = (b) => {
     b.classList.add("on");
-    later(b, "_t", () => b.classList.remove("on"), 5e3);
+    later(b, "_t", () => b.classList.remove("on"), 12e3);
   };
   def("candle", "blow", {
     gen: (a, R, { K: K2 }) => board2(a, R, K2, 10, true),
@@ -64702,15 +64737,17 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       e2.textContent = t[i - 6 + k] || "";
     });
   };
+  var GN = 12;
   def("gum", "", {
-    ok: okST2(3, 6),
-    gen: (a) => ({ c: [...a] }),
-    solve: (d) => [d.c.join("")],
-    hints: (d, a) => ["ただの、しま模様に見える。けれど、しまの長さは、そろっていない。", "ゴムを横に引きのばすと、細くつぶれていた線が、カタカナになる。", head(a)],
-    view: (d, h, th) => {
-      const p2 = 300 / d.c.length, k = p2 * 0.72 / 10;
-      return say5(th, "しま模様の、ゴムひも。かくれた言葉が、そのまま答え。") + `<div class="cs-gum" style="--v:.05"><svg class="cs-svg" viewBox="0 0 316 84" width="316" height="84" role="img" aria-label="しま模様のゴムひも"><g class="g7"><rect x="-158" y="8" width="316" height="68" fill="#efc07a"/>${d.c.map((c2, i) => `<path transform="translate(${(-150 + i * p2 + p2 * 0.14).toFixed(1)} 16) scale(${k.toFixed(3)} 4.3)" d="${path2(ST[c2])}" fill="none" stroke="#5a2f16" stroke-width="1.3" vector-effect="none"/>`).join("")}</g></svg><input type="range" data-toyin="cs_gum" min="5" max="100" value="5" aria-label="ゴムをのばす"></div>`;
-    }
+    gen(a, R, { K: K2 }) {
+      const c2 = [...a], at3 = R.shuffle(seq(GN)).slice(0, c2.length);
+      if (at3.every((x, i) => !i || x > at3[i - 1])) at3.reverse();
+      const dc = fill6(R, K2, c2, GN - c2.length);
+      let k = 0;
+      return { g: seq(GN).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc[k++]), at: at3 };
+    },
+    hints: (d, a) => ["ゴムひもは、右のくぎから外れて、ちぢんでいる。板の番号は、張ってあったときに書いた物。", "右はしの輪が、右のくぎにちょうどかかるまで、のばす。板の番号の順に、真上の字を読む。", head(a)],
+    view: (d, h, th) => say5(th, "くぎから外れた、しまのゴムひも。下の板に、番号。") + `<div class="cs-gum" style="--v:.35"><svg class="cs-svg" viewBox="0 0 330 112" width="330" height="112" role="img" aria-label="しま模様のゴムひもと、番号のついた板"><rect width="330" height="112" rx="5" fill="#d9b98a"/><path d="M0 14Q160 8 330 16M0 80Q120 74 330 82M0 104Q200 98 330 105" stroke="#b98f5c" fill="none"/><g class="g7">${d.g.map((c2, i) => `<rect x="${i * 24}" y="22" width="24" height="40" fill="${i % 2 ? "#e79a5b" : "#f8dfae"}"/><text x="${i * 24 + 12}" y="49" text-anchor="middle" font-size="19" font-weight="700" fill="#33220e">${h.esc(c2)}</text>`).join("")}</g><g class="rg7"><circle cx="6" cy="42" r="7" fill="none" stroke="#c8452f" stroke-width="4"/></g>${[9, 309].map((x) => `<circle cx="${x}" cy="42" r="4.5" fill="#59616b" stroke="#fff" stroke-width="1.5"/>`).join("")}${d.at.map((p2, i) => `<path d="M${15 + p2 * 24 + 12} 67l6 9h-12z" fill="#7a2f1c"/><text x="${15 + p2 * 24 + 12}" y="96" text-anchor="middle" font-size="19" font-weight="700" fill="#7a2f1c">${i + 1}</text>`).join("")}</svg><input type="range" data-toyin="cs_gum" min="35" max="105" value="35" aria-label="ゴムをのばす"></div>`
   });
   TOYS.cs_gum = (el) => {
     el.closest(".cs-gum").style.setProperty("--v", el.value / 100);
@@ -64722,11 +64759,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     },
     solve: (d) => [d.a.join("")],
     near: (d) => [d.f.join(""), "それは、反対側から見た言葉らしい。"],
-    hints: (d, a) => ["紙は、じゃばらに折ってある。まっすぐ見ると、2つの言葉がまざって見える。", "人の立っている側から見ると、折り目の片側の面だけが見える。その面の字を、左から読む。", head(a)],
-    view: (d, h, th) => say5(th, "じゃばらの看板と、それを見ている人。") + `<div class="cs-pleat" style="--v:0"><i class="${d.s ? "r" : "l"}">${d.s ? "👀🧍" : "🧍👀"}</i><div class="pl7">${d.a.map((c2, k) => {
+    hints: (d, a) => ["紙は、じゃばらに折ってある。見る向きで、言葉が変わる。", "人の立っている側から見ると、折り目の片側の面だけが見える。その面の字を、左から読む。", head(a)],
+    view: (d, h, th) => say5(th, "じゃばらの看板と、それを見ている人。") + `<div class="cs-pleat" style="--v:${d.s ? -1 : 1}"><i class="${d.s ? "r" : "l"}">🧍</i><div class="pl7">${d.a.map((c2, k) => {
       const [x, y] = d.s ? [d.f[k], c2] : [c2, d.f[k]];
       return `<b class="x">${h.esc(x)}</b><b class="y">${h.esc(y)}</b>`;
-    }).join("")}</div><input type="range" data-toyin="cs_pleat" min="-100" max="100" value="0" aria-label="見る向き"></div>`
+    }).join("")}</div><input type="range" data-toyin="cs_pleat" min="-100" max="100" value="${d.s ? -100 : 100}" aria-label="見る向き"></div>`
   });
   TOYS.cs_pleat = (el) => {
     el.closest(".cs-pleat").style.setProperty("--v", el.value / 100);
@@ -64988,8 +65025,8 @@ jar|玉のびん|字の玉のびん|字の玉がつまった、びん。|大き�
 globe|雪の置き物|スノードーム|雪のつもった、スノードーム。|スノードームが、置いてある。小さな町は、すっかり雪の下だ。|3
 rattle|開かない箱|開かない箱|名札のついた、開かない箱。|名札のついた箱が、いくつか積んである。ふたは、どれも開かない。|4
 sand|砂の板|砂をかぶった板|砂をかぶった、石の板。|石の板が、乾いた砂をかぶっている。|3
-fog|冷たいガラス|冷たい窓ガラス|冷たい、窓ガラス。|よくみがかれた窓ガラスがある。さわると、ひやりとした。|3
-candle|ろうそくの台|ろうそくの台|火のついた、10本のろうそく。|だれが火をつけたのか、ろうそくが10本、燃えている。|4
+fog|冷たいガラス|冷たい窓ガラス|冷たい、窓ガラス。中の人と、足あとの人が、指で言葉を書いた。足あとの人の言葉は？|よくみがかれた窓ガラスがある。さわると、ひやりとした。外の雪の足あとは、窓の前まで続いている。|3
+candle|ろうそくの台|ろうそくの台|10本の、ろうそく。|だれが火をつけたのか、ろうそくが10本、燃えている。|4
 glow|昼の板|字の板|「夜用」と札のついた、字の板。|字の板が、明るい所に置いてある。「夜用」と、札がついている。|3
 eyes|昼の森の絵|森の絵|森の絵。木には、字の札。|森の絵が、掛けてある。だれもいない、昼の森だ。|4
 sky|昼の空の絵|空の絵|題は「星空」。空に、字がうかんでいる。|空の絵が、掛けてある。題は「星空」。描いてあるのは、昼の空だ。|4
@@ -65003,7 +65040,7 @@ daruma|戸口の人形|戸口の人形|戸口に、人形がひとつ。床に�
 radio|古い無線機|古い無線機|電波のまざった、古い無線機。|古い無線機が、字を出し続けている。|3
 rings|重なる輪|重なる輪|何重もの輪。赤い線が、切れている。|何重もの輪でできた、木の盤が置いてある。|4
 reel|巻き取り機|ひもの巻き取り機|ひもの終わりに、名前があるという。|ハンドルのついた、ひもの巻き取り機がある。|3
-gum|しまのゴムひも|しまのゴムひも|しま模様の、ゴムひも。かくれた言葉が、そのまま答え。|しま模様のゴムひもが、くぎに掛けてある。|3
+gum|しまのゴムひも|しまのゴムひも|くぎから外れた、しまのゴムひも。下の板に、番号。|しま模様のゴムひもが、片方のくぎから外れて、ちぢんでいる。|3
 lying|寝ころんだ字|向きのばらばらな紙|向きのばらばらな字が、書かれた紙。|字の書かれた紙がある。まっすぐな字と、寝ころんだ字がまざっている。|3
 ink|白い紙|落書きの紙|白い紙に、黒い落書き。|白い紙がある。黒い落書きのほかは、何も見えない。|3
 hours|時計の窓|時計のついた窓|時計のついた、のぞき窓。|小さなのぞき窓がある。横の時計は、今の時刻を指している。|3
@@ -65264,6 +65301,7 @@ pleat|じゃばらの看板|じゃばらの看板|じゃばらの看板と、そ
     } catch (e2) {
       el.setAttribute("aria-pressed", "false");
       el.disabled = true;
+      el.textContent = el.textContent.split(" ")[0] + " なし";
     }
   };
   TOYS.cs_hand = (el) => {
@@ -66267,10 +66305,10 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
     },
     view: (d, h, th) => {
       const L2 = d.o.length, w = L2 > 4 ? 94 : Math.min(94, Math.floor(296 / L2));
-      return say5(th, "台にのった、針金の置き物。台ごとに、足あと。") + wrap5("wirejj", `<div class="wijj" data-drjj="1" data-o="${h.esc(JSON.stringify(d.o))}">${d.o.map((o, i) => `<svg class="cs-svg" viewBox="-11 -2 22 26.4" width="${w}" height="${Math.round(w * 26.4 / 22)}" role="img" aria-label="針金の置き物"><ellipse cx="0" cy="16" rx="10" ry="3.6" fill="#e2c08a"/><path d="M-10 16v4.6a10 3.6 0 0 0 20 0v-4.6a10 3.6 0 0 1 -20 0" fill="#5d3d22"/><g class="ftjj" data-q="${d.q[i]}" transform="translate(${foot(0, d.q[i]).join(" ")})"><text text-anchor="middle" font-size="5">👣</text></g><path class="brjj" d="${wire(o, 0)}"/><text x="0" y="23.6" text-anchor="middle" font-size="4.4" font-weight="700" fill="#fff3d2">${i + 1}</text></svg>`).join("")}</div>`, `<span class="rwjj">👣 ${slider("wirejj", 50, "歩く")} 👣</span>`);
+      return say5(th, "台にのった、針金の置き物。台ごとに、足あと。") + wrap5("wirejj", `<div class="wijj" data-drjj="1" data-o="${h.esc(JSON.stringify(d.o))}">${d.o.map((o, i) => `<svg class="cs-svg" viewBox="-11 -2 22 26.4" width="${w}" height="${Math.round(w * 26.4 / 22)}" role="img" aria-label="針金の置き物"><ellipse cx="0" cy="16" rx="10" ry="3.6" fill="#e2c08a"/><path d="M-10 16v4.6a10 3.6 0 0 0 20 0v-4.6a10 3.6 0 0 1 -20 0" fill="#5d3d22"/><g class="ftjj" data-q="${d.q[i]}" transform="translate(${foot2(0, d.q[i]).join(" ")})"><text text-anchor="middle" font-size="5">👣</text></g><path class="brjj" d="${wire(o, 0)}"/><text x="0" y="23.6" text-anchor="middle" font-size="4.4" font-weight="700" fill="#fff3d2">${i + 1}</text></svg>`).join("")}</div>`, `<span class="rwjj">👣 ${slider("wirejj", 50, "歩く")} 👣</span>`);
     }
   });
-  var foot = (v, q) => [(Math.sin((v - q) * RD) * 7.4).toFixed(2), (17 + Math.cos((v - q) * RD) * 1.4).toFixed(2)];
+  var foot2 = (v, q) => [(Math.sin((v - q) * RD) * 7.4).toFixed(2), (17 + Math.cos((v - q) * RD) * 1.4).toFixed(2)];
   var wire = (o, v) => seen(o, v).map((s) => `M${s[0].toFixed(2)} ${s[1]}L${s[2].toFixed(2)} ${s[3]}`).join("");
   ON.wirejj = (b, v) => {
     const w = b.querySelector(".wijj"), x = Array.isArray(v) ? v[0] : 0.5 + clamp(mod(v + 180, 360) - 180, -80, 80) / 160, a = (x - 0.5) * 160;
@@ -66281,7 +66319,7 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
     [...w.children].forEach((s, i) => {
       s.querySelector(".brjj").setAttribute("d", wire(w._o[i], a));
       const f2 = s.querySelector(".ftjj");
-      f2.setAttribute("transform", `translate(${foot(a, +f2.dataset.q).join(" ")})`);
+      f2.setAttribute("transform", `translate(${foot2(a, +f2.dataset.q).join(" ")})`);
     });
     sync(b, x);
   };
@@ -70535,12 +70573,12 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
     paint(s, +s.dataset.a);
   };
   var FT = '<path d="M0 -10.5L4.2 -3.4L2.8 .8L-2.8 .8L-4.2 -3.4zM-2.5 2.6H2.5V5.4Q0 8 -2.5 5.4z"/>';
-  var foot2 = (x, y, r2, deep, z = 1) => `<g transform="translate(${f13(x)} ${f13(y)}) rotate(${f13(r2)}) scale(${z})">${deep ? `<g fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">${FT}</g><g fill="#86a5c0">${FT}</g><g fill="#5f7f9f" transform="translate(-.5 -.6) scale(.78)">${FT}</g>` : `<g fill="#a9c1d5">${FT}</g>`}</g>`;
+  var foot3 = (x, y, r2, deep, z = 1) => `<g transform="translate(${f13(x)} ${f13(y)}) rotate(${f13(r2)}) scale(${z})">${deep ? `<g fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round">${FT}</g><g fill="#86a5c0">${FT}</g><g fill="#5f7f9f" transform="translate(-.5 -.6) scale(.78)">${FT}</g>` : `<g fill="#a9c1d5">${FT}</g>`}</g>`;
   var cross4 = (a, b, c2, d) => {
     const o = (p2, q, r2) => Math.sign((q[0] - p2[0]) * (r2[1] - p2[1]) - (q[1] - p2[1]) * (r2[0] - p2[0]));
     return o(a, b, c2) !== o(a, b, d) && o(c2, d, a) !== o(c2, d, b);
   };
-  var TRAY = `<div class="tr_16"><svg viewBox="0 0 190 74" width="190" height="74" role="img" aria-label="雪の皿"><rect x="1" y="30" width="188" height="42" rx="8" fill="#eaf2f8" stroke="#b9c9d6"/><g class="lt16">${[24, 54, 84, 114].map((x, i) => foot2(x, i % 2 ? 60 : 43, 90, 0, 1.45)).join("")}</g><g class="hv16">${[24, 54, 84, 114].map((x, i) => foot2(x, i % 2 ? 60 : 43, 90, 1, 1.45)).join("")}</g><text x="156" y="56" font-size="34" text-anchor="middle">🧍</text><text class="hv16" x="170" y="44" font-size="22" text-anchor="middle">📦</text></svg></div>`;
+  var TRAY = `<div class="tr_16"><svg viewBox="0 0 190 74" width="190" height="74" role="img" aria-label="雪の皿"><rect x="1" y="30" width="188" height="42" rx="8" fill="#eaf2f8" stroke="#b9c9d6"/><g class="lt16">${[24, 54, 84, 114].map((x, i) => foot3(x, i % 2 ? 60 : 43, 90, 0, 1.45)).join("")}</g><g class="hv16">${[24, 54, 84, 114].map((x, i) => foot3(x, i % 2 ? 60 : 43, 90, 1, 1.45)).join("")}</g><text x="156" y="56" font-size="34" text-anchor="middle">🧍</text><text class="hv16" x="170" y="44" font-size="22" text-anchor="middle">📦</text></svg></div>`;
   TOYS.gift16 = (el) => {
     const on2 = box4(el).classList.toggle("on16");
     el.setAttribute("aria-pressed", String(on2));
@@ -70664,7 +70702,7 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
       const x = 55 + i % 3 * 110, y = 3 + Math.floor(i / 3) * 128, side3 = d.f[i] ? 22 : -22;
       return seq(3).map((m) => {
         const q = m % 2 ? 7 : -7, Y = y + 65 + m * 20;
-        return foot2(x + side3 + q, Y, 0, d.k[i][0], 1.45) + foot2(x - side3 + q, Y, 180, d.k[i][1], 1.45);
+        return foot3(x + side3 + q, Y, 0, d.k[i][0], 1.45) + foot3(x - side3 + q, Y, 180, d.k[i][1], 1.45);
       }).join("") + `<image href="assets/art/puzzle/o_house.webp" x="${x - 38}" y="${y}" width="46" height="46"/><rect x="${x + 10}" y="${y + 16}" width="28" height="27" rx="4" fill="#fffaf0" stroke="#8a6a45" stroke-width="1.4"/><text x="${x + 24}" y="${y + 37}" text-anchor="middle" font-size="21" font-weight="700" fill="#2c241c">${h.esc(c2)}</text>`;
     }).join("")}</svg>` + wrap5("gift16", TRAY, btn5("gift16", "📦 持つ", ' aria-pressed="false"'))
   });
@@ -71890,11 +71928,11 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     hints: (d, ans) => ["3人は、同じ所を何度か踏んでいる。重なった足あとは、どちらかが上になっている。", "あとから通った人の足あとは、かならず上に重なる。いつも上にある足あとだけを、つま先の向きにたどって字を読む。", head(ans)],
     view: (d, h, th) => {
       const C7 = 62, H6 = 46, W10 = SW2 * C7, T4 = SH8 * H6, xy = (i) => [i % SW2 * C7, Math.floor(i / SW2) * H6];
-      const foot3 = ['<path d="M-6 -12q6 -5 12 0q3 8 -1 13h-10q-4 -5 -1 -13z"/><path d="M-5 5h10v6q-5 4 -10 0z"/>', '<path d="M0 -17q8 7 7 15l-2 15h-10l-2 -15q-1 -8 7 -15z"/><path d="M-6 0h12M-5 6h10" stroke="#e9d9b6" stroke-width="2.6" fill="none"/>', '<path d="M-5 -5q5 -4 10 0q2 6 -1 10q1 5 -3 7q-5 1 -5 -5q-3 -6 -1 -12z"/><circle cx="-5.5" cy="-9.5" r="2.4"/><circle cx="-1" cy="-11.5" r="2.2"/><circle cx="3" cy="-11" r="1.9"/><circle cx="6.2" cy="-8.6" r="1.6"/>'];
+      const foot4 = ['<path d="M-6 -12q6 -5 12 0q3 8 -1 13h-10q-4 -5 -1 -13z"/><path d="M-5 5h10v6q-5 4 -10 0z"/>', '<path d="M0 -17q8 7 7 15l-2 15h-10l-2 -15q-1 -8 7 -15z"/><path d="M-6 0h12M-5 6h10" stroke="#e9d9b6" stroke-width="2.6" fill="none"/>', '<path d="M-5 -5q5 -4 10 0q2 6 -1 10q1 5 -3 7q-5 1 -5 -5q-3 -6 -1 -12z"/><circle cx="-5.5" cy="-9.5" r="2.4"/><circle cx="-1" cy="-11.5" r="2.2"/><circle cx="3" cy="-11" r="1.9"/><circle cx="6.2" cy="-8.6" r="1.6"/>'];
       const col = ["#6a4a2c", "#4d5a68", "#7a4b46"], seen2 = {};
       const pr = d.z.map((i) => d.tr[i].p.map((c2, k, p2) => {
         const [x, y] = xy(c2), n = k < p2.length - 1 ? p2[k + 1] : null, f2 = n == null ? [xy(p2[k - 1]), [x, y]] : [[x, y], xy(n)], an = Math.atan2(f2[1][1] - f2[0][1], f2[1][0] - f2[0][0]) * 180 / Math.PI + 90, q = seen2[c2] = (seen2[c2] || 0) + 1;
-        return `<g class="ft" transform="translate(${x + 41 - (q - 1) * 7} ${y + 22 + (q - 1) * 5}) rotate(${an.toFixed(0)}) scale(1.2)" fill="${col[d.tr[i].s]}" stroke="#fff6df" stroke-width="2" paint-order="stroke">${foot3[d.tr[i].s]}</g>`;
+        return `<g class="ft" transform="translate(${x + 41 - (q - 1) * 7} ${y + 22 + (q - 1) * 5}) rotate(${an.toFixed(0)}) scale(1.2)" fill="${col[d.tr[i].s]}" stroke="#fff6df" stroke-width="2" paint-order="stroke">${foot4[d.tr[i].s]}</g>`;
       }).join("")).join("");
       const bd = d.g.map((c2, i) => {
         const [x, y] = xy(i);
@@ -72035,7 +72073,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
   Object.assign(MECH, { foldin, skyline, liar, steps: steps3, split, spots: spots2, teeth, hasty, hastyl });
 
   // src/ui/spots.js
-  var SPOTS = { "aquarium/bgs/0": [[404, 72], [388, 328], [292, 392], [260, 72], [180, 392], [500, 344], [516, 184], [132, 248]], "aquarium/bgs/1": [[356, 392], [388, 72], [244, 72], [212, 376], [148, 136], [500, 72], [468, 344], [516, 184]], "aquarium/bgs/2": [[164, 216], [308, 232], [404, 184], [116, 312], [228, 344], [516, 232], [404, 296], [100, 120]], "aquarium/bgs/3": [[116, 200], [436, 216], [372, 392], [164, 296], [500, 328], [276, 264], [228, 168], [100, 88]], "aquarium/bgs/4": [[516, 248], [516, 408], [292, 408], [228, 120], [356, 296], [148, 232], [196, 328], [116, 72]], "aquarium/bgs/5": [[148, 328], [132, 88], [356, 280], [388, 152], [244, 264], [100, 232], [484, 248], [196, 168]], "aquarium/bgs/6": [[180, 152], [340, 392], [100, 280], [484, 136], [260, 232], [420, 248], [212, 408], [500, 392]], "aquarium/bgs/7": [[388, 408], [180, 248], [356, 136], [484, 88], [100, 392], [516, 328], [244, 120], [148, 72]], "aquarium/bgs/8": [[516, 296], [148, 136], [228, 264], [340, 328], [196, 408], [324, 200], [468, 392], [100, 248]], "atelier/bgs/0": [[324, 136], [420, 376], [276, 232], [420, 184], [244, 344], [516, 232], [148, 392], [340, 312]], "atelier/bgs/1": [[100, 72], [388, 136], [228, 72], [116, 200], [372, 296], [180, 392], [516, 136], [372, 408]], "atelier/bgs/2": [[100, 104], [244, 168], [244, 408], [356, 232], [100, 296], [132, 408], [404, 344], [468, 200]], "atelier/bgs/3": [[100, 104], [212, 88], [516, 392], [372, 184], [260, 184], [324, 88], [116, 328], [324, 328]], "atelier/bgs/4": [[436, 248], [420, 392], [244, 88], [164, 344], [308, 248], [436, 136], [516, 344], [308, 376]], "atelier/bgs/5": [[116, 88], [260, 72], [260, 312], [148, 344], [164, 184], [516, 248], [372, 280], [404, 104]], "atelier/bgs/6": [[468, 376], [276, 248], [356, 408], [116, 360], [164, 264], [116, 168], [340, 152], [228, 152]], "atelier/bgs/7": [[148, 360], [148, 120], [372, 152], [116, 248], [452, 392], [372, 312], [292, 72], [516, 264]], "atelier/bgs/8": [[100, 88], [356, 88], [260, 248], [164, 200], [516, 248], [340, 408], [132, 344], [260, 136]], "atelier/bgs/9": [[500, 376], [100, 376], [356, 344], [484, 232], [244, 232], [196, 120], [356, 232], [228, 376]], "cafe/bgs/0": [[436, 120], [228, 72], [228, 248], [500, 216], [324, 328], [100, 376], [148, 152], [324, 120]], "cafe/bgs/1": [[180, 312], [356, 360], [516, 184], [356, 248], [388, 72], [196, 72], [516, 72], [212, 200]], "cafe/bgs/2": [[116, 248], [196, 152], [516, 184], [228, 264], [420, 136], [308, 152], [100, 392], [356, 296]], "cafe/bgs/3": [[436, 280], [516, 72], [100, 72], [292, 248], [516, 200], [404, 72], [244, 88], [196, 296]], "cafe/bgs/4": [[340, 216], [260, 136], [100, 136], [500, 216], [100, 248], [388, 408], [180, 72], [340, 312]], "cafe/bgs/5": [[340, 232], [308, 72], [500, 264], [100, 248], [100, 88], [180, 168], [340, 408], [228, 392]], "cafe/bgs/6": [[436, 136], [228, 72], [484, 232], [276, 328], [132, 344], [388, 296], [148, 152], [260, 200]], "cafe/bgs/7": [[100, 72], [500, 120], [420, 200], [100, 280], [324, 72], [516, 248], [260, 232], [388, 408]], "cafe/bgs/8": [[180, 152], [468, 200], [388, 72], [164, 264], [468, 392], [212, 360], [324, 168], [100, 408]], "cafe/bgs/9": [[324, 104], [196, 88], [468, 216], [148, 200], [404, 408], [276, 248], [180, 408], [468, 104]], "library/bgs-day/0": [[116, 168], [372, 168], [260, 200], [260, 360], [116, 296], [452, 88], [260, 88], [452, 248]], "library/bgs-day/1": [[420, 408], [516, 72], [228, 104], [100, 392], [244, 376], [100, 168], [372, 72], [372, 184]], "library/bgs-day/2": [[100, 200], [100, 408], [164, 88], [212, 392], [100, 296], [500, 392], [340, 72], [404, 168]], "library/bgs-day/3": [[500, 264], [100, 168], [516, 72], [276, 280], [404, 216], [324, 72], [372, 328], [164, 72]], "library/bgs-day/4": [[276, 360], [468, 248], [452, 392], [516, 72], [100, 296], [196, 248], [324, 264], [132, 136]], "library/bgs-day/5": [[468, 184], [420, 72], [196, 248], [356, 184], [260, 360], [100, 296], [372, 344], [164, 408]], "library/bgs-day/6": [[100, 392], [468, 168], [100, 168], [468, 280], [244, 376], [100, 296], [372, 152], [356, 248]], "library/bgs-day/7": [[260, 248], [164, 200], [116, 360], [324, 360], [372, 248], [516, 344], [468, 72], [116, 104]], "library/bgs-day/8": [[484, 232], [116, 120], [100, 264], [452, 104], [468, 392], [212, 200], [116, 392], [196, 296]], "library/bgs-day/9": [[372, 216], [484, 248], [244, 248], [132, 216], [484, 88], [148, 392], [420, 392], [132, 104]], "library/bgs-day/10": [[404, 136], [132, 392], [100, 232], [148, 136], [340, 360], [228, 264], [308, 88], [452, 264]], "library/bgs/0": [[276, 168], [388, 168], [212, 264], [260, 360], [180, 120], [116, 216], [484, 216], [468, 88]], "library/bgs/1": [[484, 232], [324, 216], [484, 88], [100, 312], [228, 296], [292, 104], [180, 392], [100, 184]], "library/bgs/2": [[100, 200], [164, 88], [516, 392], [340, 104], [324, 216], [100, 296], [180, 408], [436, 120]], "library/bgs/3": [[500, 264], [516, 72], [404, 216], [292, 200], [100, 152], [356, 72], [276, 312], [212, 88]], "library/bgs/4": [[276, 344], [468, 248], [516, 72], [196, 248], [452, 392], [164, 120], [100, 296], [324, 248]], "library/bgs/5": [[468, 184], [420, 72], [116, 184], [356, 216], [260, 360], [212, 248], [100, 296], [148, 392]], "library/bgs/6": [[468, 168], [100, 392], [452, 296], [100, 136], [260, 88], [372, 152], [180, 232], [244, 408]], "library/bgs/7": [[260, 248], [164, 200], [116, 360], [372, 248], [324, 344], [468, 72], [164, 88], [228, 408]], "library/bgs/8": [[484, 232], [116, 136], [484, 72], [116, 296], [468, 392], [244, 136], [420, 152], [100, 392]], "library/bgs/9": [[372, 216], [484, 248], [244, 248], [132, 216], [484, 88], [148, 376], [420, 392], [164, 88]], "library/bgs/10": [[404, 136], [100, 232], [148, 392], [340, 360], [276, 264], [484, 344], [148, 136], [324, 72]], "lighthouse/bgs-night/0": [[100, 200], [228, 392], [324, 344], [228, 280], [148, 104], [116, 344], [468, 296], [244, 152]], "lighthouse/bgs-night/1": [[212, 376], [324, 360], [100, 408], [100, 216], [516, 312], [340, 232], [100, 312], [196, 232]], "lighthouse/bgs-night/2": [[468, 72], [516, 168], [372, 136], [436, 344], [244, 360], [324, 280], [164, 72], [452, 248]], "lighthouse/bgs-night/3": [[388, 360], [180, 72], [116, 296], [292, 312], [452, 264], [164, 408], [228, 168], [116, 168]], "lighthouse/bgs-night/4": [[292, 104], [516, 72], [516, 184], [196, 152], [404, 104], [484, 360], [228, 264], [404, 280]], "lighthouse/bgs-night/5": [[100, 296], [516, 200], [244, 88], [244, 200], [100, 152], [516, 88], [372, 88], [436, 360]], "lighthouse/bgs-night/6": [[292, 360], [100, 72], [404, 312], [100, 328], [276, 216], [164, 168], [196, 408], [516, 296]], "lighthouse/bgs-night/7": [[260, 392], [260, 232], [404, 344], [500, 296], [500, 408], [180, 152], [340, 152], [132, 296]], "lighthouse/bgs-night/8": [[196, 88], [100, 152], [276, 168], [100, 296], [292, 408], [372, 120], [324, 264], [420, 216]], "lighthouse/bgs-night/9": [[260, 328], [500, 200], [484, 88], [276, 72], [356, 280], [468, 392], [164, 280], [388, 168]], "lighthouse/bgs-night/10": [[116, 392], [308, 392], [116, 88], [116, 216], [196, 296], [324, 168], [484, 392], [420, 120]], "lighthouse/bgs/0": [[420, 248], [516, 152], [212, 360], [372, 376], [116, 312], [484, 344], [212, 248], [516, 248]], "lighthouse/bgs/1": [[388, 216], [116, 296], [468, 296], [372, 360], [516, 184], [260, 312], [164, 408], [180, 184]], "lighthouse/bgs/2": [[100, 104], [516, 72], [100, 264], [228, 72], [516, 232], [484, 360], [340, 104], [228, 248]], "lighthouse/bgs/3": [[132, 264], [516, 200], [516, 88], [244, 184], [164, 72], [404, 88], [516, 328], [372, 312]], "lighthouse/bgs/4": [[244, 184], [388, 200], [100, 328], [228, 328], [500, 200], [340, 312], [468, 312], [516, 408]], "lighthouse/bgs/5": [[228, 200], [452, 152], [100, 104], [276, 296], [340, 168], [500, 296], [388, 264], [148, 280]], "lighthouse/bgs/6": [[132, 136], [244, 168], [100, 296], [356, 152], [292, 408], [420, 280], [292, 264], [516, 328]], "lighthouse/bgs/7": [[100, 248], [292, 72], [500, 200], [484, 88], [260, 328], [340, 232], [212, 232], [484, 376]], "lighthouse/bgs/8": [[340, 136], [404, 232], [516, 216], [308, 392], [148, 392], [308, 280], [468, 328], [452, 120]], "mansion/bgs-night/0": [[180, 72], [100, 232], [516, 216], [452, 408], [484, 104], [340, 72], [404, 232], [260, 152]], "mansion/bgs-night/1": [[228, 376], [308, 296], [116, 376], [356, 392], [516, 216], [468, 408], [148, 136], [180, 280]], "mansion/bgs-night/2": [[468, 328], [100, 360], [180, 232], [276, 408], [516, 200], [116, 136], [468, 88], [340, 104]], "mansion/bgs-night/3": [[420, 392], [276, 184], [100, 360], [180, 136], [308, 408], [292, 296], [180, 248], [276, 72]], "mansion/bgs-night/4": [[276, 360], [244, 168], [516, 376], [164, 360], [164, 248], [372, 296], [164, 88], [356, 184]], "mansion/bgs-night/5": [[516, 232], [420, 184], [420, 408], [164, 184], [228, 296], [500, 72], [388, 72], [100, 312]], "mansion/bgs-night/6": [[516, 184], [436, 264], [404, 152], [356, 392], [212, 120], [484, 72], [324, 264], [180, 408]], "mansion/bgs-night/7": [[324, 312], [148, 296], [484, 120], [500, 248], [324, 184], [388, 72], [212, 184], [164, 88]], "mansion/bgs-night/8": [[100, 296], [100, 408], [308, 232], [212, 72], [148, 200], [452, 392], [324, 408], [404, 280]], "mansion/bgs-night/9": [[516, 312], [436, 72], [132, 168], [148, 328], [516, 200], [324, 104], [356, 280], [196, 72]], "mansion/bgs/0": [[116, 88], [228, 88], [420, 408], [340, 72], [276, 232], [516, 136], [388, 184], [180, 184]], "mansion/bgs/1": [[228, 376], [484, 168], [308, 296], [164, 152], [116, 376], [500, 392], [356, 392], [100, 248]], "mansion/bgs/2": [[468, 328], [276, 408], [180, 328], [180, 200], [484, 200], [468, 88], [340, 72], [132, 72]], "mansion/bgs/3": [[132, 152], [420, 392], [276, 184], [308, 408], [180, 248], [100, 360], [292, 296], [228, 88]], "mansion/bgs/4": [[116, 72], [244, 136], [516, 376], [100, 200], [276, 360], [100, 376], [196, 248], [372, 296]], "mansion/bgs/5": [[516, 232], [420, 184], [420, 408], [212, 168], [500, 72], [100, 120], [228, 296], [388, 72]], "mansion/bgs/6": [[516, 184], [468, 280], [388, 392], [100, 328], [180, 408], [404, 184], [244, 72], [516, 408]], "mansion/bgs/7": [[116, 296], [324, 312], [500, 264], [484, 120], [324, 184], [388, 72], [212, 184], [164, 88]], "mansion/bgs/8": [[116, 168], [228, 200], [244, 72], [116, 296], [308, 296], [100, 408], [516, 200], [324, 408]], "mansion/bgs/9": [[516, 312], [436, 72], [132, 168], [516, 200], [324, 104], [148, 328], [196, 72], [340, 280]], "museum/bgs/0": [[340, 344], [260, 136], [452, 344], [244, 280], [372, 232], [516, 120], [420, 72], [516, 248]], "museum/bgs/1": [[484, 360], [452, 72], [276, 408], [260, 72], [164, 120], [372, 216], [164, 392], [260, 184]], "museum/bgs/2": [[100, 280], [244, 280], [244, 152], [372, 296], [148, 104], [500, 280], [452, 392], [356, 152]], "museum/bgs/3": [[116, 104], [276, 312], [420, 408], [228, 120], [132, 408], [436, 168], [388, 280], [100, 296]], "museum/bgs/4": [[116, 328], [388, 312], [228, 328], [452, 72], [500, 296], [148, 88], [148, 200], [340, 408]], "museum/bgs/5": [[516, 152], [228, 88], [100, 104], [244, 264], [404, 104], [324, 392], [516, 344], [116, 248]], "museum/bgs/6": [[500, 376], [484, 72], [324, 216], [372, 312], [148, 184], [340, 88], [260, 392], [356, 408]], "museum/bgs/7": [[212, 136], [180, 376], [100, 120], [388, 184], [468, 376], [276, 296], [148, 232], [388, 296]], "museum/bgs/8": [[132, 360], [116, 168], [228, 136], [260, 392], [372, 232], [452, 152], [180, 264], [484, 264]], "museum/bgs/9": [[388, 72], [436, 168], [436, 376], [148, 264], [260, 408], [292, 280], [180, 88], [516, 104]], "onsen/bgs-night-winter/0": [[244, 136], [484, 392], [372, 344], [100, 408], [100, 280], [260, 344], [340, 232], [500, 216]], "onsen/bgs-night-winter/1": [[356, 408], [356, 152], [484, 408], [452, 88], [244, 216], [484, 200], [132, 408], [132, 248]], "onsen/bgs-night-winter/2": [[244, 104], [228, 344], [340, 376], [468, 328], [196, 200], [116, 408], [340, 232], [132, 296]], "onsen/bgs-night-winter/3": [[340, 376], [148, 328], [452, 280], [148, 88], [356, 216], [516, 376], [228, 168], [324, 104]], "onsen/bgs/0": [[164, 264], [436, 104], [388, 280], [132, 120], [276, 264], [228, 72], [484, 200], [308, 392]], "onsen/bgs/1": [[276, 88], [196, 376], [388, 328], [100, 328], [196, 168], [340, 232], [484, 392], [308, 408]], "onsen/bgs/2": [[404, 216], [116, 136], [116, 296], [212, 376], [308, 168], [340, 312], [244, 264], [436, 376]], "onsen/bgs/3": [[516, 72], [100, 88], [292, 168], [100, 376], [164, 280], [292, 312], [388, 88], [388, 216]], "onsen/bgs/4": [[308, 376], [180, 120], [452, 344], [180, 392], [340, 120], [452, 232], [116, 264], [228, 296]], "onsen/bgs/5": [[212, 104], [308, 152], [244, 360], [132, 376], [516, 392], [500, 280], [404, 328], [404, 88]], "onsen/bgs/6": [[500, 88], [212, 392], [196, 72], [324, 88], [244, 184], [100, 136], [100, 408], [100, 296]], "onsen/bgs/7": [[324, 168], [260, 72], [516, 120], [164, 376], [516, 264], [100, 136], [100, 248], [244, 296]], "onsen/bgs/8": [[164, 328], [276, 328], [340, 168], [116, 120], [404, 72], [228, 136], [516, 72], [516, 280]], "onsen/bgs/9": [[468, 312], [404, 184], [516, 184], [420, 408], [388, 72], [324, 344], [212, 376], [100, 344]], "onsen/bgs/10": [[100, 280], [164, 136], [404, 88], [372, 264], [180, 360], [420, 376], [292, 168], [516, 72]], "park/bgs-night-winter/0": [[228, 408], [516, 376], [116, 408], [340, 408], [228, 120], [436, 280], [276, 312], [308, 200]], "park/bgs-night-winter/1": [[148, 376], [244, 264], [516, 408], [340, 328], [116, 264], [100, 136], [340, 216], [468, 248]], "park/bgs-night-winter/2": [[308, 376], [420, 328], [164, 72], [516, 280], [356, 72], [132, 408], [260, 120], [148, 264]], "park/bgs-night-winter/3": [[388, 408], [388, 120], [100, 408], [276, 408], [436, 216], [276, 136], [484, 344], [164, 312]], "park/bgs-night-winter/4": [[516, 408], [404, 392], [276, 392], [116, 392], [292, 264], [484, 264], [244, 168], [196, 328]], "park/bgs-night-winter/5": [[468, 408], [244, 408], [356, 72], [196, 136], [116, 392], [292, 296], [500, 168], [100, 232]], "park/bgs-night-winter/6": [[244, 408], [356, 408], [308, 184], [356, 280], [100, 392], [148, 280], [468, 200], [100, 136]], "park/bgs-night-winter/7": [[420, 88], [436, 408], [212, 296], [212, 72], [308, 120], [116, 152], [484, 184], [516, 328]], "park/bgs-night-winter/8": [[276, 392], [164, 392], [196, 120], [212, 248], [292, 168], [404, 360], [100, 296], [484, 72]], "park/bgs/0": [[468, 72], [100, 120], [324, 328], [228, 168], [516, 408], [148, 248], [212, 376], [340, 136]], "park/bgs/1": [[308, 408], [516, 360], [404, 120], [164, 408], [404, 392], [340, 296], [500, 72], [244, 88]], "park/bgs/2": [[324, 280], [404, 392], [244, 200], [292, 392], [148, 88], [516, 264], [356, 168], [516, 376]], "park/bgs/3": [[100, 264], [196, 392], [484, 136], [132, 120], [340, 248], [260, 72], [228, 280], [292, 360]], "park/bgs/4": [[228, 216], [388, 328], [308, 408], [500, 360], [340, 232], [196, 392], [148, 104], [260, 312]], "park/bgs/5": [[196, 88], [100, 136], [516, 136], [180, 216], [500, 408], [452, 216], [292, 184], [404, 392]], "park/bgs/6": [[500, 360], [340, 408], [468, 184], [372, 264], [420, 72], [276, 312], [100, 104], [228, 88]], "park/bgs/7": [[388, 88], [244, 296], [500, 104], [212, 72], [516, 376], [196, 200], [132, 296], [420, 280]], "park/bgs/8": [[148, 72], [212, 408], [420, 280], [132, 328], [228, 152], [308, 344], [516, 72], [132, 168]], "school/bgs-night/0": [[116, 264], [164, 168], [324, 392], [516, 216], [212, 392], [484, 392], [116, 360], [212, 296]], "school/bgs-night/1": [[212, 360], [116, 168], [100, 360], [452, 232], [308, 408], [116, 264], [516, 88], [116, 72]], "school/bgs-night/2": [[276, 280], [356, 360], [132, 312], [228, 184], [100, 72], [244, 392], [324, 184], [500, 360]], "school/bgs-night/3": [[372, 168], [164, 248], [500, 136], [260, 296], [292, 88], [164, 360], [164, 136], [436, 408]], "school/bgs-night/4": [[324, 328], [516, 216], [180, 408], [276, 200], [420, 264], [420, 152], [100, 328], [468, 360]], "school/bgs-night/5": [[180, 232], [292, 280], [324, 408], [404, 248], [324, 168], [404, 72], [420, 360], [516, 232]], "school/bgs-night/6": [[116, 280], [260, 376], [500, 168], [148, 408], [180, 184], [468, 376], [404, 120], [276, 248]], "school/bgs-night/7": [[372, 184], [276, 104], [100, 136], [292, 280], [468, 232], [436, 376], [468, 120], [196, 344]], "school/bgs-night/8": [[308, 376], [196, 392], [260, 248], [420, 376], [516, 168], [100, 200], [516, 296], [404, 264]], "school/bgs-night/9": [[260, 360], [148, 376], [420, 232], [372, 328], [500, 376], [292, 232], [164, 216], [116, 120]], "school/bgs-night/10": [[436, 152], [148, 408], [196, 168], [260, 376], [436, 392], [100, 120], [324, 184], [100, 232]], "school/bgs/0": [[452, 136], [100, 72], [100, 264], [356, 88], [244, 200], [228, 360], [228, 72], [356, 200]], "school/bgs/1": [[516, 216], [180, 408], [308, 328], [420, 152], [100, 328], [308, 200], [420, 312], [100, 136]], "school/bgs/2": [[180, 232], [292, 232], [324, 408], [404, 248], [340, 136], [436, 72], [420, 360], [100, 312]], "school/bgs/3": [[500, 168], [100, 280], [260, 376], [260, 232], [100, 72], [404, 120], [148, 408], [388, 344]], "school/bgs/4": [[372, 216], [308, 120], [500, 200], [100, 136], [276, 312], [452, 104], [500, 392], [100, 344]], "school/bgs/5": [[356, 376], [100, 200], [132, 408], [260, 232], [516, 168], [244, 392], [516, 296], [100, 72]], "school/bgs/6": [[260, 360], [148, 376], [372, 328], [420, 232], [500, 376], [100, 72], [100, 248], [292, 232]], "school/bgs/7": [[116, 232], [436, 152], [148, 408], [260, 168], [100, 120], [260, 376], [436, 392], [212, 280]], "ship/bgs-night/0": [[100, 88], [484, 216], [516, 392], [100, 200], [212, 136], [324, 216], [196, 248], [420, 296]], "ship/bgs-night/1": [[228, 344], [116, 72], [388, 360], [196, 152], [308, 264], [484, 216], [100, 216], [484, 408]], "ship/bgs-night/2": [[404, 360], [276, 280], [100, 248], [500, 408], [276, 408], [372, 264], [196, 344], [500, 296]], "ship/bgs-night/3": [[116, 152], [420, 104], [164, 248], [516, 376], [276, 152], [468, 200], [324, 280], [340, 408]], "ship/bgs-night/4": [[180, 360], [292, 344], [164, 168], [276, 216], [436, 408], [212, 72], [116, 264], [372, 72]], "ship/bgs-night/5": [[196, 232], [356, 392], [324, 232], [244, 136], [116, 152], [356, 88], [148, 328], [244, 328]], "ship/bgs-night/6": [[484, 120], [452, 264], [452, 376], [372, 184], [132, 328], [388, 72], [292, 296], [132, 200]], "ship/bgs-night/7": [[260, 360], [132, 376], [420, 168], [372, 328], [148, 168], [276, 232], [180, 280], [244, 120]], "ship/bgs-night/8": [[180, 72], [420, 376], [164, 280], [276, 328], [484, 120], [260, 136], [356, 232], [516, 328]], "ship/bgs-night/9": [[436, 392], [276, 408], [292, 184], [180, 184], [324, 72], [180, 376], [276, 296], [388, 232]], "ship/bgs-night/10": [[308, 88], [516, 104], [228, 168], [516, 248], [516, 344], [420, 184], [420, 72], [324, 184]], "ship/bgs/0": [[276, 88], [324, 184], [116, 152], [164, 248], [484, 88], [260, 296], [180, 72], [452, 408]], "ship/bgs/1": [[148, 248], [260, 232], [308, 328], [196, 344], [100, 152], [500, 264], [420, 344], [212, 136]], "ship/bgs/2": [[116, 152], [372, 88], [164, 248], [484, 72], [404, 408], [516, 408], [308, 216], [356, 312]], "ship/bgs/3": [[116, 152], [180, 360], [292, 344], [244, 136], [180, 248], [388, 168], [436, 408], [436, 264]], "ship/bgs/4": [[196, 152], [276, 248], [356, 392], [164, 312], [324, 152], [100, 200], [404, 72], [260, 72]], "ship/bgs/5": [[132, 280], [212, 200], [148, 392], [484, 136], [452, 264], [308, 296], [500, 376], [388, 88]], "ship/bgs/6": [[292, 360], [132, 376], [420, 168], [244, 264], [388, 312], [100, 136], [100, 264], [516, 280]], "ship/bgs/7": [[388, 88], [484, 136], [420, 376], [132, 264], [260, 88], [324, 264], [228, 328], [100, 104]], "ship/bgs/8": [[244, 184], [356, 200], [132, 200], [100, 360], [276, 376], [500, 344], [388, 392], [452, 248]], "ship/bgs/9": [[308, 88], [484, 72], [228, 168], [276, 408], [500, 360], [468, 168], [340, 184], [212, 72]], "shotengai/bgs/0": [[132, 168], [420, 168], [292, 232], [500, 328], [164, 392], [340, 328], [292, 104], [100, 280]], "shotengai/bgs/1": [[516, 248], [276, 72], [276, 344], [308, 200], [516, 72], [404, 296], [180, 296], [100, 104]], "shotengai/bgs/2": [[244, 376], [260, 88], [100, 360], [196, 184], [116, 88], [516, 216], [404, 392], [420, 72]], "shotengai/bgs/3": [[180, 72], [484, 104], [276, 408], [100, 280], [436, 392], [484, 216], [372, 72], [164, 408]], "shotengai/bgs/4": [[308, 72], [100, 392], [292, 200], [148, 248], [516, 200], [436, 296], [100, 152], [244, 312]], "shotengai/bgs/5": [[516, 312], [132, 88], [340, 88], [484, 136], [388, 392], [116, 376], [276, 376], [388, 216]], "shotengai/bgs/6": [[100, 248], [452, 360], [324, 248], [516, 232], [180, 344], [340, 360], [420, 184], [180, 168]], "shotengai/bgs/7": [[308, 296], [308, 88], [404, 248], [420, 360], [468, 136], [148, 184], [324, 408], [260, 200]], "shotengai/bgs/8": [[404, 72], [340, 392], [212, 376], [516, 344], [516, 136], [356, 168], [260, 216], [260, 88]], "shotengai/bgs/9": [[116, 392], [372, 344], [196, 104], [436, 152], [276, 296], [484, 312], [100, 152], [228, 392]], "shotengai/bgs/10": [[276, 184], [420, 360], [356, 264], [148, 312], [484, 200], [372, 136], [516, 88], [180, 136]], "space/bgs/0": [[148, 232], [260, 216], [516, 72], [308, 312], [356, 72], [196, 328], [420, 392], [372, 184]], "space/bgs/1": [[324, 152], [324, 408], [484, 280], [228, 200], [100, 152], [100, 328], [212, 408], [404, 72]], "space/bgs/2": [[356, 248], [324, 360], [484, 104], [276, 168], [196, 248], [484, 408], [196, 360], [452, 296]], "space/bgs/3": [[308, 184], [516, 408], [148, 120], [516, 136], [260, 88], [388, 408], [244, 328], [404, 88]], "space/bgs/4": [[516, 216], [308, 104], [260, 392], [116, 408], [388, 360], [100, 216], [436, 136], [324, 248]], "space/bgs/5": [[356, 72], [164, 152], [372, 280], [244, 72], [468, 104], [164, 264], [356, 408], [516, 264]], "space/bgs/6": [[452, 184], [372, 72], [212, 376], [500, 280], [516, 408], [404, 344], [516, 72], [116, 200]], "space/bgs/7": [[436, 184], [276, 248], [116, 216], [228, 152], [260, 408], [372, 328], [468, 392], [100, 408]], "space/bgs/8": [[116, 72], [484, 360], [484, 184], [260, 120], [308, 408], [372, 216], [116, 184], [420, 72]], "space/bgs/9": [[292, 120], [292, 312], [468, 376], [420, 104], [148, 296], [372, 216], [116, 184], [340, 408]], "space/bgs/10": [[132, 136], [324, 184], [340, 408], [436, 200], [148, 344], [388, 296], [500, 408], [228, 264]], "station/bgs-night/0": [[468, 232], [420, 88], [212, 72], [148, 200], [260, 200], [356, 264], [516, 136], [500, 360]], "station/bgs-night/1": [[164, 376], [292, 360], [500, 408], [100, 168], [420, 184], [468, 312], [196, 280], [292, 264]], "station/bgs-night/2": [[452, 392], [372, 312], [484, 104], [516, 280], [276, 360], [164, 88], [404, 168], [276, 264]], "station/bgs-night/3": [[436, 344], [404, 72], [132, 216], [484, 248], [340, 408], [516, 408], [244, 280], [148, 104]], "station/bgs-night/4": [[436, 376], [452, 232], [356, 184], [292, 312], [260, 136], [436, 104], [148, 344], [516, 312]], "station/bgs-night/5": [[500, 360], [324, 360], [516, 184], [196, 408], [100, 344], [436, 264], [148, 216], [468, 88]], "station/bgs-night/6": [[164, 168], [260, 120], [388, 408], [404, 136], [148, 392], [516, 392], [276, 408], [116, 72]], "station/bgs-night/7": [[308, 168], [260, 280], [372, 264], [180, 152], [148, 280], [516, 376], [420, 168], [212, 376]], "station/bgs-night/8": [[260, 152], [340, 72], [372, 184], [516, 392], [212, 248], [356, 392], [308, 264], [244, 408]], "station/bgs-night/9": [[436, 376], [452, 168], [260, 360], [324, 120], [324, 264], [228, 72], [100, 280], [164, 408]], "station/bgs-night/10": [[308, 184], [436, 200], [388, 104], [500, 408], [132, 296], [484, 296], [308, 296], [132, 168]], "station/bgs/0": [[356, 88], [132, 88], [452, 392], [260, 136], [292, 344], [404, 296], [404, 184], [484, 72]], "station/bgs/1": [[404, 72], [148, 104], [404, 296], [516, 72], [516, 392], [516, 216], [292, 120], [100, 200]], "station/bgs/2": [[436, 376], [452, 232], [500, 136], [308, 392], [356, 184], [244, 296], [100, 120], [212, 120]], "station/bgs/3": [[516, 136], [500, 392], [404, 136], [100, 408], [500, 264], [308, 72], [404, 344], [212, 376]], "station/bgs/4": [[276, 152], [388, 408], [452, 72], [404, 184], [516, 392], [164, 168], [276, 408], [132, 392]], "station/bgs/5": [[308, 168], [244, 280], [180, 152], [372, 264], [132, 280], [260, 72], [404, 88], [516, 392]], "station/bgs/6": [[244, 72], [292, 168], [516, 136], [180, 216], [116, 72], [516, 392], [420, 88], [388, 408]], "station/bgs/7": [[244, 104], [420, 120], [516, 168], [100, 88], [260, 360], [324, 184], [436, 376], [116, 280]], "station/bgs/8": [[372, 152], [452, 232], [308, 248], [260, 152], [100, 152], [500, 328], [164, 248], [500, 120]], "study/bgs/0": [[404, 104], [324, 184], [516, 248], [500, 72], [420, 408], [260, 264], [308, 88], [420, 216]], "study/bgs/1": [[436, 72], [148, 248], [452, 344], [388, 168], [100, 392], [324, 88], [260, 392], [324, 232]], "study/bgs/2": [[484, 72], [100, 152], [388, 408], [212, 104], [100, 248], [388, 72], [276, 168], [180, 200]], "study/bgs/3": [[244, 360], [292, 264], [244, 168], [404, 360], [180, 264], [404, 232], [116, 344], [516, 392]], "study/bgs/4": [[244, 280], [100, 72], [132, 216], [260, 72], [340, 200], [148, 328], [388, 104], [340, 408]], "study/bgs/5": [[116, 120], [196, 296], [292, 136], [388, 88], [292, 360], [116, 216], [196, 392], [404, 392]], "study/bgs/6": [[132, 120], [148, 296], [260, 72], [420, 408], [260, 184], [356, 136], [340, 312], [244, 296]], "study/bgs/7": [[276, 328], [260, 200], [132, 264], [180, 104], [340, 120], [180, 392], [340, 408], [356, 232]], "study/bgs/8": [[500, 392], [404, 344], [452, 232], [132, 200], [356, 232], [340, 408], [164, 72], [324, 120]], "study/bgs/9": [[196, 136], [100, 216], [308, 408], [100, 312], [212, 296], [100, 72], [468, 232], [260, 200]], "study/bgs/10": [[100, 280], [324, 408], [324, 280], [180, 360], [212, 248], [116, 168], [276, 104], [132, 72]] };
+  var SPOTS = { "aquarium/bgs/0": [[404, 72], [388, 328], [292, 392], [260, 72], [180, 392], [500, 344], [516, 184], [132, 248]], "aquarium/bgs/1": [[356, 392], [388, 72], [244, 72], [212, 376], [148, 136], [500, 72], [468, 344], [516, 184]], "aquarium/bgs/2": [[164, 216], [308, 232], [404, 184], [116, 312], [228, 344], [516, 232], [404, 296], [100, 120]], "aquarium/bgs/3": [[116, 200], [436, 216], [372, 392], [164, 296], [500, 328], [276, 264], [228, 168], [100, 88]], "aquarium/bgs/4": [[516, 248], [516, 408], [292, 408], [228, 120], [356, 296], [148, 232], [196, 328], [116, 72]], "aquarium/bgs/5": [[148, 328], [132, 88], [356, 280], [388, 152], [244, 264], [100, 232], [484, 248], [196, 168]], "aquarium/bgs/6": [[180, 152], [340, 392], [100, 280], [484, 136], [260, 232], [420, 248], [212, 408], [500, 392]], "aquarium/bgs/7": [[388, 408], [180, 248], [356, 136], [484, 88], [100, 392], [516, 328], [244, 120], [148, 72]], "aquarium/bgs/8": [[516, 296], [148, 136], [228, 264], [340, 328], [196, 408], [324, 200], [468, 392], [100, 248]], "atelier/bgs/0": [[324, 136], [420, 376], [276, 232], [420, 184], [244, 344], [516, 232], [148, 392], [340, 312]], "atelier/bgs/1": [[100, 72], [388, 136], [228, 72], [116, 200], [372, 296], [180, 392], [516, 136], [372, 408]], "atelier/bgs/2": [[100, 104], [244, 168], [244, 408], [356, 232], [100, 296], [132, 408], [404, 344], [468, 200]], "atelier/bgs/3": [[100, 104], [212, 88], [516, 392], [372, 184], [260, 184], [324, 88], [116, 328], [324, 328]], "atelier/bgs/4": [[436, 248], [420, 392], [244, 88], [164, 344], [308, 248], [436, 136], [516, 344], [308, 376]], "atelier/bgs/5": [[116, 88], [260, 72], [260, 312], [148, 344], [164, 184], [516, 248], [372, 280], [404, 104]], "atelier/bgs/6": [[468, 376], [276, 248], [356, 408], [116, 360], [164, 264], [116, 168], [340, 152], [228, 152]], "atelier/bgs/7": [[148, 360], [148, 120], [372, 152], [116, 248], [452, 392], [372, 312], [292, 72], [516, 264]], "atelier/bgs/8": [[100, 88], [356, 88], [260, 248], [164, 200], [516, 248], [340, 408], [132, 344], [260, 136]], "atelier/bgs/9": [[500, 376], [100, 376], [356, 344], [484, 232], [244, 232], [196, 120], [356, 232], [228, 376]], "cafe/bgs/0": [[436, 120], [228, 72], [228, 248], [500, 216], [324, 328], [100, 376], [148, 152], [324, 120]], "cafe/bgs/1": [[180, 312], [356, 360], [516, 184], [356, 248], [388, 72], [196, 72], [516, 72], [212, 200]], "cafe/bgs/2": [[116, 248], [196, 152], [516, 184], [228, 264], [420, 136], [308, 152], [100, 392], [356, 296]], "cafe/bgs/3": [[436, 280], [516, 72], [100, 72], [292, 248], [516, 200], [404, 72], [244, 88], [196, 296]], "cafe/bgs/4": [[340, 216], [260, 136], [100, 136], [500, 216], [100, 248], [388, 408], [180, 72], [340, 312]], "cafe/bgs/5": [[340, 232], [308, 72], [500, 264], [100, 248], [100, 88], [180, 168], [340, 408], [228, 392]], "cafe/bgs/6": [[436, 136], [228, 72], [484, 232], [276, 328], [132, 344], [388, 296], [148, 152], [260, 200]], "cafe/bgs/7": [[100, 72], [500, 120], [420, 200], [100, 280], [324, 72], [516, 248], [260, 232], [388, 408]], "cafe/bgs/8": [[180, 152], [468, 200], [388, 72], [164, 264], [468, 392], [212, 360], [324, 168], [100, 408]], "cafe/bgs/9": [[324, 104], [196, 88], [468, 216], [148, 200], [404, 408], [276, 248], [180, 408], [468, 104]], "library/bgs-day/0": [[116, 168], [372, 168], [260, 200], [260, 360], [116, 296], [452, 88], [260, 88], [452, 248]], "library/bgs-day/1": [[420, 408], [516, 72], [228, 104], [100, 392], [244, 376], [100, 168], [372, 72], [372, 184]], "library/bgs-day/2": [[100, 200], [100, 408], [164, 88], [212, 392], [100, 296], [500, 392], [340, 72], [404, 168]], "library/bgs-day/3": [[500, 264], [100, 168], [516, 72], [276, 280], [404, 216], [324, 72], [372, 328], [164, 72]], "library/bgs-day/4": [[276, 360], [468, 248], [452, 392], [516, 72], [100, 296], [196, 248], [324, 264], [132, 136]], "library/bgs-day/5": [[468, 184], [420, 72], [196, 248], [356, 184], [260, 360], [100, 296], [372, 344], [164, 408]], "library/bgs-day/6": [[100, 392], [468, 168], [100, 168], [468, 280], [244, 376], [100, 296], [372, 152], [356, 248]], "library/bgs-day/7": [[260, 248], [164, 200], [116, 360], [324, 360], [372, 248], [516, 344], [468, 72], [116, 104]], "library/bgs-day/8": [[484, 232], [116, 120], [100, 264], [452, 104], [468, 392], [212, 200], [116, 392], [196, 296]], "library/bgs-day/9": [[372, 216], [484, 248], [244, 248], [132, 216], [484, 88], [148, 392], [420, 392], [132, 104]], "library/bgs-day/10": [[404, 136], [132, 392], [100, 232], [148, 136], [340, 360], [228, 264], [308, 88], [452, 264]], "library/bgs/0": [[276, 168], [388, 168], [212, 264], [260, 360], [180, 120], [116, 216], [484, 216], [468, 88]], "library/bgs/1": [[484, 232], [324, 216], [484, 88], [100, 312], [228, 296], [292, 104], [180, 392], [100, 184]], "library/bgs/2": [[100, 200], [164, 88], [516, 392], [340, 104], [324, 216], [100, 296], [180, 408], [436, 120]], "library/bgs/3": [[500, 264], [516, 72], [404, 216], [292, 200], [100, 152], [356, 72], [276, 312], [212, 88]], "library/bgs/4": [[276, 344], [468, 248], [516, 72], [196, 248], [452, 392], [164, 120], [100, 296], [324, 248]], "library/bgs/5": [[468, 184], [420, 72], [116, 184], [356, 216], [260, 360], [212, 248], [100, 296], [148, 392]], "library/bgs/6": [[468, 168], [100, 392], [452, 296], [100, 136], [260, 88], [372, 152], [180, 232], [244, 408]], "library/bgs/7": [[260, 248], [164, 200], [116, 360], [372, 248], [324, 344], [468, 72], [164, 88], [228, 408]], "library/bgs/8": [[484, 232], [116, 136], [484, 72], [116, 296], [468, 392], [244, 136], [420, 152], [100, 392]], "library/bgs/9": [[372, 216], [484, 248], [244, 248], [132, 216], [484, 88], [148, 376], [420, 392], [164, 88]], "library/bgs/10": [[404, 136], [100, 232], [148, 392], [340, 360], [276, 264], [484, 344], [148, 136], [324, 72]], "lighthouse/bgs-night/0": [[100, 200], [228, 392], [324, 344], [228, 280], [148, 104], [116, 344], [468, 296], [244, 152]], "lighthouse/bgs-night/1": [[212, 376], [324, 360], [100, 408], [100, 216], [516, 312], [340, 232], [100, 312], [196, 232]], "lighthouse/bgs-night/2": [[468, 72], [516, 168], [372, 136], [436, 344], [244, 360], [324, 280], [164, 72], [452, 248]], "lighthouse/bgs-night/3": [[388, 360], [180, 72], [116, 296], [292, 312], [452, 264], [164, 408], [228, 168], [116, 168]], "lighthouse/bgs-night/4": [[292, 104], [516, 72], [516, 184], [196, 152], [404, 104], [484, 360], [228, 264], [404, 280]], "lighthouse/bgs-night/5": [[100, 296], [516, 200], [244, 88], [244, 200], [100, 152], [516, 88], [372, 88], [436, 360]], "lighthouse/bgs-night/6": [[292, 360], [100, 72], [404, 312], [100, 328], [276, 216], [164, 168], [196, 408], [516, 296]], "lighthouse/bgs-night/7": [[260, 392], [260, 232], [404, 344], [500, 296], [500, 408], [180, 152], [340, 152], [132, 296]], "lighthouse/bgs-night/8": [[196, 88], [100, 152], [276, 168], [100, 296], [292, 408], [372, 120], [324, 264], [420, 216]], "lighthouse/bgs-night/9": [[260, 328], [500, 200], [484, 88], [276, 72], [356, 280], [468, 392], [164, 280], [388, 168]], "lighthouse/bgs-night/10": [[116, 392], [308, 392], [116, 88], [116, 216], [196, 296], [324, 168], [484, 392], [420, 120]], "lighthouse/bgs/0": [[420, 248], [516, 152], [212, 360], [372, 376], [116, 312], [484, 344], [212, 248], [516, 248]], "lighthouse/bgs/1": [[388, 216], [116, 296], [468, 296], [372, 360], [516, 184], [260, 312], [164, 408], [180, 184]], "lighthouse/bgs/2": [[100, 104], [516, 72], [100, 264], [228, 72], [516, 232], [484, 360], [340, 104], [228, 248]], "lighthouse/bgs/3": [[132, 264], [516, 200], [516, 88], [244, 184], [164, 72], [404, 88], [516, 328], [372, 312]], "lighthouse/bgs/4": [[244, 184], [388, 200], [100, 328], [228, 328], [500, 200], [340, 312], [468, 312], [516, 408]], "lighthouse/bgs/5": [[228, 200], [452, 152], [100, 104], [276, 296], [340, 168], [500, 296], [388, 264], [148, 280]], "lighthouse/bgs/6": [[132, 136], [244, 168], [100, 296], [356, 152], [292, 408], [420, 280], [292, 264], [516, 328]], "lighthouse/bgs/7": [[100, 248], [292, 72], [500, 200], [484, 88], [260, 328], [340, 232], [212, 232], [484, 376]], "lighthouse/bgs/8": [[340, 136], [404, 232], [516, 216], [308, 392], [148, 392], [308, 280], [468, 328], [452, 120]], "mansion/bgs-night/0": [[180, 72], [100, 232], [516, 216], [452, 408], [484, 104], [340, 72], [404, 232], [260, 152]], "mansion/bgs-night/1": [[228, 376], [308, 296], [116, 376], [356, 392], [516, 216], [468, 408], [148, 136], [180, 280]], "mansion/bgs-night/2": [[468, 328], [100, 360], [180, 232], [276, 408], [516, 200], [116, 136], [468, 88], [340, 104]], "mansion/bgs-night/3": [[420, 392], [276, 184], [100, 360], [180, 136], [308, 408], [292, 296], [180, 248], [276, 72]], "mansion/bgs-night/4": [[276, 360], [244, 168], [516, 376], [164, 360], [164, 248], [372, 296], [164, 88], [356, 184]], "mansion/bgs-night/5": [[516, 232], [420, 184], [420, 408], [164, 184], [228, 296], [500, 72], [388, 72], [100, 312]], "mansion/bgs-night/6": [[516, 184], [436, 264], [404, 152], [356, 392], [212, 120], [484, 72], [324, 264], [180, 408]], "mansion/bgs-night/7": [[324, 312], [148, 296], [484, 120], [500, 248], [324, 184], [388, 72], [212, 184], [164, 88]], "mansion/bgs-night/8": [[100, 296], [100, 408], [308, 232], [212, 72], [148, 200], [452, 392], [324, 408], [404, 280]], "mansion/bgs-night/9": [[516, 312], [436, 72], [132, 168], [148, 328], [516, 200], [324, 104], [356, 280], [196, 72]], "mansion/bgs/0": [[116, 88], [228, 88], [420, 408], [340, 72], [276, 232], [516, 136], [388, 184], [180, 184]], "mansion/bgs/1": [[228, 376], [484, 168], [308, 296], [164, 152], [116, 376], [500, 392], [356, 392], [100, 248]], "mansion/bgs/2": [[468, 328], [276, 408], [180, 328], [180, 200], [484, 200], [468, 88], [340, 72], [132, 72]], "mansion/bgs/3": [[132, 152], [420, 392], [276, 184], [308, 408], [180, 248], [100, 360], [292, 296], [228, 88]], "mansion/bgs/4": [[116, 72], [244, 136], [516, 376], [100, 200], [276, 360], [100, 376], [196, 248], [372, 296]], "mansion/bgs/5": [[516, 232], [420, 184], [420, 408], [212, 168], [500, 72], [100, 120], [228, 296], [388, 72]], "mansion/bgs/6": [[516, 184], [468, 280], [388, 392], [100, 328], [180, 408], [404, 184], [244, 72], [516, 408]], "mansion/bgs/7": [[116, 296], [324, 312], [500, 264], [484, 120], [324, 184], [388, 72], [212, 184], [164, 88]], "mansion/bgs/8": [[116, 168], [228, 200], [244, 72], [116, 296], [308, 296], [100, 408], [516, 200], [324, 408]], "mansion/bgs/9": [[516, 312], [436, 72], [132, 168], [516, 200], [324, 104], [148, 328], [196, 72], [340, 280]], "museum/bgs/0": [[340, 344], [260, 136], [452, 344], [244, 280], [372, 232], [516, 120], [420, 72], [516, 248]], "museum/bgs/1": [[484, 360], [452, 72], [276, 408], [260, 72], [164, 120], [372, 216], [164, 392], [260, 184]], "museum/bgs/2": [[100, 280], [244, 280], [244, 152], [372, 296], [148, 104], [500, 280], [452, 392], [356, 152]], "museum/bgs/3": [[116, 104], [276, 312], [420, 408], [228, 120], [132, 408], [436, 168], [388, 280], [100, 296]], "museum/bgs/4": [[116, 328], [388, 312], [228, 328], [452, 72], [500, 296], [148, 88], [148, 200], [340, 408]], "museum/bgs/5": [[516, 152], [228, 88], [100, 104], [244, 264], [404, 104], [324, 392], [516, 344], [116, 248]], "museum/bgs/6": [[500, 376], [484, 72], [324, 216], [372, 312], [148, 184], [340, 88], [260, 392], [356, 408]], "museum/bgs/7": [[212, 136], [180, 376], [100, 120], [388, 184], [468, 376], [276, 296], [148, 232], [388, 296]], "museum/bgs/8": [[132, 360], [116, 168], [228, 136], [260, 392], [372, 232], [452, 152], [180, 264], [484, 264]], "museum/bgs/9": [[388, 72], [436, 168], [436, 376], [148, 264], [260, 408], [292, 280], [180, 88], [516, 104]], "onsen/bgs-night-winter/0": [[244, 136], [484, 392], [372, 344], [100, 408], [100, 280], [260, 344], [340, 232], [500, 216]], "onsen/bgs-night-winter/1": [[356, 408], [356, 152], [484, 408], [452, 88], [244, 216], [484, 200], [132, 408], [132, 248]], "onsen/bgs-night-winter/2": [[244, 104], [228, 344], [340, 376], [468, 328], [196, 200], [116, 408], [340, 232], [132, 296]], "onsen/bgs-night-winter/3": [[340, 376], [148, 328], [452, 280], [148, 88], [356, 216], [516, 376], [228, 168], [324, 104]], "onsen/bgs/0": [[164, 264], [436, 104], [388, 280], [132, 120], [276, 264], [228, 72], [484, 200], [308, 392]], "onsen/bgs/1": [[276, 88], [196, 376], [388, 328], [100, 328], [196, 168], [340, 232], [484, 392], [308, 408]], "onsen/bgs/2": [[404, 216], [116, 136], [116, 296], [212, 376], [308, 168], [340, 312], [244, 264], [436, 376]], "onsen/bgs/3": [[516, 72], [100, 88], [292, 168], [100, 376], [164, 280], [292, 312], [388, 88], [388, 216]], "onsen/bgs/4": [[308, 376], [180, 120], [452, 344], [180, 392], [340, 120], [452, 232], [116, 264], [228, 296]], "onsen/bgs/5": [[212, 104], [308, 152], [244, 360], [132, 376], [516, 392], [500, 280], [404, 328], [404, 88]], "onsen/bgs/6": [[500, 88], [212, 392], [196, 72], [324, 88], [244, 184], [100, 136], [100, 408], [100, 296]], "onsen/bgs/7": [[324, 168], [260, 72], [516, 120], [164, 376], [516, 264], [100, 136], [100, 248], [244, 296]], "onsen/bgs/8": [[164, 328], [276, 328], [340, 168], [116, 120], [404, 72], [228, 136], [516, 72], [516, 280]], "onsen/bgs/9": [[468, 312], [404, 184], [516, 184], [420, 408], [388, 72], [324, 344], [212, 376], [100, 344]], "onsen/bgs/10": [[100, 280], [164, 136], [404, 88], [372, 264], [180, 360], [420, 376], [292, 168], [516, 72]], "park/bgs-night-winter/0": [[228, 408], [516, 376], [116, 408], [340, 408], [228, 120], [436, 280], [276, 312], [308, 200]], "park/bgs-night-winter/1": [[148, 376], [244, 264], [516, 408], [340, 328], [116, 264], [100, 136], [340, 216], [468, 248]], "park/bgs-night-winter/2": [[308, 376], [420, 328], [164, 72], [516, 280], [356, 72], [132, 408], [260, 120], [148, 264]], "park/bgs-night-winter/3": [[388, 408], [388, 120], [100, 408], [276, 408], [436, 216], [276, 136], [484, 344], [164, 312]], "park/bgs-night-winter/4": [[516, 408], [404, 392], [276, 392], [116, 392], [292, 264], [484, 264], [244, 168], [196, 328]], "park/bgs-night-winter/5": [[468, 408], [244, 408], [356, 72], [196, 136], [116, 392], [292, 296], [500, 168], [100, 232]], "park/bgs-night-winter/6": [[244, 408], [356, 408], [308, 184], [356, 280], [100, 392], [148, 280], [468, 200], [100, 136]], "park/bgs-night-winter/7": [[420, 88], [436, 408], [212, 296], [212, 72], [308, 120], [116, 152], [484, 184], [516, 328]], "park/bgs-night-winter/8": [[276, 392], [164, 392], [196, 120], [212, 248], [292, 168], [404, 360], [100, 296], [484, 72]], "park/bgs/0": [[468, 72], [100, 120], [324, 328], [228, 168], [516, 408], [148, 248], [212, 376], [340, 136]], "park/bgs/1": [[308, 408], [516, 360], [404, 120], [164, 408], [404, 392], [340, 296], [500, 72], [244, 88]], "park/bgs/2": [[324, 280], [404, 392], [244, 200], [292, 392], [148, 88], [516, 264], [356, 168], [516, 376]], "park/bgs/3": [[100, 264], [196, 392], [484, 136], [132, 120], [340, 248], [260, 72], [228, 280], [292, 360]], "park/bgs/4": [[228, 216], [388, 328], [308, 408], [500, 360], [340, 232], [196, 392], [148, 104], [260, 312]], "park/bgs/5": [[196, 88], [100, 136], [516, 136], [180, 216], [500, 408], [452, 216], [292, 184], [404, 392]], "park/bgs/6": [[500, 360], [340, 408], [468, 184], [372, 264], [420, 72], [276, 312], [100, 104], [228, 88]], "park/bgs/7": [[388, 88], [244, 296], [500, 104], [212, 72], [516, 376], [196, 200], [132, 296], [420, 280]], "park/bgs/8": [[148, 72], [212, 408], [420, 280], [132, 328], [228, 152], [308, 344], [516, 72], [132, 168]], "school/bgs-night/0": [[116, 264], [164, 168], [324, 392], [516, 216], [212, 392], [484, 392], [116, 360], [212, 296]], "school/bgs-night/1": [[212, 360], [116, 168], [100, 360], [452, 232], [308, 408], [116, 264], [516, 88], [116, 72]], "school/bgs-night/2": [[276, 280], [356, 360], [132, 312], [228, 184], [100, 72], [244, 392], [324, 184], [500, 360]], "school/bgs-night/3": [[372, 168], [164, 248], [500, 136], [260, 296], [292, 88], [164, 360], [164, 136], [436, 408]], "school/bgs-night/4": [[324, 328], [516, 216], [180, 408], [276, 200], [420, 264], [420, 152], [100, 328], [468, 360]], "school/bgs-night/5": [[180, 232], [292, 280], [324, 408], [404, 248], [324, 168], [404, 72], [420, 360], [516, 232]], "school/bgs-night/6": [[116, 280], [260, 376], [500, 168], [148, 408], [180, 184], [468, 376], [404, 120], [276, 248]], "school/bgs-night/7": [[372, 184], [276, 104], [100, 136], [292, 280], [468, 232], [436, 376], [468, 120], [196, 344]], "school/bgs-night/8": [[308, 376], [260, 248], [196, 392], [420, 376], [516, 168], [100, 200], [516, 296], [404, 264]], "school/bgs-night/9": [[260, 360], [148, 376], [372, 328], [420, 232], [500, 376], [292, 232], [164, 216], [116, 120]], "school/bgs-night/10": [[436, 152], [148, 408], [196, 168], [260, 376], [436, 392], [100, 120], [324, 184], [100, 232]], "school/bgs-night/11": [[308, 104], [212, 152], [484, 120], [132, 264], [324, 344], [132, 72], [500, 280], [356, 200]], "school/bgs/0": [[452, 136], [100, 72], [100, 264], [356, 88], [244, 200], [228, 360], [228, 72], [356, 200]], "school/bgs/1": [[516, 216], [180, 408], [308, 328], [420, 152], [100, 328], [308, 200], [420, 312], [100, 136]], "school/bgs/2": [[180, 232], [292, 232], [324, 408], [404, 248], [340, 136], [436, 72], [420, 360], [100, 312]], "school/bgs/3": [[500, 168], [100, 280], [260, 376], [260, 232], [100, 72], [404, 120], [148, 408], [388, 344]], "school/bgs/4": [[372, 216], [308, 120], [500, 200], [100, 136], [276, 312], [452, 104], [500, 392], [100, 344]], "school/bgs/5": [[356, 376], [100, 200], [132, 408], [260, 232], [516, 168], [244, 392], [452, 312], [100, 72]], "school/bgs/6": [[260, 360], [148, 376], [372, 328], [420, 232], [500, 376], [100, 72], [100, 248], [292, 232]], "school/bgs/7": [[116, 232], [436, 152], [148, 408], [260, 168], [100, 120], [260, 376], [436, 392], [212, 280]], "school/bgs/8": [[100, 72], [388, 120], [212, 184], [148, 280], [100, 184], [500, 120], [212, 72], [308, 344]], "ship/bgs-night/0": [[100, 88], [484, 216], [516, 392], [100, 200], [212, 136], [324, 216], [196, 248], [420, 296]], "ship/bgs-night/1": [[228, 344], [116, 72], [388, 360], [196, 152], [308, 264], [484, 216], [100, 216], [484, 408]], "ship/bgs-night/2": [[404, 360], [276, 280], [100, 248], [500, 408], [276, 408], [372, 264], [196, 344], [500, 296]], "ship/bgs-night/3": [[116, 152], [420, 104], [164, 248], [516, 376], [276, 152], [468, 200], [324, 280], [340, 408]], "ship/bgs-night/4": [[180, 360], [292, 344], [164, 168], [276, 216], [436, 408], [212, 72], [116, 264], [372, 72]], "ship/bgs-night/5": [[196, 232], [356, 392], [324, 232], [244, 136], [116, 152], [356, 88], [148, 328], [244, 328]], "ship/bgs-night/6": [[484, 120], [452, 264], [452, 376], [372, 184], [132, 328], [388, 72], [292, 296], [132, 200]], "ship/bgs-night/7": [[260, 360], [132, 376], [420, 168], [372, 328], [148, 168], [276, 232], [180, 280], [244, 120]], "ship/bgs-night/8": [[180, 72], [420, 376], [164, 280], [276, 328], [484, 120], [260, 136], [356, 232], [516, 328]], "ship/bgs-night/9": [[436, 392], [276, 408], [292, 184], [180, 184], [324, 72], [180, 376], [276, 296], [388, 232]], "ship/bgs-night/10": [[308, 88], [516, 104], [228, 168], [516, 248], [516, 344], [420, 184], [420, 72], [324, 184]], "ship/bgs/0": [[276, 88], [324, 184], [116, 152], [164, 248], [484, 88], [260, 296], [180, 72], [452, 408]], "ship/bgs/1": [[148, 248], [260, 232], [308, 328], [196, 344], [100, 152], [500, 264], [420, 344], [212, 136]], "ship/bgs/2": [[116, 152], [372, 88], [164, 248], [484, 72], [404, 408], [516, 408], [308, 216], [356, 312]], "ship/bgs/3": [[116, 152], [180, 360], [292, 344], [244, 136], [180, 248], [388, 168], [436, 408], [436, 264]], "ship/bgs/4": [[196, 152], [276, 248], [356, 392], [164, 312], [324, 152], [100, 200], [404, 72], [260, 72]], "ship/bgs/5": [[132, 280], [212, 200], [148, 392], [484, 136], [452, 264], [308, 296], [500, 376], [388, 88]], "ship/bgs/6": [[292, 360], [132, 376], [420, 168], [244, 264], [388, 312], [100, 136], [100, 264], [516, 280]], "ship/bgs/7": [[388, 88], [484, 136], [420, 376], [132, 264], [260, 88], [324, 264], [228, 328], [100, 104]], "ship/bgs/8": [[244, 184], [356, 200], [132, 200], [100, 360], [276, 376], [500, 344], [388, 392], [452, 248]], "ship/bgs/9": [[308, 88], [484, 72], [228, 168], [276, 408], [500, 360], [468, 168], [340, 184], [212, 72]], "shotengai/bgs/0": [[132, 168], [420, 168], [292, 232], [500, 328], [164, 392], [340, 328], [292, 104], [100, 280]], "shotengai/bgs/1": [[516, 248], [276, 72], [276, 344], [308, 200], [516, 72], [404, 296], [180, 296], [100, 104]], "shotengai/bgs/2": [[244, 376], [260, 88], [100, 360], [196, 184], [116, 88], [516, 216], [404, 392], [420, 72]], "shotengai/bgs/3": [[180, 72], [484, 104], [276, 408], [100, 280], [436, 392], [484, 216], [372, 72], [164, 408]], "shotengai/bgs/4": [[308, 72], [100, 392], [292, 200], [148, 248], [516, 200], [436, 296], [100, 152], [244, 312]], "shotengai/bgs/5": [[516, 312], [132, 88], [340, 88], [484, 136], [388, 392], [116, 376], [276, 376], [388, 216]], "shotengai/bgs/6": [[100, 248], [452, 360], [324, 248], [516, 232], [180, 344], [340, 360], [420, 184], [180, 168]], "shotengai/bgs/7": [[308, 296], [308, 88], [404, 248], [420, 360], [468, 136], [148, 184], [324, 408], [260, 200]], "shotengai/bgs/8": [[404, 72], [340, 392], [212, 376], [516, 344], [516, 136], [356, 168], [260, 216], [260, 88]], "shotengai/bgs/9": [[116, 392], [372, 344], [196, 104], [436, 152], [276, 296], [484, 312], [100, 152], [228, 392]], "shotengai/bgs/10": [[276, 184], [420, 360], [356, 264], [148, 312], [484, 200], [372, 136], [516, 88], [180, 136]], "space/bgs/0": [[148, 232], [260, 216], [516, 72], [308, 312], [356, 72], [196, 328], [420, 392], [372, 184]], "space/bgs/1": [[324, 152], [324, 408], [484, 280], [228, 200], [100, 152], [100, 328], [212, 408], [404, 72]], "space/bgs/2": [[356, 248], [324, 360], [484, 104], [276, 168], [196, 248], [484, 408], [196, 360], [452, 296]], "space/bgs/3": [[308, 184], [516, 408], [148, 120], [516, 136], [260, 88], [388, 408], [244, 328], [404, 88]], "space/bgs/4": [[516, 216], [308, 104], [260, 392], [116, 408], [388, 360], [100, 216], [436, 136], [324, 248]], "space/bgs/5": [[356, 72], [164, 152], [372, 280], [244, 72], [468, 104], [164, 264], [356, 408], [516, 264]], "space/bgs/6": [[452, 184], [372, 72], [212, 376], [500, 280], [516, 408], [404, 344], [516, 72], [116, 200]], "space/bgs/7": [[436, 184], [276, 248], [116, 216], [228, 152], [260, 408], [372, 328], [468, 392], [100, 408]], "space/bgs/8": [[116, 72], [484, 360], [484, 184], [260, 120], [308, 408], [372, 216], [116, 184], [420, 72]], "space/bgs/9": [[292, 120], [292, 312], [468, 376], [420, 104], [148, 296], [372, 216], [116, 184], [340, 408]], "space/bgs/10": [[132, 136], [324, 184], [340, 408], [436, 200], [148, 344], [388, 296], [500, 408], [228, 264]], "station/bgs-night/0": [[468, 232], [420, 88], [212, 72], [148, 200], [260, 200], [356, 264], [516, 136], [500, 360]], "station/bgs-night/1": [[164, 376], [292, 360], [500, 408], [100, 168], [420, 184], [468, 312], [196, 280], [292, 264]], "station/bgs-night/2": [[452, 392], [372, 312], [484, 104], [516, 280], [276, 360], [164, 88], [404, 168], [276, 264]], "station/bgs-night/3": [[436, 344], [404, 72], [132, 216], [484, 248], [340, 408], [516, 408], [244, 280], [148, 104]], "station/bgs-night/4": [[436, 376], [452, 232], [356, 184], [292, 312], [260, 136], [436, 104], [148, 344], [516, 312]], "station/bgs-night/5": [[500, 360], [324, 360], [516, 184], [196, 408], [100, 344], [436, 264], [148, 216], [468, 88]], "station/bgs-night/6": [[164, 168], [260, 120], [388, 408], [404, 136], [148, 392], [516, 392], [276, 408], [116, 72]], "station/bgs-night/7": [[308, 168], [260, 280], [372, 264], [180, 152], [148, 280], [516, 376], [420, 168], [212, 376]], "station/bgs-night/8": [[260, 152], [340, 72], [372, 184], [516, 392], [212, 248], [356, 392], [308, 264], [244, 408]], "station/bgs-night/9": [[436, 376], [452, 168], [260, 360], [324, 120], [324, 264], [228, 72], [100, 280], [164, 408]], "station/bgs-night/10": [[308, 184], [436, 200], [388, 104], [500, 408], [132, 296], [484, 296], [308, 296], [132, 168]], "station/bgs/0": [[356, 88], [132, 88], [452, 392], [260, 136], [292, 344], [404, 296], [404, 184], [484, 72]], "station/bgs/1": [[404, 72], [148, 104], [404, 296], [516, 72], [516, 392], [516, 216], [292, 120], [100, 200]], "station/bgs/2": [[436, 376], [452, 232], [500, 136], [308, 392], [356, 184], [244, 296], [100, 120], [212, 120]], "station/bgs/3": [[516, 136], [500, 392], [404, 136], [100, 408], [500, 264], [308, 72], [404, 344], [212, 376]], "station/bgs/4": [[276, 152], [388, 408], [452, 72], [404, 184], [516, 392], [164, 168], [276, 408], [132, 392]], "station/bgs/5": [[308, 168], [244, 280], [180, 152], [372, 264], [132, 280], [260, 72], [404, 88], [516, 392]], "station/bgs/6": [[244, 72], [292, 168], [516, 136], [180, 216], [116, 72], [516, 392], [420, 88], [388, 408]], "station/bgs/7": [[244, 104], [420, 120], [516, 168], [100, 88], [260, 360], [324, 184], [436, 376], [116, 280]], "station/bgs/8": [[372, 152], [452, 232], [308, 248], [260, 152], [100, 152], [500, 328], [164, 248], [500, 120]], "study/bgs/0": [[404, 104], [324, 184], [516, 248], [500, 72], [420, 408], [260, 264], [308, 88], [420, 216]], "study/bgs/1": [[436, 72], [148, 248], [452, 344], [388, 168], [100, 392], [324, 88], [260, 392], [324, 232]], "study/bgs/2": [[484, 72], [100, 152], [388, 408], [212, 104], [100, 248], [388, 72], [276, 168], [180, 200]], "study/bgs/3": [[244, 360], [292, 264], [244, 168], [404, 360], [180, 264], [404, 232], [116, 344], [516, 392]], "study/bgs/4": [[244, 280], [100, 72], [132, 216], [260, 72], [340, 200], [148, 328], [388, 104], [340, 408]], "study/bgs/5": [[116, 120], [196, 296], [292, 136], [388, 88], [292, 360], [116, 216], [196, 392], [404, 392]], "study/bgs/6": [[132, 120], [148, 296], [260, 72], [420, 408], [260, 184], [356, 136], [340, 312], [244, 296]], "study/bgs/7": [[276, 328], [260, 200], [132, 264], [180, 104], [340, 120], [180, 392], [340, 408], [356, 232]], "study/bgs/8": [[500, 392], [404, 344], [452, 232], [132, 200], [356, 232], [340, 408], [164, 72], [324, 120]], "study/bgs/9": [[196, 136], [100, 216], [308, 408], [100, 312], [212, 296], [100, 72], [468, 232], [260, 200]], "study/bgs/10": [[100, 280], [324, 408], [324, 280], [180, 360], [212, 248], [116, 168], [276, 104], [132, 72]] };
 
   // src/cases/first.js
   var cel = (i, w = 4) => `上から${Math.floor(i / w) + 1}段目の、左から${i % w + 1}番目`;
@@ -72505,7 +72543,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     midAsk: "名札の番号は、どれもかすれて読めない。朝顔は、どれも同じ袋の種から育てたものだ。",
     midEasy: "早くまいた種ほど、大きく育つ。大きく育った順に、1、2、3……と番号をつける。",
     midHints: ["同じ朝顔なのに、大きさがちがう。まいた日がちがうからだ。", "いちばん先にまいた種が、いちばん大きく育つ。大きい順に、1番から。"],
-    bigAsk: "「落とし物、あずかっています。番号のとおりに呼んでください」　そばに、靴箱が並んでいる。すのこのある側が、前だ。",
+    bigAsk: "「落とし物、あずかっています。番号のとおりに呼んでください」　靴箱が並んでいる。すのこのある側が、前だ。",
     bigEasy: "「番号のとおりに呼んでください」　図の太い線は、すのこのある側。番号の順に、印のついた靴箱の字を読む。",
     bigHints: ["この小さな図には、見おぼえがある。教室で見た図と、同じ形をしている。", "図の太い線は、靴箱では、すのこのある側。太い線とすのこが同じ側に来るように図を回し、名札の番号の順に、印の所の字を読む。"],
     open: { guide: ["かちゃり。「{B}」で靴箱の扉が開いた。", "落とし物の下に、小さな紙が入っている。「ひろってくれて、ありがとう。でも、わたしの名札だけ、まだありません」", "「学校では、番号ではなく名簿の順で呼ばれます。名札は名前の順に並べて、最後の字まで、ちゃんと呼んでね」"], hard: ["かちゃり。「{B}」で靴箱の扉が開いた。", "落とし物の下に、小さな紙が入っている。「わたしの名札だけ、まだありません」", "「{rule}」"] },
@@ -73156,7 +73194,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         mech: "gear",
         name: "かみ合う歯車",
         thing: "大きな歯車",
-        th: { ask: "字のついた大きな歯車と、小さい歯車の絵。矢印は、いちばん上の歯車を回した向き。すみに走り書き。「点は、送る歯の数。1枚すんだら、元の位置へ」", easy: "小さい歯車を矢印のほうへ回すと、大きい歯車は逆へ回る。赤い点の数だけ回して、▼の下に来た字を読む。" },
+        th: { ask: "字のついた大きな歯車と、小さい歯車の絵。矢印は、いちばん上の歯車を回した向き。すみに走り書き。「点は、送る字の数。1枚すんだら、元の位置へ」", easy: "小さい歯車を矢印のほうへ回すと、大きい歯車は逆へ回る。赤い点の数だけ回して、▼の下に来た字を読む。" },
         who: "弟子",
         talk: "先生はいつも言ってました。となりの歯車が、自分と同じほうへ回ると思うなって。",
         after: "約束の飛行機は、羽を外したまま棚にあるんだ。プロペラが回れば、丘の上まで飛べるのに。",
@@ -73213,7 +73251,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       }
     ],
     prologue: ["ねじまき館の屋根裏で、主が長いあいだ開けていないトランクが見つかった。", "ふたには「{len}文字の、作品の名を告げよ」と彫ってある。", "館のあちこちに、番号のかすれた歯車の札が下がっている。集めて、手帳にはさんでいこう。"],
-    midIntro: "ろうそくの燭台が並んでいる。天文学者は、札を1枚見て回るたびに、新しいろうそくに火をつけていったらしい。",
+    midIntro: "ろうそくの燭台が並んでいる。館の主は、札を1枚見て回るたびに、新しいろうそくに火をつけていったらしい。",
     bigIntro: "屋根裏の古いトランクには、鍵がかかっている。",
     midAsk: "歯車の札の番号は、どれもかすれて読めない。ろうそくは、まだ燃えている。",
     midEasy: "先に火をつけたろうそくほど、短くなっている。短い順に、1、2、3……と番号をつける。",
@@ -73446,7 +73484,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         thing: "字のついた木箱",
         th: { ask: "字のボタンと小さな灯りのついた木箱。", easy: "字を押すと、灯りがつく。左から何番目の灯りがつくかが、その字の順番。" },
         who: "木くず",
-        talk: "あの人が、旅の合言葉を忘れないように作った箱だよ。押してごらん。",
+        talk: "あの人が、合言葉を忘れないように作った箱だよ。押してごらん。",
         after: "絵はがきの宛先はね、ぜんぶこのアトリエなんだ。自分で自分に出していたのさ。",
         words: "きのみ つみき さくらのき ほりもの わすれもの いたのした ふるいいた きのかわ まるいわ きのいろ うしろ かきかけ ほりかけ すきま きのくま きりかす まるめる かおる きのさかな きのはな はこのなか ふかく まるく いくつ すこし やりなおし いつも あれこれ かたい"
       },
@@ -73470,7 +73508,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         thing: "帽子の中の書き置き",
         th: { ask: "帽子の中に、書き置きがはさまっている。", easy: "それぞれの文の、いちばん初めの字だけを上から読む。" },
         who: "シルクハット",
-        talk: "旅のあいだの書きつけですよ。取り出すうちに、順番が入れかわってしまいました。",
+        talk: "あの人の書きつけですよ。取り出すうちに、順番が入れかわってしまいました。",
         after: "旅の帽子は、もうほこりをかぶっています。そろそろ、描くほうの帽子に替えるころですね。",
         words: "うちわ うしろ きいろ おかし むかし おまけ まよけ きもの かいもの ぬいもの くつした えりまき いとまき ひとつ いくつ おとな あかいはな いなか いつか すきま くろくま うれる かける かさねる かるい ふかく かるく からす すみれ なかみ いつも かみのわ"
       },
@@ -73500,7 +73538,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         words: "すきま ひるま まよなか ゆうやけ よあけ そらいろ きいろ からす くらす とおく たかく くちなし あとすこし いくつ まなつ えんとつ すみれ ひかる くるくる いつも なつやすみ たかい とおい さかな おとな くつした えかき はつゆき"
       }
     ],
-    prologue: ["屋根裏のアトリエの古いトランクに、旅先から届いた絵はがきの束がしまってある。", "トランクの錠には、「いちばん遠くまで行った所を、{len}文字で答えよ」と書いた札がついている。", "部屋のあちこちに、番号のかすれた絵はがきが散らばっている。集めて、手帳にはさんでいこう。"],
+    prologue: ["屋根裏のアトリエの古いトランクに、旅先から届いた絵はがきの束がしまってある。出した画家は、旅から帰ってから、一枚も描いていない。", "トランクの錠には、「いちばん遠くまで行った所を、{len}文字で答えよ」と書いた札がついている。", "部屋のあちこちに、番号のかすれた絵はがきが散らばっている。集めて、手帳にはさんでいこう。"],
     midIntro: "壁に、青い絵の具を塗った紙が並んでいる。絵はがきを1枚出すたびに、画家が1枚ずつ塗って掛けたらしい。絵の具は、まだゆっくりたれている。",
     bigIntro: "古いトランクには、錠がかかっている。",
     midAsk: "絵はがきの番号は、どれもかすれて読めない。壁の紙は、どれも同じ色だ。",
@@ -73519,10 +73557,10 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     tagWord: "絵はがき",
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
     near: "輪は、かたんと鳴って止まった。描きかけの絵の、まだ塗られていない所が、やけに目につく。",
-    finalScene: "降り口の戸の錠に、合言葉を合わせる輪が{{windows}}つ並んでいる。戸の横に、絵の具で「旅先の名では、もう降りられない」と書いてある。",
+    finalScene: "降り口の戸の錠に、合言葉を合わせる輪が{{windows}}つ並んでいる。戸の横に、絵の具で「旅先の名だけでは、旅は終わらない」と書いてある。",
     finalHints: { sky: ["画家は、真ん中から描きはじめて、左、右と外へ広げる。絵はがきも、番号の順に一列に並べて、真ん中から取ってみよう。", "真ん中から、左、右、左、右と外へ向かって取る。4枚のときは、2枚目から始めて、3枚目、1枚目、4枚目の順。それぞれの言葉の、最後の字を読む。"] },
     how: { sky: "絵を描くように、絵はがきを真ん中から左、右と外へ向かって取る。言葉の最後の字を読むと、旅先の画家が、未来の自分へ送った言葉になる。" },
-    good: ["降り口の錠の輪を「{T}」に合わせた。かちりと音がそろい、戸が開いた。", "はしごの下から、画家が上がってきた。絵はがきの束を受けとり、一枚ずつ、ゆっくりと読み返す。", "{people}が見守る中、画家はひさしぶりに筆をとった。", "「『{B}』まで行かないと、分からなかったよ。いちばん遠くで思ったのは、『{T}』だったんだ」"]
+    good: ["降り口の錠の輪を「{T}」に合わせた。輪がかちりとそろい、戸が開いた。", "はしごの下から、画家が上がってきた。絵はがきの束を受けとり、一枚ずつ、ゆっくりと読み返す。", "{people}が見守る中、画家はひさしぶりに筆をとった。", "「『{B}』まで行かないと、分からなかったよ。いちばん遠くで思ったのは、『{T}』だったんだ」"]
   };
 
   // src/cases/aquarium.js
@@ -73650,7 +73688,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     ],
     prologue: ["夜の水族館で、アシカショーのホイッスルが消えた。ホイッスルがないと、あしたのショーが始められない。", "ステージに、道具箱がひとつ。ふたには「あしたの演目は、{len}文字」と書いてある。", "館内のあちこちに、番号のかすれたうろこの札が落ちている。集めて、手帳にはさんでいこう。"],
     midIntro: "水面を写した写真が、並べてある。札が1枚落ちるたびに、水面に輪がひろがった。撮ったのは、最後の1枚が落ちたすぐあと。",
-    bigIntro: "ショーの道具箱が、輪のそばに置いてある。",
+    bigIntro: "ステージに、ショーの道具箱が置いてある。",
     midAsk: "うろこの札の番号は、どれもかすれて読めない。どの写真も、撮ったのは同じとき。",
     midEasy: "先に落ちた札の輪ほど、大きくひろがっている。輪の大きい順に、1、2、3……と番号をつける。",
     midHints: ["水面の輪は、時間がたつほど外へひろがっていく。いちばん大きな輪は、いつ落ちた札のものだろう。", "いちばん大きくひろがった輪が、いちばん先に落ちた1番。"],
@@ -73953,7 +73991,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     },
     // 箱の答えを最後の扉に入れたとき（不正解）の、違和感の一文
     near: "パネルの窓が一瞬だけ灯り、すぐに消えた。番頭さんが何か言いかけて、だまって頭を下げた。",
-    finalScene: "玄関のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「表の答えでは、表にしか出られません」と書いてある。",
+    finalScene: "玄関のパネルに、合言葉を入れる窓が{{windows}}つ並んでいる。横に小さく「品物の名では、お見送りできません」と書いてある。",
     finalHints: { bow: ["お見送りの順は、着いた順の逆。最初に見送るのは、いちばん最後に着いたお客さま。", "札を番号の大きいほうから並べて、それぞれの言葉の、いちばん前の字（頭の字）を読む。"] },
     how: { bow: "お見送りは、最後に着いたお客さまから。札を番号の大きいほうから並べ、言葉の頭の字を読むと、番頭さんがお客さまに伝えたかった言葉になる。" },
     good: ["玄関のパネルに「{T}」と入れた。窓がそろって灯り、玄関の戸が開いた。", "番頭さんの風呂敷包みから、そろばんと、四十年ぶんの宿帳がのぞいていた。どのページにも、お客さまのひとことが書きとめてある。", "戸の外に、{people}が並んだ。今夜は、番頭さんが見送られる番だ。", "女将が、深く頭を下げた。「番頭さんのおみやげは『{B}』。でも、四十年、お客さまに持って帰っていただいたのは、『{T}』の気持ちでしたね」"]
@@ -74386,7 +74424,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     finalScene: "ドアの文字盤に、合言葉を合わせる輪が{{windows}}つ並んでいる。横に、マスターの字で「ひと口目の答えでは、まだ帰せません」と書いてある。",
     finalHints: { second: ["ひと口目では、ほんとうの味は分からない。札の順番はそのままで、見る字を変えてみよう。", "札を番号の順に並べ、それぞれの言葉の、2文字目を読む。"] },
     how: { second: "ほんとうの味は、ふた口目に分かる。札を番号の順に並べ、言葉の2文字目を読むと、マスターがお客さんに届けたかった言葉になる。" },
-    good: ["ドアの文字盤を「{T}」に合わせた。輪がかちりとそろい、ドアが開いた。", "つぼのラベルを貼り直すと、プリンはいつもの味に戻った。雨も、いつのまにか上がっている。", "{people}が、窓の外の明るい空を見上げた。", "マスターが、できたてのプリンを差し出した。「はじめは『{B}』。でも、さいごは『{T}』。どうぞ、ごゆっくり」"]
+    good: ["ドアの文字盤を「{T}」に合わせた。輪がかちりとそろい、ドアが開いた。", "つぼの中身を入れかえて、作り直すと、プリンはいつもの味に戻った。雨も、いつのまにか上がっている。", "{people}が、開いたドアから、明るい空を見上げた。", "マスターが、できたてのプリンを差し出した。「はじめは『{B}』。でも、さいごは『{T}』。どうぞ、ごゆっくり」"]
   };
 
   // src/cases/voices/museum.js
@@ -74421,7 +74459,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
 
   // src/cases/voices/school.js
   var school_default2 = {
-    plain: { 教室: "日直の日誌、今日は書くことがいっぱいだよ。", 理科室: "夜の理科室も、わるくないだろう。骨の模型のことは、気にするな。", 音楽室: "だれもいない音楽室って、自分の声がちゃんと返ってくるの。", 図書室: "返すのが遅れても、怒らないよ。ちゃんと読んだなら、いいの。", 体育館: "夜の体育館って、ボールの音がすっごく響くんだぜ。", 校庭: "校庭は、夜のあいだに休むんだ。昼間、さんざん踏まれるからな。", 屋上: "ここ、町でいちばん空に近いんだよ。たぶんね。", 職員室前: "こんな時間まで残って……いや、今日は見なかったことにしよう。" },
+    plain: { 教室: "日直の日誌、今日は書くことがいっぱいだよ。", 理科室: "放課後の理科室も、わるくないだろう。骨の模型のことは、気にするな。", 音楽室: "だれもいない音楽室って、自分の声がちゃんと返ってくるの。", 図書室: "返すのが遅れても、怒らないよ。ちゃんと読んだなら、いいの。", 体育館: "放課後の体育館って、ボールの音がすっごく響くんだぜ。", 校庭: "校庭は、夜のあいだに休むんだ。昼間、さんざん踏まれるからな。", 屋上: "ここ、町でいちばん空に近いんだよ。たぶんね。", 職員室前: "こんな時間まで残って……いや、今日は見なかったことにしよう。" },
     badge: { 教室: "朝は、ちゃんとついてたんだ。花の世話をして、廊下をふいて、それから……あれ？", 校庭: "花だんの土は、わしが全部見た。光るもんは、落ちとらんよ。", 理科室: "金属は水に沈む。小さな音は、水が飲みこんでしまうんだ。", 職員室前: "保健室の花びんの花、今日はやけに元気だったな。だれかが世話をしてくれたらしい。" },
     return: { 図書室: "三十年前の図書委員って、どんな人だったのかな。カードの字は、すごくやさしいの。", 職員室前: "催促の手紙は、一度も出ていないんだ。当時の委員が、止めていたらしい。", 教室: "読むのが遅い子って、いるよね。でも、だれよりちゃんと読んでるんだよ。", 屋上: "今夜の星の光も、三十年前に出たやつなんだって。やっと着いたんだね。" },
     meteor: { 屋上: "メモ、引っこしの日にもらったのに。ずっと先のことだと思って、しまいこんじゃった。", 図書室: "転校した子ね、星の本ばかり借りてたよ。今も、あっちの図書室で借りてるって。", 教室: "あの子の席、まだ空けてあるんだ。なんとなく、ね。", 職員室前: "今夜は、屋上に出てもいいぞ。鍵が見つかれば、だがな。わたしは、何も見ていない。" },
@@ -74623,7 +74661,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     return { 4: a, 5: b };
   };
   function makeTale(C7, t) {
-    const [ord, ch, say0, hint] = t.rd, tw = C7.tagWord || "札", say7 = ord === "zig" ? `${tw}を番号の順に、一列に並べて。${say0}` : ord === "swap" ? `${say0.replace(/。$/, "")}。余った一枚は、そのまま` : say0, cut2 = C7.bigAsk.indexOf("　"), rest = cut2 < 0 ? "" : C7.bigAsk.slice(cut2), quote = (s) => s && s.replace(/^「[^」]*」/, () => t.ask);
+    const [ord, ch, say0, hint] = t.rd, ask = t.ask.replace(/は」$/, "は？」"), tw = C7.tagWord || "札", say7 = ord === "zig" ? `${tw}を番号の順に、一列に並べて。${say0}` : ord === "swap" ? `${say0.replace(/。$/, "")}。余った一枚は、そのまま` : say0, cut2 = C7.bigAsk.indexOf("　"), rest = cut2 < 0 ? "" : C7.bigAsk.slice(cut2), quote = (s) => s && s.replace(/^「[^」]*」/, () => ask);
     const b0 = t.bn || C7.taleBn, bn2 = b0 && (Array.isArray(b0[0]) ? b0 : [b0]), ren = (s) => bn2 && typeof s === "string" ? bn2.reduce((x, [a, b]) => x.split(a).join(b), s) : s, big2 = Object.fromEntries(Object.entries(C7.big).map(([k, v]) => [k, ren(v)]));
     const hard = [ren(C7.open.hard[0]), t.box, "「{rule}」"];
     const V2 = VOICE[C7.id] || { plain: {} }, rooms = C7.rooms.map((r2) => ({ ...r2, after: (V2[t.id] || {})[r2.short] || V2.plain[r2.short] || r2.after, other: null }));
@@ -74633,7 +74671,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       tale: t.id,
       title: t.title,
       prologue: t.pro.concat(C7.prologue.slice(-(C7.carry || 1))),
-      bigAsk: ren(t.ask + rest),
+      bigAsk: ren(ask + rest),
       bigEasy: ren(quote(C7.bigEasy)),
       B: words(t.B),
       T: words(t.T),
@@ -74671,7 +74709,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     park: "ゲートの外で、片道切符がひらりと裏返った。持ち主は、まだ何も言えていない。",
     mansion: "庭の先まで、巻き残したねじの音が、きりりと聞こえてきた。飛行機は、まだ飛んでいない。",
     study: "背中で、祖父の書きつけが、すきま風にふわりと裏返った。祖父の字は、まだ終わっていないらしい。",
-    atelier: "はしごの下から見上げると、描きかけの絵の、まだ塗られていない所が、やけに目についた。",
+    atelier: "はしごを降りても、描きかけの絵の、まだ塗られていない所が、目に残っている。",
     aquarium: "帰り道、水の向こうで、だれかがこちらを見て、そっともぐった。ホイッスルは、まだ見つかっていない。",
     lighthouse: "外に出ると、灯りは足もとを照らさず、ゆっくりと通りすぎていった。古いレンズは、まだ何か言いたそうだ。",
     onsen: "番頭さんが何か言いかけて、だまって頭を下げた。見送りの言葉を、まだ聞いていない。",
@@ -74809,8 +74847,8 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       box: "中には、古い伝票の束。はしに、子どもの落書きがある。",
       rd: ["tide", "last", "注文は、奇数の席から先に聞いてまわる。偶数の席は、そのあとだ。どの注文も、最後のひとことを聞きのがすな", "1、3、5と聞いてから、2、4。注文は、言いおわりまで聞く。"],
       near: "そこにいた子は、たしかに覚えている。けれど、何という子だったか、まだ思い出せない。",
-      fs: "横に、大きな子どもの字で「たくさん注文して、ごめんなさい」と書いてある。",
-      end: ["伝票の落書きと、手紙の字がそろった。「{T}」。毎朝「{B}」で、足をぶらぶらさせていた子だ。", "マスターが、ホットケーキの札を書き写して、封筒に入れた。", "「注文は多いほうがいい。それだけ、よく覚えていてくれたってことだからね」"]
+      fs: "横に、手紙と同じ字で「たくさん注文して、ごめんなさい」と書いてある。",
+      end: ["伝票の落書きと、手紙の字がそろった。「{T}」。毎朝「{B}」で、足をぶらぶらさせていた子だ。", "マスターが、黒板のおすすめに、ホットケーキと書き足した。それから、作り方の札を書き写して、封筒に入れた。", "「注文は多いほうがいい。それだけ、よく覚えていてくれたってことだからね」"]
     },
     {
       id: "heart",
@@ -74853,7 +74891,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["up", "last", "ぼくは、読みおわるのが遅かった。一冊目から順に、どの本も、最後の一字まで待っていてほしい", "順番は、番号のとおり。本は、最後まで読む。"],
       near: "棚の本が、ことりと傾いた。本は帰ってきたのに、言いたかったことは、まだ棚に入っていない。",
       fs: "下に、「返すのは、本だけでいいですか」と書いてある。",
-      end: ["棚を並べなおすと、ちょうど一冊ぶんの場所が空いた。本の最後のページに、「{T}」と書いてある。", "図書委員が、貸出カードに判を押した。三十年ぶんの延滞は、なし。", "「『{B}』って呼ばれてたんだね。だから、ゆっくりだったんだ」"]
+      end: ["図書室に戻って棚を並べなおすと、ちょうど一冊ぶんの場所が空いた。本の最後のページに、「{T}」と書いてある。", "図書委員が、貸出カードに判を押した。三十年ぶんの延滞は、なし。", "「『{B}』って呼ばれてたんだね。だから、ゆっくりだったんだ」"]
     },
     {
       id: "meteor",
@@ -74892,7 +74930,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["tide", "first", "走る組は、奇数の番号が先。偶数の番号は、そのあと。渡すのは、いつも走り出しの一歩", "1、3、5の組が走ってから、2、4の組。"],
       near: "旗も線も、そろっている。けれど、走る人の手が、まだ何かを待っている。",
       fs: "下に、白い粉で「渡すものを、忘れていませんか」と書いてある。",
-      end: ["「{T}」。白線の終わりの床下から、リレーのバトンが出てきた。柄に、同じ字が書いてある。", "去年のアンカーが、次に走るだれかのために、しまっておいたらしい。", "用務員さんが笑った。「『{B}』も大事だけど、こいつが無きゃ走れないね」"]
+      end: ["「{T}」。靴箱をどけると、白線の続きが、体育館まで伸びていた。舞台の下から、リレーのバトンが出てきた。柄に、同じ字が書いてある。", "去年のアンカーが、次に走るだれかのために、しまっておいたらしい。", "用務員さんが笑った。「『{B}』も大事だけど、こいつが無きゃ走れないね」"]
     },
     {
       id: "drawer",
@@ -75008,7 +75046,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       pro: ["標本室には、満月の夜に一匹の蝶だけがピンを抜けて飛ぶ、という言い伝えがある。今夜、箱にはピンが一本、蝶のいないまま刺さっていた。", "番号のない箱から、甘い匂いがする。ふたに「蝶の好きな花を、{len}文字で」とある。"],
       ask: "「蝶の好きな花は」",
       B: "なのはな こすもす はまなす|うめのはな もものはな きくのはな くりのはな",
-      T: "いしのま ほしすな|ひかるいし ほしのすな つきのいし きんのこな",
+      T: "しろいし ほしすな|ひかるいし ほしのすな つきのいし きんのこな",
       box: "中には、押し花がひとつ。花びらに、光る粉がついている。",
       rd: ["zig", "last", "羽は、左の端と右の端を、かわるがわる打つ。とまる場所は、いつも羽ばたきの終わりにある", "いちばん小さい番号、いちばん大きい番号と、両はしから、かわるがわる。"],
       near: "花の匂いにも、蝶は寄ってこない。今夜は、別のものに誘われているらしい。",
@@ -75044,7 +75082,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     {
       id: "stone",
       title: "朝に消える石",
-      pro: ["鉱物の展示室には、毎晩ひとつ、知らない石が増える。置いているのは石ひろいの老人だ。朝には、また持って帰ってしまう。名札は、いつも白紙。", "番号のない箱に、老人の字。「わしの石の見た目を、{len}文字で」。"],
+      pro: ["鉱物の展示室には、毎晩ひとつ、名前のない石が並ぶ。置いているのは石ひろいの老人だ。朝には、また持って帰ってしまう。名札は、いつも白紙。", "番号のない箱に、老人の字。「わしの石の見た目を、{len}文字で」。"],
       ask: "「石の見た目は」",
       B: "くろいし しろいし あおいし|あおいいし あかいいし しろいいし まるいいし",
       T: "はるのひ はれのひ|はれたあさ はるのあさ ひらいたひ あめのあと",
@@ -75052,7 +75090,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["up", "nth", "一日目には一つ、二日目には二つ。日を重ねたぶんだけ、奥の石を手に取ってごらん", "1番の札は1文字目。では、2番の札は。"],
       near: "「見れば分かることを、当てたな」と、老人が笑った。名札は、まだ白紙のままだ。",
       fs: "下に、老人の字で「いつ拾ったかは、聞かんのか」と書いてある。",
-      end: ["白紙の名札に、字が浮かんだ。「{T}に拾う　開館のしるしに　初代館長」。", "石ひろいの老人が、照れたように帽子を取った。", "「ただの『{B}』さ。だが、この館で、いちばんの古株なんだよ」"]
+      end: ["白紙の名札に、字が浮かんだ。「{T}に拾う　開館のしるしに　初代館長」。", "石ひろいの老人が、照れたように帽子を取った。名前が戻るまではと、毎朝、持って帰っていたのだ。", "「ただの『{B}』さ。だが、この館で、いちばんの古株なんだよ」"]
     },
     {
       id: "loupe",
@@ -75083,7 +75121,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     {
       id: "doll",
       title: "出てこない人形",
-      pro: ["事務室のからくり時計は、館が建ったときからある。毎晩九時に人形が出てきて、館の灯りを順に落としていく。ところが今夜は、扉の中で止まったままだ。", "人形の持ち物は、番号のない箱にしまってある。ふたに「人形の持ち物を、{len}文字で」。"],
+      pro: ["古い時計の部屋のからくり時計は、館が建ったときからある。毎晩九時に人形が出てきて、館の灯りを順に落としていく。ところが今夜は、扉の中で止まったままだ。", "人形の持ち物は、番号のない箱にしまってある。ふたに「人形の持ち物を、{len}文字で」。"],
       ask: "「人形の持ち物は」",
       B: "らんたん ろうそく|ほしのつえ きんのふえ あかいはた",
       T: "おやすみ ねむろう|よいゆめを またあした おやすみね",
@@ -75091,7 +75129,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "last", "ぜんまいは、となりどうし、二つずつ組になっている。組の中で、先とあとを入れかえて巻き、どれも、巻き終わりの音を聞け", "となりの札と、順番を入れかえる。"],
       near: "人形は、持ち物を受けとって、また目を閉じた。まだ、出てくる合図を待っている。",
       fs: "下に、「声をかけると、動きます」と書いてある。",
-      end: ["「{T}」。人形が「{B}」を手に出てきて、館の灯りをひとつずつ、夜の色に変えていった。", "最後の灯りが落ちるとき、人形は小さくおじぎをした。", "警備員さんが時計を見上げた。「二十年、逆のことを言ってたよ。『起きろ』って」"]
+      end: ["「{T}」。人形が「{B}」を手に出てきて、館の灯りをひとつずつ、夜の色に変えていった。", "最後の灯りが落ちるとき、人形は小さくおじぎをした。", "時計の修理屋が、頭をかいた。「夕方、油をさしながら、『起きろ』って声をかけたんだ。逆だったんだね」"]
     }
   ];
 
@@ -75131,7 +75169,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       B: "ふたつめ いつつめ ななつめ|ふたつおき ひとつおき いつつおき",
       T: "またきた ここから|またあおう ここにいる",
       box: "柱の裏に、線路の絵と、小さな子どもの字。",
-      rd: ["up", "nth", "一本目は一歩で、二本目は二歩で。数えた数だけ進んだ所に、友だちは印をつけた", "札の番号と同じだけ、言葉の中を進む。"],
+      rd: ["up", "nth", "一番では一歩、二番では二歩。ふたりで数えながら歩いて、止まった所で、いつも名前を呼んだ", "札の番号と同じだけ、言葉の中を進む。"],
       near: "印は、たしかにその数で並んでいる。けれど、向こう岸は、まだ暗い。",
       fs: "下に、「渡りきってから、呼んで」と書いてある。",
       end: ["「{T}」。向こう岸へ声をかけると、懐中電灯の光が三回、振られた。", "見回りが、同じ合図を返す。灯りを持つ手が、少しふるえていた。", "「『{B}』に印をつけたのは、あいつなんだ。五十年、消えなかったな」"]
@@ -75172,7 +75210,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       box: "柱の裏に、点がならんでいる。ついては消える、灯りのように。",
       rd: ["spin", "last", "一番に光るほたるは、恥ずかしがって、最後に光りなおす。二番から順に見て。覚えておくのは、消えぎわ", "1番の札は、最後にまわす。"],
       near: "露はたっぷり降りている。なのに、線路は、駅の灯りに照らされているだけだ。",
-      fs: "下に、「わたしたちより、まぶしいものが」と書いてある。",
+      fs: "下に、「まぶしくて、出られません。ほたるより」と書いてある。",
       end: ["「{T}」。ホームの灯りをぜんぶ落とすと、線路の上に、ひとつ、またひとつ、光が灯った。", "森の奥まで、光の道が続いていく。", "番人がささやいた。「『{B}』より、暗いほうが、ごちそうだったんだね」"]
     },
     {
@@ -75276,7 +75314,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       pro: ["客室通路の部屋番号の札が、いくつも床に落ちていた。掃除係が戻したものの、順番がおかしい。おかげで、旅行かばんがひとつ、知らない人の部屋に届いてしまった。", "船を止めたのは、動かなくなった大歯車だ。歯車の箱の札は「かばんの中身を、{len}文字で告げよ」。"],
       ask: "「かばんの中身を告げよ」",
       B: "ぬいもの あみもの|ふゆのふく なつのふく あかいくつ",
-      T: "となりの おくのま|むかいのま おくのへや となりのま",
+      T: "おくのま うえのま|むかいのま おくのへや となりのま",
       box: "中には、通路の見取り図。部屋の番号が、ひとつも書かれていない。",
       rd: ["zig", "second", "札は、通路の入口の側と奥の側から、かわるがわる掛けていくこと。扉のすぐ手前の人は、いつも留守。二人目に渡せ", "いちばん小さい番号、いちばん大きい番号と、両はしから、かわるがわる。"],
       near: "かばんは「それは、わたしの」と言う人のところへ行きたがっている。でも、部屋が分からない。",
@@ -75312,7 +75350,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     {
       id: "bottle",
       title: "青いびんの噂",
-      pro: ["医務室の棚に、一本だけ青いびんがある。乗客たちは「飲むと、声がカエルになる」とこわがって近づかない。船医は苦笑いするだけだ。", "船を止めたのは、動かなくなった大歯車だ。歯車の箱には「びんの中身と噂されるものを、{len}文字で告げよ」という札。"],
+      pro: ["医務室の棚に、一本だけ青いびんがある。乗客たちは「気味の悪い物が入っていて、飲むと声が変わる」とこわがって近づかない。船医は苦笑いするだけだ。", "船を止めたのは、動かなくなった大歯車だ。歯車の箱には「びんの中身と噂されるものを、{len}文字で告げよ」という札。"],
       ask: "「噂の中身を告げよ」",
       B: "さめのち たこすみ|かえるのち かえるのめ たこのすみ",
       T: "はちみつ あまみつ|はちのみつ あまいみつ はなのみつ",
@@ -75359,7 +75397,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["spin", "last", "一時は、十二時のあとに来る。二番から順に数えて、一番は最後。鳴らすのは、いつも、その時刻の終わり", "1番の札は、最後にまわす。"],
       near: "甲板に、人が集まってきた。手はふれる。でも、いつふればいいのか、だれも知らない。",
       fs: "下に、「十二時に、終わるものは何ですか」と書いてある。",
-      end: ["「{T}」。その言葉で、止まっていた時計がいっせいに動きだし、十二時を指した。", "ぼおう、ぼおう、ぼおう。乗客たちが、いっせいに海へ手をふる。", "「『{B}』に手をふっているのだと、ずっと思っていたよ」船長も、手をふっていた。"]
+      end: ["「{T}」。歯車につられて、船じゅうの時計がいっせいに動きだし、十二時を指した。", "ぼおう、ぼおう、ぼおう。乗客たちが、いっせいに海へ手をふる。", "「『{B}』に手をふっているのだと、ずっと思っていたよ」船長も、終わっていく今日に、手をふっていた。"]
     }
   ];
 
@@ -75422,13 +75460,13 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       title: "開かない虫干しの本",
       pro: ["今日は虫干しの日だった。窓ぎわに広げた本のうち、題名の消えた一冊だけ、どうしてもページが開かない。力を入れると、いやがるように、ぎゅっと閉じる。", "返却ポストに、ひもで結ばれた本の束。札に「本がかくしている物を、{len}文字で」。"],
       ask: "「かくしている物は」",
-      B: "もみのは くりのは|しろいはな あかいはな あおいはな",
+      B: "なのはな しらゆり|しろいはな あかいはな あおいはな",
       T: "ひみつに みないよ|みないから ひみつにね",
       box: "束の中の一冊が、となりの本に、もたれかかるようにしている。ふるえているようだ。",
       rd: ["swap", "last", "風は、となりどうしの札の、先とあとを入れかえる。そのたびに、どの言葉も、終わりがのぞく", "となりの札と、順番を入れかえる。見るのは、言葉の終わり。"],
       near: "かくし物は当たっている。だからこそ、本は、いっそうかたく閉じてしまった。",
       fs: "下に、「取り上げるつもりなら、開きません」と書いてある。",
-      end: ["「{T}」。そう書いた紙を表紙にのせて、待った。やがて、固かったページが、ふわりと開いた。", "風で舞い上がったのは「{B}」の押し花。だれかが初めてもらった花らしい。", "司書は、押し花を元のページに戻した。「見なかったことに、しておきましょう」"]
+      end: ["閲覧机に戻り、「{T}」と書いた紙を表紙にのせて、待った。やがて、固かったページが、ふわりと開いた。", "風で舞い上がったのは「{B}」の押し花。だれかが初めてもらった花らしい。", "司書は、押し花を元のページに戻した。「見なかったことに、しておきましょう」"]
     },
     {
       id: "author",
@@ -75467,7 +75505,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["tide", "last", "雪の上を、右、右、右と奇数の足あと。帰りは左の、偶数の足あと。どれも、かかとに力が入っている", "1、3、5が先。2、4は、そのあと。見るのは、言葉のかかと。"],
       near: "本は用意できた。司書は窓口に置いたまま、しばらく考えている。だれが読むのだろう。",
       fs: "下に、小さな手形。「よめないので、」と、そこで切れている。",
-      end: ["「{T}」。まだ本までは読めない子ぎつねが、母さんに読んでもらうために借りに来たのだ。", "司書は「{B}」に大きな絵を何枚もはさんで、窓口にそっと出した。小さな手が、大事そうに受け取った。", "「人間はこわくなかったよ、って聞こえたわ」葉っぱのカードには、ちゃんと判が押してある。"]
+      end: ["「{T}」。まだ本までは読めない子ぎつねが、母さんに読んでもらうために借りに来たのだ。", "司書は「{B}」に大きな絵を何枚もはさんで、窓口にそっと出した。小さな手が、大事そうに受け取った。", "司書がほほえんだ。「『人間はこわくなかったよ』って、小さな声がしたわ」葉っぱのカードには、ちゃんと判が押してある。"]
     },
     {
       id: "orders",
@@ -75536,7 +75574,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["up", "nth", "ゴンドラは、番号の順に上がっていく。一番は一つ目、二番は二つ目。高くなるほど、奥のほうまで見えたね", "札の番号と同じだけ、言葉の中を進む。"],
       near: "おじいさんが、なつかしそうに目を細めた。「ああ、見えた。だが、あの子は、どこにいるんだろう」",
       fs: "下に、「上から、さがしてみて」と書いてある。",
-      end: ["「{T}」。てっぺんから見下ろすと、出口の柵のところで、小さな子の手を引いた人が手をふっていた。", "七番のゴンドラに、三人で乗った。", "「『{B}』は、いまも見えるかな」おじいさんが、はじめて内がわから扉を閉めた。"]
+      end: ["「{T}」。七番のゴンドラでてっぺんまで上がって見下ろすと、出口の柵のところで、小さな子の手を引いた人が、そう言って手をふっていた。", "こんどは、三人で乗った。", "「『{B}』は、いまも見えるかな」そう言って、おじいさんは、はじめて内がわから扉を閉めた。"]
     },
     {
       id: "ghost",
@@ -75614,7 +75652,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["up", "nthBack", "針は、番号の順に進む。糸は、うしろから戻ってくる。一目もどり、二目もどり。番号の数だけ、うしろへ", "順番は、番号のまま。言葉の中は、うしろから番号の数だけ数える。"],
       near: "そこには、茶色の糸くずだけが落ちていた。いたずらにしては、ずいぶん片づいている。",
       fs: "下に、「しかる前に、耳を見て」と書いてある。",
-      end: ["「{T}」。道化師が、ほしくまの頭を抱えて出てきた。取れかけていた耳が、きれいについている。", "「笑わせる役が、針仕事なんて。格好がつかないだろう」", "「『{B}』で見たって子に、おばけだって言っちゃったよ」と、案内係があやまった。"]
+      end: ["「{T}」。道化師が、ほしくまの頭を抱えて出てきた。取れかけていた耳が、きれいについている。", "「笑わせる役が、針仕事なんて。格好がつかないだろう」", "「『{B}』で見つかったときは、おばけのふりをして、ごまかしたんだ」道化師が、頭をかいた。"]
     },
     {
       id: "lantern",
@@ -75639,7 +75677,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       pro: ["温室に、冬至の夜だけ咲くからくりの花がある。今夜がその冬至なのに、つぼみは固く閉じたままだ。庭師が、心配そうに葉をなでた。", "屋根裏のトランクのふたには「花の色を、{len}文字で告げよ」と彫ってある。"],
       ask: "「花の色を告げよ」",
       B: "しろいろ あおいろ|ゆきのいろ つきのいろ そらのいろ",
-      T: "つきのひ よるのま|ゆきあかり つきあかり",
+      T: "くらやみ よるのま|ゆきあかり つきあかり",
       box: "中には、花の設計図。歯車のかわりに、小さな鏡がいくつも描いてある。",
       rd: ["up", "second", "芽は、番号の順にのびる。一枚目の葉は、すぐ落ちる。二枚目の葉が、光のほうを向く", "順番は、番号のまま。二文字目を見る。"],
       near: "つぼみの先に、その色がちらりとのぞいた。けれど、それ以上は開かない。部屋が、明るすぎるのだろうか。",
@@ -75717,7 +75755,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       pro: ["百年に一度、彗星が戻る夜。館の屋根はひとりでに開き、星空がそのまま部屋に降りてくるという。日記によれば、今夜だ。けれど屋根は、閉じたままだ。", "屋根裏のトランクのふたには「彗星の来る方角を、{len}文字で告げよ」。"],
       ask: "「来る方角を告げよ」",
       B: "きたそら にしそら|きたのそら にしのそら みなみから",
-      T: "みんなへ うえみて|みんなきて みないるよ",
+      T: "みんなと うえみて|みんなきて みんないる",
       box: "中には、日記の最後のページ。百年前の夜のことが書いてある。",
       rd: ["down", "last", "彗星は、終わりから始まりへ戻ってくる。いちばん大きい番号から。光るのは、いつも尾のほう", "大きい番号から。見るのは、言葉のしっぽ。"],
       near: "方角は合っている。屋根はみしりと鳴って、また静かになった。見る人が、まだそろっていないのだ。",
@@ -75761,7 +75799,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "second", "山道は、つづら折り。となりどうしが、入れかわりに現れる。一つ目の角は見落とす。二つ目の角で曲がること", "となりの札と、順番を入れかえる。二文字目を見る。"],
       near: "ふたを少し開けると、たしかにその曲だった。それでも、小箱は、まだどこへも行けない。",
       fs: "下に、「曲より、道を」と書いてある。",
-      end: ["「{T}」。地図のその場所に、赤い屋根の家があった。", "出てきたのは、もう白髪のおばあさんだった。ふたを開けて、長いあいだ耳をすませていた。", "「『{B}』ね。あの人、約束を覚えていてくれたの」"]
+      end: ["「{T}」。地図をたどると、町のその場所に、赤い屋根の家があった。", "出てきたのは、もう白髪のおばあさんだった。ふたを開けて、長いあいだ耳をすませていた。", "「『{B}』ね。あの人、約束を覚えていてくれたの」"]
     }
   ];
 
@@ -75786,12 +75824,12 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       pro: ["祖母の形見の銀の指ぬきが、裁縫箱から消えた。最後に見たのは、猫のミケが箱のそばで遊んでいたときだ。ほこりの上に、小さな足あとが続いている。", "箱のふたには「ミケの好きな所を、{len}文字で答えよ」と書いてある。"],
       ask: "「ミケの好きな所は」",
       B: "たなうえ ゆかした|いすのうえ ほんのうえ はこのなか",
-      T: "ねるへや あのへや|となりのま あのへやに",
+      T: "しんしつ おくのま|となりのま おくのへや",
       box: "中には、毛糸玉と、祖父の書いたミケの観察日記。",
       rd: ["down", "nth", "新しい足あとから、古い足あとへ。もどるほど、歩はばは小さくなる。番号の数だけ、言葉の中を歩いてみなさい", "大きい番号から取り、番号と同じ数の字を見る。"],
       near: "そこには、毛がたくさん落ちていた。指ぬきはない。ミケが、もどかしそうに鳴いた。",
       fs: "下に、「盗んだのでは、ないらしい」と書いてある。",
-      end: ["「{T}」。そこに、指ぬきと、祖母の縫いかけの小さな布が、きちんと並べてあった。", "ミケは、祖母の帰りを、ずっとそこで待っていたのだ。", "布を縫いあげて「{B}」に敷いてやると、ミケはその上で、まるくなった。"]
+      end: ["「{T}」。そこに、指ぬきと、祖母の縫いかけの小さな布が、きちんと並べてあった。", "ミケは、祖母の帰りを、ずっとそこで待っていたのだ。", "布を縫いあげて、窓辺の長いすに敷いてやると、ミケはその上で、まるくなった。「{B}」には、もう見向きもしない。"]
     },
     {
       id: "button",
@@ -75830,7 +75868,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["tide", "first", "並べるのは、奇数の番号を奥の列に。偶数の番号を手前の列に。どの子も、顔から彫りはじめた", "1、3、5が先。2、4は、そのあと。"],
       near: "たしかに、その一匹がいない。けれど、暖炉の上には、その子の場所だけが、ちゃんと空けてある。",
       fs: "下に、「なくしたのでは、ない」と書いてある。",
-      end: ["「{T}」。箱の底に、彫りかけの木が一つ。小さな字で、そう書いてあった。", "足りない一匹は、わたしが彫る分だったのだ。祖父は、下書きの線だけ残してくれていた。", "不格好な「{B}」を暖炉の上に置く。窓の外で、雪が降りはじめた。"]
+      end: ["「{T}」。木くずを払うと、箱の底に、彫りかけの木が一つ。小さな字で、そう書いてあった。", "足りない一匹は、わたしが彫る分だったのだ。祖父は、下書きの線だけ残してくれていた。", "不格好な「{B}」を暖炉の上に置く。窓の外で、雪が降りはじめた。"]
     },
     {
       id: "cover",
@@ -75865,11 +75903,11 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       ask: "「いつもの花は」",
       B: "しらゆり しらきく|しろいゆり しろいきく",
       T: "うらにわ うらやま|うらのにわ にわのすみ",
-      box: "中には、押し花が五十枚。どれも、少しずつ色がちがう。",
+      box: "中には、押し花が五十枚。どれも、少しずつ色がちがう。下に、祖父の字の紙が一枚。",
       rd: ["zig", "second", "花びらは、外側と内側を、かわるがわる数えるもの。一枚目は、風にやってしまいなさい", "いちばん小さい番号、いちばん大きい番号と、両はしから、かわるがわる。二文字目を見る。"],
       near: "花の名は合っている。いまの季節に、花屋では手に入らないという。祖父は毎年、どうしていたのだろう。",
       fs: "下に、「買ったことは、一度もない」と書いてある。",
-      end: ["「{T}」。その場所に、手入れされた小さな花壇があった。白い花が一輪、いま開いたところだった。", "一輪ざしにさすと、くもった鏡が、少しだけ晴れた。", "「『{B}』が咲いたよ」と、鏡に向かって言ってみた。"]
+      end: ["「{T}」。その場所に、手入れされた小さな花壇があった。白い花が一輪、いま開いたところだった。", "花を手に小部屋へ戻り、鏡台の一輪ざしにさすと、くもった鏡が、少しだけ晴れた。", "「『{B}』が咲いたよ」と、鏡に向かって言ってみた。"]
     },
     {
       id: "stamp",
@@ -75936,9 +75974,9 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       T: "ゆきから ゆきふる|まもるため ゆきよけに",
       box: "中には、壁の見取り図。絵の場所が、何度も書き直してある。",
       rd: ["spin", "last", "風は北から始まり、ぐるりと回って北に戻る。二番から見て、一番は最後。羽根は、しっぽで風を受ける", "1番の札は、最後にまわす。見るのは、言葉のしっぽ。"],
-      near: "その絵の前で、しばらく待った。額は、ことりとも言わない。かわりに、天窓がかたかた鳴った。",
+      near: "その絵の前で、しばらく待った。額は、ことりとも言わない。かわりに、小窓がかたかた鳴った。",
       fs: "下に、「絵に足は無い」と書いてある。",
-      end: ["「{T}」。北風の夜は、天窓のすき間から雪が吹きこむ。画家は起きだして、ぬれそうな絵を毎年移していたのだ。", "急いで「{B}」を壁の奥へかけ替えると、入れ違いに、雪がひとひら落ちてきた。", "風見鶏が、きい、と鳴った。「やれやれ。やっと気づいたか」"]
+      end: ["「{T}」。北風の夜は、小窓のすき間から雪が吹きこむ。画家は起きだして、ぬれそうな絵を毎年移していたのだ。", "急いで「{B}」を壁の奥へかけ替えると、入れ違いに、雪がひとひら落ちてきた。", "風見鶏が、きい、と鳴った。「やれやれ。やっと気づいたか」"]
     },
     {
       id: "hat",
@@ -75977,7 +76015,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["tide", "second", "石は、奇数の日に削り、偶数の日に休ませる。休ませた日のことは、あとで書く。一打ち目は荒く、二打ち目で形になる", "1、3、5が先。2、4は、そのあと。二文字目を見る。"],
       near: "像の口もとが、少しゆるんだ。夢は当たったらしい。けれど、目は閉じたままだ。",
       fs: "下に、「なぜ、低い台がいいのか」と書いてある。",
-      end: ["「{T}」。小さな台座におりた像の前に、ちょうど子どもの背たけの印があった。近所の子が、話しかけやすいように。", "台座を替えたのは、像の頼みを聞いた画家だった。", "「『{B}』の夢より、おしゃべりが好きなんだね」像が、片目だけ開けた。"]
+      end: ["「{T}」。小さな台座におりた像の前に、ちょうど子どもの背たけの印があった。近所の子が、話しかけやすいように。", "台座を替えたのは、像の頼みを聞いた画家だった。", "「『{B}』の夢より、おしゃべりが好きなんだね」そう声をかけると、像が、片目だけ開けた。"]
     },
     {
       id: "light",
@@ -76008,13 +76046,13 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     {
       id: "skies",
       title: "毎年一枚の空",
-      pro: ["画家は、アトリエを開いた日になると、毎年一枚ずつ空の絵を描いた。壁には何枚もの空が並んでいるのに、最後の年の空だけが、どの額にも入っていない。", "トランクの錠の札には「最後の空にあるものを、{len}文字で答えよ」。"],
-      ask: "「最後の空にあるものは」",
-      B: "あかいろ はいいろ|あかねいろ しろいくも みかんいろ",
+      pro: ["画家は、アトリエを開いた日になると、毎年一枚ずつ空の絵を描いた。壁には何枚もの空が並んでいるのに、最後の年の空だけが、どの額にも入っていない。", "トランクの錠の札には「最後の空の色を、{len}文字で答えよ」。"],
+      ask: "「最後の空の色は」",
+      B: "あかいろ はいいろ|あかねいろ さくらいろ みかんいろ",
       T: "みんなと みなさん|みんないる ひとのわに",
       box: "中には、丸めた画布が一枚。まだ、少し油の匂いがする。",
       rd: ["zig", "last", "空は、左の端と右の端から塗りはじめる。かわるがわる、まんなかへ。色が決まるのは、筆を上げるとき", "いちばん小さい番号、いちばん大きい番号と、両はしから、かわるがわる。見るのは、言葉の終わり。"],
-      near: "画布を広げる。たしかに、それが空いっぱいに描いてあった。でも、これで仕上がりには見えない。",
+      near: "画布を広げる。たしかに、その色が空いっぱいに塗ってあった。でも、これで仕上がりには見えない。",
       fs: "下に、「空だけの絵は、もうやめた」と書いてある。",
       end: ["画布のすみに「{T}」。空の下に、小さな人影の下描きがいくつもある。", "アトリエに来た人を、ひとりずつ描き足していくつもりだったのだ。いちばん端の場所が、まだ空いている。", "そこに、小さな自分を描いた。「{B}」の空の下は、ずいぶんにぎやかだ。"]
     },
@@ -76040,13 +76078,13 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       title: "深海からの小箱",
       pro: ["閉館まぎわ、遠い海の調査船から、小さな木箱が届いた。中身は、光る卵がひとつ。けれど、どの水槽に入れるかを書いた札が、水にぬれて読めない。", "ステージの道具箱に、調査船からの紙が貼ってある。「何の卵か、{len}文字で」。"],
       ask: "「何の卵か」",
-      B: "やりいか あおいか|あかいたこ しろいたこ おおきいか",
+      B: "ゆめいか よるいか|ほたるいか しろいたこ ゆめなまこ",
       T: "くらやみ よるのま|くらいまま よるのいろ くらいうみ",
       box: "中には、小さな水温計と、調査船の日誌の切れはし。",
       rd: ["down", "first", "深い所から、浅い所へ。大きい番号から順に引き上げること。光るのは、いつも頭の先", "大きい番号から。見るのは、言葉のはじめ。"],
       near: "卵の親は分かった。水槽に入れてみる。卵は光るのをやめて、小さく縮こまってしまった。",
       fs: "下に、「水より先に、いるものがある」と書いてある。",
-      end: ["「{T}」。館の灯りをすっかり落とすと、卵がぽうっと光り、やがて、ぷつんと割れた。", "小さな小さな赤ちゃんが、自分の光で、あたりを見まわしている。", "深海の研究員が、息をひそめて言った。「ようこそ。『{B}』の子に会うのは、わたしも初めてだ」"]
+      end: ["「{T}」。深海の部屋へ戻り、館の灯りをすっかり落とすと、卵がぽうっと光り、やがて、ぷつんと割れた。", "小さな小さな赤ちゃんが、自分の光で、あたりを見まわしている。", "深海の研究員が、息をひそめて言った。「ようこそ。『{B}』の子に会うのは、わたしも初めてだ」"]
     },
     {
       id: "stamp",
@@ -76079,13 +76117,13 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       title: "色バンドのペンギン",
       pro: ["ペンギンの色バンドが、夜のうちに二羽だけ入れ替わっていた。赤の子は食いしんぼうで、黄の子は小食。このままでは、えさの量が決められない。", "ステージの道具箱には「替えたのはだれか、{len}文字で」と書いた札。"],
       ask: "「替えたのはだれ」",
-      B: "あしかの かもめの|あしかたち かもめたち",
+      B: "かわうそ うみねこ|あしかたち かもめたち",
       T: "きいろに あのこに|きいろのこ あのこから",
       box: "中には、予備のバンドと、えさの記録。",
       rd: ["up", "first", "列は、番号のとおりに並ばせる。えさは頭から。どの子も、くちばしの先で受けとる", "順番は、番号のまま。見るのは、言葉のはじめ。"],
       near: "名前の出た犯人は、知らん顔だ。ペンギンたちが、いっせいに一羽のほうを見た。",
       fs: "下に、「おなかをすかせた子が、待っています」と書いてある。",
-      end: ["えさの記録のすみに、「{T}」と走り書き。えさは、そこを先に、という意味だ。見ると、黄の子だけ、このところ体が軽くなっていた。バンドは、もう一羽が、くちばしで替えてやったのだ。", "ペンギン係は、黄の子を抱き上げて、そっと体重をはかった。今日から、えさは大盛りだ。", "「『{B}』のせいにして、ごめんよ」ペンギン係があやまる横で、食いしんぼうの赤の子が、胸を張った。"]
+      end: ["えさの記録のすみに、「{T}」と、くちばしでつついたような字。えさは、黄の子に先に、という意味だ。見ると、黄の子だけ、このところ体が軽くなっていた。バンドは、もう一羽が、くちばしで替えてやったのだ。", "ペンギン係は、黄の子を抱き上げて、そっと体重をはかった。今日から、えさは大盛りだ。", "「『{B}』のせいにして、ごめんよ」ペンギン係があやまる横で、食いしんぼうの赤の子が、胸を張った。"]
     },
     {
       id: "moon",
@@ -76124,7 +76162,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["tide", "nth", "潮が引けば奇数の岩、満ちれば偶数の岩。奥へ行くほど、足あとは深い。番号の数だけ、言葉の奥へ", "1、3、5が先。2、4は、そのあと。番号と同じ数の字を見る。"],
       near: "おうちの人と戻ってきた男の子が、ポケットの中身を見せてくれた。ヒトデではなかった。係の人が、頭を下げた。",
       fs: "下に、「足は遅いが、夜は長い」と書いてある。",
-      end: ["「{T}」。となりの水槽との境の、岩の上。ちょうどかげになる所に、ヒトデがぺたりとはりついていた。ひと晩かけて、のぼったのだ。", "「旅がしたかったんだね」係の人が、そっと水へ戻す。", "男の子のポケットの「{B}」は、ヒトデのとなりに、おみやげとして置いてもらった。"]
+      end: ["「{T}」。となりの水槽との境の、岩の上。ちょうどかげになる所に、ヒトデがぺたりとはりついていた。ひと晩かけて、のぼったのだ。", "「旅がしたかったんだね」係の人が、そっと水へ戻す。", "戻ってきた男の子が、ポケットの「{B}」を、おみやげだと言って、ヒトデのとなりに置いた。"]
     },
     {
       id: "mark",
@@ -76163,7 +76201,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "second", "わたしのカードは、おとなりの番号と、二枚ずつ入れかわっています。元に戻して、並べて。どの札も、はじめの字は飾りです。二字目だけを読んで", "となりの札と、順番を入れかえる。二文字目を見る。"],
       near: "カードは、つぎつぎ見つかった。けれど館長は、まだ一枚も読めていない。どこにいるのだろう。",
       fs: "下に、「本人に、聞いてみた？」と書いてある。",
-      end: ["「{T}」。館長は、カードを隠すみんなのあとを、一日じゅう、こっそりついて歩いていたのだ。", "「全部で、ちょうど二十枚。わたしが数えたから、まちがいない」", "みんなが笑った。ケーキの上には「{B}」が、少しゆがんだ形で乗っていた。"]
+      end: ["「{T}」。声のしたほうを見ると、柱のかげに館長がいた。カードを隠すみんなのあとを、一日じゅう、こっそりついて歩いていたのだ。", "「全部で、ちょうど二十枚。わたしが数えたから、まちがいない」", "みんなが笑った。えさの準備室に戻ると、ケーキが待っていた。上には「{B}」の砂糖細工が、少しゆがんだ形で乗っている。"]
     }
   ];
 
@@ -76193,7 +76231,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["down", "first", "来た道を、大きい番号からもどりなさい。角を曲がったら、いつも最初に見える物を覚えること", "大きい番号から。見るのは、言葉のはじめ。"],
       near: "かごはあった。中は、からっぽだ。配達の子が、泣きそうな顔をした。",
       fs: "下に、「パンくずは、どこへ続く」と書いてある。",
-      end: ["かごを置いた所から、パンくずが続いている。書きつけには「{T}」。たどると、岩かげに、羽をいためた一羽がうずくまっていた。仲間たちが、せっせとパンを運んでいたのだ。", "おかみさんは、あくる日から、丸パンをひとつ多く焼くようになった。", "「『{B}』に置いてきて、正解だったね」配達の子が、ようやく笑った。"]
+      end: ["かごを置いた所から、パンくずが続いている。地図のすみには「{T}」。たどると、灯台の下の岩かげに、羽をいためた一羽がうずくまっていた。仲間たちが、せっせとパンを運んでいたのだ。", "おかみさんは、あくる日から、丸パンをひとつ多く焼くようになった。", "「『{B}』に置いてきて、正解だったね」灯台を見上げて、配達の子が、ようやく笑った。"]
     },
     {
       id: "bells",
@@ -76232,7 +76270,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "first", "札は、となりどうしで入れ替わっている。元に戻してから、魚の頭だけを読むこと", "となりの札と、順番を入れかえる。見るのは、言葉のはじめ。"],
       near: "つめのあとは、港の猫のものだった。でも、ほしがっているだけにしては、並べ方がていねいすぎる。",
       fs: "下に、「においで、分かる」と書いてある。",
-      end: ["絵札のうらのつめのあとは、よく見ると「{T}」と読めた。替えられた札は、どれも、いちばん早く届けなければならない箱に付いていた。", "昨夜、氷が足りなくなったのを、鼻で気づいたらしい。漁師のおじさんは、あわてて荷車を走らせた。", "「『{B}』だと思って、追いはらうところだったよ」港の猫に、その朝いちばんの魚が一匹。"]
+      end: ["絵札のうらのつめのあとは、よく見ると「{T}」と読めた。替えられた札は、どれも、いちばん早く届けなければならない箱に付いていた。", "昨夜、氷が足りなくなったのを、港の猫が、鼻で気づいたらしい。漁師のおじさんは、あわてて荷車を走らせた。", "「『{B}』だと思って、追いはらうところだったよ」猫に、その朝いちばんの魚が一匹。"]
     },
     {
       id: "flag",
@@ -76265,13 +76303,13 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       title: "減っていくりんご",
       pro: ["八百屋のりんごが、毎朝一つずつ減っていく。「きっと鐘つきの坊主だな」と、おじさんはむっとしている。けれど少年は、首を横にふるばかりだ。", "レンズの台座の箱には「りんごのあった所を、{len}文字で告げよ」。"],
       ask: "「りんごのあった所を」",
-      B: "やねうら いしうえ|こやのまえ きのねもと やねのうえ",
+      B: "きのした みせうら|こやのまえ きのねもと いしのうえ",
       T: "うまさん あのうま|うまのおや としのうま",
       box: "中には、りんごの芯と、小さく折った紙。",
       rd: ["spin", "last", "一番の店は、いちばん最後に店じまいをする。二番から見て回ること。気づくのは、いつも帰りぎわ", "1番の札は、最後にまわす。見るのは、言葉の終わり。"],
       near: "そこには、歯形のついた芯が、きちんと並べてあった。少年の歯形より、ずっと大きい。",
       fs: "下に、「お代は、払っている」と書いてある。",
-      end: ["「{T}」。裏の小屋の荷車引きの馬が、もそもそと口を動かしていた。りんごの代わりに、毎朝、店先まで荷を運んでいたのだ。", "おじさんは、少年に頭を下げて、いちばん大きいりんごを渡した。", "少年はそれを半分に割って、片方を「{B}」に置いた。"]
+      end: ["「{T}」。朝市の広場のはずれで、荷車引きの馬が、もそもそと口を動かしていた。りんごの代わりに、毎朝、店先まで荷を運んでいたのだ。", "おじさんは、少年に頭を下げて、いちばん大きいりんごを渡した。", "少年はそれを半分に割って、片方を、いつもの「{B}」に置いた。馬が、うれしそうに鼻を鳴らした。"]
     },
     {
       id: "horn",
@@ -76340,7 +76378,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "first", "玉は、となりどうしを行ったり来たり。入れかえて数えること。勝負は、いつも打ちはじめで決まる", "となりの札と、順番を入れかえる。見るのは、言葉のはじめ。"],
       near: "打ってみると、案外よくはずんだ。それなのに番頭さんは、わざと空振りをした。",
       fs: "下に、「勝負が終わったら、何と言って別れますか」と書いてある。",
-      end: ["記録の最後に「{T}」。玉を隠したのは、番頭さんだった。勝負がつけば、終わってしまうから。", "ふたりは「{B}」を打ち合って、夜がふけるまで笑った。今年も、引き分け。", "「来年も、ここで待ってます。玉は、持ってきてくださいよ」と、番頭さんが言った。"]
+      end: ["記録の最後に「{T}」。玉を隠したのは、番頭さんだった。勝負がつけば、終わってしまうから。", "卓球場に戻って、ふたりは「{B}」を打ち合い、夜がふけるまで笑った。今年も、引き分け。", "「来年も、ここで待ってます。玉は、持ってきてくださいよ」と、番頭さんが言った。"]
     },
     {
       id: "stone",
@@ -76371,15 +76409,15 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     {
       id: "yuzu",
       title: "冬至のちょうちん",
-      pro: ["毎年冬至の夜、番頭さんは長い廊下のちょうちんを一つずつともし、足湯に実を浮かべる。ところが今年は、最後のちょうちんだけ、火がつかない。", "売店のおみやげの箱に、「足湯に浮かべる物を、{len}文字で当ててください」という紙。"],
+      pro: ["毎年冬至の夜、番頭さんは長い廊下のちょうちんを一つずつともし、足湯に実を浮かべる。ところが今年は、最後のちょうちんだけが、暗いままだ。", "売店のおみやげの箱に、「足湯に浮かべる物を、{len}文字で当ててください」という紙。"],
       ask: "「足湯に浮かべる物を」",
-      B: "なつかん|きいろいみ きいろのみ",
+      B: "きんかん|きいろいみ きいろのみ",
       T: "わかいこ みならい|みならいに わかいひと",
       box: "中には、火打ち石と、番頭さんのメモ。",
       rd: ["zig", "last", "廊下の灯りは、玄関の側と奥の側から、かわるがわる。最後はまんなか。見届けるのは、どの言葉も、おしまいのひとつが消えるところ", "いちばん小さい番号、いちばん大きい番号と、両はしから、かわるがわる。見るのは、言葉の終わり。"],
       near: "湯に、いい香りが広がった。けれど、まんなかの灯りだけは、暗いままだ。",
       fs: "下に、「番頭のかわりに、ともす人」と書いてある。",
-      end: ["「{T}」。番頭さんは、最後の一つを、わざと残しておいたのだ。あしたから、この廊下をまかせる人のために。", "ふるえる手が火をともすと、廊下のまんなかが、ぽっと明るくなった。", "足湯に「{B}」がひとつ、ゆっくり回った。「来年も、たのんだよ」"]
+      end: ["「{T}」。番頭さんは、最後の一つを、わざと残しておいたのだ。あしたから、この廊下をまかせる人のために。", "ふるえる手が火をともすと、廊下のまんなかが、ぽっと明るくなった。", "番頭さんが、その肩をたたいた。「来年も、たのんだよ」足湯で、「{B}」がひとつ、ゆっくり回った。"]
     },
     {
       id: "pinch",
@@ -76448,7 +76486,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["up", "last", "ねじは、番号の順に巻く。どのねじも、巻き終わりのかちりという音を、よく聞くこと", "順番は、番号のまま。見るのは、言葉の終わり。"],
       near: "鍵はあった。ねじを巻く。針は、五時から動こうとしない。だれかを待っているように見える。",
       fs: "下に、「五時は、何の時刻だったか」と書いてある。",
-      end: ["「{T}」。五時は、先代の店の子が、毎日この時計の下へ帰ってくる時刻だった。", "広場のすみで、背の高い人が時計を見上げていた。「ただいま。三十年、遅刻しました」", "時計屋の主人が「{B}」の鍵で、もう一度ねじを巻く。針がことりと動き、六時の鐘が鳴った。"]
+      end: ["「{T}」。五時は、先代の店の子が、毎日この時計の下へ帰ってくる時刻だった。", "広場のすみで、背の高い人が時計を見上げていた。「ただいま。三十年、遅刻しました」", "時計屋の主人が、「{B}」で見つけた鍵で、もう一度ねじを巻く。針がことりと動き、六時の鐘が鳴った。"]
     },
     {
       id: "slip",
@@ -76487,7 +76525,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["zig", "first", "願いは、通りの入口の店と奥の店から、かわるがわる届く。聞こえるのは、名のりの一声だけ", "いちばん小さい番号、いちばん大きい番号と、両はしから、かわるがわる。見るのは、言葉のはじめ。"],
       near: "取りのぞくと、水がひとすじ上がって、また止まった。百円玉が、もう入りきらないのだ。",
       fs: "下に、「願いは、貯めておくものか」と書いてある。",
-      end: ["「{T}」。封筒の百円玉を包んだ紙に、そう書いてあった。底の百円玉をすくい上げると、大きなかごに三ばい。", "その晩、商店街の店は、ぜんぶ、何でも百円になった。通りは、笑い声でいっぱいだ。", "軽くなった噴水が、勢いよく上がる。子どもが「{B}」をのせると、ぽんと空へ飛んだ。"]
+      end: ["「{T}」。封筒の百円玉を包んだ紙に、そう書いてあった。底の百円玉をすくい上げると、大きなかごに三ばい。通りに来た人へ、一枚ずつ配った。", "その晩、商店街の店は、ぜんぶ、何でも百円になった。通りは、笑い声でいっぱいだ。", "軽くなった噴水が、勢いよく上がる。子どもが「{B}」をのせると、ぽんと空へ飛んだ。"]
     },
     {
       id: "fish",
@@ -76526,7 +76564,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["down", "nth", "棚は、大きい番号の段から順に見る。大きい番号ほど、奥まで手を入れること。番号の数だけ、奥の字を引き出しなさい", "大きい番号から取り、番号と同じ数の字を見る。"],
       near: "「懐かしい題だ」おじいさんは、すき間のほこりをそっと払った。それ以上は、話してくれない。",
       fs: "下に、「売れたのでは、ないだろう」と書いてある。",
-      end: ["「{T}」。借りたのは先代だった。引っ越しの日に返すはずが、泣いてしまって渡せなかったのだという。", "掲示板の下に、包みがもうひとつ置いてあった。開けると、あの本が出てきた。最後のページに、三十年ぶんの感想が、びっしり書いてある。", "おじいさんは「{B}」を棚に戻さず、店の奥で、ひと晩かけて読んだ。"]
+      end: ["「{T}」。借りたのは先代だった。引っ越しの日に返すはずが、泣いてしまって渡せなかったのだという。", "掲示板の下に、包みがもうひとつ置いてあった。開けると、あの本が出てきた。最後のページに、三十年ぶんの感想が、びっしり書いてある。", "おじいさんは「{B}」を本屋へ持ち帰り、棚には戻さず、ひと晩かけて読んだ。"]
     },
     {
       id: "bicycle",
@@ -76559,7 +76597,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       title: "動かないはかり",
       pro: ["八百屋の古いはかりは、何をのせても、針が同じ所を指したまま動かない。大将は「壊れてるんじゃない。覚えてるんだ」と言って、直そうとしない。", "掲示板に、先代の封筒。「はじめてのせた物を、{len}文字で当ててごらん」とある。"],
       ask: "「はじめてのせた物を」",
-      B: "みかんの なつかん|なつみかん くりのやま",
+      B: "さといも たけのこ|なつみかん さつまいも",
       T: "うまれた このこの|うまれたこ ちいさいこ",
       box: "中には、三十年前の写真。はかりの上は、紙でかくしてある。",
       rd: ["tide", "first", "重しは、奇数の皿に先にのせ、偶数の皿はあとからつり合わせる。針がふれるのは、のせたはじめだけ", "1、3、5が先。2、4は、そのあと。見るのは、言葉のはじめ。"],
@@ -76598,7 +76636,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["down", "first", "荷物は、奥から出す。大きい番号から順に。札は、いつも頭の側についている", "大きい番号から。見るのは、言葉のはじめ。"],
       near: "中身は合っている。倉庫番のロボが、荷物をもう一度抱え直した。「どなたが、待っているのでしょう」",
       fs: "下に、「背くらべの線を、見て」と書いてある。",
-      end: ["「{T}」。送り状の線は、背くらべのあとだった。地球の小学校の、去年はいちばん小さかった組へ。いっしょに大きくなるように。", "春になったら、教室の窓辺に、宇宙生まれの芽が並ぶ。", "「『{B}』も、背くらべに入れてもらえますね」倉庫番のロボが、荷物に大きな丸を書いた。"]
+      end: ["「{T}」。送り状の線は、地球の小学生たちの、背の高さだった。交信のたびに、ロボが書きとめていたのだ。荷物は、いちばん小さい組へ。いっしょに大きくなるように。", "春になったら、教室の窓辺に、宇宙生まれの芽が並ぶ。", "「『{B}』も、背くらべに入れてもらえますね」倉庫番のロボが、荷物に大きな丸を書いた。"]
     },
     {
       id: "tomato",
@@ -76640,7 +76678,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       rd: ["swap", "last", "服は、となりどうしで入れ替わっている。元に戻してから、すそをそろえること", "となりの札と、順番を入れかえる。見るのは、言葉の終わり。"],
       near: "副操縦士のロボが、目を点滅させた。「わたしたちでは、ありません。……たぶん」",
       fs: "下に、「小さい服を着たのは、いつ」と書いてある。",
-      end: ["「{T}」。日記は、船長が子どものころのものだった。小さな宇宙服は、この船に乗りたいと書いて送った、あのころの自分のために、作らせておいたのだという。", "名札を替えたのは、それを見つけたロボたちだった。「船長の服なら、船長の名札です」。一枚動かすために、ほかの札も、となりどうしで入れかえたらしい。", "「『{B}』じゃなかったか」船長が、小さな手袋を、そっと握った。"]
+      end: ["「{T}」。日記は、船長が子どものころのものだった。小さな宇宙服は、この船に乗りたいと書いて送った、あのころの自分のために、作らせておいたのだという。", "名札を替えたのは、それを見つけたロボたちだった。「船長の服なら、船長の名札です」。一枚動かすために、ほかの札も、となりどうしで入れかえたらしい。", "居住区に戻ると、船長が、小さな手袋をそっと握った。「『{B}』じゃ、なかったんだな」"]
     },
     {
       id: "meal",
@@ -76806,7 +76844,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       if (x && x.words) x.words = x.words.split(" ").filter((w) => !WEAK.has(w)).join(" ");
     });
   }));
-  var SAME = { 夜にする: "glow eyes sky ghosts", 映ると逆: "mirror pond rain15 water16", 立つ向き: "wirejj bridge16", 残った跡: "steps gift16 dry17", 写真の時期: "cat17 mount17", 次にすること: "hasty hastyl", 混ぜる色: "mix mixgem", 折ってつなぐ: "foldin foldkk", 箱に折る: "roll cord14", 音の返り: "echo8 cave8 echojj", 手前から: "depth depthjj", 目をはなす: "vanish daruma", すべって止まる: "tilt seat13", さいころ: "dice8 dice14", 裏から見る: "layjj hole19" };
+  var SAME = { 夜にする: "glow eyes sky ghosts", 映ると逆: "mirror pond rain15 water16 fog", 立つ向き: "wirejj bridge16", 残った跡: "steps gift16 dry17", 写真の時期: "cat17 mount17", 次にすること: "hasty hastyl", 混ぜる色: "mix mixgem", 折ってつなぐ: "foldin foldkk", 箱に折る: "roll cord14", 音の返り: "echo8 cave8 echojj", 手前から: "depth depthjj", 目をはなす: "vanish daruma", すべって止まる: "tilt seat13", さいころ: "dice8 dice14", 裏から見る: "layjj hole19" };
   var TRICK = Object.fromEntries(Object.entries(SAME).flatMap(([k, v]) => v.split(" ").map((m) => [m, "同じ気づき：" + k])));
   var trickOf = (m) => TRICK[m] || (MECH[m] && MECH[m].kin ? trickOf(MECH[m].kin) : null);
   var groupsOf = (m) => [lookOf(m), trickOf(m)].filter(Boolean);
@@ -77121,13 +77159,13 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     }
     if (p2.data.st) {
       const ls = G3.puzzles.filter((q) => q.tier === "small"), l2 = nosKnown(S19) ? ls.slice().sort((a, b) => a.tag.no - b.tag.no) : ls, k = KEY3[C7.key];
-      return `<div class="cs cs-big lid k-${C7.key || "wheel"}"><p class="cs-letter">${esc11(G3.lv === 1 && C7.bigEasy || C7.bigAsk)}</p><div class="cs-lf">${k.board(p2.data.st, h, true)}</div><div class="cs-rt"><div class="cs-tix">${l2.map((q) => nosReady(S19) ? noBtn(A3, q, `<small>${esc11(q.room.short)}</small>${k.draw(q.tag.m, 50, p2.data.st)}`, " tix") : `<span><small>${esc11(noText(G3, q.tag.no))}</small><small class="rm">${esc11(q.room.short)}</small>${k.draw(q.tag.m, 50, p2.data.st)}</span>`).join("")}</div></div></div>`;
+      return `<div class="cs cs-big lid k-${C7.key || "wheel"}"><p class="cs-letter">${esc11(G3.lv === 1 && C7.bigEasy || C7.bigAsk).replace("　", "<br>")}</p><div class="cs-lf">${k.board(p2.data.st, h, true)}</div><div class="cs-rt"><div class="cs-tix">${l2.map((q) => nosReady(S19) ? noBtn(A3, q, `<small>${esc11(q.room.short)}</small>${k.draw(q.tag.m, 50, p2.data.st)}`, " tix") : `<span><small>${esc11(noText(G3, q.tag.no))}</small><small class="rm">${esc11(q.room.short)}</small>${k.draw(q.tag.m, 50, p2.data.st)}</span>`).join("")}</div></div></div>`;
     }
     if (p2.data.wheel) {
       const ls = G3.puzzles.filter((q) => q.tier === "small"), l2 = nosKnown(S19) ? ls.slice().sort((a, b) => a.tag.no - b.tag.no) : ls;
-      return `<div class="cs cs-big lid k-${C7.key || "wheel"}"><p class="cs-letter">${esc11(G3.lv === 1 && C7.bigEasy || C7.bigAsk)}</p>${ring12(p2.data.wheel, h, { wheel: true, size: 200, label: "字のついた12のゴンドラがある大観覧車" })}<div class="cs-tix">${l2.map((q) => nosReady(S19) ? noBtn(A3, q, `<small>${esc11(q.room.short)}</small>${arrows(q.tag.h, 54)}`, " tix") : `<span><small>${esc11(noText(G3, q.tag.no))}</small><small class="rm">${esc11(q.room.short)}</small>${arrows(q.tag.h, 54)}</span>`).join("")}</div></div>`;
+      return `<div class="cs cs-big lid k-${C7.key || "wheel"}"><p class="cs-letter">${esc11(G3.lv === 1 && C7.bigEasy || C7.bigAsk).replace("　", "<br>")}</p>${ring12(p2.data.wheel, h, { wheel: true, size: 200, label: "字のついた12のゴンドラがある大観覧車" })}<div class="cs-tix">${l2.map((q) => nosReady(S19) ? noBtn(A3, q, `<small>${esc11(q.room.short)}</small>${arrows(q.tag.h, 54)}`, " tix") : `<span><small>${esc11(noText(G3, q.tag.no))}</small><small class="rm">${esc11(q.room.short)}</small>${arrows(q.tag.h, 54)}</span>`).join("")}</div></div>`;
     }
-    return `<div class="cs"><p class="cs-letter">${esc11(C7.bigAsk)}</p><p class="cs-lab">手帳にはさんだ${esc11(C7.tagName)}</p>${tagsHtml(A3, true)}</div>`;
+    return `<div class="cs"><p class="cs-letter">${esc11(C7.bigAsk).replace("　", "<br>")}</p><p class="cs-lab">手帳にはさんだ${esc11(C7.tagName)}</p>${tagsHtml(A3, true)}</div>`;
   }
   TOYS.cs_flip = (el) => {
     const up = el.classList.toggle("up");
