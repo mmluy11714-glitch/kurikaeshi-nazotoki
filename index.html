@@ -78160,7 +78160,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
     const envSet = () => store.get(KEY_ENV, { device: "auto", ear: false });
     const feat = () => {
       const v = envSet().sense;
-      return typeof v === "string" ? senseOf(v) : "it";
+      return typeof v === "string" ? senseOf(v) : "";
     };
     const envNow = () => {
       const s = envSet();
