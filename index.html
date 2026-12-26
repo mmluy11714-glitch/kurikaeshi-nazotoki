@@ -1584,6 +1584,9 @@ html.typing,html.typing body{height:auto;overflow:visible}html.typing{overflow-y
 .wrf.one{width:max-content}.wrb{display:flex;justify-content:center;gap:24px;margin-top:12px}.wrb button{width:64px;height:46px;font-size:20px}
 @media (max-width:480px){.wrf{--w:26px}.wrf b{font-size:24px}}
 .cs-big.lid.k-wrf{display:block}.cs-big.lid.k-wrf .cs-lf{width:auto;max-width:none}
+/* 1枚の絵で完結する謎（mech21.js） */
+.ks21{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 0}.kr21{display:block;width:100%;max-width:380px;margin:4px auto}.kq21{list-style:none;margin:8px auto 0;padding:0;max-width:340px;display:grid;gap:6px}.kq21 li{display:flex;align-items:center;gap:8px}.kq21 li.g{flex-direction:row-reverse}.kq21 i{font-style:normal;font-size:26px;line-height:1}.kq21 span{padding:5px 12px;background:#fffdf6;border:1.5px solid #b99b66;border-radius:14px;color:#2c241c;font-size:17px}
+.ts21{display:grid;justify-items:center;gap:6px;padding:4px 0}.ts21 svg{max-width:100%}.yk21{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px 4px;max-width:360px;margin:0 auto;background:#a9bccb;border-radius:6px}.yk21 span{display:grid;justify-items:center}.yk21 b{min-width:30px;padding:1px 6px;background:#fffdf6;border:1px solid #6b4622;border-radius:3px;color:#22262e;font-size:19px;text-align:center}
 </style>
 </head>
 <body>
@@ -47963,13 +47966,13 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     return e2;
   };
   var mark = (nodes, t) => {
-    const at3 = breaks(t, 2), mid = new Set(breaks(t, 1)), first10 = new Set(breaks(t));
+    const at4 = breaks(t, 2), mid = new Set(breaks(t, 1)), first10 = new Set(breaks(t));
     let pos2 = t.length;
-    for (let k = nodes.length - 1, q = at3.length - 1; k >= 0; k--) {
+    for (let k = nodes.length - 1, q = at4.length - 1; k >= 0; k--) {
       const n = nodes[k];
       pos2 -= n.data.length;
-      while (q >= 0 && at3[q] >= pos2) {
-        const i = at3[q--], o = i - pos2, w = document.createElement("wbr");
+      while (q >= 0 && at4[q] >= pos2) {
+        const i = at4[q--], o = i - pos2, w = document.createElement("wbr");
         if (!first10.has(i)) w.className = mid.has(i) ? "w2" : "w3";
         if (!o) n.parentNode.insertBefore(w, n);
         else {
@@ -50150,8 +50153,8 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     solve: (d) => [d.grid.filter((c2, i) => d.hole[i]).join("")],
     hints: () => ["2枚の板は同じ大きさだ。", "穴のあいた板を、字の板にぴったり重ねたつもりで、穴の位置の字を拾う。", "穴から見える字を、左上から右へ、上の段から読む。"],
     view: (d, h) => {
-      const both = (h.share(0) || h.n === 1) && (h.share(1) || h.n === 1);
-      return `<style>.ov-box .ov-m{display:none;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;pointer-events:none}.ov-box[data-ov="1"] .ov-m{display:grid}</style><p class="small" style="font-size:13px;margin:2px 0 4px">穴のあいた板を字の板に重ねたとき、穴から見える字を、左上から右へ読む。</p><div class="ov-box" data-ov=""><div class="diffs" style="align-items:start"><div style="position:relative">${h.share(0) || h.n === 1 ? `<div class="kgrid" style="--w:${S2};margin:0">${d.grid.map((c2) => `<span>${h.esc(c2)}</span>`).join("")}</div>` : '<div class="small">（字の板は、ほかの人の画面）</div>'}${both ? `<div class="kgrid ov-m" style="--w:${S2}">${d.hole.map((x) => x ? '<span style="background:transparent;border-color:transparent"></span>' : '<span class="solid"></span>').join("")}</div>` : ""}</div>${h.share(1) || h.n === 1 ? `<div class="kgrid holes" style="--w:${S2};margin:0">${d.hole.map((x) => `<span class="${x ? "hole" : "solid"}"></span>`).join("")}</div>` : '<div class="small">（穴の板は、ほかの人の画面）</div>'}</div>${both ? `<div style="text-align:center"><button type="button" data-toy="overlay_toggle" aria-pressed="false" style="min-height:44px;min-width:130px;border:1px solid var(--line,#888);border-radius:8px;background:var(--box,transparent);color:inherit;font:inherit;cursor:pointer">板を重ねる</button></div>` : ""}</div>`;
+      const both2 = (h.share(0) || h.n === 1) && (h.share(1) || h.n === 1);
+      return `<style>.ov-box .ov-m{display:none;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;pointer-events:none}.ov-box[data-ov="1"] .ov-m{display:grid}</style><p class="small" style="font-size:13px;margin:2px 0 4px">穴のあいた板を字の板に重ねたとき、穴から見える字を、左上から右へ読む。</p><div class="ov-box" data-ov=""><div class="diffs" style="align-items:start"><div style="position:relative">${h.share(0) || h.n === 1 ? `<div class="kgrid" style="--w:${S2};margin:0">${d.grid.map((c2) => `<span>${h.esc(c2)}</span>`).join("")}</div>` : '<div class="small">（字の板は、ほかの人の画面）</div>'}${both2 ? `<div class="kgrid ov-m" style="--w:${S2}">${d.hole.map((x) => x ? '<span style="background:transparent;border-color:transparent"></span>' : '<span class="solid"></span>').join("")}</div>` : ""}</div>${h.share(1) || h.n === 1 ? `<div class="kgrid holes" style="--w:${S2};margin:0">${d.hole.map((x) => `<span class="${x ? "hole" : "solid"}"></span>`).join("")}</div>` : '<div class="small">（穴の板は、ほかの人の画面）</div>'}</div>${both2 ? `<div style="text-align:center"><button type="button" data-toy="overlay_toggle" aria-pressed="false" style="min-height:44px;min-width:130px;border:1px solid var(--line,#888);border-radius:8px;background:var(--box,transparent);color:inherit;font:inherit;cursor:pointer">板を重ねる</button></div>` : ""}</div>`;
     }
   };
 
@@ -50952,13 +50955,13 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       let ch = false;
       for (let r2 = 0; r2 < S3; r2++) for (let c2 = 0; c2 < S3; c2++) {
         const rv = new Set(rows[r2].map((p2) => p2[c2])), cv = new Set(cols[c2].map((p2) => p2[r2]));
-        const both = [...rv].filter((x) => cv.has(x));
-        if (both.length < rv.size) {
-          rows[r2] = rows[r2].filter((p2) => both.includes(p2[c2]));
+        const both2 = [...rv].filter((x) => cv.has(x));
+        if (both2.length < rv.size) {
+          rows[r2] = rows[r2].filter((p2) => both2.includes(p2[c2]));
           ch = true;
         }
-        if (both.length < cv.size) {
-          cols[c2] = cols[c2].filter((p2) => both.includes(p2[r2]));
+        if (both2.length < cv.size) {
+          cols[c2] = cols[c2].filter((p2) => both2.includes(p2[r2]));
           ch = true;
         }
       }
@@ -53270,13 +53273,13 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   // src/puzzles/extra_a_hashi.js
   var S8 = 5;
   function edgesOf(isl) {
-    const at3 = new Map(isl.map((p2, i) => [p2[0] * S8 + p2[1], i])), E3 = [];
+    const at4 = new Map(isl.map((p2, i) => [p2[0] * S8 + p2[1], i])), E3 = [];
     isl.forEach(([r2, c2], i) => {
       for (const [a, b] of [[0, 1], [1, 0]]) {
         let x = r2 + a, y = c2 + b;
         const cells3 = [];
         while (x >= 0 && x < S8 && y >= 0 && y < S8) {
-          const j = at3.get(x * S8 + y);
+          const j = at4.get(x * S8 + y);
           if (j !== void 0) {
             E3.push({ a: i, b: j, cells: cells3 });
             break;
@@ -53371,7 +53374,7 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     },
     hints: () => ["島は、まっすぐ（たて・よこ）に橋でつなぐ。島から出る橋は、数字の本数ぶん。橋は2本まで並べてよく、ほかの橋と交差しない。全部の島が1つにつながる。", "島が1つしかつなげない所や、数字が大きい島から決める。", "橋が2本になった所の下にあるマスの字を、左上から順に読む。"],
     view(d) {
-      const cs2 = 42, W10 = S8 * cs2 + 8, at3 = ([r2, c2]) => [4 + c2 * cs2 + cs2 / 2, 4 + r2 * cs2 + cs2 / 2];
+      const cs2 = 42, W10 = S8 * cs2 + 8, at4 = ([r2, c2]) => [4 + c2 * cs2 + cs2 / 2, 4 + r2 * cs2 + cs2 / 2];
       let s = '<p class="small" style="margin:0 0 4px;text-align:center">島を橋でつなぐ（数字は橋の本数）。線をタップすると、1本→2本→なし、と変わる。橋が2本になった所の下の字を、左上から順に読む。</p>' + svgOpen(W10, W10);
       d.letters.forEach((c2, i) => {
         const r2 = Math.floor(i / S8), k = i % S8;
@@ -53380,15 +53383,15 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
         s += `<rect x="${x}" y="${y}" width="${cs2}" height="${cs2}" fill="none" stroke="var(--line)" stroke-width="1"/>` + txt(x + cs2 - 10, y + cs2 - 10, c2, 13, "var(--sub)");
       });
       edgesOf(d.isl).forEach((e2) => {
-        const [x1, y1] = at3(d.isl[e2.a]), [x2, y2] = at3(d.isl[e2.b]), hz = y1 === y2;
+        const [x1, y1] = at4(d.isl[e2.a]), [x2, y2] = at4(d.isl[e2.b]), hz = y1 === y2;
         const lo = hz ? Math.min(x1, x2) + 17 : Math.min(y1, y2) + 17, hi = hz ? Math.max(x1, x2) - 17 : Math.max(y1, y2) - 17;
-        const P7 = (v) => hz ? [v, y1] : [x1, v], [ax, ay] = P7(lo), [bx, by] = P7(hi), [ox, oy] = hz ? [0, 4] : [4, 0];
-        const seg = (dx, dy, w, extra2 = "") => `<line x1="${ax + dx}" y1="${ay + dy}" x2="${bx + dx}" y2="${by + dy}" stroke-width="${w}" stroke-linecap="round" ${extra2}/>`;
-        const hit4 = hz ? `<rect x="${ax}" y="${ay - 16}" width="${bx - ax}" height="32" fill="transparent"/>` : `<rect x="${ax - 16}" y="${ay}" width="32" height="${by - ay}" fill="transparent"/>`;
+        const P7 = (v) => hz ? [v, y1] : [x1, v], [ax, ay] = P7(lo), [bx, by2] = P7(hi), [ox, oy] = hz ? [0, 4] : [4, 0];
+        const seg = (dx, dy, w, extra2 = "") => `<line x1="${ax + dx}" y1="${ay + dy}" x2="${bx + dx}" y2="${by2 + dy}" stroke-width="${w}" stroke-linecap="round" ${extra2}/>`;
+        const hit4 = hz ? `<rect x="${ax}" y="${ay - 16}" width="${bx - ax}" height="32" fill="transparent"/>` : `<rect x="${ax - 16}" y="${ay}" width="32" height="${by2 - ay}" fill="transparent"/>`;
         s += `<g data-toy="hashi_bridge" data-n="0" role="button" tabindex="0" aria-label="橋 0本" style="cursor:pointer">${hit4}` + seg(0, 0, 1.5, 'class="hb-base" stroke="var(--line)" stroke-dasharray="4 3"') + `<g class="hb-1" visibility="hidden" stroke="var(--ink)">${seg(0, 0, 3)}</g><g class="hb-2" visibility="hidden" stroke="var(--ink)">${seg(ox, oy, 2.5)}${seg(-ox, -oy, 2.5)}</g></g>`;
       });
       d.isl.forEach((p2, i) => {
-        const [cx, cy] = at3(p2);
+        const [cx, cy] = at4(p2);
         s += `<circle cx="${cx}" cy="${cy}" r="17" fill="var(--box)" stroke="var(--ink)" stroke-width="2"/>` + txt(cx, cy + 1, d.num[i], 20, "currentColor", 'font-weight="700"');
       });
       return s + "</svg>";
@@ -54440,27 +54443,27 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
     const uniq8 = /* @__PURE__ */ new Map();
     all.forEach((r2) => uniq8.set(r2.map((x) => x ?? "_").join(""), r2));
     const opts = [...uniq8.values()];
-    const out2 = /* @__PURE__ */ new Set(), at3 = Array(n).fill(null), ord = [d.row, ...Array(n).keys()].filter((r2, i) => i === 0 || r2 !== d.row);
-    const edge = (c2, v, a, b) => v == null || !at3[a] || (at3[a][c2] ? at3[a][c2] === v : !at3[b] || at3[b][c2] === v);
+    const out2 = /* @__PURE__ */ new Set(), at4 = Array(n).fill(null), ord = [d.row, ...Array(n).keys()].filter((r2, i) => i === 0 || r2 !== d.row);
+    const edge = (c2, v, a, b) => v == null || !at4[a] || (at4[a][c2] ? at4[a][c2] === v : !at4[b] || at4[b][c2] === v);
     const fits4 = (r2) => {
       for (let c2 = 0; c2 < n; c2++) {
-        const x = at3[r2][c2];
-        for (let q = 0; q < n; q++) if (q !== r2 && at3[q] && at3[q][c2] === x) return false;
+        const x = at4[r2][c2];
+        for (let q = 0; q < n; q++) if (q !== r2 && at4[q] && at4[q][c2] === x) return false;
         if (!edge(c2, d.clues.top[c2], 0, 1) || !edge(c2, d.clues.bot[c2], n - 1, n - 2)) return false;
       }
       return true;
     };
     const optsOf = [...Array(n).keys()].map((r2) => opts.filter((o) => (d.clues.left[r2] == null || firstOf(o) === d.clues.left[r2]) && (d.clues.right[r2] == null || firstOf(o.slice().reverse()) === d.clues.right[r2]) && !d.given.some(([i, l]) => Math.floor(i / n) === r2 && o[i % n] !== l)));
-    const can3 = (k) => {
+    const can4 = (k) => {
       if (k === n) return true;
       const r2 = ord[k];
       for (const o of optsOf[r2]) {
-        at3[r2] = o;
-        if (fits4(r2) && can3(k + 1)) {
-          at3[r2] = null;
+        at4[r2] = o;
+        if (fits4(r2) && can4(k + 1)) {
+          at4[r2] = null;
           return true;
         }
-        at3[r2] = null;
+        at4[r2] = null;
       }
       return false;
     };
@@ -54468,9 +54471,9 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
       if (out2.size >= lim) break;
       const w = o.filter(Boolean).join("");
       if (out2.has(w)) continue;
-      at3[d.row] = o;
-      if (fits4(d.row) && can3(1)) out2.add(w);
-      at3[d.row] = null;
+      at4[d.row] = o;
+      if (fits4(d.row) && can4(1)) out2.add(w);
+      at4[d.row] = null;
     }
     return [...out2];
   }
@@ -55743,8 +55746,8 @@ window.__NAZO_DATA__={dict:{"_credit":"This file includes material from the JMdi
   };
   var shapeSvg = (seq2, size2 = 36) => {
     const u2 = size2 / 3, pt = (i) => `${(u2 / 2 + u2 * (i % 3)).toFixed(1)},${(u2 / 2 + u2 * Math.floor(i / 3)).toFixed(1)}`;
-    const dots3 = [...Array(9).keys()].map((i) => `<circle cx="${pt(i).split(",")[0]}" cy="${pt(i).split(",")[1]}" r="1.4" fill="#999"/>`).join("");
-    return `<svg width="${size2}" height="${size2}" viewBox="0 0 ${size2} ${size2}" aria-hidden="true">${dots3}<polyline points="${seq2.map(pt).join(" ")}" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${pt(seq2[0]).split(",")[0]}" cy="${pt(seq2[0]).split(",")[1]}" r="3.2" fill="#229954"/></svg>`;
+    const dots4 = [...Array(9).keys()].map((i) => `<circle cx="${pt(i).split(",")[0]}" cy="${pt(i).split(",")[1]}" r="1.4" fill="#999"/>`).join("");
+    return `<svg width="${size2}" height="${size2}" viewBox="0 0 ${size2} ${size2}" aria-hidden="true">${dots4}<polyline points="${seq2.map(pt).join(" ")}" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${pt(seq2[0]).split(",")[0]}" cy="${pt(seq2[0]).split(",")[1]}" r="3.2" fill="#229954"/></svg>`;
   };
   var GYOU = ["あいうえお", "かきくけこ", "さしすせそ", "たちつてと", "なにぬねの", "はひふへほ", "まみむめも", "や　ゆ　よ", "らりるれろ", "わ　　　を", "ん"];
 
@@ -56807,10 +56810,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     tier: "small",
     ok: (w, { K: K2 }) => K2.chars(w).length >= 2 && K2.chars(w).length <= 5 && new Set(K2.chars(w)).size <= 8,
     gen(ans, R, { K: K2 }) {
-      const A3 = K2.chars(ans), idx2 = R.shuffle([0, 1, 2, 3, 4, 5, 6, 7]), at3 = {};
-      for (const c2 of new Set(A3)) at3[c2] = idx2.pop();
-      const ring = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => Object.keys(at3).find((c2) => at3[c2] === i) || R.pick(K2.G.filter((x) => !A3.includes(x))));
-      return { dirs: A3.map((c2) => at3[c2]), ring };
+      const A3 = K2.chars(ans), idx2 = R.shuffle([0, 1, 2, 3, 4, 5, 6, 7]), at4 = {};
+      for (const c2 of new Set(A3)) at4[c2] = idx2.pop();
+      const ring = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => Object.keys(at4).find((c2) => at4[c2] === i) || R.pick(K2.G.filter((x) => !A3.includes(x))));
+      return { dirs: A3.map((c2) => at4[c2]), ring };
     },
     solve: (d) => [d.dirs.map((i) => d.ring[i]).join("")],
     hints: () => ["Cは、どこかが切れている。切れ目が向いている先に注目する。", "右のコンパスで、切れ目と同じ向きにある文字を読む。", "Cの順に読むと、言葉になる。"],
@@ -57010,9 +57013,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     view: (d, h) => {
       const board3 = h.share(0) ? `<div class="xdg" style="display:grid;grid-template-columns:repeat(${W7},38px);gap:3px">${d.letters.map((c2, i) => `<span class="t xdc" data-h="${d.holes.includes(i) ? 1 : 0}" style="width:38px;height:38px;font-size:18px">${h.esc(c2)}</span>`).join("")}</div>` : h.other();
       const mask = h.share(1) ? `<div style="display:grid;grid-template-columns:repeat(${W7},16px);gap:2px;padding:3px;background:#555;border-radius:4px">${[...Array(W7 * H3).keys()].map((i) => `<span style="width:16px;height:16px;background:${d.holes.includes(i) ? "#fff" : "#888"}"></span>`).join("")}</div>` : "";
-      const can3 = h.share(0) && h.share(1);
+      const can4 = h.share(0) && h.share(1);
       return wrap2(`<div class="row" style="gap:14px;flex-wrap:nowrap;align-items:flex-start"><div>${board3}</div><div><div class="lbl">型紙（白＝穴）</div>${mask}</div></div>
-      <p class="lbl">型紙の穴から見える字を、上の段から順に読む</p>${can3 ? `<div class="row"><button type="button" class="btn" data-toy="grille_overlay" data-o="0">📄 型紙を重ねる／はずす</button></div>` : ""}`);
+      <p class="lbl">型紙の穴から見える字を、上の段から順に読む</p>${can4 ? `<div class="row"><button type="button" class="btn" data-toy="grille_overlay" data-o="0">📄 型紙を重ねる／はずす</button></div>` : ""}`);
     }
   };
 
@@ -57457,11 +57460,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     ok: okLen3(2, 4),
     gen(ans, R, ctx) {
       const { K: K2 } = ctx, A3 = K2.chars(ans), P7 = pool2(ctx);
-      const by = (k) => R.shuffle(P7.filter((p2) => p2.k === k));
-      const kinds = Object.keys(KINDS).filter((k) => by(k).length >= A3.length + 1);
+      const by2 = (k) => R.shuffle(P7.filter((p2) => p2.k === k));
+      const kinds = Object.keys(KINDS).filter((k) => by2(k).length >= A3.length + 1);
       if (kinds.length < 3) return null;
       const kind = R.pick(kinds), others2 = R.shuffle(kinds.filter((k) => k !== kind)).slice(0, 2);
-      const items = place(R, [...by(kind).slice(0, A3.length), ...others2.flatMap((k) => by(k).slice(0, R.int(2, 3)))].map((p2) => ({ e: p2.e, n: p2.n, k: p2.k, c: "" })), 3, 6);
+      const items = place(R, [...by2(kind).slice(0, A3.length), ...others2.flatMap((k) => by2(k).slice(0, R.int(2, 3)))].map((p2) => ({ e: p2.e, n: p2.n, k: p2.k, c: "" })), 3, 6);
       items.filter((i) => i.k === kind).sort(ro3).forEach((i, n) => {
         i.c = A3[n];
       });
@@ -57842,11 +57845,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     lv: 1,
     ok: okLen3(2, 4),
     gen(ans, R, { K: K2 }) {
-      const A3 = K2.chars(ans), ring = Array(8).fill(""), at3 = /* @__PURE__ */ new Map();
+      const A3 = K2.chars(ans), ring = Array(8).fill(""), at4 = /* @__PURE__ */ new Map();
       const free = R.shuffle([0, 1, 2, 3, 4, 5, 6, 7]);
-      for (const c2 of A3) if (!at3.has(c2)) {
+      for (const c2 of A3) if (!at4.has(c2)) {
         const p2 = free.pop();
-        at3.set(c2, p2);
+        at4.set(c2, p2);
         ring[p2] = c2;
       }
       const used = new Set(A3);
@@ -57858,7 +57861,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         used.add(c2);
         ring[i] = c2;
       }
-      return { ring, dirs: A3.map((c2) => at3.get(c2)) };
+      return { ring, dirs: A3.map((c2) => at4.get(c2)) };
     },
     solve(d) {
       const o = d.dirs.map((i) => d.ring[i]);
@@ -57888,15 +57891,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     lv: 1,
     ok: okLen3(2, 4),
     gen(ans, R, { K: K2 }) {
-      const A3 = K2.chars(ans), cells3 = Array(24).fill(""), at3 = /* @__PURE__ */ new Map();
+      const A3 = K2.chars(ans), cells3 = Array(24).fill(""), at4 = /* @__PURE__ */ new Map();
       const free = R.shuffle([...Array(24).keys()]);
-      for (const c2 of A3) if (!at3.has(c2)) {
+      for (const c2 of A3) if (!at4.has(c2)) {
         const p2 = free.pop();
-        at3.set(c2, p2);
+        at4.set(c2, p2);
         cells3[p2] = c2;
       }
       for (let i = 0; i < 24; i++) if (!cells3[i]) cells3[i] = decoy(R, K2);
-      return { label: R.pick(LAB), cells: cells3, tickets: A3.map((c2) => [Math.floor(at3.get(c2) / 6), at3.get(c2) % 6]) };
+      return { label: R.pick(LAB), cells: cells3, tickets: A3.map((c2) => [Math.floor(at4.get(c2) / 6), at4.get(c2) % 6]) };
     },
     solve(d) {
       const o = d.tickets.map(([r2, c2]) => d.cells[r2 * 6 + c2]);
@@ -58083,8 +58086,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       let s = `<polygon points="${f2.v.map((p2) => P7(p2).join(",")).join(" ")}" fill="#d9772b" fill-opacity=".25" stroke="currentColor" stroke-width="1.2"/>`;
       f2.v.forEach((p2, i) => {
         if (f2.hide.includes(i)) return;
-        const q = f2.v[(i + 1) % f2.v.length], [ax, ay] = P7(p2), [bx, by] = P7(q), hz = p2[1] === q[1], len8 = Math.abs(q[0] - p2[0]) + Math.abs(q[1] - p2[1]);
-        const mxp = (ax + bx) / 2, myp = (ay + by) / 2;
+        const q = f2.v[(i + 1) % f2.v.length], [ax, ay] = P7(p2), [bx, by2] = P7(q), hz = p2[1] === q[1], len8 = Math.abs(q[0] - p2[0]) + Math.abs(q[1] - p2[1]);
+        const mxp = (ax + bx) / 2, myp = (ay + by2) / 2;
         const inside = (px, py) => {
           let c2 = false;
           for (let a = 0, b = f2.v.length - 1; a < f2.v.length; b = a++) {
@@ -60913,13 +60916,13 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       cvCache.set(L2, m);
     }
     if (m.has(key2)) return m.get(key2);
-    const by = { rep: [], dropF: [], dropL: [], addL: [], rev: [], swap: [] };
+    const by2 = { rep: [], dropF: [], dropL: [], addL: [], rev: [], swap: [] };
     for (const e2 of L2) {
       if (e2.len < sRange[0] || e2.len > sRange[1]) continue;
       const cs2 = K2.chars(e2.kana), n = cs2.length;
       const ok = (w) => w !== e2.kana && Lk.has(w) && (K2.chars(w).length >= mRange[0] && K2.chars(w).length <= mRange[1]);
       const add = (op, q, c2, w) => {
-        if (ok(w)) by[op].push({ s: e2.kana, s2: null, w, op, q, c: c2, r: -1 });
+        if (ok(w)) by2[op].push({ s: e2.kana, s2: null, w, op, q, c: c2, r: -1 });
       };
       for (const op of ["dropF", "dropL", "rev"]) add(op, -1, "", applyOp(cs2, op, -1, ""));
       for (const c2 of KANA) add("addL", -1, c2, applyOp(cs2, "addL", -1, c2));
@@ -60927,15 +60930,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         for (const c2 of KANA) if (c2 !== cs2[q]) add("rep", q, c2, applyOp(cs2, "rep", q, c2));
         for (let c2 = q + 1; c2 < n; c2++) if (cs2[c2] !== cs2[q]) {
           const w = applyOp(cs2, "swap", q, c2);
-          if (ok(w)) by.swap.push({ s: e2.kana, s2: null, w, op: "swap", q, c: c2, r: c2 });
+          if (ok(w)) by2.swap.push({ s: e2.kana, s2: null, w, op: "swap", q, c: c2, r: c2 });
         }
       }
     }
-    m.set(key2, by);
-    return by;
+    m.set(key2, by2);
+    return by2;
   }
   function pickConvert(L2, Lk, K2, R, sRange, mRange, ban) {
-    const by = cvPairs(L2, Lk, K2, sRange, mRange);
+    const by2 = cvPairs(L2, Lk, K2, sRange, mRange);
     const from = [];
     for (let t = 0; t < 300 && from.length < 12; t++) {
       const e2 = R.pick(L2), e22 = R.pick(L2);
@@ -60945,7 +60948,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       const w = applyOp(cs2, "repFrom", q, c2), wl = K2.chars(w).length;
       if (w !== e2.kana && Lk.has(w) && wl >= mRange[0] && wl <= mRange[1]) from.push({ s: e2.kana, s2: e22.kana, w, op: "repFrom", q, c: c2, r: r2 });
     }
-    const groups = Object.values({ ...by, repFrom: from }).map((g) => g.filter((x) => !ban.has(x.s) && !ban.has(x.w) && (!x.s2 || !ban.has(x.s2)))).filter((g) => g.length);
+    const groups = Object.values({ ...by2, repFrom: from }).map((g) => g.filter((x) => !ban.has(x.s) && !ban.has(x.w) && (!x.s2 || !ban.has(x.s2)))).filter((g) => g.length);
     const pool4 = [], seenW = /* @__PURE__ */ new Set();
     groups.forEach((g) => g.forEach((x) => {
       if (!seenW.has(x.w + "|" + x.s)) {
@@ -61689,11 +61692,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         return R.pick(real.length ? real : c22);
       });
       if (nw.includes(null) || new Set(nw).size !== nw.length || readLoop(ws, nw) !== U2) continue;
-      const sh2 = g.lv >= 4 ? R.int(1, ws.length - 1) : 0, at3 = {};
+      const sh2 = g.lv >= 4 ? R.int(1, ws.length - 1) : 0, at4 = {};
       byNo.forEach((p2, k) => {
-        at3[p2.id] = nw[(k + sh2) % ws.length];
+        at4[p2.id] = nw[(k + sh2) % ws.length];
       });
-      return { U: U2, at: at3, moved: !!sh2, hints: ["扉の先も、同じ場所。けれど、部屋の札の言葉は、手帳の言葉と同じだろうか。", `どの札も、1字だけ変わっている。${sh2 ? "札は、別の部屋へ移っている。形の似た言葉を、手帳から見つける。" : ""}変わった後の字を、手帳の番号の順に読む。`, `本当の合言葉は「${[...U2][0]}」で始まる${[...U2].length}文字。`] };
+      return { U: U2, at: at4, moved: !!sh2, hints: ["扉の先も、同じ場所。けれど、部屋の札の言葉は、手帳の言葉と同じだろうか。", `どの札も、1字だけ変わっている。${sh2 ? "札は、別の部屋へ移っている。形の似た言葉を、手帳から見つける。" : ""}変わった後の字を、手帳の番号の順に読む。`, `本当の合言葉は「${[...U2][0]}」で始まる${[...U2].length}文字。`] };
     }
     return null;
   }
@@ -62110,7 +62113,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var markSvg = (k, s = 20) => `<b class="egm" style="color:${MARK[k][1]};font-size:${s}px">${MARK[k][0]}</b>`;
   function engineSvg(G3, S19, esc11, small) {
     const d = G3.puzzles.find((p2) => p2.id === "b1").data, q = 44, o = 30, L2 = d.W * q + o * 2, on3 = (m) => !m.id || !!S19.solved[m.id], r2 = trace2(d, on3), goal = trace2(d).out, hit4 = r2.out && r2.out.join() === goal.join() && engReady(G3, S19);
-    const X = (v) => o + v * q + q / 2, at3 = ([x, y]) => [x < 0 ? o - 12 : x >= d.W ? L2 - o + 12 : X(x), y < 0 ? o - 12 : y >= d.W ? L2 - o + 12 : X(y)], P7 = r2.pt.map(at3), [lx, ly] = P7[0], [gx, gy] = at3(goal);
+    const X = (v) => o + v * q + q / 2, at4 = ([x, y]) => [x < 0 ? o - 12 : x >= d.W ? L2 - o + 12 : X(x), y < 0 ? o - 12 : y >= d.W ? L2 - o + 12 : X(y)], P7 = r2.pt.map(at4), [lx, ly] = P7[0], [gx, gy] = at4(goal);
     const line3 = `M${P7.map((p2) => p2.join(" ")).join("L")}`;
     return `<svg class="cs-svg eng${small ? " sm" : ""}${hit4 ? " hit" : ""}" viewBox="0 0 ${L2} ${L2}" width="${small ? 200 : L2}" height="${small ? 200 : L2}" role="img" aria-label="字の盤と、ランプの光${hit4 ? "。光が錠に届いている" : ""}"><rect width="${L2}" height="${L2}" rx="12" fill="#5b3d26"/><rect x="${o}" y="${o}" width="${d.W * q}" height="${d.W * q}" fill="#f4e8cc"/>` + d.g.map((c2, i) => `<rect x="${o + i % d.W * q}" y="${o + Math.floor(i / d.W) * q}" width="${q}" height="${q}" fill="none" stroke="#c9b48a"/>`).join("") + `<path d="${line3}" fill="none" stroke="#ffb300" stroke-width="11" stroke-linejoin="round" opacity=".38"/><path class="ray" d="${line3}" fill="none" stroke="#e88a00" stroke-width="3.5" stroke-linejoin="round"/>` + d.ms.filter(on3).map((m) => {
       const x = X(m.c % d.W), y = X(Math.floor(m.c / d.W)), a = 17, s = m.m ? 1 : -1, c2 = m.id ? MARK[m.k][1] : "#8d8d8d";
@@ -62739,12 +62742,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var castOf = (area3, text2) => {
     const N12 = area3.filter((a) => a && a.npc && a.npc.name).map((a) => a.npc).filter((n, i, a) => a.findIndex((x) => x.name === n.name) === i), cut2 = (w) => w.replace(/さん$/, "");
     const V2 = N12.map((n) => [n.name, cut2(n.name), ...n.name.includes("の") ? [cut2(n.name.slice(n.name.lastIndexOf("の") + 1))] : [], ...n.name.match(/[ァ-ヶー]{3,}$/) || []].filter((w, i) => i < 1 || [...w].length > 1 && !/^(声|人|子|子ども|係)$/.test(w)));
-    const at3 = V2.map((v, i) => Math.min(...v.map((w, k) => {
+    const at4 = V2.map((v, i) => Math.min(...v.map((w, k) => {
       if (k && V2.some((o, q) => q !== i && o.includes(w))) return 1e9;
       const m = new RegExp((k ? "(?<![一-龠々ァ-ヶー])" : "") + w).exec(text2);
       return m ? m.index : 1e9;
     })));
-    const L2 = N12.map((n, i) => [n, at3[i]]).filter((x) => x[1] < 1e9).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+    const L2 = N12.map((n, i) => [n, at4[i]]).filter((x) => x[1] < 1e9).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
     return (/町じゅう/.test(text2) ? L2.concat(N12.filter((n) => !L2.includes(n))) : L2).slice(0, 6);
   };
   var castHtml = (ST2, area3, text2) => {
@@ -62783,7 +62786,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const t0 = Date.now(), f2 = () => ok() || Date.now() - t0 > 800 ? go() : setTimeout(f2, 40);
     setTimeout(f2, 40);
   };
-  var word = (w, at3, gap2 = 0.09, style = "") => `<div class="fxw" style="${style}">${[...w].map((c2, i) => `<b style="animation-delay:${(at3 + i * gap2).toFixed(2)}s">${esc9(c2)}</b>`).join("")}</div>`;
+  var word = (w, at4, gap2 = 0.09, style = "") => `<div class="fxw" style="${style}">${[...w].map((c2, i) => `<b style="animation-delay:${(at4 + i * gap2).toFixed(2)}s">${esc9(c2)}</b>`).join("")}</div>`;
   var rays = '<i class="rays"></i>';
   var dust = (n) => `<span class="dust">${Array.from({ length: n }, (_, i) => {
     const a = -Math.PI * (0.12 + 0.76 * i / (n - 1)), r2 = 90 + i * 37 % 70;
@@ -62855,15 +62858,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         if (e2 && !e2.isConnected) return;
         const el = show3("fx-safe", `<div class="sf">${boxes}<span class="kc"><img class="k" src="assets/art/puzzle/key.webp" alt=""></span>${dust(8)}</div>${word(p2.answer, 0.1, 0.06)}`, 1700, back2);
         if (!el) return back2();
-        const s = el.querySelector(".sf"), w = el.querySelector(".fxw"), at3 = () => {
+        const s = el.querySelector(".sf"), w = el.querySelector(".fxw"), at4 = () => {
           if (!el.isConnected || !e2 || !e2.isConnected) return;
           const r2 = e2.getBoundingClientRect(), z = Math.min(r2.width, r2.height);
           if (z) s.style.cssText = `position:fixed;left:${r2.left + (r2.width - z) / 2}px;top:${r2.top + (r2.height - z) / 2}px;width:${z}px;height:${z}px`;
           const y = b && b.isConnected && b.getBoundingClientRect();
           if (y && y.width) w.style.cssText = `position:fixed;left:0;right:0;top:${Math.round(y.top - 64)}px`;
-          requestAnimationFrame(at3);
+          requestAnimationFrame(at4);
         };
-        at3();
+        at4();
       });
     },
     unlock() {
@@ -62997,8 +63000,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       return { m, bars: pos2.map((r2) => ({ r: r2, ch: chs[r2] })), tune: a.map((c2) => chs.indexOf(c2)) };
     },
     solve: (d) => {
-      const by = d.bars.slice().sort((x, y) => x.r - y.r);
-      return [d.tune.map((r2) => by[r2].ch).join("")];
+      const by2 = d.bars.slice().sort((x, y) => x.r - y.r);
+      return [d.tune.map((r2) => by2[r2].ch).join("")];
     },
     hints: (d, ans, th) => {
       const [nm, big2] = th.shape === "bell" ? ["ベル", "大き"] : th.shape === "pipe" ? ["管", "長"] : ["弦", "長"];
@@ -63118,10 +63121,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         const off2 = R.shuffle([...Array(C7).keys()]).slice(0, lv === 1 ? 1 : 2), on3 = [...Array(C7).keys()].filter((c2) => !off2.includes(c2));
         const n = lv === 1 ? 9 : 16;
         if (n - L2 < off2.length * 2) return null;
-        const at3 = R.shuffle([...Array(n).keys()]).slice(0, L2).sort((x, y) => x - y), dc = fill2(R, K2, a, n - L2), cells3 = [];
+        const at4 = R.shuffle([...Array(n).keys()]).slice(0, L2).sort((x, y) => x - y), dc = fill2(R, K2, a, n - L2), cells3 = [];
         let k = 0;
         for (let i = 0; i < n; i++) {
-          const j = at3.indexOf(i);
+          const j = at4.indexOf(i);
           cells3.push(j >= 0 ? { ch: a[j], c: R.pick(on3) } : { ch: dc[k], c: off2[k++ % off2.length] });
         }
         if (on3.some((c2) => !cells3.some((x) => x.c === c2))) continue;
@@ -63148,7 +63151,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     box5.querySelectorAll(`.cs-lgrid [data-c="${el.dataset.c}"]`).forEach((x) => x.classList.toggle("gone", on3));
   };
   var PIC2 = Object.entries({ "りんご": "🍎", "ねこ": "🐱", "いぬ": "🐶", "さかな": "🐟", "さくら": "🌸", "いちご": "🍓", "らいおん": "🦁", "うさぎ": "🐰", "くるま": "🚗", "かめ": "🐢", "たこ": "🐙", "かに": "🦀", "すいか": "🍉", "ばなな": "🍌", "かえる": "🐸", "さる": "🐵", "うし": "🐮", "にわとり": "🐔", "きりん": "🦒", "めがね": "👓", "つき": "🌙", "ほし": "⭐", "ゆきだるま": "⛄", "はさみ": "✂️", "くつ": "👟", "ひこうき": "✈️", "きのこ": "🍄", "おにぎり": "🍙", "とまと": "🍅", "にんじん": "🥕", "なす": "🍆", "ふくろう": "🦉", "はち": "🐝", "かたつむり": "🐌", "れもん": "🍋", "みみ": "👂", "くつした": "🧦", "たいよう": "☀️", "ひまわり": "🌻", "みかん": "🍊", "もも": "🍑", "いす": "🪑", "はしご": "🪜", "しか": "🦌", "おおかみ": "🐺", "うま": "🐴", "ひつじ": "🐑", "とら": "🐯", "ねずみ": "🐭", "きつね": "🦊", "いのしし": "🐗", "くり": "🌰", "えび": "🦐", "いか": "🦑", "くじら": "🐳", "いるか": "🐬", "おうかん": "👑", "ふね": "🚢", "ろけっと": "🚀", "ろぼっと": "🤖", "てがみ": "✉️", "やま": "⛰️", "あり": "🐜", "ほん": "📕", "むし": "🐛", "せっけん": "🧼", "そり": "🛷", "へび": "🐍", "めだま": "👀", "よっと": "⛵", "えんぴつ": "✏️", "けーき": "🍰", "ちょう": "🦋", "まめ": "🫘", "なみ": "🌊", "こおり": "🧊", "てぶくろ": "🧤", "はーと": "❤️", "ひよこ": "🐤", "こあら": "🐨", "わに": "🐊", "ろうそく": "🕯️", "くま": "🐻", "かさ": "☂️", "ゆびわ": "💍", "さぼてん": "🌵", "ふうせん": "🎈", "でんわ": "☎️", "とうもろこし": "🌽", "へりこぷたー": "🚁", "めろん": "🍈", "ぶどう": "🍇", "らくだ": "🐪", "ぴあの": "🎹", "ちーず": "🧀", "りす": "🐿️", "ぺんぎん": "🐧" }).filter(([k]) => !["まめ", "ほし", "ひまわり", "たいよう", "つき", "はさみ", "みかん", "めだま", "くり", "なみ", "こおり", "ほん", "むし", "せっけん", "へび", "めがね", "くるま", "うま", "おおかみ", "おうかん", "てがみ", "よっと", "くつ", "はち", "ちょう", "はしご", "さくら", "えんぴつ", "にんじん", "ひこうき", "ろけっと", "めろん", "ちーず", "あり", "れもん", "しか", "にわとり"].includes(k));
-  var picLen = (w, at3 = -1) => `<small class="cs-len" aria-hidden="true">${[...w].map((_, i) => `<i${i === at3 ? ' class="on"' : ""}></i>`).join("")}</small>`;
+  var picLen = (w, at4 = -1) => `<small class="cs-len" aria-hidden="true">${[...w].map((_, i) => `<i${i === at4 ? ' class="on"' : ""}></i>`).join("")}</small>`;
   var picCh = (w, up2) => up2 ? [...w][0] : [...w].pop();
   var FLAT = /* @__PURE__ */ new Set(["さかな", "たいよう", "ひまわり", "みかん", "ほし", "さくら", "てがみ", "せっけん", "はしご", "えんぴつ", "つき", "れもん", "ほん", "めだま", "めがね", "もも", "とまと", "ほね", "こおり", "はさみ", "ひこうき", "なす", "ばなな", "にんじん", "えび", "へび", "むし", "とうもろこし"]);
   var frames = {
@@ -63181,11 +63184,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   };
   var rot3 = ([x, y], q) => q === 0 ? [x, y] : q === 1 ? [-y, x] : q === 2 ? [-x, -y] : [y, -x];
   function starFinds(d) {
-    const at3 = new Map(d.stars.map((s, i) => [s.x + "," + s.y, i])), out2 = [];
+    const at4 = new Map(d.stars.map((s, i) => [s.x + "," + s.y, i])), out2 = [];
     for (let q = 0; q < 4; q++) {
       const P7 = d.path.map((p2) => rot3(p2, q));
       for (const s of d.stars) {
-        const dx = s.x - P7[0][0], dy = s.y - P7[0][1], hit4 = P7.map((p2) => at3.get(p2[0] + dx + "," + (p2[1] + dy)));
+        const dx = s.x - P7[0][0], dy = s.y - P7[0][1], hit4 = P7.map((p2) => at4.get(p2[0] + dx + "," + (p2[1] + dy)));
         if (hit4.every((i) => i !== void 0)) out2.push(hit4);
       }
     }
@@ -63384,11 +63387,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(ans, R, { K: K2 }, lv) {
       const a = [...ans], L2 = a.length, dc = fill3(R, K2, a, 12 - L2);
       for (let t = 0; t < 60; t++) {
-        let at3 = R.shuffle([...Array(12).keys()]).slice(0, L2);
-        if (lv === 1) at3.sort((x, y) => x - y);
-        else if (at3.every((x, i) => !i || x > at3[i - 1])) continue;
+        let at4 = R.shuffle([...Array(12).keys()]).slice(0, L2);
+        if (lv === 1) at4.sort((x, y) => x - y);
+        else if (at4.every((x, i) => !i || x > at4[i - 1])) continue;
         const cells3 = Array(12).fill(null);
-        at3.forEach((q, k2) => {
+        at4.forEach((q, k2) => {
           cells3[q] = { ch: a[k2], g: k2 + 1 };
         });
         let k = 0;
@@ -63432,19 +63435,19 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
       if (lv > 1 && n < 5) return null;
       for (let t = 0; t < 200; t++) {
         const inc = lv === 1 ? 0 : R.pick([0, 1]), s0 = lv === 1 ? R.pick([2, 3]) : inc ? R.pick([1, 2]) : R.pick([2, 3, 5, 7]), p0 = R.int(0, 11), ring = Array(12).fill("");
-        const d = { lv, n, st: [p0, (p0 + s0) % 12], ring }, at3 = stops(d, inc);
+        const d = { lv, n, st: [p0, (p0 + s0) % 12], ring }, at4 = stops(d, inc);
         let ok = true;
-        at3.forEach((p2, i) => {
+        at4.forEach((p2, i) => {
           if (ring[p2] && ring[p2] !== a[i]) ok = false;
           ring[p2] = a[i];
         });
-        if (!ok || new Set(at3).size < n) continue;
+        if (!ok || new Set(at4).size < n) continue;
         const dc = fill3(R, K2, a, 12);
         let k = 0;
         ring.forEach((x, i) => {
           if (!x) ring[i] = dc[k++];
         });
-        d.st = at3.slice(0, 3);
+        d.st = at4.slice(0, 3);
         if (turnSols(d).length === 1) return d;
       }
       return null;
@@ -63531,9 +63534,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(ans, R, { K: K2 }, lv) {
       const a = [...ans], L2 = a.length, all = [];
       for (let s = 0; s < 4; s++) for (let r2 = 0; r2 < 3; r2++) all.push({ s, r: r2 });
-      const ps = R.shuffle(all), at3 = R.shuffle([...Array(12).keys()]).slice(0, L2).sort((x, y) => x - y), dc = fill3(R, K2, a, 12 - L2);
+      const ps = R.shuffle(all), at4 = R.shuffle([...Array(12).keys()]).slice(0, L2).sort((x, y) => x - y), dc = fill3(R, K2, a, 12 - L2);
       let k = 0;
-      const before = ps.map((p2, i) => ({ ...p2, ch: at3.includes(i) ? a[at3.indexOf(i)] : dc[k++], off: at3.includes(i) }));
+      const before = ps.map((p2, i) => ({ ...p2, ch: at4.includes(i) ? a[at4.indexOf(i)] : dc[k++], off: at4.includes(i) }));
       const d = { lv, before, flip: lv > 1 };
       if (d.flip) {
         const wrong = [...Array(12).keys()].filter((i) => before[11 - i].off).map((i) => before[i].ch).join("");
@@ -63674,11 +63677,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(ans, R, { K: K2 }, lv) {
       const a = [...ans], L2 = a.length;
       for (let t = 0; t < 60; t++) {
-        const at3 = R.shuffle([...Array(16).keys()]).slice(0, L2).sort((x, y) => x - y), dc = fill4(R, K2, a, 16 - L2);
-        if (at3[L2 - 1] - at3[0] < L2 + 2) continue;
+        const at4 = R.shuffle([...Array(16).keys()]).slice(0, L2).sort((x, y) => x - y), dc = fill4(R, K2, a, 16 - L2);
+        if (at4[L2 - 1] - at4[0] < L2 + 2) continue;
         let k = 0;
-        const face3 = [...Array(16).keys()].map((i) => at3.includes(i) ? a[at3.indexOf(i)] : dc[k++]), q = R.int(1, 3), cut2 = R.int(0, 3);
-        const inv = (4 - q) % 4, holes = at3.map((i) => rotI(i, inv));
+        const face3 = [...Array(16).keys()].map((i) => at4.includes(i) ? a[at4.indexOf(i)] : dc[k++]), q = R.int(1, 3), cut2 = R.int(0, 3);
+        const inv = (4 - q) % 4, holes = at4.map((i) => rotI(i, inv));
         return { lv, face: face3, holes, cut: cut2, hcut: (cut2 + inv) % 4 };
       }
       return null;
@@ -63756,9 +63759,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     view: (d, h, th) => say3(d, th, "字のボタンと、並んだ灯り。") + `<div class="cs-bulbs${d.lv === 1 ? "" : " keep"}" data-n="${d.n}">${[...Array(d.n).keys()].map(() => "<i></i>").join("")}</div><div class="cs-keys${d.lv === 1 ? "" : " four"}">${d.keys.map((k) => `<button type="button" data-toy="cs_bulb" data-p="${k.p.join()}"${d.lv === 1 ? "" : ' aria-pressed="false"'}>${h.esc(k.c)}</button>`).join("")}</div><p class="cs-lab" aria-live="polite">灯りは、${d.n}つ。</p>`
   };
   TOYS.cs_bulb = (el) => {
-    const cs2 = el.closest(".cs"), b = cs2.querySelector(".cs-bulbs"), keep2 = b.classList.contains("keep"), ks = [...cs2.querySelectorAll(".cs-keys button")], at3 = (x2) => x2.dataset.p ? x2.dataset.p.split(",").map(Number) : [], lab2 = cs2.querySelector(".cs-lab");
+    const cs2 = el.closest(".cs"), b = cs2.querySelector(".cs-bulbs"), keep2 = b.classList.contains("keep"), ks = [...cs2.querySelectorAll(".cs-keys button")], at4 = (x2) => x2.dataset.p ? x2.dataset.p.split(",").map(Number) : [], lab2 = cs2.querySelector(".cs-lab");
     if (!keep2) {
-      const p3 = at3(el);
+      const p3 = at4(el);
       [...b.children].forEach((x2, i) => x2.classList.toggle("on", p3.includes(i)));
       ks.forEach((x2) => x2.classList.toggle("now", x2 === el));
       lab2.textContent = `「${el.textContent}」を押した。${p3.length ? `左から${p3.map((i) => i + 1).join("番目と")}番目の灯りがついた。` : "灯りは変わらない。"}`;
@@ -63768,12 +63771,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     el.setAttribute("aria-pressed", String(on3));
     let x = 0;
     ks.filter((k) => k.classList.contains("now")).forEach((k) => {
-      x ^= bits2(at3(k));
+      x ^= bits2(at4(k));
     });
     [...b.children].forEach((l, i) => l.classList.toggle("on", !!(x >> i & 1)));
     const all = x === ALL8;
     b.classList.toggle("all", all);
-    const p2 = at3(el), rg = p2.length > 1 ? `${p2[0] + 1}〜${p2[p2.length - 1] + 1}` : p2[0] + 1;
+    const p2 = at4(el), rg = p2.length > 1 ? `${p2[0] + 1}〜${p2[p2.length - 1] + 1}` : p2[0] + 1;
     lab2.textContent = all ? "灯りが、残らずついた。左の灯りから順に、つけたのはどの字だろう。" : `「${el.textContent}」を${on3 ? "押した" : "もとに戻した"}。左から${rg}番目の灯りが変わった。`;
   };
   var scale2 = {
@@ -63786,8 +63789,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         o.forEach((x, i) => {
           x.z = lv === 1 ? 1 : z[i];
         });
-        const by = (f2) => o.slice().sort(f2).map((x) => x.c).join("");
-        if (lv > 1 && (by((x, y) => x.z - y.z) === ans || by((x, y) => y.z - x.z) === ans)) continue;
+        const by2 = (f2) => o.slice().sort(f2).map((x) => x.c).join("");
+        if (lv > 1 && (by2((x, y) => x.z - y.z) === ans || by2((x, y) => y.z - x.z) === ans)) continue;
         if (o.map((x) => x.c).join("") !== ans && o.map((x) => x.c).reverse().join("") !== ans) return { lv, o };
       }
       return null;
@@ -64003,8 +64006,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(ans, R, { K: K2 }, lv) {
       const a = [...ans], L2 = a.length;
       for (let t = 0; t < 80; t++) {
-        const xs = R.shuffle([...Array(L2).keys()]), it = a.map((c2, i) => ({ c: c2, k: i, x: xs[i], off: false })), by = it.slice().sort((p2, q) => p2.x - q.x).map((p2) => p2.c).join("");
-        if (by === ans || [...by].reverse().join("") === ans) continue;
+        const xs = R.shuffle([...Array(L2).keys()]), it = a.map((c2, i) => ({ c: c2, k: i, x: xs[i], off: false })), by2 = it.slice().sort((p2, q) => p2.x - q.x).map((p2) => p2.c).join("");
+        if (by2 === ans || [...by2].reverse().join("") === ans) continue;
         if (lv > 1) {
           const n = L2 > 4 ? 1 : 2;
           for (let q = 0; q < n; q++) it.push({ c: fill4(R, K2, a, 3)[q], k: R.int(0, L2 - 1) + 0.5, x: L2 + q, off: true });
@@ -64052,10 +64055,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(ans, R, ctx, lv) {
       const a = [...ans], g = a.map((c2) => R.pick(HEADS2[c2])), dc = R.shuffle(PIC2.filter(([w]) => !a.includes([...w][0]) && w !== ans && !/[ー]/.test(w))).slice(0, 10 - a.length);
       if (g.some(([w]) => w === ans) || dc.length < 10 - a.length) return null;
-      const at3 = R.shuffle([...Array(10).keys()]).slice(0, a.length).sort((x, y) => x - y);
+      const at4 = R.shuffle([...Array(10).keys()]).slice(0, a.length).sort((x, y) => x - y);
       let k = 0;
-      const bf = [...Array(10).keys()].map((i) => at3.includes(i) ? g[at3.indexOf(i)] : dc[k++]);
-      const left3 = bf.map((x, i) => at3.includes(i) ? null : x);
+      const bf = [...Array(10).keys()].map((i) => at4.includes(i) ? g[at4.indexOf(i)] : dc[k++]);
+      const left3 = bf.map((x, i) => at4.includes(i) ? null : x);
       return { lv, bf, af: lv === 1 ? left3 : R.shuffle(left3.filter(Boolean)) };
     },
     solve: (d) => {
@@ -64116,8 +64119,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     const n = s.trim().split(/\s+/).map(Number);
     return Array.from({ length: n.length / 2 }, (_, i) => [n[i * 2], n[i * 2 + 1]]);
   });
-  var dist3 = (x, y, [ax, ay], [bx, by]) => {
-    const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+  var dist3 = (x, y, [ax, ay], [bx, by2]) => {
+    const dx = bx - ax, dy = by2 - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
     return Math.hypot(x - ax - t * dx, y - ay - t * dy);
   };
   var far = (c2, x, y) => Math.min(...segs(c2).flatMap((p2) => p2.slice(1).map((q, i) => dist3(x, y, p2[i], q))));
@@ -64241,8 +64244,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     id: "micro",
     ok: okST(3, 6),
     gen(ans, R, ctx, lv) {
-      const L2 = [...ans].length, n = Math.min(8, L2 + (lv >= 3 ? 3 : 2)), at3 = R.shuffle([...Array(n).keys()]).slice(0, L2).sort((a, b) => a - b);
-      return { ls: R.shuffle(LET.map((_, i) => i)).slice(0, n), at: at3, g: [...ans].map((c2) => SK2.indexOf(c2)) };
+      const L2 = [...ans].length, n = Math.min(8, L2 + (lv >= 3 ? 3 : 2)), at4 = R.shuffle([...Array(n).keys()]).slice(0, L2).sort((a, b) => a - b);
+      return { ls: R.shuffle(LET.map((_, i) => i)).slice(0, n), at: at4, g: [...ans].map((c2) => SK2.indexOf(c2)) };
     },
     solve: (d) => [d.g.map((i) => SK2[i]).join("")],
     hints: (d, ans) => ["文の中身は、どれも当たりさわりがない。書いた人が気をつかったのは、文字ではない所らしい。", "「。」のうち、黒くつぶれている物がある。そこを押すと、大きく見える。中の字を、上から順に読む。", head(ans)],
@@ -64434,18 +64437,18 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(ans, R, { K: K2 }) {
       const a = [...ans], L2 = a.length;
       for (let t = 0; t < 400; t++) {
-        const p2 = [], at3 = [[0, 0]];
+        const p2 = [], at4 = [[0, 0]];
         while (p2.length < L2 - 1) {
-          const q = R.int(0, 3), [x, y] = at3[at3.length - 1], n = [x + DV3[q][0], y + DV3[q][1]];
-          if (at3.some((z) => z[0] === n[0] && z[1] === n[1])) {
+          const q = R.int(0, 3), [x, y] = at4[at4.length - 1], n = [x + DV3[q][0], y + DV3[q][1]];
+          if (at4.some((z) => z[0] === n[0] && z[1] === n[1])) {
             if (R() < 0.2) break;
             continue;
           }
           p2.push(q);
-          at3.push(n);
+          at4.push(n);
         }
         if (p2.length < L2 - 1 || L2 > 3 && new Set(p2).size < 2) continue;
-        const xs = at3.map((z) => z[0]), ys = at3.map((z) => z[1]);
+        const xs = at4.map((z) => z[0]), ys = at4.map((z) => z[1]);
         if (Math.max(...xs) - Math.min(...xs) > 3 || Math.max(...ys) - Math.min(...ys) > 3) continue;
         const w = walk({ p: p2 }), f2 = Array(6).fill(null);
         let ok = true;
@@ -64472,17 +64475,17 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         const X = (x - x02) * C7, Y = (y - y0) * C7;
         return `<rect x="${X + 1}" y="${Y + 1}" width="${C7}" height="${C7}" fill="${i ? "#f3dfae" : "#ffd98a"}" stroke="#6b4c28" stroke-width="1.8"${i ? "" : ""}/>${i ? "" : `<text x="${X + 9}" y="${Y + 13}" font-size="10" fill="#b0451f">★</text>`}<text x="${X + C7 / 2 + 1}" y="${Y + 30}" text-anchor="middle" font-size="21" font-weight="700" fill="#33220e">${h.esc(d.f[i])}</text>`;
       }).join("");
-      const at3 = [[0, 0]];
+      const at4 = [[0, 0]];
       d.p.forEach((q) => {
-        const [x, y] = at3[at3.length - 1];
-        at3.push([x + DV3[q][0], y + DV3[q][1]]);
+        const [x, y] = at4[at4.length - 1];
+        at4.push([x + DV3[q][0], y + DV3[q][1]]);
       });
-      const a0 = Math.min(...at3.map((p2) => p2[0])), b0 = Math.min(...at3.map((p2) => p2[1])), D4 = 34, pw = (Math.max(...at3.map((p2) => p2[0])) - a0 + 1) * D4, ph = (Math.max(...at3.map((p2) => p2[1])) - b0 + 1) * D4, W10 = nw + pw + 34, H7 = Math.max(nh, ph) + 4;
-      const c2 = ([x, y]) => [(x - a0) * D4 + D4 / 2, (y - b0) * D4 + D4 / 2], road = at3.map((p2, i) => {
+      const a0 = Math.min(...at4.map((p2) => p2[0])), b0 = Math.min(...at4.map((p2) => p2[1])), D4 = 34, pw = (Math.max(...at4.map((p2) => p2[0])) - a0 + 1) * D4, ph = (Math.max(...at4.map((p2) => p2[1])) - b0 + 1) * D4, W10 = nw + pw + 34, H7 = Math.max(nh, ph) + 4;
+      const c2 = ([x, y]) => [(x - a0) * D4 + D4 / 2, (y - b0) * D4 + D4 / 2], road = at4.map((p2, i) => {
         const [x, y] = c2(p2);
         return `<rect x="${x - D4 / 2}" y="${y - D4 / 2}" width="${D4}" height="${D4}" fill="#dfe6dc" stroke="#7b8a78"/>${i ? "" : `<text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" fill="#b0451f">★</text>`}`;
       }).join("") + d.p.map((q, i) => {
-        const [x, y] = c2(at3[i + 1]);
+        const [x, y] = c2(at4[i + 1]);
         return `<path transform="translate(${x} ${y}) rotate(${q * 90})" d="M0 -9l8 10h-5v8h-6v-8h-5z" fill="#4d6b52"/>`;
       }).join("");
       return say4(th, "床に広げた、箱の紙。となりに、★から続く道。") + `<svg class="cs-svg cs-up" viewBox="0 0 ${W10} ${H7}" width="${W10}" height="${H7}" role="img" aria-label="字の書かれた箱の展開図と、マスの道"><g transform="translate(0 ${(H7 - nh) / 2 - 1})">${net}</g><g transform="translate(${nw + 32} ${(H7 - ph) / 2})">${road}</g></svg>`;
@@ -64594,12 +64597,12 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     return `<div class="cs-sens s-${id2}" data-id="${id2}" data-drv="${s}">${body}<p class="cs-c cs-sb">${LAB2[s] ? `<button type="button" class="cs-btn" data-toy="cs_sense" aria-pressed="false">${LAB2[s]}</button> ` : ""}${bar3 || `<button type="button" class="cs-btn" data-toy="cs_hand">${{ away: "👁 目を閉じる", offline: "📶 電波", land: "🔄 横向き", back: "⬅ 戻る", title: "🗂 タブ", shift: "🌑 Shift", charge: "🔌 充電", dark: "🌙 夜", shake: "👆 ゆらす", blow: "💨 吹く", face: "🔃 裏", clap: "👏 手", still: "🌊 静める" }[s] || "👆 指で"}</button>`}</p></div>`;
   };
   var board2 = (ans, R, K2, n, inOrder) => {
-    const a = [...ans], at3 = R.shuffle(seq(n)).slice(0, a.length);
-    if (inOrder) at3.sort((x, y) => x - y);
+    const a = [...ans], at4 = R.shuffle(seq(n)).slice(0, a.length);
+    if (inOrder) at4.sort((x, y) => x - y);
     const dc = fill6(R, K2, a, n - a.length);
     let k = 0;
-    const g = seq(n).map((i) => at3.includes(i) ? a[at3.indexOf(i)] : dc[k++]);
-    return { g, at: at3 };
+    const g = seq(n).map((i) => at4.includes(i) ? a[at4.indexOf(i)] : dc[k++]);
+    return { g, at: at4 };
   };
   var read = (d) => [d.at.map((i) => d.g[i]).join("")];
   var grid = (d, h, f2 = () => "", n = 4) => `<div class="cs-g7" style="--n:${n}">${d.g.map((c2, i) => `<b${f2(i).startsWith(" ") ? f2(i) : ""}>${h.esc(c2)}${f2(i).startsWith(" ") ? "" : f2(i)}</b>`).join("")}</div>`;
@@ -64617,10 +64620,10 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(a, R, { K: K2 }) {
       const c2 = [...a], B2 = { "▲": "▼", "▼": "▲", "◀": "▶", "▶": "◀" }, N12 = (i) => [[i - 4, "▲"], [i + 4, "▼"], [i % 4 ? i - 1 : -1, "◀"], [i % 4 < 3 ? i + 1 : -1, "▶"]].filter((x) => x[0] >= 0 && x[0] < 16);
       for (let t = 0; t < 200; t++) {
-        const at3 = R.shuffle(seq(16)).slice(0, c2.length), f2 = [], m = [];
-        if (at3.every((x, i) => !i || x > at3[i - 1])) continue;
-        for (const x of at3) {
-          const o = R.shuffle(N12(x)).find((y) => !at3.includes(y[0]) && !f2.includes(y[0]));
+        const at4 = R.shuffle(seq(16)).slice(0, c2.length), f2 = [], m = [];
+        if (at4.every((x, i) => !i || x > at4[i - 1])) continue;
+        for (const x of at4) {
+          const o = R.shuffle(N12(x)).find((y) => !at4.includes(y[0]) && !f2.includes(y[0]));
           if (!o) break;
           f2.push(o[0]);
           m.push(B2[o[1]]);
@@ -64628,7 +64631,7 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
         if (f2.length < c2.length) continue;
         const dc = fill6(R, K2, c2, 16 - c2.length);
         let k = 0;
-        return { g: seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc[k++]), at: at3, f: f2, m };
+        return { g: seq(16).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc[k++]), at: at4, f: f2, m };
       }
       return null;
     },
@@ -64724,9 +64727,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(a, R, ctx) {
       const c2 = [...a], n = c2.length, f2 = R.shuffle(ctx.dict.list.map((e2) => e2.kana)).find((w) => ctx.K.ok(w) && [...w].length === n && ![...w].some((x) => FBAN.includes(x) || c2.includes(x)));
       if (!f2) return null;
-      const at3 = R.shuffle(seq(n * 2)).slice(0, n).sort((x, y) => y - x);
+      const at4 = R.shuffle(seq(n * 2)).slice(0, n).sort((x, y) => y - x);
       let k = 0;
-      return { g: seq(n * 2).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : [...f2][k++]), at: at3, f: f2 };
+      return { g: seq(n * 2).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : [...f2][k++]), at: at4, f: f2 };
     },
     solve: (d) => [d.at.map((i) => d.g[i]).join("")],
     near: (d) => [d.f, "それは、窓の中の人が書いた言葉。"],
@@ -64830,9 +64833,9 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(a, R, { K: K2 }) {
       const c2 = [...a], u2 = [...new Set(c2)];
       if (c2.some((x, i) => i && x === c2[i - 1])) return null;
-      const at3 = R.shuffle(seq(8)).slice(0, u2.length), dc = fill6(R, K2, c2, 8);
+      const at4 = R.shuffle(seq(8)).slice(0, u2.length), dc = fill6(R, K2, c2, 8);
       let k = 0;
-      return { g: seq(8).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[k++]), at: c2.map((x) => at3[u2.indexOf(x)]) };
+      return { g: seq(8).map((i) => at4.includes(i) ? u2[at4.indexOf(i)] : dc[k++]), at: c2.map((x) => at4[u2.indexOf(x)]) };
     },
     hints: (d, a) => [id2 === "dirs" ? "窓の景色には、「北」のしるしが1つだけある。向きを変えると、景色も動く。" : "メモの向きは、はじめに向いていた所から見た言い方。体の向きを変えると、景色も動く。", id2 === "dirs" ? "北を向いて立つと、右が東、うしろが南、左が西。メモの順に、その方角の字を読む。" : "はじめの景色（★）が正面。メモの1つずつを、毎回★から数えて、その向きの字を読む。", head(a)],
     view: (d, h, th) => say5(th, askT) + `<p class="mm7">${d.at.map((i) => `<b>${names[i]}</b>`).join("")}</p>` + wrap5(id2, `<div class="pv"><div class="pn7">${[...seq(8), ...seq(8), ...seq(8)].map((i) => `<span><b>${h.esc(d.g[i])}</b>${i ? "" : `<i>${id2 === "dirs" ? "北" : "★"}</i>`}</span>`).join("")}</div></div>`, '<button type="button" class="cs-btn" data-toy="cs_look7" data-k="-1" aria-label="左を向く">◀</button> <button type="button" class="cs-btn" data-toy="cs_look7" data-k="1" aria-label="右を向く">▶</button>')
@@ -64851,16 +64854,16 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(a, R, { K: K2 }) {
       const c2 = [...a], W10 = 6, H7 = 5;
       for (let t = 0; t < 80; t++) {
-        const at3 = [R.int(0, W10 * H7 - 1)];
-        while (at3.length < c2.length) {
-          const p2 = at3[at3.length - 1], x = p2 % W10, y = Math.floor(p2 / W10), o = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([i, j]) => [x + i, y + j]).filter(([i, j]) => i >= 0 && j >= 0 && i < W10 && j < H7 && !at3.includes(j * W10 + i));
+        const at4 = [R.int(0, W10 * H7 - 1)];
+        while (at4.length < c2.length) {
+          const p2 = at4[at4.length - 1], x = p2 % W10, y = Math.floor(p2 / W10), o = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([i, j]) => [x + i, y + j]).filter(([i, j]) => i >= 0 && j >= 0 && i < W10 && j < H7 && !at4.includes(j * W10 + i));
           if (!o.length) break;
           const q = R.pick(o);
-          at3.push(q[1] * W10 + q[0]);
+          at4.push(q[1] * W10 + q[0]);
         }
-        if (at3.length < c2.length) continue;
+        if (at4.length < c2.length) continue;
         const dc = R.shuffle(K2.G.slice(0, 45).filter((x) => !c2.includes(x))), k = seq(W10 * H7);
-        return { at: at3, g: k.map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc[i % dc.length]) };
+        return { at: at4, g: k.map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc[i % dc.length]) };
       }
       return null;
     },
@@ -64877,16 +64880,16 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   };
   def("vanish", "away", {
     gen(a, R) {
-      const c2 = [...a], used = /* @__PURE__ */ new Set(), at3 = [];
+      const c2 = [...a], used = /* @__PURE__ */ new Set(), at4 = [];
       for (const x of c2) {
         const p2 = R.shuffle(PIC2.filter(([w]) => [...w][0] === x && !used.has(w)))[0];
         if (!p2) return null;
         used.add(p2[0]);
-        at3.push(p2);
+        at4.push(p2);
       }
       const ex = R.shuffle(PIC2.filter(([w]) => !used.has(w))).slice(0, 12 - c2.length), pos2 = R.shuffle(seq(12)).slice(0, c2.length).sort((x, y) => x - y);
       let k = 0, j = 0;
-      return { it: seq(12).map((i) => pos2.includes(i) ? at3[j++] : ex[k++]), pos: pos2 };
+      return { it: seq(12).map((i) => pos2.includes(i) ? at4[j++] : ex[k++]), pos: pos2 };
     },
     solve: (d) => [d.pos.map((i) => [...d.it[i][0]][0]).join("")],
     hints: (d, a) => ["見ているあいだは、何も起きない。見ていないあいだは、どうだろう。", "別の画面に切り替えて、もどってくると、棚の物がいくつか消えている。消えた物の、名前の頭の字を、上の段の左から読む。", head(a)],
@@ -64968,11 +64971,11 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   var GN = 12;
   def("gum", "", {
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], at3 = R.shuffle(seq(GN)).slice(0, c2.length);
-      if (at3.every((x, i) => !i || x > at3[i - 1])) at3.reverse();
+      const c2 = [...a], at4 = R.shuffle(seq(GN)).slice(0, c2.length);
+      if (at4.every((x, i) => !i || x > at4[i - 1])) at4.reverse();
       const dc = fill6(R, K2, c2, GN - c2.length);
       let k = 0;
-      return { g: seq(GN).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc[k++]), at: at3 };
+      return { g: seq(GN).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc[k++]), at: at4 };
     },
     hints: (d, a) => ["ゴムひもは、右のくぎから外れて、ちぢんでいる。板の番号は、張ってあったときに書いた物。", "右はしの輪が、右のくぎにちょうどかかるまで、のばす。板の番号の順に、真上の字を読む。", head(a)],
     view: (d, h, th) => say5(th, "くぎから外れた、しまのゴムひも。下の板に、番号。") + `<div class="cs-gum" style="--v:.35"><svg class="cs-svg" viewBox="0 0 330 112" width="330" height="112" role="img" aria-label="しま模様のゴムひもと、番号のついた板"><rect width="330" height="112" rx="5" fill="#d9b98a"/><path d="M0 14Q160 8 330 16M0 80Q120 74 330 82M0 104Q200 98 330 105" stroke="#b98f5c" fill="none"/><g class="g7">${d.g.map((c2, i) => `<rect x="${i * 24}" y="22" width="24" height="40" fill="${i % 2 ? "#e79a5b" : "#f8dfae"}"/><text x="${i * 24 + 12}" y="49" text-anchor="middle" font-size="19" font-weight="700" fill="#33220e">${h.esc(c2)}</text>`).join("")}</g><g class="rg7"><circle cx="6" cy="42" r="7" fill="none" stroke="#c8452f" stroke-width="4"/></g>${[9, 309].map((x) => `<circle cx="${x}" cy="42" r="4.5" fill="#59616b" stroke="#fff" stroke-width="1.5"/>`).join("")}${d.at.map((p2, i) => `<path d="M${15 + p2 * 24 + 12} 67l6 9h-12z" fill="#7a2f1c"/><text x="${15 + p2 * 24 + 12}" y="96" text-anchor="middle" font-size="19" font-weight="700" fill="#7a2f1c">${i + 1}</text>`).join("")}</svg><input type="range" data-toyin="cs_gum" min="35" max="105" value="35" aria-label="ゴムをのばす"></div>`
@@ -64998,15 +65001,15 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   };
   def("lying", "land", {
     gen(a, R, { K: K2 }) {
-      const n = 5, b = board2(a, R, K2, n * n, false), v = (i) => (n - 1 - i % n) * n + Math.floor(i / n), at3 = [...b.at].sort((x, y) => v(x) - v(y)), c2 = [...a], g = [...b.g];
-      at3.forEach((i, k) => {
+      const n = 5, b = board2(a, R, K2, n * n, false), v = (i) => (n - 1 - i % n) * n + Math.floor(i / n), at4 = [...b.at].sort((x, y) => v(x) - v(y)), c2 = [...a], g = [...b.g];
+      at4.forEach((i, k) => {
         g[i] = c2[k];
       });
       const o = R.shuffle(K2.G.slice(0, 45).filter((x) => !g.includes(x) && !"へくしついこ".includes(x)));
       g.forEach((x, i) => {
-        if (!at3.includes(i) && "へくしついこ".includes(x)) g[i] = o.pop();
+        if (!at4.includes(i) && "へくしついこ".includes(x)) g[i] = o.pop();
       });
-      return { g, at: at3, q: seq(n * n).map((i) => at3.includes(i) ? 1 : R.pick([0, 0, 2, 3])) };
+      return { g, at: at4, q: seq(n * n).map((i) => at4.includes(i) ? 1 : R.pick([0, 0, 2, 3])) };
     },
     hints: (d, a) => ["字の向きが、ばらばら。書いた人は、紙をどう置いていたのだろう。", "端末を横に倒すと、紙も回る。そのとき、まっすぐ起きた字だけを、上の段の左から読む。", head(a)],
     view: (d, h, th) => say5(th, "向きのばらばらな字が、書かれた紙。") + wrap5("lying", `<div class="ly7"><div class="cs-g7" style="--n:5">${d.g.map((c2, i) => `<b><span style="transform:rotate(${d.q[i] * 90}deg)">${h.esc(c2)}</span></b>`).join("")}</div></div>`)
@@ -65165,14 +65168,14 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(a, R, { K: K2 }) {
       const c2 = [...a];
       if (c2.some((x, i) => i && x === c2[i - 1])) return null;
-      const u2 = [...new Set(c2)], at3 = R.shuffle(seq(7).map((i) => i + 1)).slice(0, u2.length), dc = fill6(R, K2, c2, 8);
+      const u2 = [...new Set(c2)], at4 = R.shuffle(seq(7).map((i) => i + 1)).slice(0, u2.length), dc = fill6(R, K2, c2, 8);
       let p2 = 0;
       const s = c2.map((x) => {
-        const q = at3[u2.indexOf(x)], d = (q - p2 + 12) % 8 - 4;
+        const q = at4[u2.indexOf(x)], d = (q - p2 + 12) % 8 - 4;
         p2 = q;
         return d === -4 ? 4 : d;
       });
-      return { g: seq(8).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), s };
+      return { g: seq(8).map((i) => at4.includes(i) ? u2[at4.indexOf(i)] : dc[i]), s };
     },
     solve: (d) => {
       let p2 = 0;
@@ -65185,8 +65188,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
   def("forks", "sway", {
     ok: len6(3, 5),
     gen(a, R, { K: K2 }) {
-      const u2 = [...new Set(a)], at3 = R.shuffle(seq(8)).slice(0, u2.length), dc = fill6(R, K2, [...a], 8);
-      return { g: seq(8).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), m: [...a].map((x) => at3[u2.indexOf(x)]) };
+      const u2 = [...new Set(a)], at4 = R.shuffle(seq(8)).slice(0, u2.length), dc = fill6(R, K2, [...a], 8);
+      return { g: seq(8).map((i) => at4.includes(i) ? u2[at4.indexOf(i)] : dc[i]), m: [...a].map((x) => at4[u2.indexOf(x)]) };
     },
     solve: (d) => [d.m.map((i) => d.g[i]).join("")],
     hints: (d, a) => ["玉は、傾けたほうの枝へ落ちる。", "メモの1枚が、玉ひとつぶん。矢印の順に左右へ傾け、玉の落ちた所の字を読む。", head(a)],
@@ -65226,8 +65229,8 @@ ${d.trips.map((tr, i) => `<button type="button" class="el-go" data-toy="elev_go"
     gen(a, R, { K: K2 }) {
       const c2 = [...a];
       if (c2.some((x, i) => i && x === c2[i - 1])) return null;
-      const u2 = [...new Set(c2)], at3 = R.shuffle(seq(8)).slice(0, u2.length), dc = fill6(R, K2, c2, 8);
-      return { g: seq(8).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), t: c2.map((x) => (12 - at3[u2.indexOf(x)]) % 8) };
+      const u2 = [...new Set(c2)], at4 = R.shuffle(seq(8)).slice(0, u2.length), dc = fill6(R, K2, c2, 8);
+      return { g: seq(8).map((i) => at4.includes(i) ? u2[at4.indexOf(i)] : dc[i]), t: c2.map((x) => (12 - at4[u2.indexOf(x)]) % 8) };
     },
     solve: (d) => [d.t.map((t) => d.g[(12 - t) % 8]).join("")],
     hints: (d, a) => ["おもりは、どう回しても下を向く。回るのは、まわりの字のほう。", "紙の絵は、端末の向き（丸いほうが上）。1枚ずつ、絵と同じ向きに端末を回し、おもりの指す字を読む。", head(a)],
@@ -65810,20 +65813,20 @@ pleat|じゃばらの看板|じゃばらの看板|じゃばらの看板と、そ
     if (calm2()) return;
     b._an = [];
     b.querySelectorAll(".bz8").forEach((g) => {
-      const S19 = strokes8(g.dataset.p), L2 = S19.map((s) => s.slice(1).reduce((t2, q, i) => t2 + dist4(s[i], q), 0)), sum = L2.reduce((x, y) => x + y, 0), gap2 = 0.05, run5 = 0.84 - gap2 * (S19.length - 1), kf = [], at3 = (p2, o, t2) => kf.push({ transform: `translate(${p2[0]}px,${p2[1]}px)`, opacity: o, offset: Math.min(1, t2) });
+      const S19 = strokes8(g.dataset.p), L2 = S19.map((s) => s.slice(1).reduce((t2, q, i) => t2 + dist4(s[i], q), 0)), sum = L2.reduce((x, y) => x + y, 0), gap2 = 0.05, run5 = 0.84 - gap2 * (S19.length - 1), kf = [], at4 = (p2, o, t2) => kf.push({ transform: `translate(${p2[0]}px,${p2[1]}px)`, opacity: o, offset: Math.min(1, t2) });
       let t = 0.02;
-      at3(S19[0][0], 0, 0);
+      at4(S19[0][0], 0, 0);
       S19.forEach((s) => {
-        at3(s[0], 0, t - 1e-3);
-        at3(s[0], 1, t);
+        at4(s[0], 0, t - 1e-3);
+        at4(s[0], 1, t);
         s.slice(1).forEach((q, i) => {
           t += dist4(s[i], q) / sum * run5;
-          at3(q, 1, t);
+          at4(q, 1, t);
         });
-        at3(end8(s), 0, t + 2e-3);
+        at4(end8(s), 0, t + 2e-3);
         t += gap2;
       });
-      at3(end8(end8(S19)), 0, 1);
+      at4(end8(end8(S19)), 0, 1);
       const du = 1700 + sum * 42;
       g.querySelectorAll(".fl8").forEach((e2, i) => {
         b._an.push(e2.animate(kf, { duration: du, iterations: Math.floor(3e4 / du), delay: (3 - i) * 55 }));
@@ -66001,10 +66004,10 @@ pleat|じゃばらの看板|じゃばらの看板|じゃばらの看板と、そ
       for (let t = 0; t < 200; t++) {
         const w = R.shuffle(seq(MW * MH)).slice(0, 9), fr2 = seq(MW * MH).filter((i) => !w.includes(i)), sg = fr2.map((i) => far8(w, i).join("")), ok = fr2.filter((_, i) => sg.indexOf(sg[i]) === sg.lastIndexOf(sg[i]) && [...sg[i]].reduce((x, y) => x + +y, 0) >= 2);
         if (ok.length < c2.length) continue;
-        const at3 = R.shuffle(ok).slice(0, c2.length), dc = fill6(R, K2, c2, MW * MH);
+        const at4 = R.shuffle(ok).slice(0, c2.length), dc = fill6(R, K2, c2, MW * MH);
         let k = 0;
         if (dc.length < fr2.length - c2.length) return null;
-        return { w, g: seq(MW * MH).map((i) => w.includes(i) ? "" : at3.includes(i) ? c2[at3.indexOf(i)] : dc[k++]), e: at3.map((i) => far8(w, i)) };
+        return { w, g: seq(MW * MH).map((i) => w.includes(i) ? "" : at4.includes(i) ? c2[at4.indexOf(i)] : dc[k++]), e: at4.map((i) => far8(w, i)) };
       }
       return null;
     },
@@ -66159,19 +66162,19 @@ boat8|舟の水そう|舟の水そう|水そうの舟と、紙に描いた舟。
     gen(a, R, { K: K2 }) {
       const c2 = [...a];
       for (let t = 0; t < 80; t++) {
-        const s = R.int(0, W92 * H9 - 1), at3 = [s], m = [];
+        const s = R.int(0, W92 * H9 - 1), at4 = [s], m = [];
         for (const _ of c2) {
-          const p2 = at3[at3.length - 1], x = p2 % W92, y = Math.floor(p2 / W92), o = Object.keys(DV4).filter((k2) => {
+          const p2 = at4[at4.length - 1], x = p2 % W92, y = Math.floor(p2 / W92), o = Object.keys(DV4).filter((k2) => {
             const i = x + DV4[k2][0], j = y + DV4[k2][1];
-            return i >= 0 && j >= 0 && i < W92 && j < H9 && !at3.includes(j * W92 + i);
+            return i >= 0 && j >= 0 && i < W92 && j < H9 && !at4.includes(j * W92 + i);
           });
           if (!o.length) break;
           const k = R.pick(o);
           m.push(k);
-          at3.push((y + DV4[k][1]) * W92 + x + DV4[k][0]);
+          at4.push((y + DV4[k][1]) * W92 + x + DV4[k][0]);
         }
         if (m.length < c2.length || m.filter((k) => k === "r" || k === "l").length < 2 || !m.some((k) => k === "u" || k === "d")) continue;
-        const dc = R.shuffle(K2.G.slice(0, 45).filter((x) => !c2.includes(x))), g = seq(W92 * H9).map((i) => i === s ? "★" : at3.includes(i) ? c2[at3.indexOf(i) - 1] : dc[i % dc.length]), w = walk2(s, m.map((k) => FLIP[k]), g);
+        const dc = R.shuffle(K2.G.slice(0, 45).filter((x) => !c2.includes(x))), g = seq(W92 * H9).map((i) => i === s ? "★" : at4.includes(i) ? c2[at4.indexOf(i) - 1] : dc[i % dc.length]), w = walk2(s, m.map((k) => FLIP[k]), g);
         if (t < 60 && (!w || w.includes("★"))) continue;
         if (w === a) continue;
         return { s, m, g };
@@ -66200,14 +66203,14 @@ boat8|舟の水そう|舟の水そう|水そうの舟と、紙に描いた舟。
     return [x > 0 && i - 1, x < X5 - 1 && i + 1, y > 0 && i - X5, y < Y5 - 1 && i + X5].filter((v) => v !== false);
   };
   var eK = (a, b) => Math.min(a, b) * 100 + Math.max(a, b);
-  var routes2 = (s, e2, can3, cap2) => {
+  var routes2 = (s, e2, can4, cap2) => {
     const out2 = [], go = (p2, P7) => {
       if (out2.length >= cap2) return;
       if (p2 === e2) {
         out2.push(P7);
         return;
       }
-      for (const q of nb3(p2)) if (!P7.includes(q) && can3(p2, q)) go(q, [...P7, q]);
+      for (const q of nb3(p2)) if (!P7.includes(q) && can4(p2, q)) go(q, [...P7, q]);
     };
     go(s, [s]);
     return out2;
@@ -66237,8 +66240,8 @@ boat8|舟の水そう|舟の水そう|水そうの舟と、紙に描いた舟。
         }));
         const lit2 = new Set(P7);
         R.shuffle(seq(20).filter((i) => !P7.includes(i))).slice(0, R.int(5, 7)).forEach((i) => lit2.add(i));
-        const both = routes2(P7[0], e2, (p2, q) => lit2.has(q) && rd.has(eK(p2, q)), 2);
-        if (both.length !== 1 || both[0].join() !== P7.join()) continue;
+        const both2 = routes2(P7[0], e2, (p2, q) => lit2.has(q) && rd.has(eK(p2, q)), 2);
+        if (both2.length !== 1 || both2[0].join() !== P7.join()) continue;
         if (routes2(P7[0], e2, (p2, q) => lit2.has(q), 3).length < 2 || routes2(P7[0], e2, (p2, q) => rd.has(eK(p2, q)), 5).length < 5) continue;
         if (seq(20).some((i) => !nb3(i).some((j) => rd.has(eK(i, j))))) continue;
         const dc = R.shuffle(K2.G.slice(0, 45).filter((x) => !c2.includes(x)));
@@ -66484,8 +66487,8 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
   def3("echojj", "compass", {
     look: "見わたす窓",
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], L2 = c2.length, n = Math.min(8, L2 + 2), t = R.shuffle(seq(8).map((i) => i + 1)).slice(0, n).sort((x, y) => x - y), at3 = R.shuffle(seq(8)), dc = fill6(R, K2, c2, 8 - L2), g = Array(8), e2 = Array(8).fill(0);
-      at3.forEach((p2, i) => {
+      const c2 = [...a], L2 = c2.length, n = Math.min(8, L2 + 2), t = R.shuffle(seq(8).map((i) => i + 1)).slice(0, n).sort((x, y) => x - y), at4 = R.shuffle(seq(8)), dc = fill6(R, K2, c2, 8 - L2), g = Array(8), e2 = Array(8).fill(0);
+      at4.forEach((p2, i) => {
         g[p2] = i < L2 ? c2[i] : dc[i - L2];
         if (i < n) e2[p2] = t[i];
       });
@@ -66601,22 +66604,22 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
     gen(a, R, { K: K2 }) {
       const c2 = [...a];
       for (let t = 0; t < 300; t++) {
-        const at3 = [R.int(0, 15)];
-        while (at3.length < c2.length) {
-          const p2 = nd(at3[at3.length - 1], 0), o = seq(16).filter((n) => {
-            if (at3.includes(n)) return false;
+        const at4 = [R.int(0, 15)];
+        while (at4.length < c2.length) {
+          const p2 = nd(at4[at4.length - 1], 0), o = seq(16).filter((n) => {
+            if (at4.includes(n)) return false;
             const q = nd(n, 0);
             if (sd([102, 102], p2, q) < 16) return false;
-            if (seq(16).some((m) => m !== n && m !== at3[at3.length - 1] && sd(nd(m, 0), p2, q) < 13)) return false;
-            return !at3.some((x, i) => i && cross3(nd(at3[i - 1], 0), nd(x, 0), p2, q));
+            if (seq(16).some((m) => m !== n && m !== at4[at4.length - 1] && sd(nd(m, 0), p2, q) < 13)) return false;
+            return !at4.some((x, i) => i && cross3(nd(at4[i - 1], 0), nd(x, 0), p2, q));
           });
           if (!o.length) break;
-          at3.push(R.pick(o));
+          at4.push(R.pick(o));
         }
-        if (at3.length < c2.length || new Set(at3.map((n) => n >> 1)).size < Math.min(3, c2.length)) continue;
+        if (at4.length < c2.length || new Set(at4.map((n) => n >> 1)).size < Math.min(3, c2.length)) continue;
         const r2 = R.int(1, 7), dc = fill6(R, K2, c2, 16);
         let k = 0;
-        return { g: seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc[k++]), r: r2, m: at3.map((n) => mod((n >> 1) + r2, 8) * 2 + (n & 1)) };
+        return { g: seq(16).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc[k++]), r: r2, m: at4.map((n) => mod((n >> 1) + r2, 8) * 2 + (n & 1)) };
       }
       return null;
     },
@@ -66674,8 +66677,8 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
   var DS = 12;
   def3("depthjj", "level", {
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], n = c2.length + 3, at3 = R.shuffle(seq(Math.max(n, 8))).slice(0, n), dc = fill6(R, K2, c2, 3);
-      return { t: at3.map((p2, i) => ({ c: i < c2.length ? c2[i] : dc[i - c2.length], p: p2, z: Math.max(0, c2.length - i) })).sort((x, y) => x.p - y.p) };
+      const c2 = [...a], n = c2.length + 3, at4 = R.shuffle(seq(Math.max(n, 8))).slice(0, n), dc = fill6(R, K2, c2, 3);
+      return { t: at4.map((p2, i) => ({ c: i < c2.length ? c2[i] : dc[i - c2.length], p: p2, z: Math.max(0, c2.length - i) })).sort((x, y) => x.p - y.p) };
     },
     solve: (d) => [d.t.filter((x) => x.z).sort((x, y) => y.z - x.z).map((x) => x.c).join("")],
     near: (d) => rev3(d.t.filter((x) => x.z).sort((x, y) => y.z - x.z).map((x) => x.c).join(""), "それでは、奥から手前へ出てきてしまう。"),
@@ -66703,10 +66706,10 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
     gen(a, R, { K: K2 }) {
       const c2 = [...a], dc = R.shuffle(K2.G.slice(0, 45).filter((x) => !c2.includes(x)));
       for (let t = 0; t < 60; t++) {
-        const sh2 = R.shuffle(seq(7)), n = Math.min(7, c2.length + 1), sl = R.shuffle(seq(10)).slice(0, n), st = R.shuffle(seq(10)).slice(0, n), m = seq(n).map((i) => ({ s: sh2[i], h: sl[i], v: st[i] })), at3 = m.map((x) => x.h % 5 * 5 + x.v % 5);
-        if (new Set(at3).size < n) continue;
+        const sh2 = R.shuffle(seq(7)), n = Math.min(7, c2.length + 1), sl = R.shuffle(seq(10)).slice(0, n), st = R.shuffle(seq(10)).slice(0, n), m = seq(n).map((i) => ({ s: sh2[i], h: sl[i], v: st[i] })), at4 = m.map((x) => x.h % 5 * 5 + x.v % 5);
+        if (new Set(at4).size < n) continue;
         return { g: seq(25).map((i) => {
-          const k = at3.indexOf(i);
+          const k = at4.indexOf(i);
           return k >= 0 && k < c2.length ? c2[k] : dc[i % dc.length];
         }), m: R.shuffle(m), o: sh2.slice(0, c2.length) };
       }
@@ -66748,8 +66751,8 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
     gen(a, R, { K: K2 }) {
       const c2 = [...a], L2 = c2.length, n = 8, t = [1];
       while (t.length < n) t.push(t[t.length - 1] + (t.length < n && t[t.length - 1] - t.length < 1 && R() < 0.2 ? 2 : 1));
-      const at3 = R.shuffle(seq(n)), dc = fill6(R, K2, c2, n - L2), g = Array(n), s = Array(n);
-      at3.forEach((p2, i) => {
+      const at4 = R.shuffle(seq(n)), dc = fill6(R, K2, c2, n - L2), g = Array(n), s = Array(n);
+      at4.forEach((p2, i) => {
         g[p2] = i < L2 ? c2[i] : dc[i - L2];
         s[p2] = t[i];
       });
@@ -66780,16 +66783,16 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
   def3("nightjj", "sway", {
     look: "マス目",
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], b = R.shuffle(seq(16)), at3 = b.slice(0, c2.length), dc = fill6(R, K2, c2, 16);
+      const c2 = [...a], b = R.shuffle(seq(16)), at4 = b.slice(0, c2.length), dc = fill6(R, K2, c2, 16);
       let s = seq(16).map(() => R.int(0, 1)), k = 0;
-      const on3 = at3.map((i) => s[i]);
+      const on3 = at4.map((i) => s[i]);
       if (new Set(on3).size < 2) return null;
       const p2 = [s.join("")];
-      at3.forEach((i) => {
+      at4.forEach((i) => {
         s = s.map((v, j) => j === i ? 1 - v : v);
         p2.push(s.join(""));
       });
-      return { g: seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc[k++]), p: p2, t: R.int(6, 11 - Math.min(5, c2.length - 1)) };
+      return { g: seq(16).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc[k++]), p: p2, t: R.int(6, 11 - Math.min(5, c2.length - 1)) };
     },
     solve: (d) => [d.p.slice(1).map((s, i) => d.g[[...s].findIndex((v, j) => v !== d.p[i][j])]).join("")],
     near: (d) => rev3(d.p.slice(1).map((s, i) => d.g[[...s].findIndex((v, j) => v !== d.p[i][j])]).join(""), "時間が、さかさまに流れているらしい。"),
@@ -66816,17 +66819,17 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
     gen(a, R, { K: K2 }) {
       const c2 = [...a], n = c2.length + (c2.length > 5 ? 2 : 3);
       for (let t = 0; t < 200; t++) {
-        const at3 = [[R.int(CW4 / 2 + 4, GW2 - CW4 / 2 - 4), R.int(CH2 / 2 + 4, GH2 - CH2 / 2 - 4)]];
-        while (at3.length < n) {
-          const [x, y] = at3[at3.length - 1], o = [[34, 48], [34, -48], [-34, 48], [-34, -48], [6, 50], [-6, 50], [6, -50], [-6, -50]].map(([i, j]) => [x + i, y + j]).filter(([i, j]) => i >= CW4 / 2 + 4 && j >= CH2 / 2 + 4 && i <= GW2 - CW4 / 2 - 4 && j <= GH2 - CH2 / 2 - 4 && at3.slice(0, -1).every((q) => Math.abs(q[0] - i) > CW4 + 3 || Math.abs(q[1] - j) > CH2 + 3));
+        const at4 = [[R.int(CW4 / 2 + 4, GW2 - CW4 / 2 - 4), R.int(CH2 / 2 + 4, GH2 - CH2 / 2 - 4)]];
+        while (at4.length < n) {
+          const [x, y] = at4[at4.length - 1], o = [[34, 48], [34, -48], [-34, 48], [-34, -48], [6, 50], [-6, 50], [6, -50], [-6, -50]].map(([i, j]) => [x + i, y + j]).filter(([i, j]) => i >= CW4 / 2 + 4 && j >= CH2 / 2 + 4 && i <= GW2 - CW4 / 2 - 4 && j <= GH2 - CH2 / 2 - 4 && at4.slice(0, -1).every((q) => Math.abs(q[0] - i) > CW4 + 3 || Math.abs(q[1] - j) > CH2 + 3));
           if (!o.length) break;
-          at3.push(R.pick(o));
+          at4.push(R.pick(o));
         }
-        if (at3.length < n) continue;
+        if (at4.length < n) continue;
         const f2 = R.shuffle(seq(n)).slice(0, c2.length).sort((x, y) => x - y);
         if (f2[c2.length - 1] === c2.length - 1 || f2[0] === n - c2.length) continue;
         const dc = fill6(R, K2, c2, n);
-        return { k: at3.map((p2, i) => ({ x: p2[0], y: p2[1], f: f2.includes(i) ? 1 : 0, c: f2.includes(i) ? c2[f2.indexOf(i)] : dc[i] })) };
+        return { k: at4.map((p2, i) => ({ x: p2[0], y: p2[1], f: f2.includes(i) ? 1 : 0, c: f2.includes(i) ? c2[f2.indexOf(i)] : dc[i] })) };
       }
       return null;
     },
@@ -66849,17 +66852,17 @@ kame9|カメレオンの列|カメレオンの列|カメレオンの列を、タ
   def3("seatjj", "sway", {
     look: "マス目",
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], L2 = c2.length, o = R.shuffle(seq(16)), at3 = o.slice(0, L2), ex = o.slice(L2, L2 + (L2 > 4 ? 2 : 4)), A3 = R.shuffle(ANI), x = A3.slice(), y = A3.slice();
-      y[at3[0]] = "🤠";
-      at3.slice(1).forEach((p2, i) => {
-        y[p2] = x[at3[i]];
+      const c2 = [...a], L2 = c2.length, o = R.shuffle(seq(16)), at4 = o.slice(0, L2), ex = o.slice(L2, L2 + (L2 > 4 ? 2 : 4)), A3 = R.shuffle(ANI), x = A3.slice(), y = A3.slice();
+      y[at4[0]] = "🤠";
+      at4.slice(1).forEach((p2, i) => {
+        y[p2] = x[at4[i]];
       });
       for (let i = 0; i < ex.length; i += 2) {
         y[ex[i]] = x[ex[i + 1]];
         y[ex[i + 1]] = x[ex[i]];
       }
       const dc = fill6(R, K2, c2, 16);
-      return { g: seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc[i]), x, y };
+      return { g: seq(16).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc[i]), x, y };
     },
     solve: (d) => {
       let p2 = d.y.indexOf("🤠"), o = "";
@@ -66951,8 +66954,8 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
     gen(a, R, { K: K2 }) {
       const c2 = [...a], s = c2.concat(fill6(R, K2, c2, PN2 - c2.length));
       for (let t = 0; t < 40; t++) {
-        const r2 = R.shuffle(seq(PN2)), g = r2.map((k) => s[k]), at3 = seq(c2.length).map((k) => r2.indexOf(k));
-        if (at3.every((x, i) => !i || x > at3[i - 1]) || g.join("").includes(a)) continue;
+        const r2 = R.shuffle(seq(PN2)), g = r2.map((k) => s[k]), at4 = seq(c2.length).map((k) => r2.indexOf(k));
+        if (at4.every((x, i) => !i || x > at4[i - 1]) || g.join("").includes(a)) continue;
         return { g, r: r2, n: c2.length };
       }
       return null;
@@ -67011,7 +67014,7 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
     gen(a, R, { K: K2 }) {
       const c2 = [...a], u2 = uniq4(c2);
       if (c2.some((x, i) => i && x === c2[i - 1])) return null;
-      const at3 = R.shuffle(seq(NS2 - 1).map((i) => i + 1)).slice(0, u2.length), dc = fill6(R, K2, c2, NS2), d = { g: seq(NS2).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), at: c2.map((x) => at3[u2.indexOf(x)]) };
+      const at4 = R.shuffle(seq(NS2 - 1).map((i) => i + 1)).slice(0, u2.length), dc = fill6(R, K2, c2, NS2), d = { g: seq(NS2).map((i) => at4.includes(i) ? u2[at4.indexOf(i)] : dc[i]), at: c2.map((x) => at4[u2.indexOf(x)]) };
       return (d.g.join("") + d.g.join("")).includes(a) || (d.g.join("") + d.g.join("")).includes([...c2].reverse().join("")) ? null : d;
     },
     // 右、左、右…と回して、ふるえた所の字
@@ -67035,7 +67038,7 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
     }
   });
   var turnkk = (b, s) => {
-    const e2 = b.querySelector(".dikk"), w = b.querySelector(".dwkk"), at3 = b.dataset.at.split(",").map(Number);
+    const e2 = b.querySelector(".dikk"), w = b.querySelector(".dwkk"), at4 = b.dataset.at.split(",").map(Number);
     if (!s) {
       b.dataset.k = 0;
       b.dataset.p = 0;
@@ -67048,9 +67051,9 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
     const k = +b.dataset.k;
     w.classList.remove("jokk");
     clearTimeout(b._t);
-    if (s && k < at3.length && (k % 2 ? -1 : 1) === s && at3[k] === +b.dataset.p) {
+    if (s && k < at4.length && (k % 2 ? -1 : 1) === s && at4[k] === +b.dataset.p) {
       b.dataset.k = k + 1;
-      buzz(k + 1 < at3.length ? 120 : [90, 60, 90]);
+      buzz(k + 1 < at4.length ? 120 : [90, 60, 90]);
       void w.offsetWidth;
       w.classList.add("jokk");
       b._t = setTimeout(() => w.classList.remove("jokk"), 1500);
@@ -67146,10 +67149,10 @@ seatjj|待合室の写真|待合室の写真|満席の待合室の写真。🤠�
     gen(a, R) {
       const c2 = [...a];
       for (let t = 0; t < 40; t++) {
-        const t0 = R.shuffle(LETkk).slice(0, 5), all = t0.flatMap((s, l) => [...s].map((x, i) => [l, i, x])).filter((x) => /[あ-ん]/.test(x[2]) && !/[っゃゅょ]/.test(x[2])), at3 = R.shuffle(seq(all.length)).slice(0, c2.length).sort((x, y) => x - y);
-        if (at3.some((x, i) => i && all[x][0] === all[at3[i - 1]][0] && all[x][1] - all[at3[i - 1]][1] < 3 || all[x][2] === c2[i])) continue;
+        const t0 = R.shuffle(LETkk).slice(0, 5), all = t0.flatMap((s, l) => [...s].map((x, i) => [l, i, x])).filter((x) => /[あ-ん]/.test(x[2]) && !/[っゃゅょ]/.test(x[2])), at4 = R.shuffle(seq(all.length)).slice(0, c2.length).sort((x, y) => x - y);
+        if (at4.some((x, i) => i && all[x][0] === all[at4[i - 1]][0] && all[x][1] - all[at4[i - 1]][1] < 3 || all[x][2] === c2[i])) continue;
         const m = t0.map((s) => [...s]);
-        at3.forEach((x, i) => {
+        at4.forEach((x, i) => {
           m[all[x][0]][all[x][1]] = c2[i];
         });
         return { t: t0, m: m.map((s) => s.join("")) };
@@ -67644,10 +67647,10 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
       gen(a, R, { K: K2 }) {
         const c2 = [...a], n = c2.length + 2;
         for (let q = 0; q < 200; q++) {
-          const w = R.shuffle(seq(9)).slice(0, n + 1).sort((x, y) => x - y), si = R.int(1, n - 1), star = w[si], rest = w.filter((x) => x !== star), at3 = R.shuffle(seq(n)).slice(0, c2.length).sort((x, y) => x - y), dc = fill6(R, K2, c2, 2);
+          const w = R.shuffle(seq(9)).slice(0, n + 1).sort((x, y) => x - y), si = R.int(1, n - 1), star = w[si], rest = w.filter((x) => x !== star), at4 = R.shuffle(seq(n)).slice(0, c2.length).sort((x, y) => x - y), dc = fill6(R, K2, c2, 2);
           let k = 0;
-          const nd2 = rest.map((v, i) => ({ v, c: at3.includes(i) ? c2[at3.indexOf(i)] : dc[k++] })), in1 = [{ v: star, c: "★" }], left3 = R.shuffle(nd2), b = [];
-          if (at3[at3.length - 1] - at3[0] < c2.length) continue;
+          const nd2 = rest.map((v, i) => ({ v, c: at4.includes(i) ? c2[at4.indexOf(i)] : dc[k++] })), in1 = [{ v: star, c: "★" }], left3 = R.shuffle(nd2), b = [];
+          if (at4[at4.length - 1] - at4[0] < c2.length) continue;
           const dg2 = {};
           let bad = false;
           while (left3.length && !bad) {
@@ -67665,7 +67668,7 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
             b.push([l.c, r2.c, l.v - r2.v]);
           }
           if (bad || uniq8(b.map((x) => Math.abs(x[2]))).length < 3) continue;
-          const d = { star, ring: at3.map((i) => rest[i]), b: R.shuffle(b) };
+          const d = { star, ring: at4.map((i) => rest[i]), b: R.shuffle(b) };
           if (this.solve(d)[0] === a) return d;
         }
         return null;
@@ -67763,10 +67766,10 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
       ok: len6(3, 6),
       // ring：★から右まわりの字。w0：盤のおもり（2つ）　w：紙ごとのおもり
       gen(a, R, { K: K2 }) {
-        const c2 = [...a], u2 = uniq8(c2), at3 = R.shuffle(seq(NW)).slice(0, u2.length), dc = fill6(R, K2, c2, NW), ring = seq(NW).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), one = R.shuffle(c2.map((_, i) => i % 2));
+        const c2 = [...a], u2 = uniq8(c2), at4 = R.shuffle(seq(NW)).slice(0, u2.length), dc = fill6(R, K2, c2, NW), ring = seq(NW).map((i) => at4.includes(i) ? u2[at4.indexOf(i)] : dc[i]), one = R.shuffle(c2.map((_, i) => i % 2));
         if (c2.length === 3 && !one.includes(1)) return null;
         const w = c2.map((x, i) => {
-          const m = (at3[u2.indexOf(x)] + 4) % NW;
+          const m = (at4[u2.indexOf(x)] + 4) % NW;
           return one[i] ? [m] : R.shuffle([(m + 7) % NW, (m + 1) % NW]);
         });
         const ms = w.map(mid), m0 = R.pick(seq(NW).filter((i) => i && i !== 4 && !w.some((x) => x.length > 1 && mid(x) === i)));
@@ -67815,9 +67818,9 @@ tapekk|字を書く機械|字を書く機械|字を書く機械と、線の紙�
         const c2 = [...a], n = c2.length, SW3 = 5, N12 = SW3 * 4;
         if (rev4(a) === a) return null;
         for (let q = 0; q < 60; q++) {
-          const u2 = uniq8(c2), at3 = R.shuffle(seq(N12)).slice(0, u2.length), dc = fill6(R, K2, c2, N12), g = seq(N12).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), who = R.shuffle(seq(6)), me = who[0];
+          const u2 = uniq8(c2), at4 = R.shuffle(seq(N12)).slice(0, u2.length), dc = fill6(R, K2, c2, N12), g = seq(N12).map((i) => at4.includes(i) ? u2[at4.indexOf(i)] : dc[i]), who = R.shuffle(seq(6)), me = who[0];
           const off2 = who.slice(1).map((k, i) => ({ k, no: R.shuffle(seq(n)).slice(0, n === 3 || i < 3 ? 1 : 2) })), y = seq(n).map((i) => {
-            const ks = off2.filter((o) => !o.no.includes(i)).map((o) => o.k).slice(0, 4), my = at3[u2.indexOf(c2[n - 1 - i])], ps = R.shuffle(seq(N12).filter((p2) => p2 !== my));
+            const ks = off2.filter((o) => !o.no.includes(i)).map((o) => o.k).slice(0, 4), my = at4[u2.indexOf(c2[n - 1 - i])], ps = R.shuffle(seq(N12).filter((p2) => p2 !== my));
             return R.shuffle([[me, my], ...ks.map((k, j) => [k, ps[j]])]);
           });
           if (y.some((l) => l.length < 4)) continue;
@@ -68052,11 +68055,11 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
       gen(a, R, { K: K2 }) {
         const c2 = [...a], L2 = c2.length;
         for (let t = 0; t < 60; t++) {
-          const at3 = R.shuffle(seq(12)).slice(0, L2), s = R.int(0, 1), vis2 = seq(L2).filter((k2) => half2(at3[k2]) !== s), mis = seq(L2).filter((k2) => half2(at3[k2]) === s);
-          if (!mis.length || !vis2.length || Math.min(...mis) > Math.max(...vis2) || at3.every((x, i) => !i || x > at3[i - 1])) continue;
+          const at4 = R.shuffle(seq(12)).slice(0, L2), s = R.int(0, 1), vis2 = seq(L2).filter((k2) => half2(at4[k2]) !== s), mis = seq(L2).filter((k2) => half2(at4[k2]) === s);
+          if (!mis.length || !vis2.length || Math.min(...mis) > Math.max(...vis2) || at4.every((x, i) => !i || x > at4[i - 1])) continue;
           const dc = fill6(R, K2, c2, 12 - L2);
           let k = 0;
-          return { s, g: seq(12).map((i) => at3.includes(i) ? { c: c2[at3.indexOf(i)], n: at3.indexOf(i) + 1 } : { c: dc[k++], n: 0 }) };
+          return { s, g: seq(12).map((i) => at4.includes(i) ? { c: c2[at4.indexOf(i)], n: at4.indexOf(i) + 1 } : { c: dc[k++], n: 0 }) };
         }
         return null;
       },
@@ -68118,8 +68121,8 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
         const c2 = [...a], L2 = c2.length, n = Math.min(7, L2 + 2);
         for (let t = 0; t < 80; t++) {
           const x = R.shuffle(seq(n)), z = R.shuffle(seq(n)), dc = fill6(R, K2, c2, n - L2), it = seq(n).map((i) => ({ c: i < L2 ? c2[i] : dc[i - L2], k: i < L2 ? i : -1, x: x[i], z: z[i], y: R.int(0, 2) })).sort((p2, q) => p2.x - q.x), li = it.filter((p2) => p2.k >= 0);
-          const by = (f2) => li.slice().sort(f2).map((p2) => p2.c).join("");
-          if ([by((p2, q) => q.z - p2.z), by((p2, q) => p2.z - q.z), by((p2, q) => p2.x - q.x), by((p2, q) => q.x - p2.x)].includes(a) || it.find((p2) => p2.z === n - 1).k === 0) continue;
+          const by2 = (f2) => li.slice().sort(f2).map((p2) => p2.c).join("");
+          if ([by2((p2, q) => q.z - p2.z), by2((p2, q) => p2.z - q.z), by2((p2, q) => p2.x - q.x), by2((p2, q) => q.x - p2.x)].includes(a) || it.find((p2) => p2.z === n - 1).k === 0) continue;
           return { it, L: L2 };
         }
         return null;
@@ -68171,9 +68174,9 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
         return ["はかりの数は、のっている荷物ぜんぶの重さ。1つずつの重さは、どこにも出ていない。けれど、荷物はしっかり積んでなさそうだ。", `端末を振ると、はかりがゆれて、荷物が上から1つずつ落ちて、数が減る。はじめは${r2[0]}、1つ落ちると${r2[1]}。${r2[0]}や${r2[1]}の札ではなく、減ったぶんの数の札を見る。落ちた順に、札の字を読む。`, head(a)];
       },
       view(d, h, th) {
-        const L2 = d.w.length, by = 122, H7 = 21;
-        return say5(th, "はかりに積んだ荷物と、中身の札。") + wrap5("price12", svg5(290, 178, `<path d="M0 170H290" stroke="#8a6d43" stroke-width="4"/><path d="M92 ${by}H198L190 ${by + 9}H100z" fill="#8f9aa3" stroke="#4a555e" stroke-width="2"/><path d="M104 ${by + 9}H186L196 168H94z" fill="#c4513a" stroke="#6f2417" stroke-width="2"/><rect x="116" y="${by + 14}" width="58" height="28" rx="3" fill="#fffdf4" stroke="#4a555e" stroke-width="2"/><text class="nm_b12" x="145" y="${by + 35}" text-anchor="middle">${reads2(d)[0]}</text>${d.w.map((_, i) => {
-          const k = L2 - 1 - i, x = 117 + [0, 5, -4, 3, -5][k % 5], y = by - H7 * (k + 1), tx3 = (i % 2 ? 224 : 10) - x, ty = 168 - H7 * (Math.floor(i / 2) + 1) - y;
+        const L2 = d.w.length, by2 = 122, H7 = 21;
+        return say5(th, "はかりに積んだ荷物と、中身の札。") + wrap5("price12", svg5(290, 178, `<path d="M0 170H290" stroke="#8a6d43" stroke-width="4"/><path d="M92 ${by2}H198L190 ${by2 + 9}H100z" fill="#8f9aa3" stroke="#4a555e" stroke-width="2"/><path d="M104 ${by2 + 9}H186L196 168H94z" fill="#c4513a" stroke="#6f2417" stroke-width="2"/><rect x="116" y="${by2 + 14}" width="58" height="28" rx="3" fill="#fffdf4" stroke="#4a555e" stroke-width="2"/><text class="nm_b12" x="145" y="${by2 + 35}" text-anchor="middle">${reads2(d)[0]}</text>${d.w.map((_, i) => {
+          const k = L2 - 1 - i, x = 117 + [0, 5, -4, 3, -5][k % 5], y = by2 - H7 * (k + 1), tx3 = (i % 2 ? 224 : 10) - x, ty = 168 - H7 * (Math.floor(i / 2) + 1) - y;
           return `<g class="bx_b12" style="--x:${tx3}px;--y:${ty}px"><rect x="${x}" y="${y}" width="56" height="${H7 - 1}" rx="2" fill="${["#d9b27c", "#cfa56c"][k % 2]}" stroke="#6b4a26" stroke-width="1.6"/><path d="M${x + 28} ${y}v${H7 - 1}M${x} ${y + 10}h56" stroke="#8a5f33" stroke-width="2"/></g>`;
         }).join("")}`, "はかりと荷物") + `<p class="tp_b12" data-r="${reads2(d).concat(0).join()}" data-i="0"><i>記録</i><span>${reads2(d)[0]}</span></p><div class="tg_b12">${d.tags.map(([v, c2]) => `<span><small>${v}</small><b>${h.esc(c2)}</b></span>`).join("")}</div>`);
       }
@@ -68247,8 +68250,8 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
       kin: "sora",
       ok: not2((w, c2) => len6(3, 5)(w, c2) && MECH.sora.ok(w, c2) && [...w].slice(2).every((x) => DOT[x]), ["かげえ", "たてもの", "そら", "まど", "カタカナ"]),
       gen(a, R, ctx) {
-        const c2 = [...a], s = MECH.sora.gen(c2.slice(0, 2).join(""), R, ctx, 3), n = c2.length - 2, at3 = R.shuffle([0, 1, 2]).slice(0, n).sort();
-        return { g: s.g, b: seq(3).map((i) => at3.includes(i) ? bitsOf(c2[2 + at3.indexOf(i)]) : ""), r: seq(3).map(() => [R.int(6, 18), R.int(0, 2)]) };
+        const c2 = [...a], s = MECH.sora.gen(c2.slice(0, 2).join(""), R, ctx, 3), n = c2.length - 2, at4 = R.shuffle([0, 1, 2]).slice(0, n).sort();
+        return { g: s.g, b: seq(3).map((i) => at4.includes(i) ? bitsOf(c2[2 + at4.indexOf(i)]) : ""), r: seq(3).map(() => [R.int(6, 18), R.int(0, 2)]) };
       },
       solve: (d) => [MECH.sora.solve({ g: d.g })[0] + d.b.filter(Boolean).map((x) => DK2.find((k) => bitsOf(k) === x)).join("")],
       near: (d) => {
@@ -68300,10 +68303,10 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
             }));
             ls.push({ k, l: p2 }, { k, l: q });
           }
-          const g = R.shuffle(ls), at3 = R.shuffle(seq(8)).slice(0, u2.length), pick = c2.map((x) => at3[u2.indexOf(x)]);
+          const g = R.shuffle(ls), at4 = R.shuffle(seq(8)).slice(0, u2.length), pick = c2.map((x) => at4[u2.indexOf(x)]);
           if (pick.every((x, i) => !i || x > pick[i - 1])) continue;
           let j = 0;
-          return { g: g.map((p2, i) => ({ ...p2, c: at3.includes(i) ? u2[at3.indexOf(i)] : dc[j++] })), f: pick.map((i) => ({ k: g[i].k, l: g[i].l })) };
+          return { g: g.map((p2, i) => ({ ...p2, c: at4.includes(i) ? u2[at4.indexOf(i)] : dc[j++] })), f: pick.map((i) => ({ k: g[i].k, l: g[i].l })) };
         }
         return null;
       },
@@ -68350,14 +68353,14 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
       gen(a, R, { K: K2 }) {
         const c2 = [...a], L2 = c2.length, dc = fill6(R, K2, c2, 2);
         for (let t = 0; t < 3e3; t++) {
-          const g = seq(5).flatMap(() => R.shuffle([1, 2, 3, 4, 5])), l = g.map(() => R.int(0, 99) < 62 ? 1 : 0), d = { g, l }, by = {};
+          const g = seq(5).flatMap(() => R.shuffle([1, 2, 3, 4, 5])), l = g.map(() => R.int(0, 99) < 62 ? 1 : 0), d = { g, l }, by2 = {};
           R.shuffle(seq(20).map((i) => [i >> 2 > 4 ? 0 : i % 4, i >> 2])).forEach((p2) => {
             const n = litN(d, p2), e2 = same2(d, p2);
-            if (e2 === n && rawN(d, p2) > Math.max(n, 1)) (by[n] = by[n] || []).push(p2);
+            if (e2 === n && rawN(d, p2) > Math.max(n, 1)) (by2[n] = by2[n] || []).push(p2);
           });
-          const ns = R.shuffle(Object.keys(by).map(Number).filter((n) => n)).slice(0, L2).sort((x, y) => x - y);
-          if (ns.length < L2 || (by[0] || []).length < 2) continue;
-          d.at = ns.map((n, i) => ({ p: by[n][0], c: c2[i] }));
+          const ns = R.shuffle(Object.keys(by2).map(Number).filter((n) => n)).slice(0, L2).sort((x, y) => x - y);
+          if (ns.length < L2 || (by2[0] || []).length < 2) continue;
+          d.at = ns.map((n, i) => ({ p: by2[n][0], c: c2[i] }));
           if (new Set(d.at.map((x) => x.p[0])).size < 2) continue;
           const w = (f2) => {
             const v = sorted(d, f2);
@@ -68367,7 +68370,7 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
             let m = 0;
             return lineAt(p2).filter((i) => l[i] && g[i] > m && (m = g[i])).length;
           }) === a) continue;
-          d.at = R.shuffle(d.at.concat(dc.map((x, i) => ({ p: by[0][i], c: x }))));
+          d.at = R.shuffle(d.at.concat(dc.map((x, i) => ({ p: by2[0][i], c: x }))));
           return d;
         }
         return null;
@@ -68413,9 +68416,9 @@ liar12|うそ発見器|うそ発見器|うそ発見器と、3人の話。札の�
             return seq(20).every((j) => j === i || p2.filter((q, k2) => dif(n[k2][0], ang3(PX2(q) - SX(j), PY3(q) - SY2(j))) > 13).length >= 2);
           });
           if (good.length < u2.length + 3) continue;
-          const at3 = R.shuffle(good).slice(0, u2.length), dc = fill6(R, K2, c2, 20);
+          const at4 = R.shuffle(good).slice(0, u2.length), dc = fill6(R, K2, c2, 20);
           let k = 0;
-          return { p: p2, g: seq(20).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[k++]), n: c2.map((x) => nt(at3[u2.indexOf(x)])), s: R.int(0, 7) * 45 + 20 };
+          return { p: p2, g: seq(20).map((i) => at4.includes(i) ? u2[at4.indexOf(i)] : dc[k++]), n: c2.map((x) => nt(at4[u2.indexOf(x)])), s: R.int(0, 7) * 45 + 20 };
         }
         return null;
       },
@@ -68468,7 +68471,7 @@ shadow12|描かれないランプ|砂浜の杭の絵|砂浜の、石と杭。夜
       const d = o.gen(a, ...q);
       return d && o.hints(d, a).slice(0, 2).some((t) => t.includes(a)) ? null : d;
     } });
-    const btn6 = (toy, t, at3 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at3}>${t}</button>`, hand2 = (t) => btn6("cs_hand", t);
+    const btn6 = (toy, t, at4 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at4}>${t}</button>`, hand2 = (t) => btn6("cs_hand", t);
     const words2 = (a, R, ctx, n, ng = () => false) => {
       const out2 = [], L2 = [...a].length;
       for (const w of R.shuffle(ctx.dict.list.map((e2) => e2.kana))) {
@@ -68548,11 +68551,11 @@ shadow12|描かれないランプ|砂浜の杭の絵|砂浜の、石と杭。夜
       kin: "overlay",
       ok: len6(3, 6),
       gen(a, R, ctx) {
-        const c2 = [...a], L2 = c2.length, S19 = R.pick([2, 3]), q = R.int(1, 3), hc = R.int(0, 3), off2 = R.shuffle(D82).slice(0, L2), at3 = off2.map((o) => spot(o, q, S19)).sort((x, y) => x - y), ot = off2.map((o) => spot(o, q, 5 - S19)).sort((x, y) => x - y);
+        const c2 = [...a], L2 = c2.length, S19 = R.pick([2, 3]), q = R.int(1, 3), hc = R.int(0, 3), off2 = R.shuffle(D82).slice(0, L2), at4 = off2.map((o) => spot(o, q, S19)).sort((x, y) => x - y), ot = off2.map((o) => spot(o, q, 5 - S19)).sort((x, y) => x - y);
         const [f2] = words2(a, R, ctx, 1, (w) => w.some((x, i) => x === c2[i]));
         if (!f2) return null;
         const dc = fill6(R, ctx.K, c2, 45), g = seq(49).map((i) => dc[i % dc.length]);
-        at3.forEach((p2, i) => {
+        at4.forEach((p2, i) => {
           g[p2] = c2[i];
         });
         ot.forEach((p2, i) => {
@@ -68627,14 +68630,14 @@ shadow12|描かれないランプ|砂浜の杭の絵|砂浜の、石と杭。夜
       gen(a, R, { K: K2 }) {
         const c2 = [...a], L2 = c2.length;
         for (let t = 0; t < 60; t++) {
-          const at3 = R.shuffle(seq(16)).slice(0, L2).sort((x, y) => x - y);
-          if (at3[L2 - 1] - at3[0] < L2 + 2) continue;
+          const at4 = R.shuffle(seq(16)).slice(0, L2).sort((x, y) => x - y);
+          if (at4[L2 - 1] - at4[0] < L2 + 2) continue;
           const dc = fill6(R, K2, c2, 16 - L2);
           let k = 0;
-          const face3 = seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc[k++]);
-          const k0 = R.int(0, 3), P7 = [k0, R.pick([k0, (k0 + 3) % 4])], q = R.int(0, 3), S19 = seq(16).map((i) => [i % 4, i >> 2]).find((s) => same2(shp2(s, q, 1), P7)), holes = seq(16).filter((i) => at3.includes(rc(i, q, 1)));
+          const face3 = seq(16).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc[k++]);
+          const k0 = R.int(0, 3), P7 = [k0, R.pick([k0, (k0 + 3) % 4])], q = R.int(0, 3), S19 = seq(16).map((i) => [i % 4, i >> 2]).find((s) => same2(shp2(s, q, 1), P7)), holes = seq(16).filter((i) => at4.includes(rc(i, q, 1)));
           const q2 = (P7[0] - S19[0] + 4) % 4, no = holes.map((i) => rc(i, q2, 0)).sort((x, y) => x - y);
-          if (no.join() === at3.join() || no.filter((i) => at3.includes(i)).length > L2 - 2) continue;
+          if (no.join() === at4.join() || no.filter((i) => at4.includes(i)).length > L2 - 2) continue;
           return { face: face3, holes, P: P7, S: S19, hcut: `x sk_d12 s${S19.join("")}_d12` };
         }
         return null;
@@ -68786,13 +68789,13 @@ shadow12|描かれないランプ|砂浜の杭の絵|砂浜の、石と杭。夜
         const c2 = [...a], L2 = c2.length, [o, T4] = R.pick(Object.entries(TM2[L2])), [f2] = words2(a, R, ctx, 1);
         if (!f2) return null;
         for (let t = 0; t < 80; t++) {
-          const W10 = 5, x02 = R.int(Math.max(0, T4 - 6 - 6), Math.min(BW - W10, T4 - 6 + 5)) - (T4 - 6), s = R.shuffle(seq(W10 * BH)).slice(0, L2).sort((x, y) => x - y).map((i) => [x02 + i % W10, Math.floor(i / W10)]), at3 = s.map((q) => cell(q, T4));
-          if (at3.some((p2) => p2 < 0) || new Set(s.map((q) => q[1])).size < 3) continue;
-          const T22 = R.shuffle(seq(12).map((i) => i + 6)).find((h) => h !== T4 && s.every((q) => cell(q, h) >= 0 && !at3.includes(cell(q, h))));
+          const W10 = 5, x02 = R.int(Math.max(0, T4 - 6 - 6), Math.min(BW - W10, T4 - 6 + 5)) - (T4 - 6), s = R.shuffle(seq(W10 * BH)).slice(0, L2).sort((x, y) => x - y).map((i) => [x02 + i % W10, Math.floor(i / W10)]), at4 = s.map((q) => cell(q, T4));
+          if (at4.some((p2) => p2 < 0) || new Set(s.map((q) => q[1])).size < 3) continue;
+          const T22 = R.shuffle(seq(12).map((i) => i + 6)).find((h) => h !== T4 && s.every((q) => cell(q, h) >= 0 && !at4.includes(cell(q, h))));
           if (T22 == null) continue;
           const a2 = s.map((q) => cell(q, T22));
-          const free = seq(BW * BH).filter((i) => !at3.includes(i) && !a2.includes(i)), rd = R.shuffle(free).slice(0, L2).sort((x, y) => x - y), dc = R.shuffle(ctx.K.G.slice(0, 45)), g = seq(BW * BH).map((i) => dc[i]);
-          at3.forEach((p2, i) => {
+          const free = seq(BW * BH).filter((i) => !at4.includes(i) && !a2.includes(i)), rd = R.shuffle(free).slice(0, L2).sort((x, y) => x - y), dc = R.shuffle(ctx.K.G.slice(0, 45)), g = seq(BW * BH).map((i) => dc[i]);
+          at4.forEach((p2, i) => {
             g[p2] = c2[i];
           });
           a2.forEach((p2, i) => {
@@ -68834,7 +68837,7 @@ shadow12|描かれないランプ|砂浜の杭の絵|砂浜の、石と杭。夜
       kin: "swap",
       ok: len6(3, 6),
       gen(a, R, { K: K2 }) {
-        const c2 = [...a], u2 = uniq8(c2), k = seq(3).map((i) => R.shuffle(seq(3).map((j) => i * 3 + j))), pr = [[k[0][0], k[1][0]], [k[1][1], k[2][0]], [k[2][1], k[0][1]]].map((p2) => R.shuffle(p2)), at3 = R.shuffle(seq(9)).slice(0, u2.length), dc = fill6(R, K2, c2, 9), g = seq(9).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc[i]), z = R.shuffle(seq(9));
+        const c2 = [...a], u2 = uniq8(c2), k = seq(3).map((i) => R.shuffle(seq(3).map((j) => i * 3 + j))), pr = [[k[0][0], k[1][0]], [k[1][1], k[2][0]], [k[2][1], k[0][1]]].map((p2) => R.shuffle(p2)), at4 = R.shuffle(seq(9)).slice(0, u2.length), dc = fill6(R, K2, c2, 9), g = seq(9).map((i) => at4.includes(i) ? u2[at4.indexOf(i)] : dc[i]), z = R.shuffle(seq(9));
         const d = { g, z, pr, s: seq(9).map((i) => 0) };
         d.s = seq(9).map((i) => cls(inn(d, i)));
         d.m = c2.map((x) => inn(d, g.indexOf(x)));
@@ -68883,9 +68886,9 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
     return [+(cx + Math.cos(a) * r2).toFixed(1), +(cy + Math.sin(a) * r2).toFixed(1)];
   };
   var put = (R, n, set, ex, slots2) => {
-    const f2 = Array(n).fill(null), at3 = R.shuffle(slots2 || [...Array(n).keys()]);
+    const f2 = Array(n).fill(null), at4 = R.shuffle(slots2 || [...Array(n).keys()]);
     set.forEach((c2, k2) => {
-      f2[at3[k2]] = c2;
+      f2[at4[k2]] = c2;
     });
     let k = 0;
     return f2.map((c2) => c2 || ex[k++]);
@@ -69286,13 +69289,13 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
   };
   var extra = (R, K2, ban, n) => R.shuffle(K2.G.slice(0, 45).filter((c2) => !ban.includes(c2))).slice(0, n);
   var markHtml = (key2, m, size2, st) => KEY3[key2].draw(m, size2, st);
-  function keyBox(key2, B2, R, K2, lv, prev, at3 = []) {
+  function keyBox(key2, B2, R, K2, lv, prev, at4 = []) {
     const k = KEY3[key2], set = uniq5(B2);
     set.word = B2.join("");
     const st = k.make(R, lv, set, extra(R, K2, set, 16), prev || { pr: [] });
     if (!st) return null;
     if (k.own) B2.forEach((c2, i) => {
-      if (B2.indexOf(c2) === i) k.own(st, at3[i], st.face.indexOf(c2));
+      if (B2.indexOf(c2) === i) k.own(st, at4[i], st.face.indexOf(c2));
     });
     const ms = B2.map((c2) => k.enc(R, st, st.face.indexOf(c2), lv));
     return ms.every((m, i) => m && st.face[k.dec(st, m)] === B2[i]) ? { st, ms } : null;
@@ -69323,8 +69326,8 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
         const c2 = [];
         for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) if (![x - 1, x + 1].some((q) => st.g[y].includes(q))) c2.push([x, y]);
         for (const [x, y] of R.shuffle(c2)) {
-          const g2 = st.g.map((r2, q) => q !== y ? r2 : r2.includes(x) ? r2.filter((z) => z !== x) : r2.concat([x])), at3 = (m) => k.go(g2, st.top.indexOf(m.t));
-          if (st.face[at3(ex[0].m)] !== ex[0].c && ms.some((m, i) => st.face[at3(m)] !== a[i])) {
+          const g2 = st.g.map((r2, q) => q !== y ? r2 : r2.includes(x) ? r2.filter((z) => z !== x) : r2.concat([x])), at4 = (m) => k.go(g2, st.top.indexOf(m.t));
+          if (st.face[at4(ex[0].m)] !== ex[0].c && ms.some((m, i) => st.face[at4(m)] !== a[i])) {
             st.tape = [x, y];
             st.g2 = st.g.map((r2, q) => q === y ? r2.filter((z) => z !== x) : r2);
             break;
@@ -69411,8 +69414,8 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
   // src/cases/mech13.js
   var uniq6 = (a) => [...new Set(a)];
   var mod2 = (v, n) => (v % n + n) % n;
-  var btn2 = (toy, t, at3 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at3}>${t}</button>`;
-  var hand = (t, at3) => btn2("cs_hand", t, at3);
+  var btn2 = (toy, t, at4 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at4}>${t}</button>`;
+  var hand = (t, at4) => btn2("cs_hand", t, at4);
   var tx2 = (x, y, c2, s = 20, col = "#33220e") => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="700" fill="${col}">${c2}</text>`;
   var svg4 = (w, h, lab2, body, cls = "", vb = "") => `<svg class="cs-svg ${cls}" viewBox="${vb || `0 0 ${w} ${h}`}" width="${w}" height="${h}" role="img" aria-label="${lab2}">${body}</svg>`;
   var Hx = { esc: String };
@@ -69428,9 +69431,9 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
     const L2 = [...a].length;
     return R.shuffle(BANK.filter((w) => w !== a && [...w].length === L2 && K2.ok(w) && !ng([...w])));
   };
-  var lay = (n, a, at3, f2, bt, R, K2) => {
+  var lay = (n, a, at4, f2, bt, R, K2) => {
     const g = Array(n).fill("");
-    for (const [w, p2] of [[a, at3], [f2, bt]]) if (w) for (let i = 0; i < w.length; i++) {
+    for (const [w, p2] of [[a, at4], [f2, bt]]) if (w) for (let i = 0; i < w.length; i++) {
       if (g[p2[i]] && g[p2[i]] !== w[i]) return null;
       g[p2[i]] = w[i];
     }
@@ -69454,20 +69457,20 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
   };
   var flipX = ([x, y]) => [3 - x, y];
   var findS = (d, P7, moon2) => {
-    const at3 = new Map(d.st.map((s) => [s.x + "," + s.y, s.c])), out2 = [];
+    const at4 = new Map(d.st.map((s) => [s.x + "," + s.y, s.c])), out2 = [];
     for (let q = 0; q < 4; q++) {
       const T4 = P7.map((p2) => rot4(p2, q)), M = moon2 && rot4(moon2, q);
       for (const [ox, oy] of moon2 ? [d.moon] : d.st.map((s) => [s.x, s.y])) {
-        const [bx, by] = moon2 ? M : T4[0], w = T4.map(([x, y]) => at3.get(x - bx + ox + "," + (y - by + oy)));
+        const [bx, by2] = moon2 ? M : T4[0], w = T4.map(([x, y]) => at4.get(x - bx + ox + "," + (y - by2 + oy)));
         if (w.every(Boolean)) out2.push(w.join(""));
       }
     }
     return uniq6(out2);
   };
   var headS = (d) => {
-    const at3 = new Map(d.st.map((s) => [s.x + "," + s.y, s.c]));
+    const at4 = new Map(d.st.map((s) => [s.x + "," + s.y, s.c]));
     for (let q = 0; q < 4; q++) {
-      const [mx, my] = rot4(d.m, q), v = d.p.map((p2) => rot4(p2, q)).map(([x, y]) => [x - mx, y - my]), c2 = v.map(([x, y]) => at3.get(d.moon[0] + x + "," + (d.moon[1] + y)));
+      const [mx, my] = rot4(d.m, q), v = d.p.map((p2) => rot4(p2, q)).map(([x, y]) => [x - mx, y - my]), c2 = v.map(([x, y]) => at4.get(d.moon[0] + x + "," + (d.moon[1] + y)));
       if (c2.every(Boolean)) return [...v[0], c2[0]];
     }
   };
@@ -69491,20 +69494,20 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
           const T4 = P7.map((z) => rot4(z, q)), xs = T4.map((z) => z[0]), ys = T4.map((z) => z[1]), mx = Math.min(...xs), my = Math.min(...ys), ox = R.int(0, N12 - 1 - Math.max(...xs) + mx) - mx, oy = R.int(0, N12 - 1 - Math.max(...ys) + my) - my;
           return T4.map(([x, y]) => [x + ox, y + oy]);
         };
-        const A3 = put2(p2.concat([m]), R.int(0, 3)), moon2 = A3.pop(), B2 = put2(p2.map(flipX), R.int(0, 3)), at3 = {};
-        at3[moon2] = "🌙";
+        const A3 = put2(p2.concat([m]), R.int(0, 3)), moon2 = A3.pop(), B2 = put2(p2.map(flipX), R.int(0, 3)), at4 = {};
+        at4[moon2] = "🌙";
         let bad = false;
         [[A3, c2], [B2, [...f2]]].forEach(([P7, w2]) => P7.forEach((z, i) => {
-          if (at3[z] && at3[z] !== w2[i]) bad = true;
-          at3[z] = at3[z] || w2[i];
+          if (at4[z] && at4[z] !== w2[i]) bad = true;
+          at4[z] = at4[z] || w2[i];
         }));
         if (bad) continue;
-        const free = R.shuffle(seq(N12 * N12).map((i) => [i % N12, Math.floor(i / N12)]).filter((z) => !at3[z])), dc = fill6(R, K2, c2.concat([...f2]), 24);
+        const free = R.shuffle(seq(N12 * N12).map((i) => [i % N12, Math.floor(i / N12)]).filter((z) => !at4[z])), dc = fill6(R, K2, c2.concat([...f2]), 24);
         free.slice(0, lv > 4 ? 8 : 5).forEach((z, i) => {
-          if (dc[i]) at3[z] = dc[i];
+          if (dc[i]) at4[z] = dc[i];
         });
-        delete at3[moon2];
-        const d = { p: p2, m, moon: moon2, st: R.shuffle(Object.entries(at3).map(([k, ch]) => {
+        delete at4[moon2];
+        const d = { p: p2, m, moon: moon2, st: R.shuffle(Object.entries(at4).map(([k, ch]) => {
           const [x, y] = k.split(",").map(Number);
           return { x, y, c: ch };
         })) };
@@ -69735,9 +69738,9 @@ swap12|いたずらなラベル|ラベルのついたつぼ|9つのつぼと、�
         if (!ok) continue;
         const t = bend(n), one = seq(T4).filter((i) => i >= w - 1 && spots(t, t.slice(i - w + 1, i + 1)).length === 1 && t.slice(i - w + 1, i + 1).includes(0) && t.slice(i - w + 1, i + 1).includes(1));
         if (one.length < u2.length) continue;
-        const at3 = slots(c2, R, one);
-        if (at3.every((x, i) => !i || x > at3[i - 1])) continue;
-        const g = lay(T4, c2, at3, null, null, R, K2), d = { n, g, m: at3.map((i) => t.slice(i - w + 1, i + 1).map((x) => 1 - x)) };
+        const at4 = slots(c2, R, one);
+        if (at4.every((x, i) => !i || x > at4[i - 1])) continue;
+        const g = lay(T4, c2, at4, null, null, R, K2), d = { n, g, m: at4.map((i) => t.slice(i - w + 1, i + 1).map((x) => 1 - x)) };
         if (g && this.solve(d)[0] === a) return d;
       }
       return null;
@@ -70003,7 +70006,7 @@ mirror13|鏡と額|鏡と額の絵|額の絵と、鏡に映った絵。見ただ
     const d = o.gen(a, ...r2);
     return d && (o.hints(d, a).slice(0, 2).some((x) => x.includes(a)) || flat2(o.view(d, Hx2, {})).includes(a)) ? null : d;
   } });
-  var btn3 = (toy, t, at3 = "", lab2 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at3}${lab2 ? ` aria-label="${lab2}"` : ""}>${t}</button>`;
+  var btn3 = (toy, t, at4 = "", lab2 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at4}${lab2 ? ` aria-label="${lab2}"` : ""}>${t}</button>`;
   var OPP2 = [5, 3, 4, 1, 2, 0];
   var NAME4 = ["上", "左", "前", "右", "後ろ", "下"];
   var hinge = (h, t) => {
@@ -70017,7 +70020,7 @@ mirror13|鏡と額|鏡と額の絵|額の絵と、鏡に映った絵。見ただ
     c2.style.transform = `translateX(${b.dataset.x || 0}px) scale3d(${b.dataset.z || "1,1,1"}) rotateX(${p2}deg) rotateY(${y}deg) translateZ(${b.dataset.h}px)`;
   };
   var box3 = (h, y, p2, faces, ex = "", x = 0, z = h) => `<div class="bx14" data-bx14="1" data-x="${x}" data-h="${z}" data-y="${y}" data-p="${p2}"${ex} style="--h:${h}px"><div class="cu14" style="transform:translateX(${x}px) scale3d(1,1,1) rotateX(${p2}deg) rotateY(${y}deg) translateZ(${z}px)">${faces}</div></div>`;
-  var face2 = (h, i, body, cls = "", at3 = "", t = 1) => `<div class="fc14 ${cls}" data-i="${i}"${at3} style="transform:${hinge(h, t)[i]}">${body}</div>`;
+  var face2 = (h, i, body, cls = "", at4 = "", t = 1) => `<div class="fc14 ${cls}" data-i="${i}"${at4} style="transform:${hinge(h, t)[i]}">${body}</div>`;
   var PS = [-66, -24, 24, 66];
   var BAR = '<span class="br14">' + btn3("turn14", "◀", ' data-q="l"', "左へ回す") + " " + btn3("turn14", "▲", ' data-q="u"', "上を見る") + " " + btn3("turn14", "▼", ' data-q="d"', "下を見る") + " " + btn3("turn14", "▶", ' data-q="r"', "右へ回す") + "</span>";
   TOYS.turn14 = (el) => {
@@ -70391,7 +70394,7 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
     const d = o.gen(a, ...r2);
     return d && (o.hints(d, a).slice(0, 2).some((x) => x.includes(a)) || o.near && o.near(d)[0] === a || flat3(o.view(d, Hx3, {})).includes(a)) ? null : d;
   } });
-  var btn4 = (toy, t, at3 = "", lab2 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at3}${lab2 ? ` aria-label="${lab2}"` : ""}>${t}</button>`;
+  var btn4 = (toy, t, at4 = "", lab2 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at4}${lab2 ? ` aria-label="${lab2}"` : ""}>${t}</button>`;
   var tog = (toy, t) => btn4(toy, t, ' aria-pressed="false"');
   var P6 = "assets/art/puzzle/c15_";
   var im = (n, x, y, w, h, ex = "") => `<image href="${P6}${n}.webp" x="${x}" y="${y}" width="${w}" height="${h}"${ex}/>`;
@@ -70422,8 +70425,8 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
     },
     view: (d, h, th) => {
       const one = (v, p2, i) => {
-        const W10 = 92, H7 = 100, bx = v ? [29, 6, 34, 88] : [2, 30, 88, 34], at3 = seq(3).map((k) => v ? [46, 23.5 + k * 26.5] : [19.5 + k * 26.5, 47]);
-        return `<svg viewBox="0 0 ${W10} ${H7}" width="${W10}" height="${H7}" role="img" aria-label="白黒の写真"><defs><radialGradient id="gl15"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><image class="bw15" href="assets/art/puzzle/${["v_road", "v_sky", "v_mead"][i % 3]}.webp" width="${W10}" height="${H7}" preserveAspectRatio="xMidYMid slice"/><rect width="${W10}" height="${H7}" fill="#3b3a38" opacity=".28"/>${v ? '<path d="M46 90V100" stroke="#8d8d8b" stroke-width="7"/>' : '<path d="M84 47H92M88 0V100" stroke="#8d8d8b" stroke-width="6"/>'}${im(v ? "sigv" : "sigh", ...bx, ' class="bw15" preserveAspectRatio="none"')}<circle cx="${at3[p2][0]}" cy="${at3[p2][1]}" r="17" fill="url(#gl15)"/><circle cx="${at3[p2][0]}" cy="${at3[p2][1]}" r="8.5" fill="#fff"/></svg>`;
+        const W10 = 92, H7 = 100, bx = v ? [29, 6, 34, 88] : [2, 30, 88, 34], at4 = seq(3).map((k) => v ? [46, 23.5 + k * 26.5] : [19.5 + k * 26.5, 47]);
+        return `<svg viewBox="0 0 ${W10} ${H7}" width="${W10}" height="${H7}" role="img" aria-label="白黒の写真"><defs><radialGradient id="gl15"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><image class="bw15" href="assets/art/puzzle/${["v_road", "v_sky", "v_mead"][i % 3]}.webp" width="${W10}" height="${H7}" preserveAspectRatio="xMidYMid slice"/><rect width="${W10}" height="${H7}" fill="#3b3a38" opacity=".28"/>${v ? '<path d="M46 90V100" stroke="#8d8d8b" stroke-width="7"/>' : '<path d="M84 47H92M88 0V100" stroke="#8d8d8b" stroke-width="6"/>'}${im(v ? "sigv" : "sigh", ...bx, ' class="bw15" preserveAspectRatio="none"')}<circle cx="${at4[p2][0]}" cy="${at4[p2][1]}" r="17" fill="url(#gl15)"/><circle cx="${at4[p2][0]}" cy="${at4[p2][1]}" r="8.5" fill="#fff"/></svg>`;
       };
       return say5(th, "白黒の写真と、色の札。") + `<div class="sg15">${d.v.map((v, i) => `<span>${one(v, d.p[i], i)}<i>${d.g[i].map((c2, k) => `<b style="--c:${SH7[SC2[k]]}">${h.esc(c2)}</b>`).join("")}</i></span>`).join("")}</div>` + wrap5("sig15", `<div class="ts15"><svg viewBox="0 0 110 44" width="110" height="44" role="img" aria-label="おもちゃの信号"><rect x="1.5" y="1.5" width="107" height="41" rx="20" fill="#cdbb95" stroke="#5b4630" stroke-width="2"/>${SC2.map((k, i) => `<circle cx="${22 + i * 33}" cy="22" r="13" fill="${SH7[k]}" stroke="#5b4630" stroke-width="1.6"/>`).join("")}</svg></div>`, tog("sig15", "🔄 立てる"));
     }
@@ -70469,9 +70472,9 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
   def7("vend15", {
     ok: len6(3, 6),
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], N12 = Math.min(12, c2.length * 2 + 1), at3 = R.shuffle(seq(N12)).slice(0, c2.length).sort((x, y) => x - y), dc = fill6(R, K2, c2, N12 - c2.length), n = seq(N12).map((i) => at3.includes(i) ? R.pick([1, 5]) : R.pick([10, 50, 100, 500]));
-      if (new Set(at3.map((i) => n[i])).size < 2 || new Set(n).size < 4) return null;
-      return { n, g: seq(N12).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc.pop()) };
+      const c2 = [...a], N12 = Math.min(12, c2.length * 2 + 1), at4 = R.shuffle(seq(N12)).slice(0, c2.length).sort((x, y) => x - y), dc = fill6(R, K2, c2, N12 - c2.length), n = seq(N12).map((i) => at4.includes(i) ? R.pick([1, 5]) : R.pick([10, 50, 100, 500]));
+      if (new Set(at4.map((i) => n[i])).size < 2 || new Set(n).size < 4) return null;
+      return { n, g: seq(N12).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc.pop()) };
     },
     solve: (d) => [d.g.filter((x, i) => d.n[i] < 10).join("")],
     near: (d) => {
@@ -70515,9 +70518,9 @@ twin14|ガラスの置き物|ガラスの置き物と幕|ガラスの置き物�
     ok: len6(3, 6),
     // g：帯の字（外側から）　o：色の順（外側から何本目か）
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], u2 = [...new Set(c2)], at3 = R.shuffle(seq(7)).slice(0, u2.length), dc = fill6(R, K2, c2, 7);
-      if (at3.every((i) => i === 3)) return null;
-      return { g: seq(7).map((i) => at3.includes(i) ? u2[at3.indexOf(i)] : dc.pop()), o: c2.map((x) => at3[u2.indexOf(x)]), z: R.shuffle(seq(7)) };
+      const c2 = [...a], u2 = [...new Set(c2)], at4 = R.shuffle(seq(7)).slice(0, u2.length), dc = fill6(R, K2, c2, 7);
+      if (at4.every((i) => i === 3)) return null;
+      return { g: seq(7).map((i) => at4.includes(i) ? u2[at4.indexOf(i)] : dc.pop()), o: c2.map((x) => at4[u2.indexOf(x)]), z: R.shuffle(seq(7)) };
     },
     solve: (d) => [d.o.map((i) => d.g[i]).join("")],
     near: (d) => [d.o.map((i) => d.g[6 - i]).join(""), "虹は、水たまりに映っている。上下は、そのままだろうか。"],
@@ -70583,7 +70586,7 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
     const d = o.gen(a, ...r2);
     return d && (o.hints(d, a).slice(0, 2).some((x) => x.includes(a)) || o.near && o.near(d)[0] === a || flat4(o.view(d, Hx4, {})).includes(a)) ? null : d;
   } });
-  var btn5 = (toy, t, at3 = "", lab2 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at3}${lab2 ? ` aria-label="${lab2}"` : ""}>${t}</button>`;
+  var btn5 = (toy, t, at4 = "", lab2 = "") => `<button type="button" class="cs-btn" data-toy="${toy}"${at4}${lab2 ? ` aria-label="${lab2}"` : ""}>${t}</button>`;
   var box4 = (el) => el.closest(".cs-sens");
   var only = (el, k) => box4(el).querySelectorAll(`[data-toy="${k}"]`).forEach((x) => x.setAttribute("aria-pressed", String(x === el)));
   var DRAW = {};
@@ -70731,7 +70734,7 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
     }
   });
   DRAW.bridge16 = (d, a, s) => {
-    const C7 = Math.cos((45 + a) * RD3), S19 = Math.sin((45 + a) * RD3), way = s.w.split(",").map(Number), at3 = way[way.length - 1];
+    const C7 = Math.cos((45 + a) * RD3), S19 = Math.sin((45 + a) * RD3), way = s.w.split(",").map(Number), at4 = way[way.length - 1];
     const pr = (x, y, z) => [f13((x * C7 + z * S19) * SZ), f13(((-x * S19 + z * C7) * 0.5774 - (y - 1.6) * 0.8165) * SZ)], dep = (p2) => (-p2[0] * S19 + p2[2] * C7) * 0.8165 + p2[1] * 0.5774;
     const o = seq(d.p.length).sort((i, j) => dep(d.p[i]) - dep(d.p[j])), cor = ([x, y, z], e2 = 0.5) => [[x - e2, y, z - e2], [x + e2, y, z - e2], [x + e2, y, z + e2], [x - e2, y, z + e2]].map((q) => pr(...q)), pt = (q) => q.map((v) => v.join(" ")).join("L");
     const sh2 = o.map((i) => `<path d="M${pt(cor([d.p[i][0], -1.1, d.p[i][2]], 0.42))}z"/>`).join("");
@@ -70753,12 +70756,12 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
       const [x, y] = pr(...d.p[i]);
       return `<text x="${f13(x + dx)}" y="${f13(y - 5)}" text-anchor="middle" font-size="24" pointer-events="none">${t}</text>`;
     };
-    return `<g fill="#5b6f86" opacity=".22">${sh2}</g><g fill="#a08a63" stroke="#7d6a49" stroke-width=".8">${side3}</g>${top2}${mk(d.e, "🚩", 17)}${mk(at3, "🧍", -17)}<g text-anchor="middle" font-size="20" font-weight="700" fill="#2c241c" stroke="#efe5cf" stroke-width="2.5" paint-order="stroke" pointer-events="none">${ch}</g>`;
+    return `<g fill="#5b6f86" opacity=".22">${sh2}</g><g fill="#a08a63" stroke="#7d6a49" stroke-width=".8">${side3}</g>${top2}${mk(d.e, "🚩", 17)}${mk(at4, "🧍", -17)}<g text-anchor="middle" font-size="20" font-weight="700" fill="#2c241c" stroke="#efe5cf" stroke-width="2.5" paint-order="stroke" pointer-events="none">${ch}</g>`;
   };
   TOYS.step16 = (el) => {
-    const s = el.closest("[data-r16]"), d = JSON.parse(s.dataset.d), way = s.dataset.w.split(",").map(Number), at3 = way[way.length - 1], i = +el.dataset.i, a = s._to ?? +s.dataset.a, r2 = mod4(near90(a) / 90, 4);
-    if (i === at3 || +s.dataset.a !== near90(+s.dataset.a)) return;
-    if (!meet(d.p[at3], d.p[i], r2)) {
+    const s = el.closest("[data-r16]"), d = JSON.parse(s.dataset.d), way = s.dataset.w.split(",").map(Number), at4 = way[way.length - 1], i = +el.dataset.i, a = s._to ?? +s.dataset.a, r2 = mod4(near90(a) / 90, 4);
+    if (i === at4 || +s.dataset.a !== near90(+s.dataset.a)) return;
+    if (!meet(d.p[at4], d.p[i], r2)) {
       if (el.animate) el.animate([{ translate: "0 0" }, { translate: "-3px 0" }, { translate: "3px 0" }, { translate: "0 0" }], 180);
       return;
     }
@@ -70792,8 +70795,8 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
     ok: len6(4, 6),
     // k：ますごとのガラスのしま（v たて・h よこ・a b ななめ・n ガラスなし）
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], L2 = c2.length, at3 = R.shuffle(seq(16)).slice(0, L2).sort((x, y) => x - y), rest = R.shuffle(seq(16 - L2).map((i) => "vhn"[i % 3])), dg2 = R.shuffle(seq(L2).map((i) => "ab"[i % 2])), dc = fill6(R, K2, c2, 16 - L2);
-      return { g: seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc.pop()), k: seq(16).map((i) => at3.includes(i) ? dg2.pop() : rest.pop()) };
+      const c2 = [...a], L2 = c2.length, at4 = R.shuffle(seq(16)).slice(0, L2).sort((x, y) => x - y), rest = R.shuffle(seq(16 - L2).map((i) => "vhn"[i % 3])), dg2 = R.shuffle(seq(L2).map((i) => "ab"[i % 2])), dc = fill6(R, K2, c2, 16 - L2);
+      return { g: seq(16).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc.pop()), k: seq(16).map((i) => at4.includes(i) ? dg2.pop() : rest.pop()) };
     },
     solve: (d) => [d.g.filter((x, i) => "ab".includes(d.k[i])).join("")],
     near: (d) => [d.g.filter((x, i) => d.k[i] === "n").join(""), "しまの無い所が、いちばん明るいだろうか。小さな窓で、確かめられる。"],
@@ -70838,7 +70841,7 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
       const q = p2.map(([x, y]) => f2(ang2(d, i, a, x), rho(y)));
       return "M" + q.map((v) => v.join(" ")).join("L");
     }).join("")).join("");
-    const dots3 = (f2, r2) => d.c.map((c2, i) => seq(i + 1).map((n) => {
+    const dots4 = (f2, r2) => d.c.map((c2, i) => seq(i + 1).map((n) => {
       const [x, y] = f2(i * 360 / L2 + a + (n - i / 2) * 5, 143);
       return `<circle cx="${x}" cy="${y}" r="${r2}"/>`;
     }).join("")).join("");
@@ -70847,7 +70850,7 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
       return Math.abs(m) > 180 - WD4(L2) - 3 ? "" : `<path opacity="${Math.abs(m) < 50 ? 1 : 0.25}" d="${warp(c2).map((p2) => "M" + p2.map(([x, y]) => onCan(m + (x - 5) / 5 * WD4(L2), rho(y)).join(" ")).join("L")).join("")}"/>`;
     }).join("");
     const body = { s: ["url(#sv16)", "#6f7c84", "#dfe8ec"], w: ["url(#wd16)", "#6a4526", "#c79a63"], g: ["#d8ecf255", "#8fb0ba", "#eef8fa66"] }[k], y0 = CY - 104, e2 = CR * FL3;
-    return `<defs><linearGradient id="sv16"><stop offset="0" stop-color="#7f8d95"/><stop offset=".18" stop-color="#e6eef1"/><stop offset=".5" stop-color="#fbfdfd"/><stop offset=".82" stop-color="#dfe8ec"/><stop offset="1" stop-color="#76848c"/></linearGradient><linearGradient id="wd16"><stop offset="0" stop-color="#7a4f2b"/><stop offset=".5" stop-color="#b98450"/><stop offset="1" stop-color="#6f4726"/></linearGradient></defs><ellipse cx="${CX}" cy="${CY + 4}" rx="160" ry="${160 * FL3}" fill="#0003"/><ellipse cx="${CX}" cy="${CY}" rx="160" ry="${160 * FL3}" fill="#fffaf0" stroke="#c9b68f" stroke-width="1.5"/><ellipse cx="${CX}" cy="${CY}" rx="${CR}" ry="${e2}" fill="#d9cba9" fill-opacity=".35" stroke="#b39a68" stroke-width="2.5" stroke-opacity=".7"/><path d="${curve(onPaper)}" fill="none" stroke="#2c241c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#c4472f">${dots3(onPaper, 2.8)}</g>${body ? `<path d="M${CX - CR} ${y0}V${CY}A${CR} ${e2} 0 0 0 ${CX + CR} ${CY}V${y0}z" fill="${body[0]}" stroke="${body[1]}" stroke-width="1.5"/>${k === "s" ? `<g fill="none" stroke="#2c241c" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">${seen2}</g><g fill="#c4472f">${dots3((b, r2) => Math.abs(mod4(b + 180, 360) - 180) > 160 ? [-9, -9] : onCan(b, r2), 2)}</g>` : ""}<ellipse cx="${CX}" cy="${y0}" rx="${CR}" ry="${e2}" fill="${body[2]}" stroke="${body[1]}" stroke-width="1.5"/>` : ""}`;
+    return `<defs><linearGradient id="sv16"><stop offset="0" stop-color="#7f8d95"/><stop offset=".18" stop-color="#e6eef1"/><stop offset=".5" stop-color="#fbfdfd"/><stop offset=".82" stop-color="#dfe8ec"/><stop offset="1" stop-color="#76848c"/></linearGradient><linearGradient id="wd16"><stop offset="0" stop-color="#7a4f2b"/><stop offset=".5" stop-color="#b98450"/><stop offset="1" stop-color="#6f4726"/></linearGradient></defs><ellipse cx="${CX}" cy="${CY + 4}" rx="160" ry="${160 * FL3}" fill="#0003"/><ellipse cx="${CX}" cy="${CY}" rx="160" ry="${160 * FL3}" fill="#fffaf0" stroke="#c9b68f" stroke-width="1.5"/><ellipse cx="${CX}" cy="${CY}" rx="${CR}" ry="${e2}" fill="#d9cba9" fill-opacity=".35" stroke="#b39a68" stroke-width="2.5" stroke-opacity=".7"/><path d="${curve(onPaper)}" fill="none" stroke="#2c241c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#c4472f">${dots4(onPaper, 2.8)}</g>${body ? `<path d="M${CX - CR} ${y0}V${CY}A${CR} ${e2} 0 0 0 ${CX + CR} ${CY}V${y0}z" fill="${body[0]}" stroke="${body[1]}" stroke-width="1.5"/>${k === "s" ? `<g fill="none" stroke="#2c241c" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">${seen2}</g><g fill="#c4472f">${dots4((b, r2) => Math.abs(mod4(b + 180, 360) - 180) > 160 ? [-9, -9] : onCan(b, r2), 2)}</g>` : ""}<ellipse cx="${CX}" cy="${y0}" rx="${CR}" ry="${e2}" fill="${body[2]}" stroke="${body[1]}" stroke-width="1.5"/>` : ""}`;
   };
   def8("cyl16", {
     ok: okST2(3, 4),
@@ -70967,9 +70970,9 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
     ok: len6(3, 4),
     // k：ひもごとの、交わる所3つの上下　x：引いてみるひも2本（残る物・ほどける物）
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], at3 = R.shuffle(seq(6)).slice(0, c2.length).sort((x2, y2) => x2 - y2), dc = fill6(R, K2, c2, 6 - c2.length), y = R.pick(YES), n = NO.filter((b) => b.filter((v, i) => v !== y[i]).length === 1), x = [y, R.pick(n)];
+      const c2 = [...a], at4 = R.shuffle(seq(6)).slice(0, c2.length).sort((x2, y2) => x2 - y2), dc = fill6(R, K2, c2, 6 - c2.length), y = R.pick(YES), n = NO.filter((b) => b.filter((v, i) => v !== y[i]).length === 1), x = [y, R.pick(n)];
       if (R.int(0, 1)) x.reverse();
-      return { g: seq(6).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc.pop()), k: seq(6).map((i) => R.pick(at3.includes(i) ? YES : NO)), x };
+      return { g: seq(6).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc.pop()), k: seq(6).map((i) => R.pick(at4.includes(i) ? YES : NO)), x };
     },
     solve: (d) => [d.g.filter((c2, i) => tight(d.k[i])).join("")],
     near: (d) => [d.g.filter((c2, i) => !tight(d.k[i])).join(""), "それは、引くと札が落ちるほう。"],
@@ -70986,8 +70989,8 @@ jan15|三人のじゃんけん|じゃんけんの記録|じゃんけんの記録
     ok: len6(3, 5),
     // k：家ごとの [来た足あと, 帰った足あと]（1 深い）　f：来た足あとが右がわか
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], L2 = c2.length, N12 = 9, at3 = R.shuffle(seq(N12)).slice(0, L2).sort((x, y) => x - y), dc = fill6(R, K2, c2, N12 - L2), o = R.shuffle(seq(N12 - L2).map((i) => ["sd", "dd", "ss"][i % 3]));
-      return { g: seq(N12).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc.pop()), k: seq(N12).map((i) => IO[at3.includes(i) ? "ds" : o.pop()]), f: seq(N12).map(() => R.int(0, 1)) };
+      const c2 = [...a], L2 = c2.length, N12 = 9, at4 = R.shuffle(seq(N12)).slice(0, L2).sort((x, y) => x - y), dc = fill6(R, K2, c2, N12 - L2), o = R.shuffle(seq(N12 - L2).map((i) => ["sd", "dd", "ss"][i % 3]));
+      return { g: seq(N12).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc.pop()), k: seq(N12).map((i) => IO[at4.includes(i) ? "ds" : o.pop()]), f: seq(N12).map(() => R.int(0, 1)) };
     },
     solve: (d) => [d.g.filter((c2, i) => d.k[i][0] && !d.k[i][1]).join("")],
     near: (d) => [d.g.filter((c2, i) => !d.k[i][0] && d.k[i][1]).join(""), "その家では、荷物が増えている。"],
@@ -71071,8 +71074,8 @@ water16|水のコップ|コップと矢印の札|字の盤と、矢印の札。�
     ok: len6(3, 6),
     // k：d かわいた跡／b ぬれた物（雨の前から）／a かわいた物（雨のあと）／w ぬれた地面
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], L2 = c2.length, at3 = R.shuffle(seq(16)).slice(0, L2).sort((x, y2) => x - y2), y = R.shuffle(seq(L2).map((i) => "bd"[i % 2])), n = R.shuffle(seq(16 - L2).map((i) => i < 4 ? "a" : "w")), dc = fill6(R, K2, c2, 16 - L2), k = seq(16).map((i) => at3.includes(i) ? y.pop() : n.pop());
-      return { g: seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc.pop()), k, o: k.map((x) => "ab".includes(x) ? R.pick(OBJ2) : "") };
+      const c2 = [...a], L2 = c2.length, at4 = R.shuffle(seq(16)).slice(0, L2).sort((x, y2) => x - y2), y = R.shuffle(seq(L2).map((i) => "bd"[i % 2])), n = R.shuffle(seq(16 - L2).map((i) => i < 4 ? "a" : "w")), dc = fill6(R, K2, c2, 16 - L2), k = seq(16).map((i) => at4.includes(i) ? y.pop() : n.pop());
+      return { g: seq(16).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc.pop()), k, o: k.map((x) => "ab".includes(x) ? R.pick(OBJ2) : "") };
     },
     solve: (d) => [d.g.filter((x, i) => "bd".includes(d.k[i])).join("")],
     near: (d) => [d.g.filter((x, i) => "ad".includes(d.k[i])).join(""), "その物は、雨にぬれていない。いつ来たのだろう。"],
@@ -71144,8 +71147,8 @@ water16|水のコップ|コップと矢印の札|字の盤と、矢印の札。�
   def8("punch17", {
     ok: (w, c2) => len6(4, 6)(w, c2) && [...w].length !== 5,
     gen(a, R, { K: K2 }) {
-      const c2 = [...a], L2 = c2.length, two = L2 === 4 && R.int(0, 2) > 0, f2 = two ? R.shuffle([R.pick(["l", "r"]), R.pick(["u", "d"])]).join("") : R.pick(["l", "r", "u", "d"]), can3 = R.shuffle(CELL.filter((p2) => [...f2].every((k) => keep[k](p2)))), h = can3.slice(0, two ? 1 : L2 / 2), at3 = opened(f2, h), dc = fill6(R, K2, c2, 16 - L2), t = can3.slice(h.length, h.length + 1);
-      return { g: seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc.pop()), f: f2, h, t };
+      const c2 = [...a], L2 = c2.length, two2 = L2 === 4 && R.int(0, 2) > 0, f2 = two2 ? R.shuffle([R.pick(["l", "r"]), R.pick(["u", "d"])]).join("") : R.pick(["l", "r", "u", "d"]), can4 = R.shuffle(CELL.filter((p2) => [...f2].every((k) => keep[k](p2)))), h = can4.slice(0, two2 ? 1 : L2 / 2), at4 = opened(f2, h), dc = fill6(R, K2, c2, 16 - L2), t = can4.slice(h.length, h.length + 1);
+      return { g: seq(16).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc.pop()), f: f2, h, t };
     },
     solve: (d) => [opened(d.f, d.h).map((i) => d.g[i]).join("")],
     hints: (d, a) => ["紙は、折ったまま穴をあけた。穴は、何枚の紙を通っただろう。", `開くと、折り目をはさんだ向かいがわの、同じ遠さの所にも、穴があく。${d.f.length > 1 ? "2回折ったので、1つの穴が4つになる。" : "1回折ったので、1つの穴が2つになる。"}字の紙で、穴のあく場所の字を、上の段の左から読む。はじめは「${a[0]}」。`, head(a)],
@@ -71170,12 +71173,12 @@ water16|水のコップ|コップと矢印の札|字の盤と、矢印の札。�
         const m = [];
         let inn = 0, out2 = 0, bad = 0;
         while (out2 < L2 && !bad) {
-          const can3 = N12 - inn, st = inn - out2, k = !st || can3 && (!m.length || m[m.length - 1][0] === 1) ? 0 : 1;
-          if (!k && !can3) {
+          const can4 = N12 - inn, st = inn - out2, k = !st || can4 && (!m.length || m[m.length - 1][0] === 1) ? 0 : 1;
+          if (!k && !can4) {
             bad = 1;
             break;
           }
-          const n = R.int(1, Math.min(3, k ? Math.min(st, L2 - out2) : can3));
+          const n = R.int(1, Math.min(3, k ? Math.min(st, L2 - out2) : can4));
           m.push([k, n]);
           if (k) out2 += n;
           else inn += n;
@@ -71319,7 +71322,7 @@ hanji17|江戸の判じ絵|判じ絵の紙|江戸の絵とき遊び。絵は、�
     ok: len6(4, 6),
     // p：1〜8ページの字（絵のページは絵）　o：紙の並び　n：番号の読めるほう（0 左／1 右）
     gen(a, R) {
-      const c2 = [...a], L2 = c2.length, at3 = R.shuffle(seq(8)).slice(0, L2).sort((x, y) => x - y), pic2 = R.shuffle(LEAF.slice()), p2 = seq(8).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : pic2.pop()), o = R.shuffle(seq(4)), n = o.map((k) => SPR[k][0] > 4 ? 0 : 1);
+      const c2 = [...a], L2 = c2.length, at4 = R.shuffle(seq(8)).slice(0, L2).sort((x, y) => x - y), pic2 = R.shuffle(LEAF.slice()), p2 = seq(8).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : pic2.pop()), o = R.shuffle(seq(4)), n = o.map((k) => SPR[k][0] > 4 ? 0 : 1);
       const seen2 = o.flatMap((k) => SPR[k].map((q) => p2[q - 1])).filter((x) => /[ぁ-んー]/.test(x)).join("");
       return o.every((x, i) => x === i) || (a + a).includes(seen2) ? null : { p: p2, o, n };
     },
@@ -71477,8 +71480,8 @@ hanji17|江戸の判じ絵|判じ絵の紙|江戸の絵とき遊び。絵は、�
         if (!r2.end) continue;
         const hit4 = [...new Set(r2.path.filter((k) => k in m))], free = r2.path.filter((k, i) => !(k in m) && r2.path.indexOf(k) === i && r2.path.lastIndexOf(k) === i);
         if (hit4.length < 5 || free.length < L2 + 1 || r2.end === `-1,${s}`) continue;
-        const g = Array(GW4 * GH4).fill(""), at3 = R.shuffle(free.slice()).slice(0, L2).sort((x, y) => r2.path.indexOf(x) - r2.path.indexOf(y));
-        at3.forEach((k, i) => {
+        const g = Array(GW4 * GH4).fill(""), at4 = R.shuffle(free.slice()).slice(0, L2).sort((x, y) => r2.path.indexOf(x) - r2.path.indexOf(y));
+        at4.forEach((k, i) => {
           g[k] = c2[i];
         });
         const off2 = R.shuffle(seq(GW4 * GH4).filter((k) => !(k in m) && !r2.path.includes(k))).slice(0, 7), dc = fill6(R, K2, c2, off2.length);
@@ -71535,15 +71538,15 @@ hanji17|江戸の判じ絵|判じ絵の紙|江戸の絵とき遊び。絵は、�
     ok: len6(3, 6),
     gen(a, R, { K: K2 }) {
       const c2 = [...a], L2 = c2.length;
-      let at3;
+      let at4;
       for (let t = 0; t < 60; t++) {
-        at3 = R.shuffle(seq(10)).slice(0, L2).sort((x, y) => x - y);
-        if (at3.some((i) => i < 5) && at3.some((i) => i > 4) && at3[0] > 0) break;
-        at3 = null;
+        at4 = R.shuffle(seq(10)).slice(0, L2).sort((x, y) => x - y);
+        if (at4.some((i) => i < 5) && at4.some((i) => i > 4) && at4[0] > 0) break;
+        at4 = null;
       }
-      if (!at3) return null;
+      if (!at4) return null;
       const dc = fill6(R, K2, c2, 10 - L2);
-      return { g: seq(10).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : dc.pop()), l: seq(10).map((i) => at3.includes(i) ? 1 : 0) };
+      return { g: seq(10).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : dc.pop()), l: seq(10).map((i) => at4.includes(i) ? 1 : 0) };
     },
     solve: (d) => [d.g.filter((x, i) => d.l[i]).join("")],
     near: (d) => [d.g.filter((x, i) => i < 5 ? !d.l[i] : d.l[i]).join(""), "上の段の人は、どちらを向いて、すわっているだろう。"],
@@ -71564,9 +71567,9 @@ left18|夕食の席|上から見た食卓|10人の夕食の席。左ききの人
     gen(a, R, { K: K2 }) {
       const c2 = [...a], L2 = c2.length;
       for (let t = 0; t < 60; t++) {
-        const o = R.shuffle(seq(16)), at3 = o.slice(0, L2).sort((x, y) => x - y), fo = o.slice(L2, L2 + 5), bo = o.slice(L2 + 5, L2 + 9), f2 = [...at3, ...fo].sort((x, y) => x - y), b = [...at3, ...bo].map(flipX2).sort((x, y) => x - y), dc = fill6(R, K2, c2, 5), wrong = f2.filter((i) => b.includes(i));
-        if (wrong.length < 2 || wrong.join() === at3.join() || at3.filter((i) => wrong.includes(i)).length > L2 - 2) continue;
-        return { g: seq(16).map((i) => at3.includes(i) ? c2[at3.indexOf(i)] : fo.includes(i) ? dc.pop() : ""), f: f2, b };
+        const o = R.shuffle(seq(16)), at4 = o.slice(0, L2).sort((x, y) => x - y), fo = o.slice(L2, L2 + 5), bo = o.slice(L2 + 5, L2 + 9), f2 = [...at4, ...fo].sort((x, y) => x - y), b = [...at4, ...bo].map(flipX2).sort((x, y) => x - y), dc = fill6(R, K2, c2, 5), wrong = f2.filter((i) => b.includes(i));
+        if (wrong.length < 2 || wrong.join() === at4.join() || at4.filter((i) => wrong.includes(i)).length > L2 - 2) continue;
+        return { g: seq(16).map((i) => at4.includes(i) ? c2[at4.indexOf(i)] : fo.includes(i) ? dc.pop() : ""), f: f2, b };
       }
       return null;
     },
@@ -71751,6 +71754,258 @@ hakari20|金貨の書きつけ|天びんの書きつけ|その数の下の字を
 kawa20|小舟の書きつけ|小舟の書きつけ|その数の下の字を、上から。|小舟の絵のついた紙が、置いてある。|4
 uso20|うそつき兄弟の書きつけ|兄弟の書きつけ|その曜日の下の字を、上から。|兄弟の似顔絵のついた紙が、はってある。|4`);
 
+  // src/cases/mech21.js
+  var MORE2 = { くつ: "👟", はち: "🐝", つき: "🌙", ほし: "⭐", しか: "🦌", てがみ: "✉️", めがね: "👓", へび: "🐍", はさみ: "✂️", くり: "🌰", れもん: "🍋", かぎ: "🔑", すず: "🔔", あしあと: "👣", ほね: "🦴", ぞう: "🐘", いえ: "🏠", ぶた: "🐷", ぱん: "🍞", かご: "🧺", ぼうし: "👒", はな: "👃", くち: "👄", くも: "☁️", いかり: "⚓", しお: "🧂", とけい: "⏰", はた: "🚩", にんじん: "🥕", にわとり: "🐔", ろけっと: "🚀", まいく: "🎤", はこ: "📦", あめ: "🍬", くさ: "🌿", かも: "🦆", もみじ: "🍁", なみ: "🌊", こおり: "🧊", まと: "🎯", まめ: "🫘", うま: "🐴", おおかみ: "🐺", ちょう: "🦋", ひまわり: "🌻" };
+  var NM2 = [...PIC2, ...Object.entries(MORE2)].map(([w, e2]) => ({ w, e: e2, c: [...w] })).filter((p2, i, o) => !["ふね", "かさ", "ぴあの", "そり", "やま", "ねずみ", "こあら"].includes(p2.w) && p2.c.length <= 4 && p2.c.every((x) => /[ぁ-ん]/.test(x)) && o.findIndex((q) => q.w === p2.w) === i);
+  var dots3 = (x, y, n) => seq(n).map((i) => `<circle cx="${x + (i - (n - 1) / 2) * 10}" cy="${y}" r="3.4" fill="#5b3a1c"/>`).join("");
+  var both = (p2, q) => p2.c.filter((x) => q.c.includes(x));
+  var PAIR2 = {};
+  NM2.forEach((p2, i) => NM2.slice(i + 1).forEach((q) => {
+    var _a2;
+    const s = both(p2, q);
+    if (s.length === 1 && both(q, p2).length === 1) (PAIR2[_a2 = s[0]] || (PAIR2[_a2] = [])).push([p2, q]);
+  }));
+  var venn = (p2, q, w) => {
+    const id2 = "k21" + p2.w.codePointAt(0) + q.w.codePointAt(0) + w;
+    return `<svg viewBox="0 0 132 92" width="${w}" height="${Math.round(w * 92 / 132)}" aria-hidden="true"><clipPath id="${id2}"><circle cx="44" cy="40" r="38"/></clipPath><circle cx="44" cy="40" r="38" fill="#fffdf6"/><circle cx="88" cy="40" r="38" fill="#fffdf6"/><circle cx="88" cy="40" r="38" fill="#f0a24a" clip-path="url(#${id2})"/><circle cx="44" cy="40" r="38" fill="none" stroke="#6b4622" stroke-width="2"/><circle cx="88" cy="40" r="38" fill="none" stroke="#6b4622" stroke-width="2"/><text x="27" y="51" text-anchor="middle" font-size="32">${p2.e}</text><text x="105" y="51" text-anchor="middle" font-size="32">${q.e}</text>${dots3(30, 86, p2.c.length)}${dots3(102, 86, q.c.length)}</svg>`;
+  };
+  var by = (w) => NM2.find((p2) => p2.w === w);
+  var kasa = (a, R) => {
+    const u2 = /* @__PURE__ */ new Set([a]), it = [], take = (o) => {
+      const p2 = R.shuffle((o || []).filter((p3) => !u2.has(p3[0].w) && !u2.has(p3[1].w)))[0];
+      if (!p2) return null;
+      p2.forEach((x) => u2.add(x.w));
+      return R.shuffle(p2.slice()).map((x) => x.w);
+    };
+    for (const x of a) {
+      const p2 = take(PAIR2[x]);
+      if (!p2) return null;
+      it.push(p2);
+    }
+    const n = it.map((p2) => [...p2[0]][0]).join("");
+    return n === a ? null : { it };
+  };
+  var CAN = {};
+  var tryK = (a, R) => {
+    for (let t = 0; t < 12; t++) {
+      const d = kasa(a, R);
+      if (d) return d;
+    }
+    return null;
+  };
+  var can3 = (w) => CAN[w] ?? (CAN[w] = !!tryK(w, createRng("kasa21:" + w)));
+  def8("kasa21", {
+    look: "絵の並び",
+    ok: (w, c2) => len6(3, 5)(w, c2) && [...w].every((x) => PAIR2[x]) && can3(w),
+    gen: tryK,
+    solve: (d) => [d.it.map(([p2, q]) => both(by(p2), by(q))[0]).join("")],
+    near: (d) => [d.it.map((p2) => [...p2[0]][0]).join(""), "絵が重なるとき、名前は、どうなるだろう。"],
+    hints: (d, a) => {
+      const [p2, q] = d.it[0];
+      return ["絵の名前を、ひらがなで書いて並べてみる。丸の数は、名前の字数。", `絵の重なりは、名前の重なり。1つ目は「${p2}」と「${q}」で、どちらにもある字は「${both(by(p2), by(q))[0]}」。左から順に読む。`, head(a)];
+    },
+    view: (d, h, th) => say5(th, "二つの絵の、重なった所。") + `<div class="ks21" role="img" aria-label="重なった絵">${d.it.map(([p2, q]) => venn(by(p2), by(q), 132)).join("")}</div>`
+  });
+  var KO = ["これ", "それ", "あれ"];
+  var at3 = (who, k) => k === 2 ? 2 : k ^ who;
+  var WHO2 = ["👦", "👧"];
+  var three = (a, R) => {
+    for (let t = 0; t < 1500; t++) {
+      const first10 = R.shuffle(NM2.filter((p2) => p2.c.includes(a[0])))[0];
+      if (!first10) return null;
+      const s = [first10];
+      for (const x of a) {
+        if (s.length > 2 || s.some((p3) => p3.c.includes(x))) continue;
+        const p2 = R.shuffle(NM2.filter((p3) => p3.c.includes(x) && !s.includes(p3)))[0];
+        if (!p2) return null;
+        s.push(p2);
+      }
+      while (s.length < 3) {
+        const p2 = R.pick(NM2);
+        if (!s.includes(p2)) s.push(p2);
+      }
+      if (a.every((x) => s.some((p2) => p2.c.includes(x))) && s.every((p2) => p2.w !== a.join("")) && s.every((p2) => a.some((x) => p2.c.includes(x)))) return R.shuffle(s);
+    }
+    return null;
+  };
+  var cover = (c2, n = 3) => {
+    const x = c2[0];
+    return !x || n > 0 && NM2.some((p2) => p2.c.includes(x) && cover(c2.filter((y) => !p2.c.includes(y)), n - 1));
+  };
+  var read2 = (d, f2) => d.q.map(([w, k, n]) => [...d.it[f2(w, k)]][n] || "").join("");
+  def8("kore21", {
+    look: "人の絵",
+    ok: (w, c2) => len6(3, 5)(w, c2) && cover([...w]),
+    gen(a, R) {
+      const c2 = [...a];
+      for (let t = 0; t < 30; t++) {
+        const s = three(c2, R);
+        if (!s) return null;
+        const d = { it: s.map((p2) => p2.w), q: c2.map((x) => {
+          const o = R.shuffle([0, 1, 2].filter((i) => s[i].c.includes(x)))[0], w = R.int(0, 1);
+          return [w, o === 2 ? 2 : o ^ w, s[o].c.indexOf(x)];
+        }) }, k = d.q.filter((q) => q[1] < 2), n = read2(d, (w, j) => j);
+        if (new Set(k.map((q) => q[0])).size === 2 && k.some((p2) => k.some((q) => p2[0] !== q[0] && p2[1] === q[1])) && [...n].length === c2.length && n !== a) return d;
+      }
+      return null;
+    },
+    solve: (d) => [read2(d, at3)],
+    near: (d) => [read2(d, (w, k) => k), "女の子の「これ」は、どこにある物だろう。"],
+    hints: (d, a) => {
+      const i = d.q.findIndex((q) => q[0] === 1 && q[1] < 2), [, k, n] = d.q[i], w = d.it[at3(1, k)];
+      return ["言った人のところに立って、同じ言葉を言ってみる。丸の数は、名前の字数。", `「これ」は言った人のそばの物、「それ」は相手のそばの物、「あれ」は2人から遠い物。女の子の「${KO[k]}」は「${w}」なので、${n + 1}文字目は「${[...w][n]}」。`, head(a)];
+    },
+    view: (d, h, th) => {
+      const E3 = d.it.map((w) => by(w));
+      return say5(th, "") + `<svg class="kr21" viewBox="0 0 340 176" role="img" aria-label="向かい合う二人"><rect width="340" height="176" rx="6" fill="#dcecf3"/><path d="M0 74Q90 58 170 66T340 70V176H0z" fill="#bcd49a"/><path d="M150 176Q176 120 166 70H176Q196 120 200 176z" fill="#e6d3a6"/><text x="171" y="56" text-anchor="middle" font-size="30">${E3[2].e}</text>${dots3(171, 70, E3[2].c.length)}<text x="44" y="146" text-anchor="middle" font-size="58">👦</text><text x="296" y="146" text-anchor="middle" font-size="58">👧</text><text x="106" y="146" text-anchor="middle" font-size="40">${E3[0].e}</text>${dots3(106, 164, E3[0].c.length)}<text x="234" y="146" text-anchor="middle" font-size="40">${E3[1].e}</text>${dots3(234, 164, E3[1].c.length)}</svg><ol class="kq21">${d.q.map(([w, k, n]) => `<li class="${w ? "g" : "b"}"><i>${WHO2[w]}</i><span>${KO[k]}の、${n + 1}文字目</span></li>`).join("")}</ol>`;
+    }
+  });
+  var DIFF = {};
+  NM2.forEach((p2) => NM2.forEach((q) => {
+    var _a2;
+    if (p2 === q || p2.c.length !== q.c.length) return;
+    const k = p2.c.flatMap((x, i) => x === q.c[i] ? [] : [i]);
+    if (k.length === 1) (DIFF[_a2 = q.c[k[0]]] || (DIFF[_a2] = [])).push([p2.w, q.w]);
+  }));
+  var odd = ([p2, q], side3 = 1) => {
+    const a = [...p2], b = [...q], i = a.findIndex((x, k) => x !== b[k]);
+    return (side3 ? b : a)[i];
+  };
+  var picks = (a, R, T4) => {
+    for (let t = 0; t < 12; t++) {
+      const u2 = /* @__PURE__ */ new Set([a]), it = [];
+      for (const x of a) {
+        const o = R.shuffle((T4[x] || []).filter((p2) => p2.every((w) => !u2.has(w))))[0];
+        if (!o) break;
+        o.forEach((w) => u2.add(w));
+        it.push(o);
+      }
+      if (it.length === [...a].length) return it;
+    }
+    return null;
+  };
+  var OK = {};
+  var canPick = (id2, w, T4) => {
+    var _a2;
+    return OK[_a2 = id2 + w] ?? (OK[_a2] = !!picks(w, createRng(id2 + w), T4));
+  };
+  var shelf = (w, x, y) => {
+    const p2 = by(w);
+    return `<text x="${x}" y="${y}" text-anchor="middle" font-size="38">${p2.e}</text>${dots3(x, y + 22, p2.c.length)}`;
+  };
+  def8("kawa21", {
+    look: "絵の並び",
+    ok: (w, c2) => len6(3, 5)(w, c2) && canPick("kawa21", w, DIFF),
+    gen(a, R) {
+      const it = picks(a, R, DIFF);
+      return it && it.map((p2) => odd(p2, 0)).join("") !== a ? { it } : null;
+    },
+    solve: (d) => [d.it.map((p2) => odd(p2)).join("")],
+    near: (d) => [d.it.map((p2) => odd(p2, 0)).join(""), "それは、いなくなった字。"],
+    hints: (d, a) => {
+      const [p2, q] = d.it[0];
+      return ["上の絵と、その下の絵の名前を、ひらがなで並べてみる。丸の数は、名前の字数。", `絵が化けると、名前も1字だけ化ける。左はしは「${p2}」が「${q}」になったので、新しく来た字は「${odd(d.it[0])}」。左から順に読む。`, head(a)];
+    },
+    view: (d, h, th) => {
+      const n = d.it.length, W10 = 64 * n + 12;
+      return say5(th, "棚の物が、ひとつずつ化けた。新しく来たのは。") + `<svg class="kr21" style="max-width:${W10 * 1.15}px" viewBox="0 0 ${W10} 196" role="img" aria-label="化ける前の棚と、化けたあとの棚"><rect width="${W10}" height="196" rx="6" fill="#f4ead2"/>${[74, 178].map((y) => `<rect x="4" y="${y}" width="${W10 - 8}" height="7" rx="2" fill="#8a6138"/>`).join("")}${d.it.map(([p2, q], i) => {
+        const x = 38 + 64 * i;
+        return shelf(p2, x, 44) + `<path d="M${x} 86v12m-6 -5l6 7l6 -7" fill="none" stroke="#c2611a" stroke-width="3"/>` + shelf(q, x, 146);
+      }).join("")}</svg>`;
+    }
+  });
+  var JOIN = {};
+  NM2.forEach((p2) => NM2.forEach((q) => {
+    var _a2;
+    if (p2 !== q) (JOIN[_a2 = p2.c.at(-1) + q.c[0]] || (JOIN[_a2] = [])).push([p2.w, q.w]);
+  }));
+  var two = (w) => {
+    const c2 = [...w];
+    return seq(c2.length / 2).map((i) => c2[2 * i] + c2[2 * i + 1]);
+  };
+  var joins = (a, R) => {
+    for (let t = 0; t < 12; t++) {
+      const u2 = /* @__PURE__ */ new Set([a]), it = [];
+      for (const x of two(a)) {
+        const o = R.shuffle((JOIN[x] || []).filter((p2) => p2.every((w) => !u2.has(w))))[0];
+        if (!o) break;
+        o.forEach((w) => u2.add(w));
+        it.push(o);
+      }
+      if (it.length * 2 === [...a].length) return { it };
+    }
+    return null;
+  };
+  var car = (w, x) => {
+    const p2 = by(w);
+    return `<rect x="${x}" y="8" width="96" height="58" rx="5" fill="#fffdf6" stroke="#6b4622" stroke-width="2.5"/><circle cx="${x + 24}" cy="76" r="9" fill="#5b5146"/><circle cx="${x + 72}" cy="76" r="9" fill="#5b5146"/><text x="${x + 48}" y="46" text-anchor="middle" font-size="34">${p2.e}</text>${dots3(x + 48, 58, p2.c.length)}`;
+  };
+  def8("tsuna21", {
+    look: "絵の並び",
+    ok: (w, c2) => {
+      var _a2;
+      const n = [...w].length;
+      return (n === 4 || n === 6) && c2.K.ok(w) && (OK[_a2 = "tsuna21" + w] ?? (OK[_a2] = !!joins(w, createRng("tsuna21" + w))));
+    },
+    gen: joins,
+    solve: (d) => [d.it.map(([p2, q]) => [...p2].at(-1) + [...q][0]).join("")],
+    near: (d) => [d.it.map(([p2, q]) => [...p2][0] + [...q][0]).join(""), "つながっているのは、貨車の、どことどこだろう。"],
+    hints: (d, a) => {
+      const [p2, q] = d.it[0];
+      return ["貨車に、荷物の名前を、ひらがなで左から書いてみる。丸の数は、名前の字数。", `つなぎ目は、前の名前の終わりと、次の名前の始まり。上の貨車は「${p2}」と「${q}」なので、つなぎ目は「${[...p2].at(-1)}」と「${[...q][0]}」。`, head(a)];
+    },
+    view: (d, h, th) => say5(th, "貨車の、つなぎ目を読む。") + `<div class="ts21" role="img" aria-label="連結した貨車">${d.it.map(([p2, q]) => `<svg viewBox="0 0 236 92" width="260" height="101" aria-hidden="true"><path d="M0 87H236" stroke="#8a8274" stroke-width="4"/>${car(p2, 6)}${car(q, 134)}<rect x="96" y="40" width="44" height="17" rx="8" fill="#f0a24a" stroke="#6b4622" stroke-width="2"/></svg>`).join("")}</div>`
+  });
+  var slip2 = (x, y) => [x - 11, x + 11].map((c2) => `<path d="M${c2 - 8} ${y - 8}Q${c2 - 9} ${y - 20} ${c2} ${y - 20}T${c2 + 8} ${y - 8}L${c2 + 7} ${y + 13}Q${c2} ${y + 23} ${c2 - 7} ${y + 13}z" fill="#f6dcb4" stroke="#3a2412" stroke-width="1.6"/><path d="M${c2 - 8} ${y - 8}Q${c2 - 9} ${y - 20} ${c2} ${y - 20}T${c2 + 8} ${y - 8}L${c2 + 8} ${y - 1}Q${c2} ${y - 6} ${c2 - 8} ${y - 1}z" fill="#d2452f" stroke="#3a2412" stroke-width="1.6"/>`).join("");
+  def8("surip21", {
+    look: "玄関の棚",
+    ok: len6(3, 5),
+    // g：名札の字　on：スリッパが棚にあるか
+    gen(a, R, { K: K2 }) {
+      const c2 = [...a], n = 8 - (c2.length < 4 ? 1 : 0), z = fill6(R, K2, c2, n - c2.length);
+      for (let t = 0; t < 40; t++) {
+        const p2 = R.shuffle(seq(n)).slice(0, c2.length).sort((x, y) => x - y);
+        if (p2.every((x, i2) => x === p2[0] + i2)) continue;
+        let i = 0, j = 0;
+        const on3 = seq(n).map((k) => !p2.includes(k)), g = on3.map((o) => o ? z[j++] : c2[i++]);
+        if (g.filter((x, k) => on3[k]).join("") !== a) return { g, on: on3 };
+      }
+      return null;
+    },
+    solve: (d) => [d.g.filter((x, i) => !d.on[i]).join("")],
+    near: (d) => [d.g.filter((x, i) => d.on[i]).join(""), "スリッパを置いたまま、家の中を歩くだろうか。"],
+    hints: (d, a) => ["自分が中へ入るとき、スリッパをどうするか、思いうかべてみる。", `中にいる人は、スリッパをはいている。だから、棚が空いている人が、中にいる。はじめは「${d.g[d.on.indexOf(false)]}」。`, head(a)],
+    view: (d, h, th) => say5(th, "玄関の、スリッパの棚。いま中にいる人の、名札をつなぐと。") + `<svg class="kr21" viewBox="0 0 300 190" role="img" aria-label="スリッパの棚">${`<rect width="300" height="190" rx="6" fill="#efe0c0"/>`}${d.g.map((x, i) => {
+      const X = 42 + i % 4 * 72, Y = i < 4 ? 8 : 100;
+      return `<rect x="${X - 32}" y="${Y}" width="64" height="82" rx="3" fill="#b98a55" stroke="#6b4622" stroke-width="2"/><rect x="${X - 27}" y="${Y + 5}" width="54" height="46" fill="#7a5230"/>${d.on[i] ? slip2(X, Y + 28) : ""}<rect x="${X - 15}" y="${Y + 55}" width="30" height="23" rx="2" fill="#fffdf6" stroke="#6b4622"/><text x="${X}" y="${Y + 73}" text-anchor="middle" font-size="18" font-weight="700" fill="#22262e">${h.esc(x)}</text>`;
+    }).join("")}</svg>`
+  });
+  var COL7 = ["#b5473c", "#3f6fa3", "#5b8a4a", "#8a5aa0", "#c98a2c", "#4f8f95"];
+  var auto = (s, col, w) => `<svg viewBox="0 -12 104 96" width="${w}" height="${Math.round(w * 96 / 104)}" aria-hidden="true"><path d="M0 80H104" stroke="#7f909c" stroke-width="8"/><path d="M8 72V52Q10 46 22 45L32 31H72L83 45Q96 46 97 53V72z" fill="${col}" stroke="#3a332c" stroke-width="2"/><path d="M35 34H50V45H28zM54 34H70L78 45H54z" fill="#d6e6ee" stroke="#3a332c" stroke-width="1.4"/><circle cx="26" cy="72" r="8" fill="#3a332c"/><circle cx="79" cy="72" r="8" fill="#3a332c"/>${s ? `<path d="M29 32V${34 - s * 10}Q31 ${28 - s * 10} 40 ${29 - s * 10}Q52 ${25 - s * 10} 64 ${29 - s * 10}Q73 ${28 - s * 10} 75 ${34 - s * 10}V32z" fill="#fff" stroke="#8fa3b0" stroke-width="1.6"/>` : ""}</svg>`;
+  def8("yuki21", {
+    look: "車の並び",
+    ok: (w, c2) => len6(4, 5)(w, c2) && [...w].reverse().join("") !== w,
+    // s：雪の厚さ（0〜4）。1段ごとに、見てすぐ分かる差をつける
+    gen(a, R) {
+      const c2 = [...a], L2 = c2.length, s = seq(L2).map((i) => L2 - 1 - i);
+      for (let t = 0; t < 40; t++) {
+        const o = R.shuffle(seq(L2)), g = o.map((i) => c2[i]), w = g.join("");
+        if (w !== a && w !== [...a].reverse().join("")) return { g, s: o.map((i) => s[i]), k: R.shuffle(seq(6)).slice(0, L2) };
+      }
+      return null;
+    },
+    solve: (d) => [seq(d.g.length).sort((x, y) => d.s[y] - d.s[x]).map((i) => d.g[i]).join("")],
+    near: (d) => [seq(d.g.length).sort((x, y) => d.s[x] - d.s[y]).map((i) => d.g[i]).join(""), "雪の無い車は、雪が降っているあいだ、ここにいただろうか。"],
+    hints: (d, a) => ["屋根の雪は、止めてあるあいだだけ、積もっていく。", `雪の厚い車ほど、早くから止まっている。雪の無い車は、やんでから来た。はじめに来たのは「${d.g[d.s.indexOf(Math.max(...d.s))]}」。`, head(a)],
+    view: (d, h, th) => say5(th, "雪が、ひと晩じゅう降った朝。車が来た順に。") + `<div class="yk21" role="img" aria-label="雪の朝の車">${d.g.map((x, i) => `<span>${auto(d.s[i], COL7[d.k[i]], 104)}<b>${h.esc(x)}</b></span>`).join("")}</div>`
+  });
+  addAny(`kasa21|重なった絵|重なった絵の紙|二つの絵の、重なった所。|丸く切り抜いた絵が、二枚ずつ重ねてはってある。|3
+kore21|向かい合う二人|二人の絵|二人の言葉を、上から順に。|向かい合って話す二人の絵がある。|3
+kawa21|化けた棚|化けた棚の絵|棚の物が、ひとつずつ化けた。新しく来たのは。|魔法の話の本に、棚の絵が二枚はさんである。|3
+tsuna21|連結した貨車|貨車の絵|貨車の、つなぎ目を読む。|荷物をのせた貨車の絵がある。どれも、二両ずつつないである。|3
+surip21|玄関のスリッパ|スリッパの棚の絵|玄関の、スリッパの棚。いま中にいる人の、名札をつなぐと。|名札の付いた、スリッパの棚の絵がある。|2
+yuki21|雪の朝の駐車場|雪の朝の写真|雪が、ひと晩じゅう降った朝。車が来た順に。|雪の朝に写した、車の写真がある。|2`);
+
   // src/cases/boxfirst.js
   var goalOf = (d) => trace2(d).out;
   function firstWays(d) {
@@ -71794,7 +72049,7 @@ uso20|うそつき兄弟の書きつけ|兄弟の書きつけ|その曜日の下
   function firstSvg(d, S19, esc11) {
     const q = 44, o = 30, L2 = d.W * q + o * 2, st = S19.solved.b1 ? d.ms.map((m) => m.m) : S19.mir || d.m0, cur = { ...d, ms: d.ms.map((m, i) => ({ ...m, m: st[i] })) }, r2 = trace2(cur), goal = goalOf(d), hit4 = r2.out && r2.out.join() === goal.join();
     CUR = { d, S: S19, esc: esc11 };
-    const X = (v) => o + v * q + q / 2, at3 = ([x, y]) => [x < 0 ? o - 12 : x >= d.W ? L2 - o + 12 : X(x), y < 0 ? o - 12 : y >= d.W ? L2 - o + 12 : X(y)], P7 = r2.pt.map(at3), [lx, ly] = P7[0], [gx, gy] = at3(goal), line3 = `M${P7.map((p2) => p2.join(" ")).join("L")}`;
+    const X = (v) => o + v * q + q / 2, at4 = ([x, y]) => [x < 0 ? o - 12 : x >= d.W ? L2 - o + 12 : X(x), y < 0 ? o - 12 : y >= d.W ? L2 - o + 12 : X(y)], P7 = r2.pt.map(at4), [lx, ly] = P7[0], [gx, gy] = at4(goal), line3 = `M${P7.map((p2) => p2.join(" ")).join("L")}`;
     return `<svg class="cs-svg eng fst${hit4 ? " hit" : ""}" viewBox="0 0 ${L2} ${L2}" width="${L2}" height="${L2}" role="group" aria-label="字の盤と鏡${hit4 ? "。光が錠に届いている" : ""}"><rect width="${L2}" height="${L2}" rx="12" fill="#5b3d26"/><rect x="${o}" y="${o}" width="${d.W * q}" height="${d.W * q}" fill="#f4e8cc"/>` + d.g.map((c2, i) => `<rect x="${o + i % d.W * q}" y="${o + Math.floor(i / d.W) * q}" width="${q}" height="${q}" fill="none" stroke="#c9b48a"/>`).join("") + `<path d="${line3}" fill="none" stroke="#ffb300" stroke-width="11" stroke-linejoin="round" opacity=".38"/><path class="ray" d="${line3}" fill="none" stroke="#e88a00" stroke-width="3.5" stroke-linejoin="round"/>` + cur.ms.map((m) => {
       const x = X(m.c % d.W), y = X(Math.floor(m.c / d.W)), a = 17, s = m.m ? 1 : -1;
       return `<path d="M${x - a} ${y - a * s}L${x + a} ${y + a * s}" stroke="#1f6fb0" stroke-width="6" stroke-linecap="round"/><path d="M${x - a} ${y - a * s}L${x + a} ${y + a * s}" stroke="#e8f6ff" stroke-width="2" stroke-linecap="round"/>`;
@@ -71822,12 +72077,12 @@ uso20|うそつき兄弟の書きつけ|兄弟の書きつけ|その曜日の下
 
   // src/cases/split.js
   function makeSplit(R, B2, G3, sm, extra2) {
-    const pad3 = R.shuffle(G3.filter((c2) => !B2.includes(c2))).slice(0, extra2), at3 = R.int(0, extra2), low = pad3.slice(0, at3).concat(B2, pad3.slice(at3));
+    const pad3 = R.shuffle(G3.filter((c2) => !B2.includes(c2))).slice(0, extra2), at4 = R.int(0, extra2), low = pad3.slice(0, at4).concat(B2, pad3.slice(at4));
     let st = R.int(0, extra2);
-    if (st === at3) st = (at3 + 1) % (extra2 + 1);
+    if (st === at4) st = (at4 + 1) % (extra2 + 1);
     const a = [], b = [];
     sm.forEach((p2, i) => (i % 2 ? b : a).push(p2.id));
-    return { split: true, up: B2.slice(), low, at: at3, s0: st, paths: [a, b] };
+    return { split: true, up: B2.slice(), low, at: at4, s0: st, paths: [a, b] };
   }
   var readSplit = (d) => [...Array(d.low.length - d.up.length + 1).keys()].filter((k) => d.up.every((c2, i) => d.low[k + i] === c2)).map((k) => d.low.slice(k, k + d.up.length).join(""));
   var sideOf = (G3, id2) => {
@@ -72213,7 +72468,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     const easy = (r2) => lv >= 3 && r2.mech === "note" && !r2.must;
     const need = (x) => NEED.has(MECH[x.mech].sense), pool4 = R.shuffle(Object.values(ANY).filter((x) => x.up <= lv && !(NOT_AT[x.mech] || []).includes(st) && (!need(x) || sense && sense.includes(GRP[MECH[x.mech].sense]))));
     {
-      const w = new Map(pool4.map((x) => [x, R() - (sense && need(x) ? "bf".includes(GRP[MECH[x.mech].sense]) ? 0.6 : 0.25 : sense && /1[5-9]$/.test(x.mech) ? 0.25 : 0) - (x.up === lv ? 0.35 : 0)]));
+      const w = new Map(pool4.map((x) => [x, R() - (sense && need(x) ? "bf".includes(GRP[MECH[x.mech].sense]) ? 0.6 : 0.25 : sense && /1[5-9]$/.test(x.mech) ? 0.25 : 0) - (/21$/.test(x.mech) ? 0.5 : 0) - (x.up === lv ? 0.35 : 0)]));
       pool4.sort((a, b) => w.get(a) - w.get(b));
     }
     const out2 = rooms.map((r2) => {
@@ -72297,16 +72552,16 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
           const k = R.int(0, 4), up2 = R() < 0.5;
           for (let i = 0; i < 5; i++) g[k * 5 + i] = up2 ? i + 1 : 5 - i;
         }
-        const by = {};
+        const by2 = {};
         R.shuffle([0, 1, 2, 3].flatMap((s) => [...Array(N12).keys()].map((k) => [s, k]))).forEach((p2) => {
           var _a2;
-          (by[_a2 = seeN(lineOf(g, p2))] || (by[_a2] = [])).push(p2);
+          (by2[_a2 = seeN(lineOf(g, p2))] || (by2[_a2] = [])).push(p2);
         });
-        const ns = R.shuffle(Object.keys(by).map(Number)).slice(0, a.length).sort((x, y) => x - y);
+        const ns = R.shuffle(Object.keys(by2).map(Number)).slice(0, a.length).sort((x, y) => x - y);
         if (ns.length < a.length) continue;
-        const at3 = ns.map((n, i) => ({ p: by[n][0], c: a[i] }));
-        if (new Set(at3.map((x) => x.p[0])).size < 2 || at3.some((x, i) => at3.some((y, j) => i < j && x.p[0] === y.p[0] && Math.abs(x.p[1] - y.p[1]) < 1))) continue;
-        return { g, at: R.shuffle(at3) };
+        const at4 = ns.map((n, i) => ({ p: by2[n][0], c: a[i] }));
+        if (new Set(at4.map((x) => x.p[0])).size < 2 || at4.some((x, i) => at4.some((y, j) => i < j && x.p[0] === y.p[0] && Math.abs(x.p[1] - y.p[1]) < 1))) continue;
+        return { g, at: R.shuffle(at4) };
       }
       return null;
     },
@@ -72416,11 +72671,11 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       const { K: K2, dict } = ctx, a = [...ans], pool4 = dict.list.map((e2) => e2.kana).filter((w) => K2.ok(w) && [...w].length >= 3 && [...w].length <= 6 && w !== ans);
       for (let t = 0; t < 120; t++) {
         const cell = {}, tr = [];
-        const walk3 = (w, from, at3) => {
+        const walk3 = (w, from, at4) => {
           const p2 = Array(w.length), use = new Set(Object.keys(cell).map(Number));
-          p2[at3] = from;
+          p2[at4] = from;
           use.add(from);
-          for (const [s, e2, d] of [[at3 + 1, w.length, 1], [at3 - 1, -1, -1]]) for (let k = s; k !== e2; k += d) {
+          for (const [s, e2, d] of [[at4 + 1, w.length, 1], [at4 - 1, -1, -1]]) for (let k = s; k !== e2; k += d) {
             const c2 = R.shuffle(nbr(p2[k - d]).filter((x) => !use.has(x)))[0];
             if (c2 == null) return null;
             p2[k] = c2;
@@ -72498,11 +72753,11 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     far: "scene",
     ok: len7(3, 6),
     gen(ans, R, { K: K2 }) {
-      const a = [...ans], u2 = [...new Set(a)], at3 = R.shuffle([...Array(SPOTN).keys()]), dc = fill7(R, K2, a, SPOTN - u2.length), ls = Array(SPOTN);
+      const a = [...ans], u2 = [...new Set(a)], at4 = R.shuffle([...Array(SPOTN).keys()]), dc = fill7(R, K2, a, SPOTN - u2.length), ls = Array(SPOTN);
       u2.concat(dc).forEach((c2, i) => {
-        ls[at3[i]] = c2;
+        ls[at4[i]] = c2;
       });
-      return { ls, pick: a.map((c2) => at3[u2.indexOf(c2)]) };
+      return { ls, pick: a.map((c2) => at4[u2.indexOf(c2)]) };
     },
     solve: (d) => [d.pick.map((i) => d.ls[i]).join("")],
     hints: (d, ans) => ["写っているのは、この部屋ではない。けれど、どこかで見た覚えがある。", "入口か、人のいる場所の景色をよく見る。字を書いた小さな札が、あちこちに貼ってある。切れはしと同じ所の字を、左から順に読む。", head(ans)],
@@ -72551,19 +72806,19 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     gen(ans, R, { K: K2 }) {
       const a = [...ans], o = R.pick(ORD3[a.length]), [dx, dy] = mv2(o);
       for (let t = 0; t < 80; t++) {
-        const at3 = R.shuffle([...Array(HW2 * HH).keys()].filter((i) => {
+        const at4 = R.shuffle([...Array(HW2 * HH).keys()].filter((i) => {
           const x = i % HW2 + dx, y = Math.floor(i / HW2) + dy;
           return x >= 0 && x < HW2 && y >= 0 && y < HH;
-        })).slice(0, a.length), to = at3.map((i) => i + dx + dy * HW2);
-        if (new Set(at3.concat(to)).size < a.length * 2) continue;
+        })).slice(0, a.length), to = at4.map((i) => i + dx + dy * HW2);
+        if (new Set(at4.concat(to)).size < a.length * 2) continue;
         const dc = R.shuffle(K2.G.slice(0, 45)), g = [...Array(HW2 * HH).keys()].map((i) => dc[i]);
-        at3.forEach((i, k) => {
+        at4.forEach((i, k) => {
           g[i] = [...o][k];
         });
         to.forEach((i, k) => {
           g[i] = a[k];
         });
-        return { g, at: at3 };
+        return { g, at: at4 };
       }
       return null;
     },
@@ -72590,16 +72845,16 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     gen(ans, R, { K: K2 }) {
       const a = [...ans], o = R.pick(ORDL[a.length]), m = mvl(o);
       for (let t = 0; t < 200; t++) {
-        const at3 = R.shuffle([...Array(LN2).keys()].filter((i) => i + m >= 0 && i + m < LN2)).slice(0, a.length).sort((x, y) => x - y), to = at3.map((i) => i + m);
-        if (new Set(at3.concat(to)).size < a.length * 2 || to.some((x, i) => i && x === to[i - 1] + 1)) continue;
+        const at4 = R.shuffle([...Array(LN2).keys()].filter((i) => i + m >= 0 && i + m < LN2)).slice(0, a.length).sort((x, y) => x - y), to = at4.map((i) => i + m);
+        if (new Set(at4.concat(to)).size < a.length * 2 || to.some((x, i) => i && x === to[i - 1] + 1)) continue;
         const dc = R.shuffle(K2.G.slice(0, 45)), g = [...Array(LN2).keys()].map((i) => dc[i % 45]);
-        at3.forEach((i, k) => {
+        at4.forEach((i, k) => {
           g[i] = [...o][k];
         });
         to.forEach((i, k) => {
           g[i] = a[k];
         });
-        return { g, at: at3 };
+        return { g, at: at4 };
       }
       return null;
     },
@@ -72706,6 +72961,30 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     if (AT2[id2]) return `左はしの絵なら、${AT2[id2](KEY3[id2].dec(d.st, d.ms[0]), d.ms[0], d.st)}。`.replace("。。", "。");
     return FIRST[id2] ? FIRST[id2](d, th, ans) : null;
   }
+
+  // src/cases/family.js
+  var FAMILY = {
+    絵の名前を読む: "hanji17 kasa21 kawa21 tsuna21 kore21 receipt price frames mirror shade",
+    見くらべる: "gone vanish photo seatjj nightjj hanga9 spots",
+    時の順: "strata year15 cat17 mount17 tsuki9 note yuki21 candle hours past",
+    大小の順: "scale depth depthjj pend8 jar hourjj strings cave8 echo8 echojj kaza8 gum",
+    重ねて合わせる: "overlay split panes torn pinchkk loop rings slitkk spine stars pleat",
+    折る: "foldin foldkk roll cord14 punch17 book18 popkk",
+    隠れた字を出す: "sora sky glow eyes ghosts mado9 yomi9 neon9 ink lens fog bulb7 lamp monokk sand globe",
+    鏡と水と裏: "pond rain15 water16 cyl16 mirr18 layjj hole19 rev16 flipdeck waterjj pola16",
+    向きと方角: "hands compass gear turn shadow plumb dirs aim spin mapjj wirejj seat lying",
+    道をたどる: "winds geta steps rail amida leap bridge16 tilt forks kite8 tie8 keys kame9 sen9",
+    当てはめる: "plug bulbs drawer hand gojuon bingo8 teeth touchkk tapekk",
+    色で読む: "gems mixgem mix nurie9 ink15 sig15",
+    文で考える: "liar swap yobi20 uso20 kane20 mushi20 hakari20 kawa20",
+    残りから推理: "jan15 left18 dice8 dice14 vend15 boat8 knot16 skyline kage19 mag18",
+    いるいない: "yado9 surip21 dry17 gift16",
+    入れた順と取る順: "train17 sushi18",
+    書き方を疑う: "hasty hastyl micro wide selkk copykk nails warmkk radio doll",
+    動かして聞く: "daruma tabtalk claps buzzkk safekk rattle reel bug8",
+    からくり箱: "yose14 rod14 innerjj"
+  };
+  var FAM = Object.fromEntries(Object.entries(FAMILY).flatMap(([k, v]) => v.split(" ").map((m) => [m, "系統：" + k])));
 
   // src/cases/hard.js
   var HARD = {
@@ -72871,9 +73150,9 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         if (k === [...U2].length) return true;
         for (const p2 of R.shuffle(sm)) {
           if (st.some((s) => s.c === p2.cell)) continue;
-          const at3 = R.shuffle([...p2.answer].map((c2, i) => c2 === [...U2][k] ? i + 1 : 0).filter(Boolean))[0];
-          if (!at3) continue;
-          st.push({ c: p2.cell, k: at3 });
+          const at4 = R.shuffle([...p2.answer].map((c2, i) => c2 === [...U2][k] ? i + 1 : 0).filter(Boolean))[0];
+          if (!at4) continue;
+          st.push({ c: p2.cell, k: at4 });
           if (go(k + 1)) return true;
           st.pop();
         }
@@ -72911,23 +73190,23 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
   };
   function innerSvg(g) {
     const { map, inner } = g, S19 = 46, G3 = 20, P7 = 12, q = inner.q || 0;
-    const at3 = (c2) => {
+    const at4 = (c2) => {
       const x = map.cells[c2], [r2, k] = q === 1 ? [x.c, map.H - 1 - x.r] : q === 2 ? [map.H - 1 - x.r, map.W - 1 - x.c] : q === 3 ? [map.W - 1 - x.c, x.r] : [x.r, x.c];
       return [P7 + k * (S19 + G3) + S19 / 2, P7 + r2 * (S19 + G3) + S19 / 2];
     };
     const bb = [0, 1].map((k) => {
-      const v = map.cells.map((x) => at3(x.i)[k]);
+      const v = map.cells.map((x) => at4(x.i)[k]);
       return [Math.min(...v) - S19 / 2 - P7, Math.max(...v) + S19 / 2 + P7];
-    }), [bx, by] = bb.map((v) => v[0]), [bw, bh] = bb.map((v) => v[1] - v[0]);
+    }), [bx, by2] = bb.map((v) => v[0]), [bw, bh] = bb.map((v) => v[1] - v[0]);
     const o = map.cells.map((x) => {
-      const [cx, cy] = at3(x.i);
+      const [cx, cy] = at4(x.i);
       return `<rect x="${cx - S19 / 2}" y="${cy - S19 / 2}" width="${S19}" height="${S19}" rx="9" fill="#e9dfc8" stroke="#8a7657" stroke-width="2"/>`;
     });
     if (q) {
-      const [cx, cy] = at3(0);
+      const [cx, cy] = at4(0);
       o.push(`<path d="M${cx - 9} ${cy + 13}V${cy - 3}a9 9 0 0 1 18 0V${cy + 13}zM${cx} ${cy - 12}V${cy + 13}" fill="none" stroke="#5d4a30" stroke-width="2.6"/>`);
     }
-    const f14 = (v) => v.toFixed(1), stops2 = inner.st.map((s) => at3(s.c)), used = [];
+    const f14 = (v) => v.toFixed(1), stops2 = inner.st.map((s) => at4(s.c)), used = [];
     inner.st.forEach((s, i) => {
       if (!i) return;
       const [ax, ay] = stops2[i - 1], [zx, zy] = stops2[i], dx = zx - ax, dy = zy - ay, l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l;
@@ -72939,12 +73218,12 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         });
         let bad = Math.abs(bend2) * 0.05;
         pts.forEach(([x, y], k) => {
-          if (x < bx + 5 || y < by + 5 || x > bx + bw - 5 || y > by + bh - 5) bad += 50;
+          if (x < bx + 5 || y < by2 + 5 || x > bx + bw - 5 || y > by2 + bh - 5) bad += 50;
           stops2.forEach(([cx, cy], n) => {
             if (n !== i && n !== i - 1 && Math.hypot(x - cx, y - cy) < 19) bad += 20;
           });
           map.cells.forEach((c2) => {
-            const [cx, cy] = at3(c2.i);
+            const [cx, cy] = at4(c2.i);
             if (!stops2.some((q2) => q2[0] === cx && q2[1] === cy) && Math.abs(x - cx) < S19 / 2 && Math.abs(y - cy) < S19 / 2) bad += 1;
           });
           if (used.some(([a, b]) => Math.hypot(x - a, y - b) < 7)) bad += k < 3 || k > 17 ? 4 : 1.5;
@@ -72956,12 +73235,12 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
     });
     const PIP2 = { 1: [[0, 0]], 2: [[-6, 0], [6, 0]], 3: [[-7, 5], [7, 5], [0, -6]], 4: [[-6, -6], [6, -6], [-6, 6], [6, 6]], 5: [[-7, -7], [7, -7], [-7, 7], [7, 7], [0, 0]], 6: [[-6, -9], [6, -9], [-6, 0], [6, 0], [-6, 9], [6, 9]] };
     inner.st.forEach((s, i) => {
-      const [cx, cy] = at3(s.c);
+      const [cx, cy] = at4(s.c);
       if (!i) o.push(`<circle cx="${cx}" cy="${cy}" r="${s.n ? 20.5 : 17}" fill="none" stroke="#9a3b24" stroke-width="2.5"/>`);
       if (s.n) for (let j = 0; j < s.n; j++) o.push(`<rect x="${(cx + (j - s.n / 2) * 6.6 + 0.6).toFixed(1)}" y="${cy - 3.6}" width="5.4" height="7.2" fill="${j === s.k - 1 ? "#2b1d12" : "#fffaf0"}" stroke="#2b1d12" stroke-width="1.1"/>`);
       else PIP2[s.k].forEach(([x, y]) => o.push(`<circle cx="${cx + x}" cy="${cy + y}" r="${s.b ? 3.7 : 4.4}" fill="${s.b ? "#fffaf0" : "#2b1d12"}" stroke="#2b1d12" stroke-width="${s.b ? 1.7 : 0}"/>`));
     });
-    return `<svg class="cs-svg inner${bw > bh ? " wide" : bh > bw * 2 ? " tall" : ""}" viewBox="${bx} ${by} ${bw} ${bh}" width="${bw}" height="${bh}" role="img" aria-label="四角のならびの上に、矢印の道と、${inner.kind === "slot" ? "小さなマスの列" : inner.kind === "ring" ? "黒い点と白い点" : "点"}が彫ってある${q ? "。門の印がひとつ" : ""}">${o.join("")}</svg>`;
+    return `<svg class="cs-svg inner${bw > bh ? " wide" : bh > bw * 2 ? " tall" : ""}" viewBox="${bx} ${by2} ${bw} ${bh}" width="${bw}" height="${bh}" role="img" aria-label="四角のならびの上に、矢印の道と、${inner.kind === "slot" ? "小さなマスの列" : inner.kind === "ring" ? "黒い点と白い点" : "点"}が彫ってある${q ? "。門の印がひとつ" : ""}">${o.join("")}</svg>`;
   }
 
   // src/cases/museum.js
@@ -74957,7 +75236,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
         who: "観測の隊長",
         talk: "破れた星図が、部屋じゅうに浮いていてね。つなげば、また読めるはずなんだ。",
         after: "最初の朝は、だれも口をきかなかった。緊張していてね。今とは大ちがいさ。",
-        words: "ほしのな そらのなか くもま そらのした とおいまち ほしのいと まるいかお たかい くものうえ いつも とおいくに ひかる あおいうみ まんてん のりもの ひかりのわ まつのは ほしのよ たいよう よるのはれ よるのほし"
+        words: "ほしのな そらのなか くもま そらのした とおいまち ほしのいと まるいかお たかい くものうえ いつも とおいくに ひかる あおいうみ まんてん のりもの ひかりのわ まつのは ほしのよ たいよう よるのほし"
       }
     ],
     prologue: ["宇宙ステーションには、一日に十六回も朝が来る。今日は、十六回目の朝をみんなで祝う日だ。", "ところが、船長がお祝いの箱を開けられない。ふたには「窓から見えるものを、{len}文字で」と書いてある。", "あちこちの部屋に、番号のかすれた朝の札が残っている。集めて、手帳にはさんでいこう。"],
@@ -77623,7 +77902,8 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
   var SAME = { 夜にする: "glow eyes sky ghosts", 映ると逆: "mirror pond rain15 water16 fog", 立つ向き: "wirejj bridge16", 残った跡: "steps gift16 dry17", 写真の時期: "cat17 mount17", 次にすること: "hasty hastyl", 混ぜる色: "mix mixgem", 折ってつなぐ: "foldin foldkk", 箱に折る: "roll cord14", 音の返り: "echo8 cave8 echojj", 手前から: "depth depthjj", 目をはなす: "vanish daruma", すべって止まる: "tilt seat13", さいころ: "dice8 dice14", 裏から見る: "layjj hole19" };
   var TRICK = Object.fromEntries(Object.entries(SAME).flatMap(([k, v]) => v.split(" ").map((m) => [m, "同じ気づき：" + k])));
   var trickOf = (m) => TRICK[m] || (MECH[m] && MECH[m].kin ? trickOf(MECH[m].kin) : null);
-  var groupsOf = (m) => [lookOf(m), trickOf(m)].filter(Boolean);
+  var famOf = (m) => FAM[m] || (MECH[m] && MECH[m].kin ? famOf(MECH[m].kin) : null);
+  var groupsOf = (m) => [lookOf(m), trickOf(m), famOf(m)].filter(Boolean);
   var LV3 = { intro: 1, easy: 2, normal: 3, hard: 4, master: 5 };
   var WAYS = ["base", "route", "free", "engine", "who", "loop", "first", "split"];
   var wayOf = (seed) => createRng(seed + ":way").pick(WAYS);
@@ -77877,9 +78157,9 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       if (got.size !== g.puzzles.length) err.push("開かない部屋がある");
     }
     if (g.map) {
-      const at3 = {}, adj = {}, done3 = /* @__PURE__ */ new Set(), see = /* @__PURE__ */ new Set([0]);
+      const at4 = {}, adj = {}, done3 = /* @__PURE__ */ new Set(), see = /* @__PURE__ */ new Set([0]);
       g.map.cells.forEach((c2) => {
-        at3[c2.i] = c2.pid && g.puzzles.find((p2) => p2.id === c2.pid);
+        at4[c2.i] = c2.pid && g.puzzles.find((p2) => p2.id === c2.pid);
         adj[c2.i] = [];
       });
       g.map.edges.forEach(([a, b]) => {
@@ -77889,9 +78169,9 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       let more = true;
       while (more) {
         more = false;
-        for (const x of [...see]) for (const y of adj[x]) if (!see.has(y) && (!at3[y] || (at3[y].lock || []).every((k) => done3.has(k)))) {
+        for (const x of [...see]) for (const y of adj[x]) if (!see.has(y) && (!at4[y] || (at4[y].lock || []).every((k) => done3.has(k)))) {
           see.add(y);
-          if (at3[y]) done3.add(at3[y].id);
+          if (at4[y]) done3.add(at4[y].id);
           more = true;
         }
       }
@@ -78157,12 +78437,12 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       const t = d || G3.puzzles.find((q) => q.lock && q.lock.includes(p2.id));
       items[p2.id] = { ...items[p2.id], name: `${to}の鍵`, mark: "🔑", to, set: t ? t.lock.slice() : [p2.id] };
     });
-    const at3 = {};
+    const at4 = {};
     const room2 = {};
     G3.map.cells.forEach((c2) => {
       if (!c2.pid) return;
       const p2 = G3.puzzles.find((q) => q.id === c2.pid);
-      at3[c2.i] = p2;
+      at4[c2.i] = p2;
       const f2 = R.shuffle(ST2.furn || FURN).slice(0, 3);
       const list = [G3.case ? { k: "thing", name: p2.room.thing, ic: area3[c2.i].icon, art: area3[c2.i].art, area: true, floor: true, role: "puzzle" } : { ...f2[0], role: "puzzle" }];
       if (p2.tier !== "big" && !G3.chase && G3.way !== "engine" && !NOKEY(G3)) list.push({ ...SAFE, role: "safe" });
@@ -78183,7 +78463,7 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
       adj[a].push(b);
       adj[b].push(a);
     });
-    const w = { st: ST2.id, items, area: area3, at: at3, room: room2, adj };
+    const w = { st: ST2.id, items, area: area3, at: at4, room: room2, adj };
     Object.defineProperty(G3, "_world", { value: w, configurable: true, enumerable: false });
     return w;
   }
@@ -78667,8 +78947,8 @@ magazines|frames|雑誌の切り抜き|雑誌の切り抜き|切り抜きが並�
   var cut = (s, max) => {
     const c2 = [...s];
     if (c2.length <= max) return [s];
-    const at3 = c2.map((x, i) => i + 1).filter((i) => /[、」　]/.test(c2[i - 1]) && !/[、。」！？]/.test(c2[i] || "。") && !(c2[i - 1] === "」" && /[ぁ-ん]/.test(c2[i])) && i >= 6 && c2.length - i >= 6).sort((a, b) => Math.abs(a - c2.length / 2) - Math.abs(b - c2.length / 2))[0];
-    return at3 ? [...cut(c2.slice(0, at3).join("").trim(), max), ...cut(c2.slice(at3).join("").trim(), max)] : [s];
+    const at4 = c2.map((x, i) => i + 1).filter((i) => /[、」　]/.test(c2[i - 1]) && !/[、。」！？]/.test(c2[i] || "。") && !(c2[i - 1] === "」" && /[ぁ-ん]/.test(c2[i])) && i >= 6 && c2.length - i >= 6).sort((a, b) => Math.abs(a - c2.length / 2) - Math.abs(b - c2.length / 2))[0];
+    return at4 ? [...cut(c2.slice(0, at4).join("").trim(), max), ...cut(c2.slice(at4).join("").trim(), max)] : [s];
   };
   function lines3(t, who, max = 32) {
     const out2 = [];
@@ -79253,7 +79533,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
     initAI(() => {
       if (A3.S && A3.G && !A3.S.result && root2.querySelector(".game")) render();
     });
-    function cover() {
+    function cover2() {
       if (A3.S && root2.querySelector(".game")) {
         if (doing(A3.S)) {
           keepDrafts();
@@ -79405,7 +79685,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
           const v = conts[+b.dataset.del];
           if (v === sv0) store.set(KEY_SAVE, null);
           else store.set(KEY_SLOTS, slots2().filter((x) => !(x.seed === v.seed && x.start === v.start)));
-          cover();
+          cover2();
         };
       });
       $("bGo").onclick = () => {
@@ -79434,7 +79714,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         const go = () => {
           const ok = META.tryAnswer($("inMeta").value);
           $("metaMsg").textContent = ok ? "正解。次の周回が、もう始まっている。" : "ちがうようだ。";
-          if (ok) setTimeout(cover, 1500);
+          if (ok) setTimeout(cover2, 1500);
         };
         bindLongPress($("bMeta"), 900, go);
         bindConfirm($("bMeta"), $("inMeta"), $("metaMsg"), go);
@@ -79925,7 +80205,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
     }
     function bind() {
       const S19 = A3.S;
-      $("bMenu").onclick = cover;
+      $("bMenu").onclick = cover2;
       bindSnd();
       bindMsg();
       if ($("bBadge")) $("bBadge").onclick = () => say7([{ who: "案内", t: A3.badge }]);
@@ -80169,23 +80449,23 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
           });
           show5();
         }
-        grp.forEach((b, at3) => {
+        grp.forEach((b, at4) => {
           b.onfocus = () => {
             b.select();
             seeNo();
           };
           b.onkeydown = (e2) => {
-            if (e2.key === "Backspace" && !b.value && grp[at3 - 1]) {
+            if (e2.key === "Backspace" && !b.value && grp[at4 - 1]) {
               e2.preventDefault();
-              grp[at3 - 1].focus();
+              grp[at4 - 1].focus();
             } else if (e2.key === "Enter" && !e2.isComposing) {
               e2.preventDefault();
-              (grp[at3 + 1] || b).focus();
+              (grp[at4 + 1] || b).focus();
             }
           };
           const go = () => {
-            const ds = b.value.normalize("NFKC").replace(/[^0-9]/g, "").slice(0, grp.length - at3), nx = grp[at3 + ds.length];
-            if (put2(at3, ds) && ds && b.value && nx) nx.focus();
+            const ds = b.value.normalize("NFKC").replace(/[^0-9]/g, "").slice(0, grp.length - at4), nx = grp[at4 + ds.length];
+            if (put2(at4, ds) && ds && b.value && nx) nx.focus();
           };
           b.oninput = (e2) => {
             if (!e2.isComposing) go();
@@ -80201,9 +80481,9 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
           grp.forEach((e2) => e2.closest(".cs-no").classList.toggle("dup", !!e2.value && vs.filter((v) => v === e2.value).length > 1));
           return vs;
         };
-        digits(grp, (at3, ds) => {
+        digits(grp, (at4, ds) => {
           [...ds || " "].forEach((c2, k) => {
-            grp[at3 + k].value = +c2 >= 1 && +c2 <= grp.length ? c2 : "";
+            grp[at4 + k].value = +c2 >= 1 && +c2 <= grp.length ? c2 : "";
           });
           const vs = mark2();
           if (inp2) inp2.value = vs.every(Boolean) ? vs.join("") : "";
@@ -80222,10 +80502,10 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       const nob = [...root2.querySelectorAll("[data-no]")];
       root2.querySelectorAll(".cs-tix,.cs-tl").forEach((box5) => {
         const grp = [...box5.querySelectorAll("[data-no]")];
-        digits(grp, (at3, ds) => {
-          let x = ds ? "" : putNo(A3, grp[at3].dataset.no, 0);
+        digits(grp, (at4, ds) => {
+          let x = ds ? "" : putNo(A3, grp[at4].dataset.no, 0);
           [...ds].forEach((c2, k) => {
-            if (x !== "ok") x = putNo(A3, grp[at3 + k].dataset.no, +c2);
+            if (x !== "ok") x = putNo(A3, grp[at4 + k].dataset.no, +c2);
           });
           nob.forEach((e2) => {
             const q = noState(A3, e2.dataset.no);
@@ -80632,7 +80912,7 @@ ${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}�
       const txt3 = shareText(good);
       A3.V = null;
       root2.innerHTML = `<div class="game endv fadein"><header class="bar"><div class="tt"><b>${esc10(ST2.title)}</b><span class="st">${name}</span></div><button id="bMenu">表紙</button></header>
-    <main class="stage" id="stage"><section class="pane on" data-pane="end">${good && endView(G3, ST2).html ? `<div class="epic">${endView(G3, ST2).html}${((at3) => at3 ? `<b class="epat">📍 ${esc10(at3)}</b>` : "")(endPlace(G3, ST2))}${endItemHtml(G3, ST2)}${castHtml(ST2, worldOf(G3, ST2).area, ST2.good.map((t) => fill(t, G3, S19.submitted)).join(""))}</div>` : ""}<div class="end win ${good ? "good" : "bad"}"><div class="fit" data-min="0.75"><div class="fitin">
+    <main class="stage" id="stage"><section class="pane on" data-pane="end">${good && endView(G3, ST2).html ? `<div class="epic">${endView(G3, ST2).html}${((at4) => at4 ? `<b class="epat">📍 ${esc10(at4)}</b>` : "")(endPlace(G3, ST2))}${endItemHtml(G3, ST2)}${castHtml(ST2, worldOf(G3, ST2).area, ST2.good.map((t) => fill(t, G3, S19.submitted)).join(""))}</div>` : ""}<div class="end win ${good ? "good" : "bad"}"><div class="fit" data-min="0.75"><div class="fitin">
     <h2>${name}</h2><p class="tag">${good ? "クリア" : open ? `合言葉は「${esc10(key2)}」` : "扉の向こうは、まだ暗い"}</p>
     <div class="story">${(good || open ? ST2.good.filter((t) => G3.hidden || !t.includes("{{false}}")) : G3.case ? falseLines(G3, S19.submitted) : ST2.bad).map((t) => `<p>${esc10(fill(t, G3, key2))}</p>`).join("")}${good && S19.ai && S19.ai.outro ? S19.ai.outro.map((t) => `<p>${esc10(t)}</p>`).join("") : ""}${good && memoLine(memo2()) ? `<p>${esc10(memoLine(memo2()))}</p>` : ""}</div>
     ${good && S19.metaGot ? `<p class="small">物語を1つ解くたびに、文字が1つ残る。今回は「${esc10(S19.metaGot)}」。そろうと、表紙で「周回の謎」になる。</p>` : ""}
@@ -80641,7 +80921,7 @@ ${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}�
     <div class="sharecard"${open ? " hidden" : ""}><button id="bCopy">共有の文をコピー</button><span class="small" id="copyMsg"></span><details class="tblmore"><summary>文を見る</summary><pre id="shareTxt">${esc10(txt3)}</pre></details></div>
     </div></div></div></section></main>
     <footer class="dock"><div class="cmds">${good || open ? "" : `<button class="cmd pri" id="bRetry">解き直す</button>${S19.mode === "solo" && G3.case ? '<button class="cmd" data-reveal>答え合わせ</button>' : ""}`}<button class="cmd${good || open ? " pri" : ""}" id="bNew2">新しいゲーム</button></div></footer></div>`;
-      $("bMenu").onclick = cover;
+      $("bMenu").onclick = cover2;
       $("bNew2").onclick = () => pickStart(S19.d, (d) => {
         if (!good && !open) record(false);
         beginSoon({ seed: newSeedString(), auto: true, mode: S19.mode, n: S19.n, p: S19.p, d, k: S19.k, f: S19.f, env: S19.mode === "solo" ? { ...S19.env, sense: envNow().sense } : S19.env });
@@ -80927,7 +81207,7 @@ ${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}�
           guardBack();
           return;
         }
-        if (root2.querySelector(".game,.endv,.opening")) cover();
+        if (root2.querySelector(".game,.endv,.opening")) cover2();
       });
       window.addEventListener("resize", refit2);
       setupTyping(refit2, () => mq("(pointer:coarse)") && mq("(max-width:899px)"));
@@ -80959,10 +81239,10 @@ ${good ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}�
       if (sl && !P0.debug) resume(sl);
       else if (P0.debug || P0.plan || sv2 && sv2.seed === P0.seed) begin(P0, false);
       else {
-        cover();
+        cover2();
         pickStart(P0.d, () => beginSoon(P0), true);
       }
-    } else cover();
+    } else cover2();
     void createRng;
     void ORDER2;
     const pub = () => {
