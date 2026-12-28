@@ -84185,18 +84185,19 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       const l = store.get(KEY_SLOTS, []);
       return Array.isArray(l) ? l.filter((v) => savedOk(v) && doing(v)) : [];
     };
-    function stash() {
+    function stash(remaining2 = slots2()) {
       const v = savedOk(store.get(KEY_SAVE, null));
       if (!doing(v) || !v.introSeen) return;
       if (!v.hiddenAt) v.hiddenAt = Date.now();
-      store.set(KEY_SLOTS, [v, ...slots2().filter((x) => x.bid !== v.bid || !v.bid)].slice(0, 12));
+      store.set(KEY_SLOTS, [v, ...remaining2.filter((x) => x.bid !== v.bid || !v.bid)].slice(0, 12));
       store.set(KEY_SAVE, null);
     }
     function resume(v) {
       const cur = savedOk(store.get(KEY_SAVE, null)), same2 = (x) => x.seed === v.seed && x.start === v.start;
       if (!cur || !same2(cur)) {
-        stash();
-        store.set(KEY_SLOTS, slots2().filter((x) => !same2(x)));
+        const rest = slots2().filter((x) => !same2(x));
+        if (doing(cur) && cur.introSeen) stash(rest);
+        else store.set(KEY_SLOTS, rest);
       }
       A3.S = v;
       if (v.hiddenAt) {
@@ -84459,7 +84460,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
     <h1>くりかえしの<br>謎解き帖</h1>
     <p>めくるたび、ちがう謎。</p></div>
     <div class="win menu" role="menu">
-      <button id="bCafe" role="menuitem">物語を選ぶ　短編と十五話</button><button class="pri" id="bNew" role="menuitem">新しく始める</button>${conts.length ? `<button id="bCont" role="menuitem">つづきから${conts.length > 1 ? `<span class="cnt">${conts.length}</span>` : ""}</button>` : ""}
+      <button id="bCafe" role="menuitem">物語を選ぶ　短編と十五話</button><button class="pri" id="bNew" role="menuitem">新しく始める</button>${conts.length ? `<button id="bCont" role="menuitem">つづきから${conts.length > 1 ? `　${conts.length}件から選ぶ` : ""}</button>` : ""}
       <button data-sheet="opt" role="menuitem">遊び方をえらぶ</button>
       <button data-sheet="set" role="menuitem">設定</button>
       ${hist.length ? '<button data-sheet="hist" role="menuitem">これまでの記録</button>' : ""}
@@ -84478,7 +84479,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       <button class="pri wide" id="bGo">はじめる</button>
       <p class="small soft" id="fMany" hidden>種と人数はみんな同じ、番号だけ別々に。</p>`)}
     ${sheet2("set", "設定", `<div class="tabs" role="tablist">${TABS.map(([k, t], i) => `<button role="tab" data-tab="${k}" aria-selected="${i === 0}">${t}</button>`).join("")}</div>${TABS.map(([k, , b], i) => `<div class="tabp" data-tabp="${k}"${i ? " hidden" : ""}>${b}</div>`).join("")}`)}
-    ${conts.length > 1 ? sheet2("cont", "つづきから", `<div class="conts">${conts.map((v, i) => `<div><button type="button" data-cont="${i}"><b>${esc10(v.ti || (stages.find((s) => s.id === v.storyId) || {}).title || "物語")}</b><small>${DIFF_NAME[v.d] || ""}　謎 ${Object.keys(v.solved).length}${v.all ? "/" + v.all : ""}　⏰${fmt(Math.max(0, (v.paused || v.hiddenAt || Date.now()) - v.start))}</small></button><button type="button" class="del" data-del="${i}" aria-label="消す">✕</button></div>`).join("")}</div>`) : ""}
+    ${conts.length > 1 ? sheet2("cont", "つづきから", `<div class="conts">${conts.map((v, i) => `<div><button type="button" data-cont="${i}"><b>${esc10(v.ti || (stages.find((s) => s.id === v.storyId) || {}).title || "物語")}</b><small>${DIFF_NAME[v.d] || ""}　謎 ${Object.keys(v.solved).length}${v.all ? "/" + v.all : ""}　⏰${fmt(Math.max(0, (v.paused || v.hiddenAt || Date.now()) - v.start))}<br>種　${esc10(v.seed)}</small></button><button type="button" class="del" data-del="${i}" aria-label="消す">✕</button></div>`).join("")}</div>`) : ""}
     ${hist.length ? sheet2("hist", "これまでの記録", `<div class="hist">${hist.map((h) => `<p>${esc10(h.date)}　${esc10(h.title)}　${h.cleared ? "クリア" : h.open ? "答え合わせ" : "失敗"}<br><span class="small">${fmt(h.ms)}・ヒント${h.hints}・偽の結末${h.fails || 0}</span></p>`).join("")}</div>`) : ""}`;
       let opener = null;
       const openSheet = (id2) => {
@@ -84557,7 +84558,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       });
       $("bNew").onclick = () => pickStart(diffOf(store.get(KEY_DIFF, "normal")), (d) => beginSoon({ seed: newSeedString(), auto: true, mode: "solo", n: 1, p: 1, d, k: false, f: "", env: envNow() }));
       if ($("bCont")) {
-        if (conts.length > 1) $("bCont").dataset.sheet = "cont";
+        if (conts.length > 1) $("bCont").onclick = () => openSheet("cont");
         else $("bCont").onclick = () => resume(conts[0]);
       }
       root2.querySelectorAll("[data-cont]").forEach((b) => {
