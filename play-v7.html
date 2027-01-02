@@ -88416,6 +88416,7 @@ aquarium|touchpool|ame29|水辺の実験|水しぶきの図|ひさしの下で�
   }
   function narrativeFinalKnown(A){
     const G=A.G,S=A.S;
+    if(S.mode&&S.mode!=="solo")return true;
     if(!narrativeFor(G)||G.chase||S.loop||S.tour||S.solved?.b1||S.read?.b1)return true;
     if(!G.puzzles.some(q=>q.id==="b1"))return true;
     if(pilotIsShip(G)||G.pilot?.kind==="carry")return false;
@@ -97095,8 +97096,24 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       if (c2 && !sameRun(c2, S20) && !keep3(c2)) return;
       if (put3(KEY_SAVE, S20) && slots2().some((x) => sameRun(x, S20))) put3(KEY_SLOTS, slots2().filter((x) => !sameRun(x, S20)));
     }
+    function progressOf(G,S) {
+      const main=G.puzzles||[],depth=S.mode==="solo"?G.depth||[]:[];
+      const mainDone=main.filter(p=>!!S.solved?.[p.id]||!!(p.noans&&S.read?.[p.id])).length;
+      const depthDone=depth.filter(p=>!!S.depthDone?.[p.id]).length;
+      return {v:1,mainDone,mainTotal:main.length,depthDone,depthTotal:depth.length};
+    }
+    function progressText(v){
+      const z=v.progress;
+      if(z?.v===1&&[z.mainTotal,z.depthTotal,z.mainDone,z.depthDone].every(Number.isInteger)&&z.mainDone>=0&&z.mainDone<=z.mainTotal&&z.depthDone>=0&&z.depthDone<=z.depthTotal)
+        return "謎 "+(z.mainDone+z.depthDone)+"/"+(z.mainTotal+z.depthTotal);
+      const n=Object.values(v.solved||{}).filter(Boolean).length,m=v.mode==="solo"?Object.values(v.depthDone||{}).filter(Boolean).length:0;
+      return "基本謎 "+n+(v.all?"/"+v.all:"")+(m?"・追加調査 "+m+"件済":"");
+    }
     function save() {
-      if (A5.S) saveRun(A5.S);
+      if (A5.S) {
+        if(A5.G&&A5.S.bid&&A5.progressBid===A5.S.bid)A5.S.progress=progressOf(A5.G,A5.S);
+        saveRun(A5.S);
+      }
       window.claude?.hot?.snapshot?.(() => A5.S);
     }
     const hintTotal = () => Object.values(A5.S.hint).reduce((a, b) => a + b, 0) + A5.S.finalHint;
@@ -97320,7 +97337,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
         let h = 5381;
         for (const c2 of sg) h = (h * 33 ^ c2.charCodeAt(0)) >>> 0;
         A5.renew = !!(S20.sig && S20.sig !== h && Object.keys(S20.solved || {}).length);
-        if (S20.sig && S20.sig !== h) Object.assign(S20, { solved: {}, nos: {}, nosOk: false, hint: {}, tries: {}, wrong: 0, fails: 0, finalHint: 0, pins: [], met: {}, detour: [], used: {}, taken: {}, look: {}, talk: {}, loop: 0, again: [], mir: null, slip: null, sus: null, seen: null, pos: null, sel: null, first: null, lens: {}, stuck: 0, read: {}, wet: [], tour: 0, tp: [], ts: null, tm: "", kt: {}, pilotDial: null, pilotPass: null, pilotFeedback: "", pilotCargo: [], pilotCargoFeedback: "", pilotCargoOpen:false,pilotCargoSeen:{},pilotCargoSelected:[],pilotCargoLatched:false,pilotRopeLength:1,pilotDoorAction:null,pilotTourIntroDone:false,pilotChain:[],pilotChainOpen:false,pilotChainEntranceOpen:false,pilotDoorResult:null,pilotChainSeen:{},pilotChainItem:null,pilotChainTarget:null,pilotChainVerb:"",pilotChainMsg:"",pilotChainMsgs:{}, narrativeLog:[], result: null, end: 0, view: "page", late: false, start: Date.now() });
+        if (S20.sig && S20.sig !== h) Object.assign(S20, { solved: {}, nos: {}, nosOk: false, hint: {}, tries: {}, wrong: 0, fails: 0, finalHint: 0, pins: [], met: {}, detour: [], used: {}, taken: {}, look: {}, talk: {}, loop: 0, again: [], mir: null, slip: null, sus: null, seen: null, pos: null, sel: null, first: null, lens: {}, stuck: 0, read: {}, wet: [], tour: 0, tp: [], ts: null, tm: "", kt: {}, depthDone:{},depthDraft:{},depthChoices:{},depthMarks:{},depthFault:{},depthView:"",progress:null, pilotDial: null, pilotPass: null, pilotFeedback: "", pilotCargo: [], pilotCargoFeedback: "", pilotCargoOpen:false,pilotCargoSeen:{},pilotCargoSelected:[],pilotCargoLatched:false,pilotRopeLength:1,pilotDoorAction:null,pilotTourIntroDone:false,pilotChain:[],pilotChainOpen:false,pilotChainEntranceOpen:false,pilotDoorResult:null,pilotChainSeen:{},pilotChainItem:null,pilotChainTarget:null,pilotChainVerb:"",pilotChainMsg:"",pilotChainMsgs:{}, narrativeLog:[], result: null, end: 0, view: "page", late: false, start: Date.now() });
         S20.sig = h;
         S20.way = A5.G.way || "";
         if (A5.G.chase || A5.G.way === "free" || ["loop", "first", "split"].includes(A5.G.way) || A5.G.way === "who") S20.nosOk = true;
@@ -97340,6 +97357,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       S20.tl = A5.G.case ? A5.G.C.tale || "base" : "";
       S20.ti = A5.ST.title;
       S20.all = A5.G.puzzles.length;
+      A5.progressBid=S20.bid;S20.progress=progressOf(A5.G,S20);
       if (S20.plan && S20.plan.title) A5.ST.title = S20.plan.title;
       A5.ST.prologue = (A5.renew ? ["この回の謎は、新しく書き直されました。はじめのページから、もう一度どうぞ。"] : []).concat(S20.plan && S20.plan.intro ? S20.plan.intro : []).concat(A5.ST.prologue).map((t) => fill7(t, A5.G));
       document.body.dataset.theme = A5.ST.id;
@@ -97440,9 +97458,9 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       <label class="chk"><input type="checkbox" id="fK"> 知識の謎もまぜる</label>
       <p class="small soft" id="fEnv">${esc10(ENV_NAME(envNow()))}</p>
       <button class="pri wide" id="bGo">はじめる</button>
-      <p class="small soft" id="fMany" hidden>種と人数はみんな同じ、番号だけ別々に。</p>`)}
+      <p class="small soft" id="fMany" hidden>種と人数はみんな同じ、番号だけ別々に。追加調査はひとり用。</p>`)}
     ${sheet3("set", "設定", `<div class="tabs" role="tablist">${TABS.map(([k, t], i) => `<button role="tab" data-tab="${k}" aria-selected="${i === 0}">${t}</button>`).join("")}</div>${TABS.map(([k, , b], i) => `<div class="tabp" data-tabp="${k}"${i ? " hidden" : ""}>${b}</div>`).join("")}`)}
-    ${conts.length > 1 ? sheet3("cont", "つづきから", `<div class="conts">${conts.map((v, i) => `<div><button type="button" data-cont="${i}"><b>${esc10(v.ti || (stages.find((s) => s.id === v.storyId) || {}).title || "物語")}</b><small>${DIFF_NAME[v.d] || ""}　謎 ${Object.keys(v.solved).length}${v.all ? "/" + v.all : ""}　⏰${fmt(Math.max(0, (v.paused || v.hiddenAt || Date.now()) - v.start))}</small></button><button type="button" class="del" data-del="${i}" aria-label="消す">✕</button></div>`).join("")}</div>`) : ""}
+    ${conts.length > 1 ? sheet3("cont", "つづきから", `<div class="conts">${conts.map((v, i) => `<div><button type="button" data-cont="${i}"><b>${esc10(v.ti || (stages.find((s) => s.id === v.storyId) || {}).title || "物語")}</b><small>${DIFF_NAME[v.d] || ""}　${progressText(v)}　⏰${fmt(Math.max(0, (v.paused || v.hiddenAt || Date.now()) - v.start))}</small></button><button type="button" class="del" data-del="${i}" aria-label="消す">✕</button></div>`).join("")}</div>`) : ""}
     ${hist.length ? sheet3("hist", "これまでの記録", `<div class="hist">${hist.map((h) => `<p>${esc10(h.date)}　${esc10(h.title)}　${h.cleared ? "クリア" : h.open ? "答え合わせ" : "失敗"}<br><span class="small">${fmt(h.ms)}・ヒント${h.hints}・不正解${h.fails || 0}回</span></p>`).join("")}</div>`) : ""}`;
       let opener = null;
       const openSheet = (id2) => {
@@ -98909,7 +98927,7 @@ ${hints.length ? hints.map((h) => `・「${h.title}」について：${h.text.jo
       const en = S20.env && (S20.env.device || S20.env.earphone) ? `（環境：${ENV_NAME(S20.env)}）` : "";
       return `くりかえしの謎解き帖「${A5.ST.title}」
 ${good2 ? "クリア" : "扉の向こうは、まだ暗い"}　時間 ${fmt(ms)}　ヒント ${hintTotal()}${["hard", "master"].includes(S20.d) ? `　不正解 ${missOf(S20)}回` : ""}
-${S20.mode === "coop" ? "同じ謎を、みんなで" : "同じ謎で勝負"}：種「${S20.seed}」（${DIFF_NAME[S20.d] || DIFF_NAME.normal}）${S20.k ? "（知識あり）" : ""}${S20.f ? "（構成：" + FLOW_NAME[S20.f] + "）" : ""}${en}${S20.memoT ? "\n（特別な設定の回なので、同じ種でも別の謎になる）" : ""}${url ? "\n" + url : ""}`;
+${S20.mode === "coop" ? "同じ謎を、みんなで" : S20.mode==="solo"&&A5.G.depth?.length?"基本の謎で勝負（追加調査なし・ソロのタイムとは比較不可）":"同じ謎で勝負"}：種「${S20.seed}」（${DIFF_NAME[S20.d] || DIFF_NAME.normal}）${S20.k ? "（知識あり）" : ""}${S20.f ? "（構成：" + FLOW_NAME[S20.f] + "）" : ""}${en}${S20.memoT ? "\n（特別な設定の回なので、同じ種でも別の謎になる）" : ""}${url ? "\n" + url : ""}`;
     }
     function ending2() {
       clearInterval(timer);
